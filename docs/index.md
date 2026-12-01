@@ -2,7 +2,7 @@
 
 <img src="assets/rustscore.png" width="144" alt="RustScore logo, a terracotta crab framing a histogram">
 
-RustScore is an open-source library for evaluating machine-learning models. Its Rust core computes metrics for regression, classification, clustering, segmentation, and image comparison.
+RustScore is an open-source library for evaluating machine-learning models. Its Rust core computes metrics for regression, classification, clustering, segmentation, paired images, forecasting, fairness, and survival analysis.
 
 ## Why RustScore exists
 

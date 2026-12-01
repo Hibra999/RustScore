@@ -333,6 +333,62 @@ def label_ranking_loss(y_true, y_pred, *, sample_weights=None):
     """Label ranking loss."""
     return _score('classification', 'label_ranking_loss', y_true, y_pred, sample_weights=sample_weights)
 
+def demographic_parity(y_true, y_pred, *, groups, pos_label=None, sample_weights=None):
+    """Demographic parity gap."""
+    return _score('fairness', 'demographic_parity', y_true, y_pred, groups=groups, pos_label=pos_label, sample_weights=sample_weights)
+
+def equal_opportunity(y_true, y_pred, *, groups, pos_label=None, sample_weights=None):
+    """Equal opportunity gap."""
+    return _score('fairness', 'equal_opportunity', y_true, y_pred, groups=groups, pos_label=pos_label, sample_weights=sample_weights)
+
+def equalized_odds(y_true, y_pred, *, groups, pos_label=None, sample_weights=None):
+    """Equalized odds gap."""
+    return _score('fairness', 'equalized_odds', y_true, y_pred, groups=groups, pos_label=pos_label, sample_weights=sample_weights)
+
+def mase(y_true, y_pred, *, training, periodicity=1, sample_weights=None, multioutput='uniform_average'):
+    """Mean absolute scaled forecasting error."""
+    return _score('forecasting', 'mase', y_true, y_pred, training=training, periodicity=periodicity, sample_weights=sample_weights, multioutput=multioutput)
+
+mean_absolute_scaled_error = mase
+
+def weighted_interval_score(y_true, y_pred, *, quantile_levels=None, estimate_quantile_levels=None, quantile_estimate_nas='impute', na_rm=False, case_weights=None):
+    """Weighted interval score for quantile forecasts."""
+    return _score('forecasting', 'weighted_interval_score', y_true, y_pred, quantile_levels=quantile_levels, estimate_quantile_levels=estimate_quantile_levels, quantile_estimate_nas=quantile_estimate_nas, na_rm=na_rm, case_weights=case_weights)
+
+def brier_survival(y_true, y_pred, *, times, sample_weights=None, censoring_weights=None, censoring_truth=None):
+    """Time-dependent Brier score."""
+    return _score('survival', 'brier_survival', y_true, y_pred, times=times, sample_weights=sample_weights, censoring_weights=censoring_weights, censoring_truth=censoring_truth)
+
+brier_survival_vec = brier_survival
+
+def brier_survival_integrated(y_true, y_pred, *, times, sample_weights=None, censoring_weights=None, censoring_truth=None):
+    """Integrated time-dependent Brier score."""
+    return _score('survival', 'brier_survival_integrated', y_true, y_pred, times=times, sample_weights=sample_weights, censoring_weights=censoring_weights, censoring_truth=censoring_truth)
+
+brier_survival_integrated_vec = brier_survival_integrated
+
+def roc_auc_survival(y_true, y_pred, *, times, sample_weights=None, censoring_weights=None, censoring_truth=None):
+    """Time-dependent ROC AUC."""
+    return _score('survival', 'roc_auc_survival', y_true, y_pred, times=times, sample_weights=sample_weights, censoring_weights=censoring_weights, censoring_truth=censoring_truth)
+
+roc_auc_survival_vec = roc_auc_survival
+
+def roc_curve_survival(y_true, y_pred, *, times, sample_weights=None, censoring_weights=None, censoring_truth=None):
+    """Time-dependent ROC operating points."""
+    return _score('survival', 'roc_curve_survival', y_true, y_pred, times=times, sample_weights=sample_weights, censoring_weights=censoring_weights, censoring_truth=censoring_truth)
+
+def concordance_survival(y_true, y_pred, *, sample_weights=None):
+    """Harrell concordance for predicted survival times."""
+    return _score('survival', 'concordance_survival', y_true, y_pred, sample_weights=sample_weights)
+
+concordance_survival_vec = concordance_survival
+
+def royston_survival(y_true, y_pred, *, sample_weights=None):
+    """Royston–Sauerbrei survival explained variation."""
+    return _score('survival', 'royston_survival', y_true, y_pred, sample_weights=sample_weights)
+
+royston_survival_vec = royston_survival
+
 __all__ = [
     'mean_absolute_error',
     'mean_squared_error',
@@ -420,4 +476,21 @@ __all__ = [
     'coverage_error',
     'label_ranking_average_precision_score',
     'label_ranking_loss',
+    'demographic_parity',
+    'equal_opportunity',
+    'equalized_odds',
+    'mase',
+    'mean_absolute_scaled_error',
+    'weighted_interval_score',
+    'brier_survival',
+    'brier_survival_vec',
+    'brier_survival_integrated',
+    'brier_survival_integrated_vec',
+    'roc_auc_survival',
+    'roc_auc_survival_vec',
+    'roc_curve_survival',
+    'concordance_survival',
+    'concordance_survival_vec',
+    'royston_survival',
+    'royston_survival_vec',
 ]

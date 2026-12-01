@@ -325,3 +325,53 @@ label_ranking_average_precision_score <- function(y_true, y_pred, sample_weights
 label_ranking_loss <- function(y_true, y_pred, sample_weights=NULL) {
   score_metric("classification", "label_ranking_loss", y_true, y_pred, list(sample_weights = sample_weights))
 }
+
+demographic_parity <- function(y_true, y_pred, groups, pos_label=NULL, sample_weights=NULL) {
+  score_metric("fairness", "demographic_parity", y_true, y_pred, list(groups = groups, pos_label = pos_label, sample_weights = sample_weights))
+}
+
+equal_opportunity <- function(y_true, y_pred, groups, pos_label=NULL, sample_weights=NULL) {
+  score_metric("fairness", "equal_opportunity", y_true, y_pred, list(groups = groups, pos_label = pos_label, sample_weights = sample_weights))
+}
+
+equalized_odds <- function(y_true, y_pred, groups, pos_label=NULL, sample_weights=NULL) {
+  score_metric("fairness", "equalized_odds", y_true, y_pred, list(groups = groups, pos_label = pos_label, sample_weights = sample_weights))
+}
+
+mase <- function(y_true, y_pred, training, periodicity=1, sample_weights=NULL, multioutput="uniform_average") {
+  score_metric("forecasting", "mase", y_true, y_pred, list(training = training, periodicity = periodicity, sample_weights = sample_weights, multioutput = multioutput))
+}
+mean_absolute_scaled_error <- mase
+
+weighted_interval_score <- function(y_true, y_pred, quantile_levels=NULL, estimate_quantile_levels=NULL, quantile_estimate_nas="impute", na_rm=FALSE, case_weights=NULL) {
+  score_metric("forecasting", "weighted_interval_score", y_true, y_pred, list(quantile_levels = quantile_levels, estimate_quantile_levels = estimate_quantile_levels, quantile_estimate_nas = quantile_estimate_nas, na_rm = na_rm, case_weights = case_weights))
+}
+
+brier_survival <- function(y_true, y_pred, times, sample_weights=NULL, censoring_weights=NULL, censoring_truth=NULL) {
+  score_metric("survival", "brier_survival", y_true, y_pred, list(times = times, sample_weights = sample_weights, censoring_weights = censoring_weights, censoring_truth = censoring_truth))
+}
+brier_survival_vec <- brier_survival
+
+brier_survival_integrated <- function(y_true, y_pred, times, sample_weights=NULL, censoring_weights=NULL, censoring_truth=NULL) {
+  score_metric("survival", "brier_survival_integrated", y_true, y_pred, list(times = times, sample_weights = sample_weights, censoring_weights = censoring_weights, censoring_truth = censoring_truth))
+}
+brier_survival_integrated_vec <- brier_survival_integrated
+
+roc_auc_survival <- function(y_true, y_pred, times, sample_weights=NULL, censoring_weights=NULL, censoring_truth=NULL) {
+  score_metric("survival", "roc_auc_survival", y_true, y_pred, list(times = times, sample_weights = sample_weights, censoring_weights = censoring_weights, censoring_truth = censoring_truth))
+}
+roc_auc_survival_vec <- roc_auc_survival
+
+roc_curve_survival <- function(y_true, y_pred, times, sample_weights=NULL, censoring_weights=NULL, censoring_truth=NULL) {
+  score_metric("survival", "roc_curve_survival", y_true, y_pred, list(times = times, sample_weights = sample_weights, censoring_weights = censoring_weights, censoring_truth = censoring_truth))
+}
+
+concordance_survival <- function(y_true, y_pred, sample_weights=NULL) {
+  score_metric("survival", "concordance_survival", y_true, y_pred, list(sample_weights = sample_weights))
+}
+concordance_survival_vec <- concordance_survival
+
+royston_survival <- function(y_true, y_pred, sample_weights=NULL) {
+  score_metric("survival", "royston_survival", y_true, y_pred, list(sample_weights = sample_weights))
+}
+royston_survival_vec <- royston_survival

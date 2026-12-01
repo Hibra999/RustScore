@@ -2,11 +2,14 @@
 
 pub mod classification;
 pub mod clustering;
+pub mod fairness;
+pub mod forecasting;
 pub mod image;
 pub mod pairwise;
 pub mod probability;
 pub mod regression;
 pub mod segmentation;
+pub mod survival;
 
 use std::fmt;
 

@@ -85,6 +85,23 @@
 \alias{coverage_error}
 \alias{label_ranking_average_precision_score}
 \alias{label_ranking_loss}
+\alias{demographic_parity}
+\alias{equal_opportunity}
+\alias{equalized_odds}
+\alias{mase}
+\alias{mean_absolute_scaled_error}
+\alias{weighted_interval_score}
+\alias{brier_survival}
+\alias{brier_survival_vec}
+\alias{brier_survival_integrated}
+\alias{brier_survival_integrated_vec}
+\alias{roc_auc_survival}
+\alias{roc_auc_survival_vec}
+\alias{roc_curve_survival}
+\alias{concordance_survival}
+\alias{concordance_survival_vec}
+\alias{royston_survival}
+\alias{royston_survival_vec}
 \title{Model evaluation metrics}
 \description{Evaluate regression, classification, clustering, segmentation, and paired images using Rust.}
 \usage{
@@ -210,6 +227,34 @@ expected_calibration_error(y_true, y_pred, labels=NULL, n_bins=10,
 coverage_error(y_true, y_pred, sample_weights=NULL)
 label_ranking_average_precision_score(y_true, y_pred, sample_weights=NULL)
 label_ranking_loss(y_true, y_pred, sample_weights=NULL)
+demographic_parity(y_true, y_pred, groups, pos_label=NULL, sample_weights=NULL)
+equal_opportunity(y_true, y_pred, groups, pos_label=NULL, sample_weights=NULL)
+equalized_odds(y_true, y_pred, groups, pos_label=NULL, sample_weights=NULL)
+mase(y_true, y_pred, training, periodicity=1, sample_weights=NULL,
+  multioutput="uniform_average")
+mean_absolute_scaled_error(y_true, y_pred, training, periodicity=1,
+  sample_weights=NULL, multioutput="uniform_average")
+weighted_interval_score(y_true, y_pred, quantile_levels=NULL,
+  estimate_quantile_levels=NULL, quantile_estimate_nas="impute", na_rm=FALSE,
+  case_weights=NULL)
+brier_survival(y_true, y_pred, times, sample_weights=NULL, censoring_weights=NULL,
+  censoring_truth=NULL)
+brier_survival_vec(y_true, y_pred, times, sample_weights=NULL,
+  censoring_weights=NULL, censoring_truth=NULL)
+brier_survival_integrated(y_true, y_pred, times, sample_weights=NULL,
+  censoring_weights=NULL, censoring_truth=NULL)
+brier_survival_integrated_vec(y_true, y_pred, times, sample_weights=NULL,
+  censoring_weights=NULL, censoring_truth=NULL)
+roc_auc_survival(y_true, y_pred, times, sample_weights=NULL, censoring_weights=NULL,
+  censoring_truth=NULL)
+roc_auc_survival_vec(y_true, y_pred, times, sample_weights=NULL,
+  censoring_weights=NULL, censoring_truth=NULL)
+roc_curve_survival(y_true, y_pred, times, sample_weights=NULL,
+  censoring_weights=NULL, censoring_truth=NULL)
+concordance_survival(y_true, y_pred, sample_weights=NULL)
+concordance_survival_vec(y_true, y_pred, sample_weights=NULL)
+royston_survival(y_true, y_pred, sample_weights=NULL)
+royston_survival_vec(y_true, y_pred, sample_weights=NULL)
 }
 \arguments{
   \item{y_true}{Observed values or reference partition, mask, or image.}
@@ -223,6 +268,9 @@ label_ranking_loss(y_true, y_pred, sample_weights=NULL)
   \item{average_method}{Metric-specific option described in the online reference.}
   \item{baseline}{Metric-specific option described in the online reference.}
   \item{beta}{Metric-specific option described in the online reference.}
+  \item{case_weights}{Metric-specific option described in the online reference.}
+  \item{censoring_truth}{Metric-specific option described in the online reference.}
+  \item{censoring_weights}{Metric-specific option described in the online reference.}
   \item{channel_axis}{Metric-specific option described in the online reference.}
   \item{coef0}{Metric-specific option described in the online reference.}
   \item{data_range}{Metric-specific option described in the online reference.}
@@ -231,7 +279,9 @@ label_ranking_loss(y_true, y_pred, sample_weights=NULL)
   \item{dense_output}{Metric-specific option described in the online reference.}
   \item{dynamic_range}{Metric-specific option described in the online reference.}
   \item{epsilon}{Metric-specific option described in the online reference.}
+  \item{estimate_quantile_levels}{Metric-specific option described in the online reference.}
   \item{gamma}{Metric-specific option described in the online reference.}
+  \item{groups}{Metric-specific option described in the online reference.}
   \item{ignore_background}{Metric-specific option described in the online reference.}
   \item{is_binary}{Metric-specific option described in the online reference.}
   \item{is_multiclass}{Metric-specific option described in the online reference.}
@@ -246,10 +296,14 @@ label_ranking_loss(y_true, y_pred, sample_weights=NULL)
   \item{n_bins}{Metric-specific option described in the online reference.}
   \item{n_classes}{Metric-specific option described in the online reference.}
   \item{n_features}{Metric-specific option described in the online reference.}
+  \item{na_rm}{Metric-specific option described in the online reference.}
   \item{normalize}{Metric-specific option described in the online reference.}
   \item{p}{Metric-specific option described in the online reference.}
   \item{percentile}{Metric-specific option described in the online reference.}
+  \item{periodicity}{Metric-specific option described in the online reference.}
   \item{pos_label}{Metric-specific option described in the online reference.}
+  \item{quantile_estimate_nas}{Metric-specific option described in the online reference.}
+  \item{quantile_levels}{Metric-specific option described in the online reference.}
   \item{relative}{Metric-specific option described in the online reference.}
   \item{return_index}{Metric-specific option described in the online reference.}
   \item{safe_log}{Metric-specific option described in the online reference.}
@@ -261,6 +315,8 @@ label_ranking_loss(y_true, y_pred, sample_weights=NULL)
   \item{squared}{Metric-specific option described in the online reference.}
   \item{tau}{Metric-specific option described in the online reference.}
   \item{threshold}{Metric-specific option described in the online reference.}
+  \item{times}{Metric-specific option described in the online reference.}
+  \item{training}{Metric-specific option described in the online reference.}
   \item{weights}{Metric-specific option described in the online reference.}
   \item{window_size}{Metric-specific option described in the online reference.}
   \item{zero_division}{Metric-specific option described in the online reference.}

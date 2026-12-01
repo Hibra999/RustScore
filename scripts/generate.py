@@ -18,6 +18,9 @@ FAMILIES = {
     "segmentation": "Segmentation",
     "image": "Image comparison",
     "pairwise": "Pairwise distances and kernels",
+    "forecasting": "Forecasting",
+    "fairness": "Fairness metrics",
+    "survival": "Survival analysis",
 }
 FEATURE_METRICS = {"silhouette_score", "silhouette_samples", "calinski_harabasz_index", "davies_bouldin_index"}
 CODE = chr(96)
@@ -152,12 +155,17 @@ def readable_example(row, language):
     actual, predicted = default_arguments(row)
     example = row["example"]
     args = [f"{actual}{keyword}{actual}", f"{predicted}{keyword}{predicted}"]
-    args.extend(f"{key}{keyword}{literal(value)}" for key, value in example["options"].items())
-    return [
+    assignments = [
         f'{actual}{assign}{literal(example["y_true"])}',
         f'{predicted}{assign}{literal(example["y_pred"])}',
-        f'{prefix}{row["id"]}({", ".join(args)})',
     ]
+    for key, value in example["options"].items():
+        if isinstance(value, list):
+            assignments.append(f"{key}{assign}{literal(value)}")
+            args.append(f"{key}{keyword}{key}")
+        else:
+            args.append(f"{key}{keyword}{literal(value)}")
+    return [*assignments, f'{prefix}{row["id"]}({", ".join(args)})']
 
 
 def result_example(value):
@@ -177,11 +185,15 @@ def reference():
         "- " + CODE + "y" + CODE + " holds a second matrix for pairwise comparisons. Omitting it compares the rows of " + CODE + "x" + CODE + " with one another.",
         "- " + CODE + "labels" + CODE + " holds the cluster assignment of each row in clustering examples.", "",
         "The equations describe the unweighted, single-output definition unless stated otherwise. In regression, the variables y and ŷ represent an observed value and its prediction. The symbol n counts observations.", "",
-        "Classification labels are ordered numerically or lexicographically. Pass explicit labels when probability columns use another order. Binary scores default to the greater label as the positive class. Multilabel indicator matrices use rows for observations and columns for labels.", "",
-        "Nonfinite inputs and invalid shapes raise an error. Some definitions have an infinite result, such as PSNR for identical images. Mask spacing follows the input axis order. The channel axis and maximum-error index are zero-based in both bindings.", "",
+        "Classification labels are ordered numerically or lexicographically. Pass explicit labels when probability columns use another order. Binary classification scores default to the greater label as the positive class. Multilabel indicator matrices use rows for observations and columns for labels.", "",
+        "Invalid shapes raise an error. Metrics that accept missing values describe how to pass them. Some definitions have an infinite result, such as PSNR for identical images. Mask spacing follows the input axis order. The channel axis and maximum-error index are zero-based in both bindings.", "",
     ]
     for family, title in FAMILIES.items():
         lines.extend([f"## {title}", ""])
+        if family == "fairness":
+            lines.extend(["Every observation belongs to one group. These metrics use the first ordered class as positive by default. Set pos_label to select a different class.", ""])
+        if family == "survival":
+            lines.extend(["Each y_true row contains the observed time and an event indicator. An indicator of 1 records an event and 0 records right-censoring. For time-dependent metrics, y_pred has one survival probability per subject and time.", ""])
         for row in (row for row in METRICS if row["family"] == family):
             name, *aliases = names(row)
             lines.extend([f"### {name}", "", row["formula"], ""])
@@ -194,6 +206,8 @@ def reference():
                 lines.extend([CODE * 3 + lang, *readable_example(row, lang), CODE * 3, ""])
             expected = result_example(row["example"]["expected"])
             lines.extend([f"Expected result is {CODE}{expected}{CODE}.", ""])
+            if "abs_tol" in row["example"]:
+                lines.extend([f'The absolute tolerance for this example is {CODE}{row["example"]["abs_tol"]}{CODE}.', ""])
     return "\n".join(lines)
 
 
@@ -205,7 +219,13 @@ def coverage():
     for row in METRICS:
         if "since" not in row:
             lines.append(f'| {FAMILIES[row["family"]]} | {CODE}{row["id"]}{CODE} | 0.0.0 |')
-    additions = {row["id"]: row for row in METRICS if "since" in row}
+    additions = {
+        (project, source_id): row
+        for row in METRICS
+        if "since" in row
+        for project, identifiers in row.get("upstream", {"sklearn": [row["id"]]}).items()
+        for source_id in identifiers
+    }
     snapshots = ROOT / "catalog/upstream.json"
     if snapshots.exists():
         for name, entries in json.loads(snapshots.read_text(encoding="utf-8")).items():
@@ -223,9 +243,10 @@ def coverage():
                     "code": "0.4.0", "reinforcement_learning": "1.0.0",
                 }.get(family, "0.1.0")
                 state = "Pending verification"
-                if name == "sklearn" and entry["id"] in additions:
+                counterpart = additions.get((name, entry["id"]))
+                if counterpart:
                     state = "Implemented for dense arrays" if family == "pairwise" else "Implemented"
-                    target = additions[entry["id"]]["since"]
+                    target = counterpart["since"]
                 lines.append(f'| {CODE}{entry["id"]}{CODE} | {family} | {target} | {state} |')
     return "\n".join(lines) + "\n"
 
@@ -234,7 +255,8 @@ def r_examples():
     lines = ["# Generated by scripts/generate.py.", "library(rustscore)", ""]
     for row in METRICS:
         expected = row["example"]["expected"]
-        value = r_literal(expected).replace('"Infinity"', "Inf")
+        absolute_tolerance = row["example"].get("abs_tol")
+        value = r_literal(expected).replace('"Infinity"', "Inf").replace('"-Infinity"', "-Inf").replace('"NaN"', "NaN")
         if isinstance(expected, list):
             if row.get("series"):
                 value = f"lapply({value}, unlist)"
@@ -242,8 +264,11 @@ def r_examples():
                 value = f"do.call(rbind, lapply({value}, unlist))"
             else:
                 value = f"unlist({value})"
+        tolerance = "tolerance = 1e-10" if absolute_tolerance is None else (
+            f"tolerance = {absolute_tolerance}, scale = 1"
+        )
         lines.extend([f"result <- {example_call(row, r_literal)}",
-                      f"stopifnot(isTRUE(all.equal(result, {value}, tolerance = 1e-10)))"])
+                      f"stopifnot(isTRUE(all.equal(result, {value}, {tolerance})))"])
         lines.extend(f'stopifnot(identical({alias}, {row["id"]}))' for alias in row.get("aliases", []))
     lines.extend([
         "",

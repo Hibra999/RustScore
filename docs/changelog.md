@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Added mean absolute scaled forecasting error and weighted interval score for quantile forecasts.
+- Added group disparities for demographic parity, equal opportunity, and equalized odds.
+- Added time-dependent Brier and ROC metrics, weighted survival concordance, and Royston–Sauerbrei explained variation.
+- Expanded the reference to 91 definitions with named input arrays, LaTeX formulas, and expected outputs.
+
 ## 0.1.0
 
 - Added dense pairwise distances, similarities, and kernels.

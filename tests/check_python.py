@@ -13,21 +13,24 @@ CATALOG = Path(__file__).resolve().parents[1] / "catalog" / "metrics.json"
 
 
 class InstalledRustScore(unittest.TestCase):
-    def assert_result(self, actual, expected):
-        if isinstance(expected, str) and expected == "Infinity":
-            expected = math.inf
+    def assert_result(self, actual, expected, abs_tol=1e-10):
+        if isinstance(expected, str) and expected in {"Infinity", "-Infinity", "NaN"}:
+            expected = float(expected)
         if hasattr(expected, "tolist"):
             expected = expected.tolist()
         if isinstance(expected, list):
             self.assertIsInstance(actual, (list, tuple))
             self.assertEqual(len(actual), len(expected))
             for actual_item, expected_item in zip(actual, expected):
-                self.assert_result(actual_item, expected_item)
+                self.assert_result(actual_item, expected_item, abs_tol)
         elif isinstance(expected, float) and math.isnan(expected):
             self.assertTrue(math.isnan(actual), f"{actual!r} is not NaN")
         elif isinstance(expected, (int, float)):
+            if math.isnan(expected):
+                self.assertTrue(math.isnan(actual))
+                return
             self.assertTrue(
-                math.isclose(actual, expected, rel_tol=1e-9, abs_tol=1e-10),
+                math.isclose(actual, expected, rel_tol=1e-9, abs_tol=abs_tol),
                 f"{actual!r} differs from {expected!r}",
             )
         else:
@@ -41,10 +44,11 @@ class InstalledRustScore(unittest.TestCase):
                 with self.subTest(family=metric["family"], name=name):
                     function = getattr(family, name)
                     result = function(example["y_true"], example["y_pred"], **example["options"])
-                    self.assert_result(result, example["expected"])
+                    tolerance = example.get("abs_tol", 1e-10)
+                    self.assert_result(result, example["expected"], tolerance)
                     top_level = getattr(rustscore, name)
                     self.assert_result(top_level(example["y_true"], example["y_pred"], **example["options"]),
-                                       example["expected"])
+                                       example["expected"], tolerance)
 
     @unittest.skipUnless(importlib.util.find_spec("numpy"), "NumPy is not installed")
     def test_numpy_rectangular_noncontiguous_arrays(self):

@@ -49,7 +49,7 @@ The Rust runner uses the optimized Release profile. Python and R call their inst
 
 ## Reproduce
 
-Install the 0.0.0 Python and R packages using the binding guides. Install NumPy, scikit-learn, and Matplotlib for Python, and make `cargo` and `Rscript` available. Run the three benchmark commands in order from the repository root. [Python installation](python.md) · [R installation](r.md)
+Download the 0.0.0 Python and R packages used for these measurements. Install NumPy, scikit-learn, and Matplotlib for Python, and make `cargo` and `Rscript` available. Run the three benchmark commands in order from the repository root. [RustScore 0.0.0 artifacts](https://github.com/Hibra999/RustScore/releases/tag/v0.0.0) · [Python installation](python.md) · [R installation](r.md)
 
 ```sh
 python -c "from pathlib import Path; Path('.work').mkdir(exist_ok=True)"

@@ -78,5 +78,16 @@
   "expected_calibration_error": "\\frac{1}{n}\\sum_{b=1}^{B}\\left\\lvert\\sum_{i\\in I_b}\\left[\\mathbf{1}\\{\\hat y_i=y_i\\}-\\max_k P_{ik}\\right]\\right\\rvert",
   "coverage_error": "\\frac{1}{n}\\sum_{i:Y_i\\ne\\varnothing}\\left\\lvert\\left\\{k:s_{ik}\\ge\\min_{\\ell\\in Y_i}s_{i\\ell}\\right\\}\\right\\rvert",
   "label_ranking_average_precision_score": "\\frac{1}{n}\\sum_{i=1}^{n}A_i,\\quad A_i=\\begin{cases}1&Y_i=\\varnothing\\\\\\frac{1}{\\lvert Y_i\\rvert}\\sum_{\\ell\\in Y_i}\\frac{\\lvert Y_i\\cap R_{i\\ell}\\rvert}{\\lvert R_{i\\ell}\\rvert}&Y_i\\ne\\varnothing\\end{cases},\\quad R_{i\\ell}=\\{k:s_{ik}\\ge s_{i\\ell}\\}",
-  "label_ranking_loss": "\\frac{1}{n}\\sum_{i:0<\\lvert Y_i\\rvert<L}\\frac{\\sum_{a\\in Y_i}\\sum_{b\\notin Y_i}\\mathbf{1}\\{s_{ia}\\le s_{ib}\\}}{\\lvert Y_i\\rvert(L-\\lvert Y_i\\rvert)}"
+  "label_ranking_loss": "\\frac{1}{n}\\sum_{i:0<\\lvert Y_i\\rvert<L}\\frac{\\sum_{a\\in Y_i}\\sum_{b\\notin Y_i}\\mathbf{1}\\{s_{ia}\\le s_{ib}\\}}{\\lvert Y_i\\rvert(L-\\lvert Y_i\\rvert)}",
+  "demographic_parity": "\\max_g r_g-\\min_g r_g,\\qquad r_g=\\frac{\\mathrm{TP}_g+\\mathrm{FP}_g}{\\mathrm{TP}_g+\\mathrm{FP}_g+\\mathrm{TN}_g+\\mathrm{FN}_g}",
+  "equal_opportunity": "\\max_g \\mathrm{TPR}_g-\\min_g \\mathrm{TPR}_g,\\qquad \\mathrm{TPR}_g=\\frac{\\mathrm{TP}_g}{\\mathrm{TP}_g+\\mathrm{FN}_g}",
+  "equalized_odds": "\\max\\bigl(\\max_g\\mathrm{TPR}_g-\\min_g\\mathrm{TPR}_g,\\ \\max_g\\mathrm{FPR}_g-\\min_g\\mathrm{FPR}_g\\bigr)",
+  "mase": "\\operatorname{MASE}=\\frac{\\frac{1}{n}\\sum_{i=1}^{n}|y_i-\\widehat{y}_i|}{\\max\\left(\\varepsilon,\\frac{1}{T-m}\\sum_{i=m+1}^{T}|z_i-z_{i-m}|\\right)}",
+  "weighted_interval_score": "\\operatorname{WIS}=\\frac{2}{nK}\\sum_{i=1}^{n}\\sum_{k=1}^{K}\\max\\bigl(\\tau_k (y_i-q_{ik}),(\\tau_k-1)(y_i-q_{ik})\\bigr)",
+  "brier_survival": "\\mathrm{BS}(t)=\\frac{\\sum_{i=1}^{n} a_i W_i(t)\\bigl(\\mathbf 1\\{T_i>t\\}-\\widehat S_i(t)\\bigr)^2}{\\sum_{i=1}^{n}a_i}",
+  "brier_survival_integrated": "\\mathrm{IBS}=\\frac{1}{t_m}\\sum_{j=2}^{m}(t_j-t_{j-1})\\frac{\\mathrm{BS}(t_j)+\\mathrm{BS}(t_{j-1})}{2}",
+  "roc_auc_survival": "\\mathrm{AUC}(t)=\\sum_{k=1}^{K-1}(x_{k+1}-x_k)\\frac{y_{k+1}+y_k}{2},\\qquad x_k=1-\\mathrm{specificity}_k,\\quad y_k=\\mathrm{sensitivity}_k",
+  "roc_curve_survival": "\\mathrm{TPR}(q)=\\frac{\\sum_{\\mathrm{case}}w_i\\mathbf 1\\{\\widehat S_i\\le q\\}}{\\sum_{\\mathrm{case}}w_i},\\qquad \\mathrm{TNR}(q)=\\frac{\\sum_{\\mathrm{control}}w_i\\mathbf 1\\{\\widehat S_i>q\\}}{\\sum_{\\mathrm{control}}w_i}",
+  "concordance_survival": "C=\\frac{W_{\\mathrm{concordant}}+\\frac12 W_{\\mathrm{prediction\\ tie}}}{W_{\\mathrm{comparable}}}",
+  "royston_survival": "R_D^2=\\frac{D^2}{D^2+\\pi^2/6},\\qquad D=\\widehat{\\beta}_{\\mathrm{Cox}}"
 }
