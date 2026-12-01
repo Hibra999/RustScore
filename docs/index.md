@@ -8,10 +8,13 @@ Use CPython 3.11 or later. Wheels are built for Linux x64, Windows x64, and macO
 
     pip install RustScore
 
+Observed and predicted values are paired by position. Only the third prediction differs, so the mean absolute error is 1/3.
+
     import rustscore
 
-    rustscore.mean_absolute_error([1, 2, 3], [1, 2, 4])
-    rustscore.f1_score([0, 0, 1, 1], [0, 1, 1, 1])
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rustscore.mean_absolute_error(y_true=y_true, y_pred=y_pred)
 
 ## Install R
 
@@ -19,8 +22,11 @@ Download the matching binary from [GitHub Releases](https://github.com/Hibra999/
 
     install.packages("downloaded-rustscore-artifact", repos = NULL)
 
-    rustscore::mean_absolute_error(c(1, 2, 3), c(1, 2, 4))
-    rustscore::f1_score(c(0, 0, 1, 1), c(0, 1, 1, 1))
+R uses the same argument names and calculates the same value.
+
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::mean_absolute_error(y_true = y_true, y_pred = y_pred)
 
 ## Input conventions
 

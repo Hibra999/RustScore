@@ -105,8 +105,8 @@ def r_manual():
         *(r"  \item{" + key + "}{" + value + "}" for key, value in descriptions.items()),
         "}", r"\value{A numeric score, vector, or matrix, depending on the metric and its options.}",
         r"\details{See the \href{https://hibra999.github.io/RustScore/reference/}{online reference} for formulas and conventions.}",
-        r"\examples{", "mean_absolute_error(c(1, 2, 3), c(1, 2, 4))",
-        'accuracy_score(c("dog", "cat"), c("dog", "dog"))', "}", "",
+        r"\examples{", "y_true <- c(1, 2, 3)", "y_pred <- c(1, 2, 4)",
+        "mean_absolute_error(y_true = y_true, y_pred = y_pred)", "}", "",
     ])
 
 
@@ -118,8 +118,50 @@ def example_call(row, literal):
     return f'{prefix}{row["id"]}({", ".join(args)})'
 
 
+def r_example_input(value):
+    if not isinstance(value, list):
+        return r_literal(value)
+    if all(not isinstance(item, list) for item in value):
+        return "c(" + ", ".join(map(r_literal, value)) + ")"
+    if all(isinstance(row, list) for row in value):
+        values = ", ".join(r_literal(item) for row in value for item in row)
+        return f"matrix(c({values}), nrow = {len(value)}, byrow = TRUE)"
+    return r_literal(value)
+
+
+def readable_example(row, language):
+    python = language == "python"
+    literal = repr if python else r_example_input
+    assign = " = " if python else " <- "
+    keyword = "=" if python else " = "
+    prefix = "rustscore." if python else "rustscore::"
+    actual, predicted = default_arguments(row)
+    example = row["example"]
+    args = [f"{actual}{keyword}{actual}", f"{predicted}{keyword}{predicted}"]
+    args.extend(f"{key}{keyword}{literal(value)}" for key, value in example["options"].items())
+    return [
+        f'{actual}{assign}{literal(example["y_true"])}',
+        f'{predicted}{assign}{literal(example["y_pred"])}',
+        f'{prefix}{row["id"]}({", ".join(args)})',
+    ]
+
+
+def result_example(value):
+    if isinstance(value, list):
+        return "[" + ", ".join(map(result_example, value)) + "]"
+    return f"{value:.8g}" if isinstance(value, float) else str(value)
+
+
 def reference():
-    lines = ["# Metric reference", "", f"RustScore exposes {len(METRICS)} definitions in Python and R.", ""]
+    lines = [
+        "# Metric reference", "",
+        f"RustScore exposes {len(METRICS)} definitions in Python and R.", "",
+        "Run " + CODE + "import rustscore" + CODE + " before using the Python examples.", "",
+        "- " + CODE + "y_true" + CODE + " holds observed values or ground truth labels, masks, or images.",
+        "- " + CODE + "y_pred" + CODE + " holds the corresponding predictions, scores, or estimated images.",
+        "- " + CODE + "x" + CODE + " holds feature values, with one observation per row.",
+        "- " + CODE + "labels" + CODE + " holds the cluster assignment of each row in clustering examples.", "",
+    ]
     for family, title in FAMILIES.items():
         lines.extend([f"## {title}", ""])
         for row in (row for row in METRICS if row["family"] == family):
@@ -128,8 +170,10 @@ def reference():
                           f"{CODE}{name}({signature(row, repr)}){CODE}", ""])
             if aliases:
                 lines.extend(["Aliases include " + ", ".join(f"{CODE}{alias}{CODE}" for alias in aliases) + ".", ""])
-            for lang, literal in [("python", repr), ("r", r_literal)]:
-                lines.extend([CODE * 3 + lang, example_call(row, literal), CODE * 3, ""])
+            for lang in ("python", "r"):
+                lines.extend([CODE * 3 + lang, *readable_example(row, lang), CODE * 3, ""])
+            expected = result_example(row["example"]["expected"])
+            lines.extend([f"Expected result is {CODE}{expected}{CODE}.", ""])
     return "\n".join(lines)
 
 

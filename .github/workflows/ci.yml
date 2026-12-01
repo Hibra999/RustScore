@@ -41,8 +41,4 @@ jobs:
       - run: rustup update stable
       - run: python scripts/package_r.py
       - run: R CMD check --no-manual dist/*.tar.gz
-      - run: |
-          if grep -Eq 'Status:.*(ERROR|WARNING)' rustscore.Rcheck/00check.log; then
-            cat rustscore.Rcheck/00check.log
-            exit 1
-          fi
+      - run: python scripts/check_r_log.py rustscore.Rcheck/00check.log
