@@ -1,27 +1,13 @@
 # Inicio rápido
 
-RustScore calcula métricas de evaluación en Rust. Python y R usan las mismas fórmulas.
+RustScore es una biblioteca de código abierto para evaluar modelos de aprendizaje automático. El núcleo Rust incluye métricas de regresión, clasificación, clustering, segmentación y comparación de imágenes.
 
-## Python
+## Por qué nació
 
-    pip install RustScore
+Dos bibliotecas pueden dar valores distintos para una métrica con el mismo nombre si eligen otra fórmula, otra agregación o un tratamiento distinto de los casos límite. RustScore parte del catálogo de AllMetrics y usa un solo núcleo para que sus interfaces apliquen las mismas definiciones.
 
-Guarda los valores observados en `y_true` y las predicciones en `y_pred`. Cada predicción corresponde al valor observado en la misma posición.
+## Descargar
 
-    import rustscore
+Abre [GitHub Releases](https://github.com/Hibra999/RustScore/releases), elige una versión y descarga el código fuente o el paquete de tu plataforma.
 
-    y_true = [1, 2, 3]
-    y_pred = [1, 2, 4]
-    rustscore.mean_absolute_error(y_true=y_true, y_pred=y_pred)
-
-## R
-
-Descarga el paquete de [GitHub Releases](https://github.com/Hibra999/RustScore/releases). En Windows y macOS elige el binario de tu versión de R. En Linux, instala el paquete fuente con Rust y las herramientas de desarrollo de R.
-
-    install.packages("ruta/al/paquete", repos = NULL)
-
-    y_true <- c(1, 2, 3)
-    y_pred <- c(1, 2, 4)
-    rustscore::mean_absolute_error(y_true = y_true, y_pred = y_pred)
-
-Solo falla la tercera predicción. El error absoluto es 1 en ese caso y 0 en los otros dos, así que ambos ejemplos devuelven 1/3. Consulta las [firmas y ejemplos](reference.md) y el [catálogo de cobertura](coverage.md).
+Para usar la biblioteca desde otro lenguaje, abre la [guía de Python](python.md) o la [guía de R](r.md). La [referencia](reference.md) explica cada métrica con entradas nombradas y un resultado esperado. Los [benchmarks](benchmarks.md) muestran cuánto tardan las llamadas y el error numérico medido.

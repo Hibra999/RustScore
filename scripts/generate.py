@@ -5,9 +5,12 @@ import json
 import textwrap
 from pathlib import Path
 
+from latex2mathml.converter import convert as latex_to_mathml
+
 
 ROOT = Path(__file__).resolve().parents[1]
 METRICS = json.loads((ROOT / "catalog/metrics.json").read_text(encoding="utf-8"))
+FORMULAS = json.loads((ROOT / "catalog/formulas.json").read_text(encoding="utf-8"))
 FAMILIES = {
     "regression": "Regression",
     "classification": "Classification",
@@ -161,12 +164,17 @@ def reference():
         "- " + CODE + "y_pred" + CODE + " holds the corresponding predictions, scores, or estimated images.",
         "- " + CODE + "x" + CODE + " holds feature values, with one observation per row.",
         "- " + CODE + "labels" + CODE + " holds the cluster assignment of each row in clustering examples.", "",
+        "The equations describe the unweighted, single-output definition unless stated otherwise. In regression, the variables y and ŷ represent an observed value and its prediction. The symbol n counts observations.", "",
+        "Classification labels are ordered numerically or lexicographically. Pass explicit labels when probability columns use another order. Binary scores default to the greater label as the positive class. Multilabel indicator matrices use rows for observations and columns for labels.", "",
+        "Nonfinite inputs and invalid shapes raise an error. Some definitions have an infinite result, such as PSNR for identical images. Mask spacing follows the input axis order. The channel axis and maximum-error index are zero-based in both bindings.", "",
     ]
     for family, title in FAMILIES.items():
         lines.extend([f"## {title}", ""])
         for row in (row for row in METRICS if row["family"] == family):
             name, *aliases = names(row)
-            lines.extend([f"### {name}", "", row["formula"], "",
+            lines.extend([f"### {name}", "", row["formula"], ""])
+            formula = latex_to_mathml(FORMULAS[name], display="block")
+            lines.extend([f'<div class="metric-equation">{formula}</div>', "",
                           f"{CODE}{name}({signature(row, repr)}){CODE}", ""])
             if aliases:
                 lines.extend(["Aliases include " + ", ".join(f"{CODE}{alias}{CODE}" for alias in aliases) + ".", ""])

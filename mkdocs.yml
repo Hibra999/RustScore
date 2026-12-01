@@ -3,11 +3,17 @@ site_description: Model evaluation metrics implemented in Rust
 site_url: https://hibra999.github.io/RustScore/
 repo_url: https://github.com/Hibra999/RustScore
 nav:
-  - Start: index.md
+  - Overview: index.md
+  - Bindings:
+      - Python: python.md
+      - R: r.md
   - Metric reference: reference.md
   - Coverage: coverage.md
+  - Benchmarks: benchmarks.md
   - Roadmap: roadmap.md
   - Changelog: changelog.md
   - Inicio en español: es.md
 theme:
   name: mkdocs
+extra_css:
+  - assets/metrics.css
