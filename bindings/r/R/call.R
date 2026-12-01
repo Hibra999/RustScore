@@ -1,4 +1,7 @@
 as_metric_array <- function(x) {
+  if (is.null(x)) {
+    return(NULL)
+  }
   if (is.factor(x)) {
     x <- as.character(x)
   }
@@ -53,7 +56,7 @@ metric_result <- function(value) {
   unlist(value, use.names = FALSE)
 }
 
-score_metric <- function(family, metric, y_true, y_pred, options = list()) {
+score_metric <- function(family, metric, y_true, y_pred, options = list(), series = FALSE) {
   prepared <- Map(as_metric_option, options, names(options))
   names(prepared) <- names(options)
   value <- .Call(
@@ -62,6 +65,9 @@ score_metric <- function(family, metric, y_true, y_pred, options = list()) {
   )
   if (inherits(value, "extendr_error")) {
     stop(value$value, call. = FALSE)
+  }
+  if (series) {
+    return(lapply(value, function(items) as.numeric(unlist(items, use.names = FALSE))))
   }
   metric_result(value)
 }

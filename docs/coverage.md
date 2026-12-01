@@ -8,61 +8,61 @@ This catalog tracks the five frozen references for RustScore 1.0.0.
 
 Baseline definitions include the published source, README, and paper.
 
-| Family | Metric | Status |
+| Family | Metric | Since |
 | --- | --- | --- |
-| Regression | `mean_absolute_error` | Implemented in 0.0.0 |
-| Regression | `mean_squared_error` | Implemented in 0.0.0 |
-| Regression | `root_mean_squared_error` | Implemented in 0.0.0 |
-| Regression | `mean_bias_deviation` | Implemented in 0.0.0 |
-| Regression | `r_squared` | Implemented in 0.0.0 |
-| Regression | `adjusted_r_squared` | Implemented in 0.0.0 |
-| Regression | `mean_absolute_percentage_error` | Implemented in 0.0.0 |
-| Regression | `symmetric_mean_absolute_percentage_error` | Implemented in 0.0.0 |
-| Regression | `huber_loss` | Implemented in 0.0.0 |
-| Regression | `relative_squared_error` | Implemented in 0.0.0 |
-| Regression | `mean_squared_log_error` | Implemented in 0.0.0 |
-| Regression | `root_mean_squared_log_error` | Implemented in 0.0.0 |
-| Regression | `log_cosh_loss` | Implemented in 0.0.0 |
-| Regression | `explained_variance` | Implemented in 0.0.0 |
-| Regression | `median_absolute_error` | Implemented in 0.0.0 |
-| Regression | `max_error` | Implemented in 0.0.0 |
-| Regression | `mean_tweedie_deviance` | Implemented in 0.0.0 |
-| Regression | `mean_pinball_loss` | Implemented in 0.0.0 |
-| Classification | `accuracy_score` | Implemented in 0.0.0 |
-| Classification | `precision_score` | Implemented in 0.0.0 |
-| Classification | `recall_score` | Implemented in 0.0.0 |
-| Classification | `balanced_accuracy` | Implemented in 0.0.0 |
-| Classification | `matthews_correlation_coefficient` | Implemented in 0.0.0 |
-| Classification | `cohens_kappa` | Implemented in 0.0.0 |
-| Classification | `f1_score` | Implemented in 0.0.0 |
-| Classification | `confusion_matrix` | Implemented in 0.0.0 |
-| Classification | `fbeta_score` | Implemented in 0.0.0 |
-| Classification | `jaccard_score` | Implemented in 0.0.0 |
-| Classification | `hamming_loss` | Implemented in 0.0.0 |
-| Classification | `log_loss` | Implemented in 0.0.0 |
-| Classification | `top_k_accuracy` | Implemented in 0.0.0 |
-| Clustering | `adjusted_rand_index` | Implemented in 0.0.0 |
-| Clustering | `normalized_mutual_info_score` | Implemented in 0.0.0 |
-| Clustering | `homogeneity_score` | Implemented in 0.0.0 |
-| Clustering | `completeness_score` | Implemented in 0.0.0 |
-| Clustering | `mutual_information` | Implemented in 0.0.0 |
-| Clustering | `v_measure_score` | Implemented in 0.0.0 |
-| Clustering | `rand_score` | Implemented in 0.0.0 |
-| Clustering | `adjusted_mutual_info_score` | Implemented in 0.0.0 |
-| Clustering | `fowlkes_mallows_score` | Implemented in 0.0.0 |
-| Clustering | `contingency_matrix` | Implemented in 0.0.0 |
-| Clustering | `silhouette_score` | Implemented in 0.0.0 |
-| Clustering | `calinski_harabasz_index` | Implemented in 0.0.0 |
-| Clustering | `davies_bouldin_index` | Implemented in 0.0.0 |
-| Segmentation | `dice_score` | Implemented in 0.0.0 |
-| Segmentation | `iou_score` | Implemented in 0.0.0 |
-| Segmentation | `sensitivity` | Implemented in 0.0.0 |
-| Segmentation | `specificity` | Implemented in 0.0.0 |
-| Segmentation | `segmentation_precision` | Implemented in 0.0.0 |
-| Segmentation | `hausdorff_distance` | Implemented in 0.0.0 |
-| Segmentation | `average_symmetric_surface_distance` | Implemented in 0.0.0 |
-| Image comparison | `psnr` | Implemented in 0.0.0 |
-| Image comparison | `ssim` | Implemented in 0.0.0 |
+| Regression | `mean_absolute_error` | 0.0.0 |
+| Regression | `mean_squared_error` | 0.0.0 |
+| Regression | `root_mean_squared_error` | 0.0.0 |
+| Regression | `mean_bias_deviation` | 0.0.0 |
+| Regression | `r_squared` | 0.0.0 |
+| Regression | `adjusted_r_squared` | 0.0.0 |
+| Regression | `mean_absolute_percentage_error` | 0.0.0 |
+| Regression | `symmetric_mean_absolute_percentage_error` | 0.0.0 |
+| Regression | `huber_loss` | 0.0.0 |
+| Regression | `relative_squared_error` | 0.0.0 |
+| Regression | `mean_squared_log_error` | 0.0.0 |
+| Regression | `root_mean_squared_log_error` | 0.0.0 |
+| Regression | `log_cosh_loss` | 0.0.0 |
+| Regression | `explained_variance` | 0.0.0 |
+| Regression | `median_absolute_error` | 0.0.0 |
+| Regression | `max_error` | 0.0.0 |
+| Regression | `mean_tweedie_deviance` | 0.0.0 |
+| Regression | `mean_pinball_loss` | 0.0.0 |
+| Classification | `accuracy_score` | 0.0.0 |
+| Classification | `precision_score` | 0.0.0 |
+| Classification | `recall_score` | 0.0.0 |
+| Classification | `balanced_accuracy` | 0.0.0 |
+| Classification | `matthews_correlation_coefficient` | 0.0.0 |
+| Classification | `cohens_kappa` | 0.0.0 |
+| Classification | `f1_score` | 0.0.0 |
+| Classification | `confusion_matrix` | 0.0.0 |
+| Classification | `fbeta_score` | 0.0.0 |
+| Classification | `jaccard_score` | 0.0.0 |
+| Classification | `hamming_loss` | 0.0.0 |
+| Classification | `log_loss` | 0.0.0 |
+| Classification | `top_k_accuracy` | 0.0.0 |
+| Clustering | `adjusted_rand_index` | 0.0.0 |
+| Clustering | `normalized_mutual_info_score` | 0.0.0 |
+| Clustering | `homogeneity_score` | 0.0.0 |
+| Clustering | `completeness_score` | 0.0.0 |
+| Clustering | `mutual_information` | 0.0.0 |
+| Clustering | `v_measure_score` | 0.0.0 |
+| Clustering | `rand_score` | 0.0.0 |
+| Clustering | `adjusted_mutual_info_score` | 0.0.0 |
+| Clustering | `fowlkes_mallows_score` | 0.0.0 |
+| Clustering | `contingency_matrix` | 0.0.0 |
+| Clustering | `silhouette_score` | 0.0.0 |
+| Clustering | `calinski_harabasz_index` | 0.0.0 |
+| Clustering | `davies_bouldin_index` | 0.0.0 |
+| Segmentation | `dice_score` | 0.0.0 |
+| Segmentation | `iou_score` | 0.0.0 |
+| Segmentation | `sensitivity` | 0.0.0 |
+| Segmentation | `specificity` | 0.0.0 |
+| Segmentation | `segmentation_precision` | 0.0.0 |
+| Segmentation | `hausdorff_distance` | 0.0.0 |
+| Segmentation | `average_symmetric_surface_distance` | 0.0.0 |
+| Image comparison | `psnr` | 0.0.0 |
+| Image comparison | `ssim` | 0.0.0 |
 
 ## sklearn 1.9.1
 
@@ -73,15 +73,15 @@ Public classification, ranking, regression, clustering and named pairwise comput
 | Upstream entry | Family | Target | Coverage |
 | --- | --- | --- | --- |
 | `accuracy_score` | classification | 0.1.0 | Pending verification |
-| `additive_chi2_kernel` | pairwise | 0.1.0 | Pending verification |
+| `additive_chi2_kernel` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `adjusted_mutual_info_score` | clustering | 0.1.0 | Pending verification |
 | `adjusted_rand_score` | clustering | 0.1.0 | Pending verification |
 | `auc` | ranking | 0.1.0 | Pending verification |
-| `average_precision_score` | ranking | 0.1.0 | Pending verification |
+| `average_precision_score` | ranking | 0.1.0 | Implemented |
 | `balanced_accuracy_score` | classification | 0.1.0 | Pending verification |
-| `brier_score_loss` | classification | 0.1.0 | Pending verification |
+| `brier_score_loss` | classification | 0.1.0 | Implemented |
 | `calinski_harabasz_score` | clustering | 0.1.0 | Pending verification |
-| `chi2_kernel` | pairwise | 0.1.0 | Pending verification |
+| `chi2_kernel` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `class_likelihood_ratios` | classification | 0.1.0 | Pending verification |
 | `classification_report` | classification | 0.1.0 | Pending verification |
 | `cohen_kappa_score` | classification | 0.1.0 | Pending verification |
@@ -90,9 +90,9 @@ Public classification, ranking, regression, clustering and named pairwise comput
 | `confusion_matrix_at_thresholds` | ranking | 0.1.0 | Pending verification |
 | `consensus_score` | clustering | 0.1.0 | Pending verification |
 | `contingency_matrix` | clustering | 0.1.0 | Pending verification |
-| `cosine_distances` | pairwise | 0.1.0 | Pending verification |
-| `cosine_similarity` | pairwise | 0.1.0 | Pending verification |
-| `coverage_error` | ranking | 0.1.0 | Pending verification |
+| `cosine_distances` | pairwise | 0.1.0 | Implemented for dense arrays |
+| `cosine_similarity` | pairwise | 0.1.0 | Implemented for dense arrays |
+| `coverage_error` | ranking | 0.1.0 | Implemented |
 | `d2_absolute_error_score` | regression | 0.1.0 | Pending verification |
 | `d2_brier_score` | classification | 0.1.0 | Pending verification |
 | `d2_log_loss_score` | classification | 0.1.0 | Pending verification |
@@ -102,24 +102,24 @@ Public classification, ranking, regression, clustering and named pairwise comput
 | `dcg_score` | ranking | 0.1.0 | Pending verification |
 | `det_curve` | ranking | 0.1.0 | Pending verification |
 | `entropy` | clustering | 0.1.0 | Pending verification |
-| `euclidean_distances` | pairwise | 0.1.0 | Pending verification |
+| `euclidean_distances` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `expected_mutual_information` | clustering | 0.1.0 | Pending verification |
 | `explained_variance_score` | regression | 0.1.0 | Pending verification |
 | `f1_score` | classification | 0.1.0 | Pending verification |
 | `fbeta_score` | classification | 0.1.0 | Pending verification |
 | `fowlkes_mallows_score` | clustering | 0.1.0 | Pending verification |
 | `hamming_loss` | classification | 0.1.0 | Pending verification |
-| `haversine_distances` | pairwise | 0.1.0 | Pending verification |
+| `haversine_distances` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `hinge_loss` | classification | 0.1.0 | Pending verification |
 | `homogeneity_completeness_v_measure` | clustering | 0.1.0 | Pending verification |
 | `homogeneity_score` | clustering | 0.1.0 | Pending verification |
 | `jaccard_score` | classification | 0.1.0 | Pending verification |
-| `label_ranking_average_precision_score` | ranking | 0.1.0 | Pending verification |
-| `label_ranking_loss` | ranking | 0.1.0 | Pending verification |
-| `laplacian_kernel` | pairwise | 0.1.0 | Pending verification |
-| `linear_kernel` | pairwise | 0.1.0 | Pending verification |
+| `label_ranking_average_precision_score` | ranking | 0.1.0 | Implemented |
+| `label_ranking_loss` | ranking | 0.1.0 | Implemented |
+| `laplacian_kernel` | pairwise | 0.1.0 | Implemented for dense arrays |
+| `linear_kernel` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `log_loss` | classification | 0.1.0 | Pending verification |
-| `manhattan_distances` | pairwise | 0.1.0 | Pending verification |
+| `manhattan_distances` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `matthews_corrcoef` | classification | 0.1.0 | Pending verification |
 | `max_error` | regression | 0.1.0 | Pending verification |
 | `mean_absolute_error` | regression | 0.1.0 | Pending verification |
@@ -133,27 +133,27 @@ Public classification, ranking, regression, clustering and named pairwise comput
 | `median_absolute_error` | regression | 0.1.0 | Pending verification |
 | `multilabel_confusion_matrix` | classification | 0.1.0 | Pending verification |
 | `mutual_info_score` | clustering | 0.1.0 | Pending verification |
-| `nan_euclidean_distances` | pairwise | 0.1.0 | Pending verification |
+| `nan_euclidean_distances` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `ndcg_score` | ranking | 0.1.0 | Pending verification |
 | `normalized_mutual_info_score` | clustering | 0.1.0 | Pending verification |
-| `pair_confusion_matrix` | clustering | 0.1.0 | Pending verification |
-| `paired_cosine_distances` | pairwise | 0.1.0 | Pending verification |
-| `paired_euclidean_distances` | pairwise | 0.1.0 | Pending verification |
-| `paired_manhattan_distances` | pairwise | 0.1.0 | Pending verification |
-| `polynomial_kernel` | pairwise | 0.1.0 | Pending verification |
-| `precision_recall_curve` | ranking | 0.1.0 | Pending verification |
+| `pair_confusion_matrix` | clustering | 0.1.0 | Implemented |
+| `paired_cosine_distances` | pairwise | 0.1.0 | Implemented for dense arrays |
+| `paired_euclidean_distances` | pairwise | 0.1.0 | Implemented for dense arrays |
+| `paired_manhattan_distances` | pairwise | 0.1.0 | Implemented for dense arrays |
+| `polynomial_kernel` | pairwise | 0.1.0 | Implemented for dense arrays |
+| `precision_recall_curve` | ranking | 0.1.0 | Implemented |
 | `precision_recall_fscore_support` | classification | 0.1.0 | Pending verification |
 | `precision_score` | classification | 0.1.0 | Pending verification |
 | `r2_score` | regression | 0.1.0 | Pending verification |
 | `rand_score` | clustering | 0.1.0 | Pending verification |
-| `rbf_kernel` | pairwise | 0.1.0 | Pending verification |
+| `rbf_kernel` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `recall_score` | classification | 0.1.0 | Pending verification |
-| `roc_auc_score` | ranking | 0.1.0 | Pending verification |
-| `roc_curve` | ranking | 0.1.0 | Pending verification |
+| `roc_auc_score` | ranking | 0.1.0 | Implemented |
+| `roc_curve` | ranking | 0.1.0 | Implemented |
 | `root_mean_squared_error` | regression | 0.1.0 | Pending verification |
 | `root_mean_squared_log_error` | regression | 0.1.0 | Pending verification |
-| `sigmoid_kernel` | pairwise | 0.1.0 | Pending verification |
-| `silhouette_samples` | clustering | 0.1.0 | Pending verification |
+| `sigmoid_kernel` | pairwise | 0.1.0 | Implemented for dense arrays |
+| `silhouette_samples` | clustering | 0.1.0 | Implemented |
 | `silhouette_score` | clustering | 0.1.0 | Pending verification |
 | `top_k_accuracy_score` | ranking | 0.1.0 | Pending verification |
 | `v_measure_score` | clustering | 0.1.0 | Pending verification |

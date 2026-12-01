@@ -17,6 +17,8 @@ from ._metrics import (
     calinski_harabasz_score,
     davies_bouldin_index,
     davies_bouldin_score,
+    silhouette_samples,
+    pair_confusion_matrix,
 )
 
-__all__ = ['adjusted_rand_index', 'adjusted_rand_score', 'normalized_mutual_info_score', 'homogeneity_score', 'completeness_score', 'mutual_information', 'mutual_info_score', 'v_measure_score', 'rand_score', 'adjusted_mutual_info_score', 'fowlkes_mallows_score', 'contingency_matrix', 'silhouette_score', 'calinski_harabasz_index', 'calinski_harabasz_score', 'davies_bouldin_index', 'davies_bouldin_score']
+__all__ = ['adjusted_rand_index', 'adjusted_rand_score', 'normalized_mutual_info_score', 'homogeneity_score', 'completeness_score', 'mutual_information', 'mutual_info_score', 'v_measure_score', 'rand_score', 'adjusted_mutual_info_score', 'fowlkes_mallows_score', 'contingency_matrix', 'silhouette_score', 'calinski_harabasz_index', 'calinski_harabasz_score', 'davies_bouldin_index', 'davies_bouldin_score', 'silhouette_samples', 'pair_confusion_matrix']

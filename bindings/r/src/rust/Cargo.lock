@@ -82,18 +82,18 @@ dependencies = [
 
 [[package]]
 name = "rustscore-api"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "rustscore-core",
 ]
 
 [[package]]
 name = "rustscore-core"
-version = "0.0.0"
+version = "0.1.0"
 
 [[package]]
 name = "rustscore-r"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "extendr-api",
  "rustscore-api",

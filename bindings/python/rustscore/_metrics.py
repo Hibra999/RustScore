@@ -223,6 +223,116 @@ def ssim(y_true, y_pred, *, data_range=255, window_size=11, channel_axis=None, m
     """Structural similarity."""
     return _score('image', 'ssim', y_true, y_pred, data_range=data_range, window_size=window_size, channel_axis=channel_axis, multichannel=multichannel, dynamic_range=dynamic_range)
 
+def euclidean_distances(x, y=None, *, squared=False):
+    """Euclidean distances between row vectors."""
+    return _score('pairwise', 'euclidean_distances', x, y, squared=squared)
+
+def nan_euclidean_distances(x, y=None, *, squared=False, missing_values=None):
+    """Euclidean distances with missing coordinates."""
+    return _score('pairwise', 'nan_euclidean_distances', x, y, squared=squared, missing_values=missing_values)
+
+def haversine_distances(x, y=None):
+    """Angular distances between latitude and longitude pairs."""
+    return _score('pairwise', 'haversine_distances', x, y)
+
+def manhattan_distances(x, y=None):
+    """Manhattan distances between rows."""
+    return _score('pairwise', 'manhattan_distances', x, y)
+
+def cosine_similarity(x, y=None, *, dense_output=True):
+    """Cosine similarities between rows."""
+    return _score('pairwise', 'cosine_similarity', x, y, dense_output=dense_output)
+
+def cosine_distances(x, y=None):
+    """Cosine distances between rows."""
+    return _score('pairwise', 'cosine_distances', x, y)
+
+def linear_kernel(x, y=None, *, dense_output=True):
+    """Linear kernel."""
+    return _score('pairwise', 'linear_kernel', x, y, dense_output=dense_output)
+
+def polynomial_kernel(x, y=None, *, degree=3, gamma=None, coef0=1):
+    """Polynomial kernel."""
+    return _score('pairwise', 'polynomial_kernel', x, y, degree=degree, gamma=gamma, coef0=coef0)
+
+poly_kernel = polynomial_kernel
+
+def sigmoid_kernel(x, y=None, *, gamma=None, coef0=1):
+    """Sigmoid kernel."""
+    return _score('pairwise', 'sigmoid_kernel', x, y, gamma=gamma, coef0=coef0)
+
+def rbf_kernel(x, y=None, *, gamma=None):
+    """Gaussian radial basis kernel."""
+    return _score('pairwise', 'rbf_kernel', x, y, gamma=gamma)
+
+def laplacian_kernel(x, y=None, *, gamma=None):
+    """Laplacian kernel."""
+    return _score('pairwise', 'laplacian_kernel', x, y, gamma=gamma)
+
+def additive_chi2_kernel(x, y=None):
+    """Additive chi-square kernel."""
+    return _score('pairwise', 'additive_chi2_kernel', x, y)
+
+def chi2_kernel(x, y=None, *, gamma=1):
+    """Exponential chi-square kernel."""
+    return _score('pairwise', 'chi2_kernel', x, y, gamma=gamma)
+
+def paired_euclidean_distances(x, y):
+    """Euclidean distances between matching rows."""
+    return _score('pairwise', 'paired_euclidean_distances', x, y)
+
+def paired_manhattan_distances(x, y):
+    """Manhattan distances between matching rows."""
+    return _score('pairwise', 'paired_manhattan_distances', x, y)
+
+def paired_cosine_distances(x, y):
+    """Cosine distances between matching rows."""
+    return _score('pairwise', 'paired_cosine_distances', x, y)
+
+def silhouette_samples(x, labels, *, metric='euclidean'):
+    """Per-observation silhouette coefficients."""
+    return _score('clustering', 'silhouette_samples', x, labels, metric=metric)
+
+def pair_confusion_matrix(y_true, y_pred):
+    """Clustering pair confusion matrix."""
+    return _score('clustering', 'pair_confusion_matrix', y_true, y_pred)
+
+def brier_score_loss(y_true, y_pred, *, pos_label=None, sample_weights=None, labels=None, scale_by_half='auto'):
+    """Brier loss for class probabilities."""
+    return _score('classification', 'brier_score_loss', y_true, y_pred, pos_label=pos_label, sample_weights=sample_weights, labels=labels, scale_by_half=scale_by_half)
+
+def roc_auc_score(y_true, y_pred, *, pos_label=None, sample_weights=None, labels=None, average='macro'):
+    """Area under the receiver operating characteristic curve."""
+    return _score('classification', 'roc_auc_score', y_true, y_pred, pos_label=pos_label, sample_weights=sample_weights, labels=labels, average=average)
+
+def average_precision_score(y_true, y_pred, *, pos_label=None, sample_weights=None, labels=None, average='macro'):
+    """Average precision across thresholds."""
+    return _score('classification', 'average_precision_score', y_true, y_pred, pos_label=pos_label, sample_weights=sample_weights, labels=labels, average=average)
+
+def roc_curve(y_true, y_pred, *, pos_label=None, sample_weights=None):
+    """Receiver operating characteristic curve."""
+    return _score('classification', 'roc_curve', y_true, y_pred, pos_label=pos_label, sample_weights=sample_weights)
+
+def precision_recall_curve(y_true, y_pred, *, pos_label=None, sample_weights=None):
+    """Precision-recall curve."""
+    return _score('classification', 'precision_recall_curve', y_true, y_pred, pos_label=pos_label, sample_weights=sample_weights)
+
+def expected_calibration_error(y_true, y_pred, *, labels=None, n_bins=10, sample_weights=None):
+    """Top-label expected calibration error."""
+    return _score('classification', 'expected_calibration_error', y_true, y_pred, labels=labels, n_bins=n_bins, sample_weights=sample_weights)
+
+def coverage_error(y_true, y_pred, *, sample_weights=None):
+    """Multilabel coverage error."""
+    return _score('classification', 'coverage_error', y_true, y_pred, sample_weights=sample_weights)
+
+def label_ranking_average_precision_score(y_true, y_pred, *, sample_weights=None):
+    """Label ranking average precision."""
+    return _score('classification', 'label_ranking_average_precision_score', y_true, y_pred, sample_weights=sample_weights)
+
+def label_ranking_loss(y_true, y_pred, *, sample_weights=None):
+    """Label ranking loss."""
+    return _score('classification', 'label_ranking_loss', y_true, y_pred, sample_weights=sample_weights)
+
 __all__ = [
     'mean_absolute_error',
     'mean_squared_error',
@@ -282,4 +392,32 @@ __all__ = [
     'assd',
     'psnr',
     'ssim',
+    'euclidean_distances',
+    'nan_euclidean_distances',
+    'haversine_distances',
+    'manhattan_distances',
+    'cosine_similarity',
+    'cosine_distances',
+    'linear_kernel',
+    'polynomial_kernel',
+    'poly_kernel',
+    'sigmoid_kernel',
+    'rbf_kernel',
+    'laplacian_kernel',
+    'additive_chi2_kernel',
+    'chi2_kernel',
+    'paired_euclidean_distances',
+    'paired_manhattan_distances',
+    'paired_cosine_distances',
+    'silhouette_samples',
+    'pair_confusion_matrix',
+    'brier_score_loss',
+    'roc_auc_score',
+    'average_precision_score',
+    'roc_curve',
+    'precision_recall_curve',
+    'expected_calibration_error',
+    'coverage_error',
+    'label_ranking_average_precision_score',
+    'label_ranking_loss',
 ]

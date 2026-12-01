@@ -3,6 +3,13 @@
 use crate::{MetricError, Result};
 use std::collections::BTreeMap;
 
+mod ranking;
+
+pub use ranking::{
+    coverage_error, expected_calibration_error, label_ranking_average_precision_score,
+    label_ranking_loss,
+};
+
 /// Aggregation of per-class statistics.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Average {
@@ -106,7 +113,7 @@ fn validate_pairs(y_true: &[i64], y_pred: &[i64]) -> Result<()> {
     Ok(())
 }
 
-fn validate_weights(weights: &[f64], length: usize) -> Result<f64> {
+pub(crate) fn validate_weights(weights: &[f64], length: usize) -> Result<f64> {
     if weights.len() != length
         || weights
             .iter()

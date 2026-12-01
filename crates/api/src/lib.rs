@@ -6,6 +6,8 @@ use std::collections::BTreeSet;
 mod classification;
 mod clustering;
 mod image;
+mod pairwise;
+mod probability;
 mod regression;
 mod segmentation;
 
@@ -234,9 +236,22 @@ pub fn evaluate(
 ) -> Result<Value> {
     let options = &Options(options);
     match family {
+        "classification"
+            if matches!(
+                name,
+                "brier_score_loss"
+                    | "roc_auc_score"
+                    | "average_precision_score"
+                    | "roc_curve"
+                    | "precision_recall_curve"
+            ) =>
+        {
+            probability::evaluate(name, y_true, y_pred, options)
+        }
         "classification" => classification::evaluate(name, y_true, y_pred, options),
         "clustering" => clustering::evaluate(name, y_true, y_pred, options),
         "image" => image::evaluate(name, y_true, y_pred, options),
+        "pairwise" => pairwise::evaluate(name, y_true, y_pred, options),
         "regression" => regression::evaluate(name, y_true, y_pred, options),
         "segmentation" => segmentation::evaluate(name, y_true, y_pred, options),
         _ => Err(MetricError::new(format!("unknown metric family: {family}"))),

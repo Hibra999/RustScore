@@ -34,7 +34,7 @@ Use stable Rust, CPython 3.11 or later, and R 4.4 or later. Regenerate the bindi
     python -m pip install .
     python tests/check_python.py
     python scripts/package_r.py
-    R CMD check --no-manual dist/rustscore_0.0.0.tar.gz
+    R CMD check --no-manual dist/rustscore_0.1.0.tar.gz
     python -m mkdocs build --strict
 
 ## License
