@@ -1,6 +1,6 @@
 # Metric reference
 
-RustScore exposes 80 definitions in Python and R.
+RustScore exposes 91 definitions in Python and R.
 
 Run `import rustscore` before using the Python examples.
 
@@ -12,9 +12,9 @@ Run `import rustscore` before using the Python examples.
 
 The equations describe the unweighted, single-output definition unless stated otherwise. In regression, the variables y and ŷ represent an observed value and its prediction. The symbol n counts observations.
 
-Classification labels are ordered numerically or lexicographically. Pass explicit labels when probability columns use another order. Binary scores default to the greater label as the positive class. Multilabel indicator matrices use rows for observations and columns for labels.
+Classification labels are ordered numerically or lexicographically. Pass explicit labels when probability columns use another order. Binary classification scores default to the greater label as the positive class. Multilabel indicator matrices use rows for observations and columns for labels.
 
-Nonfinite inputs and invalid shapes raise an error. Some definitions have an infinite result, such as PSNR for identical images. Mask spacing follows the input axis order. The channel axis and maximum-error index are zero-based in both bindings.
+Invalid shapes raise an error. Metrics that accept missing values describe how to pass them. Some definitions have an infinite result, such as PSNR for identical images. Mask spacing follows the input axis order. The channel axis and maximum-error index are zero-based in both bindings.
 
 ## Regression
 
@@ -713,13 +713,15 @@ Mean squared error between class indicators and probabilities. Binary form is ha
 ```python
 y_true = [0, 1, 0, 1]
 y_pred = [0.5, 0.5, 0.1, 0.9]
-rustscore.brier_score_loss(y_true=y_true, y_pred=y_pred, sample_weights=[2, 1, 3, 4])
+sample_weights = [2, 1, 3, 4]
+rustscore.brier_score_loss(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
 ```
 
 ```r
 y_true <- c(0, 1, 0, 1)
 y_pred <- c(0.5, 0.5, 0.1, 0.9)
-rustscore::brier_score_loss(y_true = y_true, y_pred = y_pred, sample_weights = c(2, 1, 3, 4))
+sample_weights <- c(2, 1, 3, 4)
+rustscore::brier_score_loss(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
 ```
 
 Expected result is `0.082`.
@@ -735,13 +737,15 @@ Trapezoidal area under the ROC curve. Tied positive-negative pairs contribute ha
 ```python
 y_true = [0, 1, 0, 1]
 y_pred = [0.5, 0.5, 0.1, 0.9]
-rustscore.roc_auc_score(y_true=y_true, y_pred=y_pred, sample_weights=[2, 1, 3, 4])
+sample_weights = [2, 1, 3, 4]
+rustscore.roc_auc_score(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
 ```
 
 ```r
 y_true <- c(0, 1, 0, 1)
 y_pred <- c(0.5, 0.5, 0.1, 0.9)
-rustscore::roc_auc_score(y_true = y_true, y_pred = y_pred, sample_weights = c(2, 1, 3, 4))
+sample_weights <- c(2, 1, 3, 4)
+rustscore::roc_auc_score(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
 ```
 
 Expected result is `0.96`.
@@ -757,13 +761,15 @@ Sum of each precision value multiplied by the increase in recall at that thresho
 ```python
 y_true = [0, 1, 0, 1]
 y_pred = [0.5, 0.5, 0.1, 0.9]
-rustscore.average_precision_score(y_true=y_true, y_pred=y_pred, sample_weights=[2, 1, 3, 4])
+sample_weights = [2, 1, 3, 4]
+rustscore.average_precision_score(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
 ```
 
 ```r
 y_true <- c(0, 1, 0, 1)
 y_pred <- c(0.5, 0.5, 0.1, 0.9)
-rustscore::average_precision_score(y_true = y_true, y_pred = y_pred, sample_weights = c(2, 1, 3, 4))
+sample_weights <- c(2, 1, 3, 4)
+rustscore::average_precision_score(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
 ```
 
 Expected result is `0.94285714`.
@@ -779,13 +785,15 @@ Returns false positive rate, true positive rate, and descending thresholds in th
 ```python
 y_true = [0, 1, 0, 1]
 y_pred = [0.5, 0.5, 0.1, 0.9]
-rustscore.roc_curve(y_true=y_true, y_pred=y_pred, sample_weights=[2, 1, 3, 4])
+sample_weights = [2, 1, 3, 4]
+rustscore.roc_curve(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
 ```
 
 ```r
 y_true <- c(0, 1, 0, 1)
 y_pred <- c(0.5, 0.5, 0.1, 0.9)
-rustscore::roc_curve(y_true = y_true, y_pred = y_pred, sample_weights = c(2, 1, 3, 4))
+sample_weights <- c(2, 1, 3, 4)
+rustscore::roc_curve(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
 ```
 
 Expected result is `[[0, 0, 0.4, 1], [0, 0.8, 1, 1], [Infinity, 0.9, 0.5, 0.1]]`.
@@ -801,13 +809,15 @@ Returns precision, recall, and ascending thresholds. The last precision and reca
 ```python
 y_true = [0, 1, 0, 1]
 y_pred = [0.5, 0.5, 0.1, 0.9]
-rustscore.precision_recall_curve(y_true=y_true, y_pred=y_pred, sample_weights=[2, 1, 3, 4])
+sample_weights = [2, 1, 3, 4]
+rustscore.precision_recall_curve(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
 ```
 
 ```r
 y_true <- c(0, 1, 0, 1)
 y_pred <- c(0.5, 0.5, 0.1, 0.9)
-rustscore::precision_recall_curve(y_true = y_true, y_pred = y_pred, sample_weights = c(2, 1, 3, 4))
+sample_weights <- c(2, 1, 3, 4)
+rustscore::precision_recall_curve(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
 ```
 
 Expected result is `[[0.5, 0.71428571, 1, 1], [1, 1, 0.8, 0], [0.1, 0.5, 0.9]]`.
@@ -845,13 +855,15 @@ Average number of top-ranked labels needed to include all relevant labels.
 ```python
 y_true = [[1, 0, 1], [0, 1, 0], [0, 0, 0], [1, 1, 1]]
 y_pred = [[0.4, 0.4, 0.9], [0.5, 0.2, 0.7], [1, 0, 0], [1, 0, 0]]
-rustscore.coverage_error(y_true=y_true, y_pred=y_pred, sample_weights=[2, 1, 3, 4])
+sample_weights = [2, 1, 3, 4]
+rustscore.coverage_error(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
 ```
 
 ```r
 y_true <- matrix(c(1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1), nrow = 4, byrow = TRUE)
 y_pred <- matrix(c(0.4, 0.4, 0.9, 0.5, 0.2, 0.7, 1, 0, 0, 1, 0, 0), nrow = 4, byrow = TRUE)
-rustscore::coverage_error(y_true = y_true, y_pred = y_pred, sample_weights = c(2, 1, 3, 4))
+sample_weights <- c(2, 1, 3, 4)
+rustscore::coverage_error(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
 ```
 
 Expected result is `2.1`.
@@ -867,13 +879,15 @@ Mean fraction of relevant labels at or above the score of each relevant label.
 ```python
 y_true = [[1, 0, 1], [0, 1, 0], [0, 0, 0], [1, 1, 1]]
 y_pred = [[0.4, 0.4, 0.9], [0.5, 0.2, 0.7], [1, 0, 0], [1, 0, 0]]
-rustscore.label_ranking_average_precision_score(y_true=y_true, y_pred=y_pred, sample_weights=[2, 1, 3, 4])
+sample_weights = [2, 1, 3, 4]
+rustscore.label_ranking_average_precision_score(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
 ```
 
 ```r
 y_true <- matrix(c(1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1), nrow = 4, byrow = TRUE)
 y_pred <- matrix(c(0.4, 0.4, 0.9, 0.5, 0.2, 0.7, 1, 0, 0, 1, 0, 0), nrow = 4, byrow = TRUE)
-rustscore::label_ranking_average_precision_score(y_true = y_true, y_pred = y_pred, sample_weights = c(2, 1, 3, 4))
+sample_weights <- c(2, 1, 3, 4)
+rustscore::label_ranking_average_precision_score(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
 ```
 
 Expected result is `0.9`.
@@ -889,13 +903,15 @@ Mean fraction of relevant-irrelevant label pairs ranked in the wrong order or ti
 ```python
 y_true = [[1, 0, 1], [0, 1, 0], [0, 0, 0], [1, 1, 1]]
 y_pred = [[0.4, 0.4, 0.9], [0.5, 0.2, 0.7], [1, 0, 0], [1, 0, 0]]
-rustscore.label_ranking_loss(y_true=y_true, y_pred=y_pred, sample_weights=[2, 1, 3, 4])
+sample_weights = [2, 1, 3, 4]
+rustscore.label_ranking_loss(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
 ```
 
 ```r
 y_true <- matrix(c(1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1), nrow = 4, byrow = TRUE)
 y_pred <- matrix(c(0.4, 0.4, 0.9, 0.5, 0.2, 0.7, 1, 0, 0, 1, 0, 0), nrow = 4, byrow = TRUE)
-rustscore::label_ranking_loss(y_true = y_true, y_pred = y_pred, sample_weights = c(2, 1, 3, 4))
+sample_weights <- c(2, 1, 3, 4)
+rustscore::label_ranking_loss(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
 ```
 
 Expected result is `0.2`.
@@ -1799,3 +1815,299 @@ rustscore::paired_cosine_distances(x = x, y = y)
 ```
 
 Expected result is `[0, 0]`.
+
+## Forecasting
+
+### mase
+
+Divide forecast mean absolute error by the in-sample seasonal naïve mean absolute error. Training values are z and m is the seasonal period.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>MASE</mo><mo>&#x0003D;</mo><mfrac><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo>max</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>&#x003B5;</mi><mo>&#x0002C;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi><mo>&#x02212;</mo><mi>m</mi></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mi>m</mi><mo>&#x0002B;</mo><mn>1</mn></mrow><mrow><mi>T</mi></mrow></msubsup><mo stretchy="false">&#x0007C;</mo><msub><mi>z</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>z</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mi>m</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></mfrac></mrow></math></div>
+
+`mase(y_true, y_pred, *, training, periodicity=1, sample_weights=None, multioutput='uniform_average')`
+
+Aliases include `mean_absolute_scaled_error`.
+
+```python
+y_true = [8, 9]
+y_pred = [7, 11]
+training = [1, 3, 5, 7]
+rustscore.mase(y_true=y_true, y_pred=y_pred, training=training)
+```
+
+```r
+y_true <- c(8, 9)
+y_pred <- c(7, 11)
+training <- c(1, 3, 5, 7)
+rustscore::mase(y_true = y_true, y_pred = y_pred, training = training)
+```
+
+Expected result is `0.75`.
+
+### weighted_interval_score
+
+For each observation, take twice the mean pinball loss over its forecast quantiles. Optional case weights aggregate observations.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>WIS</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>n</mi><mi>K</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></munderover><mo>max</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><msub><mi>&#x003C4;</mi><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>q</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003C4;</mi><mi>k</mi></msub><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>q</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></div>
+
+`weighted_interval_score(y_true, y_pred, *, quantile_levels=None, estimate_quantile_levels=None, quantile_estimate_nas='impute', na_rm=False, case_weights=None)`
+
+```python
+y_true = [2, 6]
+y_pred = [[1, 2, 3], [2, 4, 6]]
+quantile_levels = [0.25, 0.5, 0.75]
+rustscore.weighted_interval_score(y_true=y_true, y_pred=y_pred, quantile_levels=quantile_levels)
+```
+
+```r
+y_true <- c(2, 6)
+y_pred <- matrix(c(1, 2, 3, 2, 4, 6), nrow = 2, byrow = TRUE)
+quantile_levels <- c(0.25, 0.5, 0.75)
+rustscore::weighted_interval_score(y_true = y_true, y_pred = y_pred, quantile_levels = quantile_levels)
+```
+
+Expected result is `0.83333333`.
+
+## Fairness metrics
+
+Every observation belongs to one group. These metrics use the first ordered class as positive by default. Set pos_label to select a different class.
+
+### demographic_parity
+
+Difference between the largest and smallest predicted-positive rate across groups. An exemplary score of zero means the group rates match.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mi>g</mi></msub><msub><mi>r</mi><mi>g</mi></msub><mo>&#x02212;</mo><msub><mo>min</mo><mi>g</mi></msub><msub><mi>r</mi><mi>g</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>r</mi><mi>g</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub></mrow><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mi>g</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mi>g</mi></msub></mrow></mfrac></mrow></math></div>
+
+`demographic_parity(y_true, y_pred, *, groups, pos_label=None, sample_weights=None)`
+
+```python
+y_true = [1, 1, 0, 0, 1, 1, 0, 0]
+y_pred = [1, 0, 1, 1, 1, 1, 0, 0]
+groups = ['A', 'A', 'A', 'A', 'B', 'B', 'B', 'B']
+rustscore.demographic_parity(y_true=y_true, y_pred=y_pred, groups=groups, pos_label=1)
+```
+
+```r
+y_true <- c(1, 1, 0, 0, 1, 1, 0, 0)
+y_pred <- c(1, 0, 1, 1, 1, 1, 0, 0)
+groups <- c("A", "A", "A", "A", "B", "B", "B", "B")
+rustscore::demographic_parity(y_true = y_true, y_pred = y_pred, groups = groups, pos_label = 1)
+```
+
+Expected result is `0.25`.
+
+### equal_opportunity
+
+Difference between the largest and smallest true-positive rate across groups.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x02212;</mo><msub><mo>min</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub></mrow><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mi>g</mi></msub></mrow></mfrac></mrow></math></div>
+
+`equal_opportunity(y_true, y_pred, *, groups, pos_label=None, sample_weights=None)`
+
+```python
+y_true = [1, 1, 0, 0, 1, 1, 0, 0]
+y_pred = [1, 0, 1, 1, 1, 1, 0, 0]
+groups = ['A', 'A', 'A', 'A', 'B', 'B', 'B', 'B']
+rustscore.equal_opportunity(y_true=y_true, y_pred=y_pred, groups=groups, pos_label=1)
+```
+
+```r
+y_true <- c(1, 1, 0, 0, 1, 1, 0, 0)
+y_pred <- c(1, 0, 1, 1, 1, 1, 0, 0)
+groups <- c("A", "A", "A", "A", "B", "B", "B", "B")
+rustscore::equal_opportunity(y_true = y_true, y_pred = y_pred, groups = groups, pos_label = 1)
+```
+
+Expected result is `0.5`.
+
+### equalized_odds
+
+The maximum of the true-positive rate gap and the false-positive rate gap.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>max</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><msub><mo>max</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x02212;</mo><msub><mo>min</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mo>max</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x02212;</mo><msub><mo>min</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></div>
+
+`equalized_odds(y_true, y_pred, *, groups, pos_label=None, sample_weights=None)`
+
+```python
+y_true = [1, 1, 0, 0, 1, 1, 0, 0]
+y_pred = [1, 0, 1, 1, 1, 1, 0, 0]
+groups = ['A', 'A', 'A', 'A', 'B', 'B', 'B', 'B']
+rustscore.equalized_odds(y_true=y_true, y_pred=y_pred, groups=groups, pos_label=1)
+```
+
+```r
+y_true <- c(1, 1, 0, 0, 1, 1, 0, 0)
+y_pred <- c(1, 0, 1, 1, 1, 1, 0, 0)
+groups <- c("A", "A", "A", "A", "B", "B", "B", "B")
+rustscore::equalized_odds(y_true = y_true, y_pred = y_pred, groups = groups, pos_label = 1)
+```
+
+Expected result is `1`.
+
+## Survival analysis
+
+Each y_true row contains the observed time and an event indicator. An indicator of 1 records an event and 0 records right-censoring. For time-dependent metrics, y_pred has one survival probability per subject and time.
+
+### brier_survival
+
+At each evaluation time, compare predicted survival with observed survival using inverse censoring weights. Case weights a are optional.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">S</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msub><mi>a</mi><mi>i</mi></msub><msub><mi>W</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><mn mathvariant="bold">1</mn><mo stretchy="false">&#x0007B;</mo><msub><mi>T</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mi>t</mi><mo stretchy="false">&#x0007D;</mo><mo>&#x02212;</mo><msub><mover><mi>S</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo><mn>2</mn></msup></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msub><mi>a</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+
+`brier_survival(y_true, y_pred, *, times, sample_weights=None, censoring_weights=None, censoring_truth=None)`
+
+Aliases include `brier_survival_vec`.
+
+```python
+y_true = [[1, 1], [2, 0], [3, 1], [4, 1]]
+y_pred = [[0.2, 0.1], [0.5, 0.4], [0.8, 0.3], [0.9, 0.7]]
+times = [2, 3]
+rustscore.brier_survival(y_true=y_true, y_pred=y_pred, times=times)
+```
+
+```r
+y_true <- matrix(c(1, 1, 2, 0, 3, 1, 4, 1), nrow = 4, byrow = TRUE)
+y_pred <- matrix(c(0.2, 0.1, 0.5, 0.4, 0.8, 0.3, 0.9, 0.7), nrow = 4, byrow = TRUE)
+times <- c(2, 3)
+rustscore::brier_survival(y_true = y_true, y_pred = y_pred, times = times)
+```
+
+Expected result is `[0.0225, 0.07]`.
+
+### brier_survival_integrated
+
+Trapezoidal area of the Brier scores divided by the largest evaluation time, following yardstick.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">S</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>t</mi><mi>m</mi></msub></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>2</mn></mrow><mrow><mi>m</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>t</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mfrac><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">S</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">S</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+
+`brier_survival_integrated(y_true, y_pred, *, times, sample_weights=None, censoring_weights=None, censoring_truth=None)`
+
+Aliases include `brier_survival_integrated_vec`.
+
+```python
+y_true = [[1, 1], [2, 0], [3, 1], [4, 1]]
+y_pred = [[0.2, 0.1], [0.5, 0.4], [0.8, 0.3], [0.9, 0.7]]
+times = [2, 3]
+rustscore.brier_survival_integrated(y_true=y_true, y_pred=y_pred, times=times)
+```
+
+```r
+y_true <- matrix(c(1, 1, 2, 0, 3, 1, 4, 1), nrow = 4, byrow = TRUE)
+y_pred <- matrix(c(0.2, 0.1, 0.5, 0.4, 0.8, 0.3, 0.9, 0.7), nrow = 4, byrow = TRUE)
+times <- c(2, 3)
+rustscore::brier_survival_integrated(y_true = y_true, y_pred = y_pred, times = times)
+```
+
+Expected result is `0.015416667`.
+
+### roc_auc_survival
+
+Trapezoidal ROC area computed separately at each evaluation time. Tied case-control scores receive half credit.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi><mo>&#x02212;</mo><mn>1</mn></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x02212;</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><mfrac><mrow><msub><mi>y</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>y</mi><mi>k</mi></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>x</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mi>k</mi></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0003D;</mo><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mi>k</mi></msub></mrow></math></div>
+
+`roc_auc_survival(y_true, y_pred, *, times, sample_weights=None, censoring_weights=None, censoring_truth=None)`
+
+Aliases include `roc_auc_survival_vec`.
+
+```python
+y_true = [[1, 1], [2, 0], [3, 1], [4, 1]]
+y_pred = [[0.9], [0.05], [0.5], [0.5]]
+times = [3]
+sample_weights = [1, 2, 3, 4]
+censoring_weights = [[1], [0], [2], [1]]
+rustscore.roc_auc_survival(y_true=y_true, y_pred=y_pred, times=times, sample_weights=sample_weights, censoring_weights=censoring_weights)
+```
+
+```r
+y_true <- matrix(c(1, 1, 2, 0, 3, 1, 4, 1), nrow = 4, byrow = TRUE)
+y_pred <- matrix(c(0.9, 0.05, 0.5, 0.5), nrow = 4, byrow = TRUE)
+times <- c(3)
+sample_weights <- c(1, 2, 3, 4)
+censoring_weights <- matrix(c(1, 0, 2, 1), nrow = 4, byrow = TRUE)
+rustscore::roc_auc_survival(y_true = y_true, y_pred = y_pred, times = times, sample_weights = sample_weights, censoring_weights = censoring_weights)
+```
+
+Expected result is `[0.42857143]`.
+
+### roc_curve_survival
+
+Rows contain time, survival threshold, sensitivity, and specificity in that order. Thresholds ascend for each evaluation time.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><msub><mi>w</mi><mi>i</mi></msub><mn mathvariant="bold">1</mn><mo stretchy="false">&#x0007B;</mo><msub><mover><mi>S</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x02264;</mo><mi>q</mi><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><msub><mi>w</mi><mi>i</mi></msub><mn mathvariant="bold">1</mn><mo stretchy="false">&#x0007B;</mo><msub><mover><mi>S</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0003E;</mo><mi>q</mi><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+
+`roc_curve_survival(y_true, y_pred, *, times, sample_weights=None, censoring_weights=None, censoring_truth=None)`
+
+```python
+y_true = [[1, 1], [2, 0], [3, 1], [4, 1]]
+y_pred = [[0.9], [0.05], [0.5], [0.5]]
+times = [3]
+sample_weights = [1, 2, 3, 4]
+censoring_weights = [[1], [0], [2], [1]]
+rustscore.roc_curve_survival(y_true=y_true, y_pred=y_pred, times=times, sample_weights=sample_weights, censoring_weights=censoring_weights)
+```
+
+```r
+y_true <- matrix(c(1, 1, 2, 0, 3, 1, 4, 1), nrow = 4, byrow = TRUE)
+y_pred <- matrix(c(0.9, 0.05, 0.5, 0.5), nrow = 4, byrow = TRUE)
+times <- c(3)
+sample_weights <- c(1, 2, 3, 4)
+censoring_weights <- matrix(c(1, 0, 2, 1), nrow = 4, byrow = TRUE)
+rustscore::roc_curve_survival(y_true = y_true, y_pred = y_pred, times = times, sample_weights = sample_weights, censoring_weights = censoring_weights)
+```
+
+Expected result is `[[3, -Infinity, 0, 1], [3, 0.05, 0, 1], [3, 0.5, 0.85714286, 0], [3, 0.9, 1, 0], [3, Infinity, 1, 0]]`.
+
+### concordance_survival
+
+Weighted agreement in comparable pairs. Larger predicted times mean longer survival. Prediction ties get half credit.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>W</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0002B;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>W</mi><mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mtext>&#x000A0;</mtext><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub></mrow><mrow><msub><mi>W</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub></mrow></mfrac></mrow></math></div>
+
+`concordance_survival(y_true, y_pred, *, sample_weights=None)`
+
+Aliases include `concordance_survival_vec`.
+
+```python
+y_true = [[1, 1], [1, 0], [2, 1], [3, 0]]
+y_pred = [2, 4, 2, 1]
+sample_weights = [1, 2, 3, 4]
+rustscore.concordance_survival(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
+```
+
+```r
+y_true <- matrix(c(1, 1, 1, 0, 2, 1, 3, 0), nrow = 4, byrow = TRUE)
+y_pred <- c(2, 4, 2, 1)
+sample_weights <- c(1, 2, 3, 4)
+rustscore::concordance_survival(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
+```
+
+Expected result is `0.16666667`.
+
+### royston_survival
+
+Fit an Efron Cox model to Blom-normalized prediction ranks. The fitted coefficient determines D. Optional sample weights are integer frequencies.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>R</mi><mi>D</mi><mn>2</mn></msubsup><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>D</mi><mn>2</mn></msup></mrow><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mi>&#x003C0;</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>6</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>D</mi><mo>&#x0003D;</mo><msub><mover><mrow><mi>&#x003B2;</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">x</mi></mrow></mrow></msub></mrow></math></div>
+
+`royston_survival(y_true, y_pred, *, sample_weights=None)`
+
+Aliases include `royston_survival_vec`.
+
+```python
+y_true = [[1, 1], [2, 1], [2, 1], [3, 0], [4, 1], [5, 0], [6, 1], [7, 0]]
+y_pred = [0.4, 0.6, 0.52, 0.6, 0.9, 0.1, 0.3, 0.8]
+sample_weights = [2, 1, 3, 1, 2, 1, 1, 0]
+rustscore.royston_survival(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
+```
+
+```r
+y_true <- matrix(c(1, 1, 2, 1, 2, 1, 3, 0, 4, 1, 5, 0, 6, 1, 7, 0), nrow = 8, byrow = TRUE)
+y_pred <- c(0.4, 0.6, 0.52, 0.6, 0.9, 0.1, 0.3, 0.8)
+sample_weights <- c(2, 1, 3, 1, 2, 1, 1, 0)
+rustscore::royston_survival(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
+```
+
+Expected result is `0.018332774`.
+
+The absolute tolerance for this example is `1e-10`.

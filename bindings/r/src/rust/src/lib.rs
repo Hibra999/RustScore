@@ -56,11 +56,15 @@ fn native_evaluate(
     y_pred: Robj,
     options: List,
 ) -> Result<Robj> {
-    let allow_missing = family == "pairwise" && name == "nan_euclidean_distances";
+    let nan_distance = family == "pairwise" && name == "nan_euclidean_distances";
+    let interval_score = family == "forecasting" && name == "weighted_interval_score";
+    let allow_missing = nan_distance || interval_score;
     let options = options
         .iter()
         .map(|(key, value)| {
-            let allow_missing_option = allow_missing && key == "missing_values";
+            let allow_missing_option = (nan_distance && key == "missing_values")
+                || (interval_score && key == "case_weights")
+                || (family == "survival" && key == "censoring_weights");
             Ok((key.to_owned(), from_r(&value, allow_missing_option)?))
         })
         .collect::<Result<Vec<_>>>()?;

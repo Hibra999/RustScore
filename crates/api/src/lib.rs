@@ -5,11 +5,14 @@ use std::collections::BTreeSet;
 
 mod classification;
 mod clustering;
+mod fairness;
+mod forecasting;
 mod image;
 mod pairwise;
 mod probability;
 mod regression;
 mod segmentation;
+mod survival;
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Value {
@@ -250,10 +253,13 @@ pub fn evaluate(
         }
         "classification" => classification::evaluate(name, y_true, y_pred, options),
         "clustering" => clustering::evaluate(name, y_true, y_pred, options),
+        "fairness" => fairness::evaluate(name, y_true, y_pred, options),
+        "forecasting" => forecasting::evaluate(name, y_true, y_pred, options),
         "image" => image::evaluate(name, y_true, y_pred, options),
         "pairwise" => pairwise::evaluate(name, y_true, y_pred, options),
         "regression" => regression::evaluate(name, y_true, y_pred, options),
         "segmentation" => segmentation::evaluate(name, y_true, y_pred, options),
+        "survival" => survival::evaluate(name, y_true, y_pred, options),
         _ => Err(MetricError::new(format!("unknown metric family: {family}"))),
     }
 }

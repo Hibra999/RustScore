@@ -39,7 +39,11 @@ as_metric_option <- function(x, name) {
   if (is.null(x)) {
     return(NULL)
   }
-  if (name %in% c("sample_weights", "labels", "spacing") ||
+  vector_options <- c(
+    "sample_weights", "case_weights", "labels", "spacing", "groups", "training",
+    "quantile_levels", "estimate_quantile_levels", "times"
+  )
+  if (name %in% vector_options || !is.null(dim(x)) ||
       (name == "multioutput" && is.numeric(x)) || length(x) != 1L) {
     return(as_metric_array(x))
   }

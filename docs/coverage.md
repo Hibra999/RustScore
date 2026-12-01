@@ -171,17 +171,17 @@ Exported numeric, probability, classification, fairness, interval, confusion and
 | `average_precision` | classification | 0.1.0 | Pending verification |
 | `bal_accuracy` | classification | 0.1.0 | Pending verification |
 | `brier_class` | classification | 0.1.0 | Pending verification |
-| `brier_survival` | survival | 0.2.0 | Pending verification |
-| `brier_survival_integrated` | survival | 0.2.0 | Pending verification |
+| `brier_survival` | survival | 0.2.0 | Implemented |
+| `brier_survival_integrated` | survival | 0.2.0 | Implemented |
 | `ccc` | regression | 0.1.0 | Pending verification |
 | `classification_cost` | classification | 0.1.0 | Pending verification |
-| `concordance_survival` | survival | 0.2.0 | Pending verification |
+| `concordance_survival` | survival | 0.2.0 | Implemented |
 | `conf_mat` | classification | 0.1.0 | Pending verification |
-| `demographic_parity` | fairness | 0.2.0 | Pending verification |
+| `demographic_parity` | fairness | 0.2.0 | Implemented |
 | `detection_prevalence` | classification | 0.1.0 | Pending verification |
 | `detection_rate` | classification | 0.1.0 | Pending verification |
-| `equal_opportunity` | fairness | 0.2.0 | Pending verification |
-| `equalized_odds` | fairness | 0.2.0 | Pending verification |
+| `equal_opportunity` | fairness | 0.2.0 | Implemented |
+| `equalized_odds` | fairness | 0.2.0 | Implemented |
 | `f_meas` | classification | 0.1.0 | Pending verification |
 | `fall_out` | classification | 0.1.0 | Pending verification |
 | `gain_capture` | classification | 0.1.0 | Pending verification |
@@ -214,13 +214,13 @@ Exported numeric, probability, classification, fairness, interval, confusion and
 | `rmse` | regression | 0.1.0 | Pending verification |
 | `rmse_relative` | regression | 0.1.0 | Pending verification |
 | `roc_auc` | classification | 0.1.0 | Pending verification |
-| `roc_auc_survival` | survival | 0.2.0 | Pending verification |
+| `roc_auc_survival` | survival | 0.2.0 | Implemented |
 | `roc_aunp` | classification | 0.1.0 | Pending verification |
 | `roc_aunu` | classification | 0.1.0 | Pending verification |
 | `roc_curve` | classification | 0.1.0 | Pending verification |
-| `roc_curve_survival` | survival | 0.2.0 | Pending verification |
+| `roc_curve_survival` | survival | 0.2.0 | Implemented |
 | `roc_dist` | classification | 0.1.0 | Pending verification |
-| `royston_survival` | survival | 0.2.0 | Pending verification |
+| `royston_survival` | survival | 0.2.0 | Implemented |
 | `rpd` | regression | 0.1.0 | Pending verification |
 | `rpiq` | regression | 0.1.0 | Pending verification |
 | `rsq` | regression | 0.1.0 | Pending verification |
@@ -229,7 +229,7 @@ Exported numeric, probability, classification, fairness, interval, confusion and
 | `sens` | classification | 0.1.0 | Pending verification |
 | `smape` | regression | 0.1.0 | Pending verification |
 | `spec` | classification | 0.1.0 | Pending verification |
-| `weighted_interval_score` | forecasting | 0.2.0 | Pending verification |
+| `weighted_interval_score` | forecasting | 0.2.0 | Implemented |
 
 ## torchmetrics 1.9.0
 
@@ -550,8 +550,8 @@ Metrics and comparisons bundled in the tagged repository, plus configurations ex
 | `metrics/mahalanobis` | pairwise | 0.1.0 | Pending verification |
 | `metrics/mape` | regression | 0.1.0 | Pending verification |
 | `metrics/mape/multilist` | regression | 0.1.0 | Pending verification |
-| `metrics/mase` | forecasting | 0.2.0 | Pending verification |
-| `metrics/mase/multilist` | forecasting | 0.2.0 | Pending verification |
+| `metrics/mase` | forecasting | 0.2.0 | Implemented |
+| `metrics/mase/multilist` | forecasting | 0.2.0 | Implemented |
 | `metrics/matthews_correlation` | classification | 0.1.0 | Pending verification |
 | `metrics/matthews_correlation/multilabel` | classification | 0.1.0 | Pending verification |
 | `metrics/mauve` | text | 0.4.0 | Pending verification |

@@ -1,6 +1,6 @@
 # Inicio rápido
 
-RustScore es una biblioteca de código abierto para evaluar modelos de aprendizaje automático. El núcleo Rust incluye métricas de regresión, clasificación, clustering, segmentación y comparación de imágenes.
+RustScore es una biblioteca de código abierto para evaluar modelos de aprendizaje automático. El núcleo Rust incluye métricas de regresión, clasificación, clustering, segmentación, comparación de imágenes, pronóstico, equidad y supervivencia.
 
 ## Por qué nació
 

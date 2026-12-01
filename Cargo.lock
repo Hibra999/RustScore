@@ -131,18 +131,18 @@ dependencies = [
 
 [[package]]
 name = "rustscore-api"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "rustscore-core",
 ]
 
 [[package]]
 name = "rustscore-core"
-version = "0.1.0"
+version = "0.2.0"
 
 [[package]]
 name = "rustscore-python"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "pyo3",
  "rustscore-api",
