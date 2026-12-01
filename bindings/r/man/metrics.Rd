@@ -200,6 +200,7 @@ ssim(y_true, y_pred, data_range=255, window_size=11, channel_axis=NULL,
 \value{A numeric score, vector, or matrix, depending on the metric and its options.}
 \details{See the \href{https://hibra999.github.io/RustScore/reference/}{online reference} for formulas and conventions.}
 \examples{
-mean_absolute_error(c(1, 2, 3), c(1, 2, 4))
-accuracy_score(c("dog", "cat"), c("dog", "dog"))
+y_true <- c(1, 2, 3)
+y_pred <- c(1, 2, 4)
+mean_absolute_error(y_true = y_true, y_pred = y_pred)
 }

@@ -6,10 +6,13 @@ Model evaluation metrics with one Rust implementation and native Python and R bi
 
     pip install RustScore
 
+Set the observed values and the model predictions before calling a metric.
+
     import rustscore
 
-    rustscore.mean_absolute_error([1, 2, 3], [1, 2, 4])
-    rustscore.accuracy_score(["cat", "dog"], ["cat", "dog"])
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rustscore.mean_absolute_error(y_true=y_true, y_pred=y_pred)
 
 ## R
 
@@ -17,8 +20,11 @@ Download the binary for your R version and platform from [GitHub Releases](https
 
     install.packages("path/to/downloaded/artifact", repos = NULL)
 
-    rustscore::mean_absolute_error(c(1, 2, 3), c(1, 2, 4))
-    rustscore::accuracy_score(c("cat", "dog"), c("cat", "dog"))
+The same inputs give a mean absolute error of one third.
+
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::mean_absolute_error(y_true = y_true, y_pred = y_pred)
 
 ## Documentation
 
