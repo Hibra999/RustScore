@@ -1,36 +1,40 @@
-# RustScore
+<p align="center">
+  <img src="docs/assets/rustscore.png" width="160" alt="RustScore logo, a terracotta crab framing a histogram">
+</p>
 
-Model evaluation metrics with one Rust implementation and native Python and R bindings.
+<h1 align="center">RustScore</h1>
 
-## Python
+**Model evaluation metrics implemented in Rust, with native Python and R bindings.**
 
-    pip install RustScore
+[Documentation](https://hibra999.github.io/RustScore/) · [Releases](https://github.com/Hibra999/RustScore/releases) · [Benchmarks](https://hibra999.github.io/RustScore/benchmarks/) · [Guía en español](https://hibra999.github.io/RustScore/es/)
 
-    import rustscore
+## What RustScore does
 
-    rustscore.mean_absolute_error([1, 2, 3], [1, 2, 4])
-    rustscore.accuracy_score(["cat", "dog"], ["cat", "dog"])
+RustScore compares model predictions with observed values. Version 0.1.0 provides 80 definitions across regression, classification, clustering, 2D/3D segmentation, image comparison, and pairwise distances and kernels. The [metric reference](https://hibra999.github.io/RustScore/reference/) shows each formula, signature, and expected result.
 
-## R
+Model evaluation depends on choices such as class averaging, mask spacing, and how to handle an undefined score. RustScore grew from the idea behind AllMetrics and keeps these choices in one documented implementation that both bindings use. [AllMetrics paper](https://arxiv.org/abs/2505.15931)
 
-Download the binary for your R version and platform from [GitHub Releases](https://github.com/Hibra999/RustScore/releases). Linux users can build the source archive with Cargo and the R development toolchain.
+## Download
 
-    install.packages("path/to/downloaded/artifact", repos = NULL)
+Choose a version in [GitHub Releases](https://github.com/Hibra999/RustScore/releases) to download source or a platform package.
 
-    rustscore::mean_absolute_error(c(1, 2, 3), c(1, 2, 4))
-    rustscore::accuracy_score(c("cat", "dog"), c("cat", "dog"))
+| Interface | Start here |
+| --- | --- |
+| Rust | Clone the repository and run `cargo test --locked -p rustscore-core`. |
+| Python | Follow the [Python binding guide](https://hibra999.github.io/RustScore/python/). |
+| R | Follow the [R binding guide](https://hibra999.github.io/RustScore/r/). |
 
-## Documentation
+## Coverage and performance
 
-See the [reference, installation instructions, and coverage catalog](https://hibra999.github.io/RustScore/). The project cites the [AllMetrics paper](https://arxiv.org/abs/2505.15931) and its [source and documentation](https://github.com/MohammadRSalmanpour/AllMetrics) for its initial scope.
+The [coverage catalog](https://hibra999.github.io/RustScore/coverage/) tracks the baseline and four frozen reference libraries. The [benchmark report](https://hibra999.github.io/RustScore/benchmarks/) records latency and numerical error by implementation, input size, and data type.
 
 ## Development
 
-Use stable Rust, CPython 3.11 or later, and R 4.4 or later. Regenerate the binding sources and metric reference when the catalog changes.
+Use stable Rust, CPython 3.11 or later, and R 4.4 or later. Regenerate the API bindings and documentation after changing the metric catalog.
 
+    python -m pip install "maturin>=1.9,<2" -r requirements-docs.txt
     python scripts/generate.py
     cargo test --locked
-    python -m pip install "maturin>=1.9,<2" "mkdocs>=1.6,<2"
     python -m pip install .
     python tests/check_python.py
     python scripts/package_r.py
@@ -39,4 +43,4 @@ Use stable Rust, CPython 3.11 or later, and R 4.4 or later. Regenerate the bindi
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE) and the [AllMetrics source and documentation](https://github.com/MohammadRSalmanpour/AllMetrics) that informed the initial catalog.

@@ -1,0 +1,14 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "architecture": "AMD64",
+  "logical_processors": 32,
+  "python": "3.13.13",
+  "numpy": "2.5.5",
+  "scikit_learn": "1.9.1",
+  "rustscore": "0.0.0",
+  "date": "2026-11-30",
+  "cpu": "Intel(R) Core(TM) i9-14900KF",
+  "revision": "512944c58ecc184637aff4b90fc66d0bd9f17539",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "r": "4.6.2"
+}
