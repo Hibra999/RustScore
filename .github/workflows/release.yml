@@ -4,6 +4,15 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing version tag to rebuild and publish, such as v0.0.0
+        type: string
+        required: false
+
+env:
+  RUSTSCORE_SOURCE_REF: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || github.ref }}
+  RUSTSCORE_RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || inputs.release_tag }}
 
 permissions:
   contents: read
@@ -11,6 +20,8 @@ permissions:
 jobs:
   checks:
     uses: ./.github/workflows/ci.yml
+    with:
+      source_ref: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || github.ref }}
 
   wheels:
     needs: checks
@@ -30,12 +41,17 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.RUSTSCORE_SOURCE_REF }}
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
       - name: Verify tag and manifests
-        if: startsWith(github.ref, 'refs/tags/')
-        run: python scripts/check_version.py ${{ github.ref_name }}
+        if: env.RUSTSCORE_RELEASE_TAG != ''
+        shell: bash
+        run: |
+          [[ "$RUSTSCORE_RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          python scripts/check_version.py "$RUSTSCORE_RELEASE_TAG"
       - uses: PyO3/maturin-action@v1
         with:
           command: build
@@ -58,6 +74,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.RUSTSCORE_SOURCE_REF }}
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
@@ -80,6 +98,8 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.RUSTSCORE_SOURCE_REF }}
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
@@ -104,7 +124,7 @@ jobs:
           else
             R CMD INSTALL --build dist/*.tar.gz
             if [[ "$RUNNER_OS" == Windows ]]; then
-              cp "rustscore_${version}.zip" "artifacts/rustscore_${version}_R4.6_windows_x64.zip"
+              cp "rustscore_${version}.zip" artifacts/
             else
               cp "rustscore_${version}.tgz" "artifacts/rustscore_${version}_R4.6_macos_${RUNNER_ARCH}.tgz"
             fi
@@ -118,7 +138,7 @@ jobs:
           if-no-files-found: error
 
   github:
-    if: startsWith(github.ref, 'refs/tags/')
+    if: startsWith(github.ref, 'refs/tags/') || inputs.release_tag != ''
     needs: [wheels, python-source, r-packages]
     runs-on: ubuntu-latest
     permissions:
@@ -142,14 +162,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" artifacts/* -R "$GITHUB_REPOSITORY" --clobber
+          if gh release view "$RUSTSCORE_RELEASE_TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$RUSTSCORE_RELEASE_TAG" artifacts/* -R "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create "$GITHUB_REF_NAME" artifacts/* -R "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+            gh release create "$RUSTSCORE_RELEASE_TAG" artifacts/* -R "$GITHUB_REPOSITORY" --verify-tag --generate-notes
           fi
 
   pypi:
-    if: startsWith(github.ref, 'refs/tags/')
+    if: startsWith(github.ref, 'refs/tags/') || inputs.release_tag != ''
     needs: [wheels, python-source, r-packages]
     runs-on: ubuntu-latest
     environment: pypi
