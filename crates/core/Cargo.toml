@@ -1,0 +1,9 @@
+[package]
+name = "rustscore-core"
+version = "0.0.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/Hibra999/RustScore"
+
+[lib]
+name = "rustscore_core"

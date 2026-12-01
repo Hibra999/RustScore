@@ -1,0 +1,17 @@
+OBJECTS = entrypoint.o
+RUST_TARGET = x86_64-pc-windows-gnu
+RUST_ARCHIVE = rust/target/$(RUST_TARGET)/release/librustscore_r.a
+PKG_LIBS = $(RUST_ARCHIVE) -lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll -lsynchronization
+
+all: $(SHLIB)
+
+.PHONY: rustscore_static
+$(SHLIB): rustscore_static
+
+rustscore_static:
+	mkdir -p rust/.gcc-mock
+	# Rtools builds GCC without the separate exception-handling archive Rust expects.
+	touch rust/.gcc-mock/libgcc_eh.a
+	LIBRARY_PATH="$${LIBRARY_PATH:+$$LIBRARY_PATH;}$$(cygpath -am rust/.gcc-mock)" \
+	CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER="$(firstword $(CC))" \
+	cargo build --release --locked --lib --manifest-path rust/Cargo.toml --target-dir rust/target --target $(RUST_TARGET)

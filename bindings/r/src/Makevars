@@ -1,0 +1,11 @@
+OBJECTS = entrypoint.o
+RUST_ARCHIVE = rust/target/release/librustscore_r.a
+PKG_LIBS = $(RUST_ARCHIVE) -lm -lpthread
+
+all: $(SHLIB)
+
+.PHONY: rustscore_static
+$(SHLIB): rustscore_static
+
+rustscore_static:
+	cargo build --release --locked --lib --manifest-path rust/Cargo.toml --target-dir rust/target

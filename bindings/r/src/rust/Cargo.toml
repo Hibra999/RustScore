@@ -1,0 +1,16 @@
+[package]
+name = "rustscore-r"
+version = "0.0.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[workspace]
+
+[lib]
+name = "rustscore_r"
+crate-type = ["staticlib"]
+
+[dependencies]
+extendr-api = { version = "0.9.0", features = ["result_condition"] }
+rustscore-api = { path = "api" }
