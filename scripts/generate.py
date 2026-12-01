@@ -17,8 +17,9 @@ FAMILIES = {
     "clustering": "Clustering",
     "segmentation": "Segmentation",
     "image": "Image comparison",
+    "pairwise": "Pairwise distances and kernels",
 }
-FEATURE_METRICS = {"silhouette_score", "calinski_harabasz_index", "davies_bouldin_index"}
+FEATURE_METRICS = {"silhouette_score", "silhouette_samples", "calinski_harabasz_index", "davies_bouldin_index"}
 CODE = chr(96)
 SOURCES = json.loads((ROOT / "catalog/sources.json").read_text(encoding="utf-8"))
 
@@ -36,11 +37,15 @@ def r_literal(value):
 
 
 def default_arguments(row):
+    if row["family"] == "pairwise":
+        return ["x", "y"]
     return ["x", "labels"] if row["id"] in FEATURE_METRICS else ["y_true", "y_pred"]
 
 
 def signature(row, literal):
     args = default_arguments(row)
+    if row["family"] == "pairwise" and not row["id"].startswith("paired_"):
+        args[-1] += f"={literal(None)}"
     if literal is repr and row["params"]:
         args.append("*")
     args.extend(f"{key}={literal(*default)}" if default else key for key, *default in row["params"])
@@ -76,9 +81,10 @@ def r_api():
         name, *aliases = names(row)
         args = ", ".join(default_arguments(row))
         options = ", ".join(f"{key} = {key}" for key, *_ in row["params"])
+        result_format = ", series = TRUE" if row.get("series") else ""
         lines.extend([
             f"{name} <- function({signature(row, r_literal)}) {{",
-            f'  score_metric("{row["family"]}", "{name}", {args}, list({options}))',
+            f'  score_metric("{row["family"]}", "{name}", {args}, list({options}){result_format})',
             "}",
             *(f"{alias} <- {name}" for alias in aliases),
             "",
@@ -96,6 +102,7 @@ def r_manual():
         "y_true": "Observed values or reference partition, mask, or image.",
         "y_pred": "Predictions, probabilities, partition, mask, or image.",
         "x": "Numeric matrix with samples in rows.",
+        "y": "Second numeric matrix. A default of NULL reuses the first matrix.",
         "labels": "Cluster labels or the column order for class scores.",
     }
     for key in sorted({key for row in METRICS for key, *_ in row["params"]}):
@@ -124,9 +131,13 @@ def example_call(row, literal):
 def r_example_input(value):
     if not isinstance(value, list):
         return r_literal(value)
-    if all(not isinstance(item, list) for item in value):
+    if all(item is not None and not isinstance(item, list) for item in value):
         return "c(" + ", ".join(map(r_literal, value)) + ")"
-    if all(isinstance(row, list) for row in value):
+    if all(
+        isinstance(row, list) and len(row) == len(value[0])
+        and all(item is not None and not isinstance(item, list) for item in row)
+        for row in value
+    ):
         values = ", ".join(r_literal(item) for row in value for item in row)
         return f"matrix(c({values}), nrow = {len(value)}, byrow = TRUE)"
     return r_literal(value)
@@ -163,6 +174,7 @@ def reference():
         "- " + CODE + "y_true" + CODE + " holds observed values or ground truth labels, masks, or images.",
         "- " + CODE + "y_pred" + CODE + " holds the corresponding predictions, scores, or estimated images.",
         "- " + CODE + "x" + CODE + " holds feature values, with one observation per row.",
+        "- " + CODE + "y" + CODE + " holds a second matrix for pairwise comparisons. Omitting it compares the rows of " + CODE + "x" + CODE + " with one another.",
         "- " + CODE + "labels" + CODE + " holds the cluster assignment of each row in clustering examples.", "",
         "The equations describe the unweighted, single-output definition unless stated otherwise. In regression, the variables y and ŷ represent an observed value and its prediction. The symbol n counts observations.", "",
         "Classification labels are ordered numerically or lexicographically. Pass explicit labels when probability columns use another order. Binary scores default to the greater label as the positive class. Multilabel indicator matrices use rows for observations and columns for labels.", "",
@@ -189,9 +201,11 @@ def coverage():
     lines = ["# Coverage", "", "This catalog tracks the five frozen references for RustScore 1.0.0.", "",
              "## AllMetrics 0.1.0", "", f'[Pinned source archive]({SOURCES["allmetrics"]["url"]})', "",
              "Baseline definitions include the published source, README, and paper.", "",
-             "| Family | Metric | Status |", "| --- | --- | --- |"]
+             "| Family | Metric | Since |", "| --- | --- | --- |"]
     for row in METRICS:
-        lines.append(f'| {FAMILIES[row["family"]]} | {CODE}{row["id"]}{CODE} | Implemented in 0.0.0 |')
+        if "since" not in row:
+            lines.append(f'| {FAMILIES[row["family"]]} | {CODE}{row["id"]}{CODE} | 0.0.0 |')
+    additions = {row["id"]: row for row in METRICS if "since" in row}
     snapshots = ROOT / "catalog/upstream.json"
     if snapshots.exists():
         for name, entries in json.loads(snapshots.read_text(encoding="utf-8")).items():
@@ -208,7 +222,11 @@ def coverage():
                     "audio": "0.4.0", "multimodal": "0.4.0", "benchmark": "0.4.0",
                     "code": "0.4.0", "reinforcement_learning": "1.0.0",
                 }.get(family, "0.1.0")
-                lines.append(f'| {CODE}{entry["id"]}{CODE} | {family} | {target} | Pending verification |')
+                state = "Pending verification"
+                if name == "sklearn" and entry["id"] in additions:
+                    state = "Implemented for dense arrays" if family == "pairwise" else "Implemented"
+                    target = additions[entry["id"]]["since"]
+                lines.append(f'| {CODE}{entry["id"]}{CODE} | {family} | {target} | {state} |')
     return "\n".join(lines) + "\n"
 
 
@@ -216,9 +234,14 @@ def r_examples():
     lines = ["# Generated by scripts/generate.py.", "library(rustscore)", ""]
     for row in METRICS:
         expected = row["example"]["expected"]
-        value = r_literal(expected)
+        value = r_literal(expected).replace('"Infinity"', "Inf")
         if isinstance(expected, list):
-            value = f"do.call(rbind, lapply({value}, unlist))"
+            if row.get("series"):
+                value = f"lapply({value}, unlist)"
+            elif expected and isinstance(expected[0], list):
+                value = f"do.call(rbind, lapply({value}, unlist))"
+            else:
+                value = f"unlist({value})"
         lines.extend([f"result <- {example_call(row, r_literal)}",
                       f"stopifnot(isTRUE(all.equal(result, {value}, tolerance = 1e-10)))"])
         lines.extend(f'stopifnot(identical({alias}, {row["id"]}))' for alias in row.get("aliases", []))

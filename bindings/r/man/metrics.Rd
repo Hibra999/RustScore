@@ -57,6 +57,34 @@
 \alias{assd}
 \alias{psnr}
 \alias{ssim}
+\alias{euclidean_distances}
+\alias{nan_euclidean_distances}
+\alias{haversine_distances}
+\alias{manhattan_distances}
+\alias{cosine_similarity}
+\alias{cosine_distances}
+\alias{linear_kernel}
+\alias{polynomial_kernel}
+\alias{poly_kernel}
+\alias{sigmoid_kernel}
+\alias{rbf_kernel}
+\alias{laplacian_kernel}
+\alias{additive_chi2_kernel}
+\alias{chi2_kernel}
+\alias{paired_euclidean_distances}
+\alias{paired_manhattan_distances}
+\alias{paired_cosine_distances}
+\alias{silhouette_samples}
+\alias{pair_confusion_matrix}
+\alias{brier_score_loss}
+\alias{roc_auc_score}
+\alias{average_precision_score}
+\alias{roc_curve}
+\alias{precision_recall_curve}
+\alias{expected_calibration_error}
+\alias{coverage_error}
+\alias{label_ranking_average_precision_score}
+\alias{label_ranking_loss}
 \title{Model evaluation metrics}
 \description{Evaluate regression, classification, clustering, segmentation, and paired images using Rust.}
 \usage{
@@ -150,11 +178,44 @@ assd(y_true, y_pred, label=1, is_probabilistic=FALSE, threshold=0.5, spacing=NUL
 psnr(y_true, y_pred, data_range=1)
 ssim(y_true, y_pred, data_range=255, window_size=11, channel_axis=NULL,
   multichannel=FALSE, dynamic_range=NULL)
+euclidean_distances(x, y=NULL, squared=FALSE)
+nan_euclidean_distances(x, y=NULL, squared=FALSE, missing_values=NULL)
+haversine_distances(x, y=NULL)
+manhattan_distances(x, y=NULL)
+cosine_similarity(x, y=NULL, dense_output=TRUE)
+cosine_distances(x, y=NULL)
+linear_kernel(x, y=NULL, dense_output=TRUE)
+polynomial_kernel(x, y=NULL, degree=3, gamma=NULL, coef0=1)
+poly_kernel(x, y=NULL, degree=3, gamma=NULL, coef0=1)
+sigmoid_kernel(x, y=NULL, gamma=NULL, coef0=1)
+rbf_kernel(x, y=NULL, gamma=NULL)
+laplacian_kernel(x, y=NULL, gamma=NULL)
+additive_chi2_kernel(x, y=NULL)
+chi2_kernel(x, y=NULL, gamma=1)
+paired_euclidean_distances(x, y)
+paired_manhattan_distances(x, y)
+paired_cosine_distances(x, y)
+silhouette_samples(x, labels, metric="euclidean")
+pair_confusion_matrix(y_true, y_pred)
+brier_score_loss(y_true, y_pred, pos_label=NULL, sample_weights=NULL, labels=NULL,
+  scale_by_half="auto")
+roc_auc_score(y_true, y_pred, pos_label=NULL, sample_weights=NULL, labels=NULL,
+  average="macro")
+average_precision_score(y_true, y_pred, pos_label=NULL, sample_weights=NULL,
+  labels=NULL, average="macro")
+roc_curve(y_true, y_pred, pos_label=NULL, sample_weights=NULL)
+precision_recall_curve(y_true, y_pred, pos_label=NULL, sample_weights=NULL)
+expected_calibration_error(y_true, y_pred, labels=NULL, n_bins=10,
+  sample_weights=NULL)
+coverage_error(y_true, y_pred, sample_weights=NULL)
+label_ranking_average_precision_score(y_true, y_pred, sample_weights=NULL)
+label_ranking_loss(y_true, y_pred, sample_weights=NULL)
 }
 \arguments{
   \item{y_true}{Observed values or reference partition, mask, or image.}
   \item{y_pred}{Predictions, probabilities, partition, mask, or image.}
   \item{x}{Numeric matrix with samples in rows.}
+  \item{y}{Second numeric matrix. A default of NULL reuses the first matrix.}
   \item{labels}{Cluster labels or the column order for class scores.}
   \item{adjusted}{Metric-specific option described in the online reference.}
   \item{approximate}{Metric-specific option described in the online reference.}
@@ -163,10 +224,14 @@ ssim(y_true, y_pred, data_range=255, window_size=11, channel_axis=NULL,
   \item{baseline}{Metric-specific option described in the online reference.}
   \item{beta}{Metric-specific option described in the online reference.}
   \item{channel_axis}{Metric-specific option described in the online reference.}
+  \item{coef0}{Metric-specific option described in the online reference.}
   \item{data_range}{Metric-specific option described in the online reference.}
+  \item{degree}{Metric-specific option described in the online reference.}
   \item{delta}{Metric-specific option described in the online reference.}
+  \item{dense_output}{Metric-specific option described in the online reference.}
   \item{dynamic_range}{Metric-specific option described in the online reference.}
   \item{epsilon}{Metric-specific option described in the online reference.}
+  \item{gamma}{Metric-specific option described in the online reference.}
   \item{ignore_background}{Metric-specific option described in the online reference.}
   \item{is_binary}{Metric-specific option described in the online reference.}
   \item{is_multiclass}{Metric-specific option described in the online reference.}
@@ -175,8 +240,10 @@ ssim(y_true, y_pred, data_range=255, window_size=11, channel_axis=NULL,
   \item{label}{Metric-specific option described in the online reference.}
   \item{method}{Metric-specific option described in the online reference.}
   \item{metric}{Metric-specific option described in the online reference.}
+  \item{missing_values}{Metric-specific option described in the online reference.}
   \item{multichannel}{Metric-specific option described in the online reference.}
   \item{multioutput}{Metric-specific option described in the online reference.}
+  \item{n_bins}{Metric-specific option described in the online reference.}
   \item{n_classes}{Metric-specific option described in the online reference.}
   \item{n_features}{Metric-specific option described in the online reference.}
   \item{normalize}{Metric-specific option described in the online reference.}
@@ -188,6 +255,7 @@ ssim(y_true, y_pred, data_range=255, window_size=11, channel_axis=NULL,
   \item{safe_log}{Metric-specific option described in the online reference.}
   \item{sample_weights}{Metric-specific option described in the online reference.}
   \item{scale}{Metric-specific option described in the online reference.}
+  \item{scale_by_half}{Metric-specific option described in the online reference.}
   \item{smooth}{Metric-specific option described in the online reference.}
   \item{spacing}{Metric-specific option described in the online reference.}
   \item{squared}{Metric-specific option described in the online reference.}

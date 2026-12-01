@@ -216,3 +216,112 @@ psnr <- function(y_true, y_pred, data_range=1) {
 ssim <- function(y_true, y_pred, data_range=255, window_size=11, channel_axis=NULL, multichannel=FALSE, dynamic_range=NULL) {
   score_metric("image", "ssim", y_true, y_pred, list(data_range = data_range, window_size = window_size, channel_axis = channel_axis, multichannel = multichannel, dynamic_range = dynamic_range))
 }
+
+euclidean_distances <- function(x, y=NULL, squared=FALSE) {
+  score_metric("pairwise", "euclidean_distances", x, y, list(squared = squared))
+}
+
+nan_euclidean_distances <- function(x, y=NULL, squared=FALSE, missing_values=NULL) {
+  score_metric("pairwise", "nan_euclidean_distances", x, y, list(squared = squared, missing_values = missing_values))
+}
+
+haversine_distances <- function(x, y=NULL) {
+  score_metric("pairwise", "haversine_distances", x, y, list())
+}
+
+manhattan_distances <- function(x, y=NULL) {
+  score_metric("pairwise", "manhattan_distances", x, y, list())
+}
+
+cosine_similarity <- function(x, y=NULL, dense_output=TRUE) {
+  score_metric("pairwise", "cosine_similarity", x, y, list(dense_output = dense_output))
+}
+
+cosine_distances <- function(x, y=NULL) {
+  score_metric("pairwise", "cosine_distances", x, y, list())
+}
+
+linear_kernel <- function(x, y=NULL, dense_output=TRUE) {
+  score_metric("pairwise", "linear_kernel", x, y, list(dense_output = dense_output))
+}
+
+polynomial_kernel <- function(x, y=NULL, degree=3, gamma=NULL, coef0=1) {
+  score_metric("pairwise", "polynomial_kernel", x, y, list(degree = degree, gamma = gamma, coef0 = coef0))
+}
+poly_kernel <- polynomial_kernel
+
+sigmoid_kernel <- function(x, y=NULL, gamma=NULL, coef0=1) {
+  score_metric("pairwise", "sigmoid_kernel", x, y, list(gamma = gamma, coef0 = coef0))
+}
+
+rbf_kernel <- function(x, y=NULL, gamma=NULL) {
+  score_metric("pairwise", "rbf_kernel", x, y, list(gamma = gamma))
+}
+
+laplacian_kernel <- function(x, y=NULL, gamma=NULL) {
+  score_metric("pairwise", "laplacian_kernel", x, y, list(gamma = gamma))
+}
+
+additive_chi2_kernel <- function(x, y=NULL) {
+  score_metric("pairwise", "additive_chi2_kernel", x, y, list())
+}
+
+chi2_kernel <- function(x, y=NULL, gamma=1) {
+  score_metric("pairwise", "chi2_kernel", x, y, list(gamma = gamma))
+}
+
+paired_euclidean_distances <- function(x, y) {
+  score_metric("pairwise", "paired_euclidean_distances", x, y, list())
+}
+
+paired_manhattan_distances <- function(x, y) {
+  score_metric("pairwise", "paired_manhattan_distances", x, y, list())
+}
+
+paired_cosine_distances <- function(x, y) {
+  score_metric("pairwise", "paired_cosine_distances", x, y, list())
+}
+
+silhouette_samples <- function(x, labels, metric="euclidean") {
+  score_metric("clustering", "silhouette_samples", x, labels, list(metric = metric))
+}
+
+pair_confusion_matrix <- function(y_true, y_pred) {
+  score_metric("clustering", "pair_confusion_matrix", y_true, y_pred, list())
+}
+
+brier_score_loss <- function(y_true, y_pred, pos_label=NULL, sample_weights=NULL, labels=NULL, scale_by_half="auto") {
+  score_metric("classification", "brier_score_loss", y_true, y_pred, list(pos_label = pos_label, sample_weights = sample_weights, labels = labels, scale_by_half = scale_by_half))
+}
+
+roc_auc_score <- function(y_true, y_pred, pos_label=NULL, sample_weights=NULL, labels=NULL, average="macro") {
+  score_metric("classification", "roc_auc_score", y_true, y_pred, list(pos_label = pos_label, sample_weights = sample_weights, labels = labels, average = average))
+}
+
+average_precision_score <- function(y_true, y_pred, pos_label=NULL, sample_weights=NULL, labels=NULL, average="macro") {
+  score_metric("classification", "average_precision_score", y_true, y_pred, list(pos_label = pos_label, sample_weights = sample_weights, labels = labels, average = average))
+}
+
+roc_curve <- function(y_true, y_pred, pos_label=NULL, sample_weights=NULL) {
+  score_metric("classification", "roc_curve", y_true, y_pred, list(pos_label = pos_label, sample_weights = sample_weights), series = TRUE)
+}
+
+precision_recall_curve <- function(y_true, y_pred, pos_label=NULL, sample_weights=NULL) {
+  score_metric("classification", "precision_recall_curve", y_true, y_pred, list(pos_label = pos_label, sample_weights = sample_weights), series = TRUE)
+}
+
+expected_calibration_error <- function(y_true, y_pred, labels=NULL, n_bins=10, sample_weights=NULL) {
+  score_metric("classification", "expected_calibration_error", y_true, y_pred, list(labels = labels, n_bins = n_bins, sample_weights = sample_weights))
+}
+
+coverage_error <- function(y_true, y_pred, sample_weights=NULL) {
+  score_metric("classification", "coverage_error", y_true, y_pred, list(sample_weights = sample_weights))
+}
+
+label_ranking_average_precision_score <- function(y_true, y_pred, sample_weights=NULL) {
+  score_metric("classification", "label_ranking_average_precision_score", y_true, y_pred, list(sample_weights = sample_weights))
+}
+
+label_ranking_loss <- function(y_true, y_pred, sample_weights=NULL) {
+  score_metric("classification", "label_ranking_loss", y_true, y_pred, list(sample_weights = sample_weights))
+}

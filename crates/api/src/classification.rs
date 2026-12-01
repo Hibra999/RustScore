@@ -4,14 +4,25 @@ use rustscore_core::classification::{
 };
 use rustscore_core::{classification, MetricError, Result};
 
+mod ranking;
+
 pub fn evaluate(
     name: &str,
     y_true: &Value,
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
+    if matches!(
+        name,
+        "coverage_error" | "label_ranking_average_precision_score" | "label_ranking_loss"
+    ) {
+        return ranking::evaluate_multilabel_ranking(name, y_true, y_pred, options);
+    }
     let true_labels = y_true.array()?;
-    if matches!(name, "log_loss" | "top_k_accuracy") {
+    if matches!(
+        name,
+        "log_loss" | "top_k_accuracy" | "expected_calibration_error"
+    ) {
         let supplied_labels = options.get("labels");
         let explicit_labels = match supplied_labels {
             Value::Null => &[][..],
@@ -47,6 +58,13 @@ pub fn evaluate(
         };
         let result = match name {
             "log_loss" => classification::log_loss(&truth, &scores, &columns)?,
+            "expected_calibration_error" => classification::expected_calibration_error(
+                &truth,
+                &scores,
+                &columns,
+                options.usize("n_bins", 10)?,
+                sample_weights(options)?.as_deref(),
+            )?,
             _ => {
                 let k = options.usize("k", 2)?;
                 classification::top_k_accuracy(&truth, &scores, &columns, k)?
@@ -183,7 +201,7 @@ fn score_value(result: Score) -> Value {
     }
 }
 
-fn sample_weights(options: &Options<'_>) -> Result<Option<Vec<f64>>> {
+pub(super) fn sample_weights(options: &Options<'_>) -> Result<Option<Vec<f64>>> {
     match options.get("sample_weights") {
         Value::Null => Ok(None),
         value => value.numbers().map(Some),
@@ -203,21 +221,20 @@ fn label_metric(name: &str, options: &Options<'_>) -> Result<LabelMetric> {
     }
 }
 
-fn indicator_matrix(rows: &[Value]) -> Result<Vec<Vec<bool>>> {
+pub(super) fn indicator_matrix(rows: &[Value]) -> Result<Vec<Vec<bool>>> {
     rows.iter()
-        .map(|row| {
-            row.array()?
-                .iter()
-                .map(|value| match value.integer() {
-                    Ok(0) => Ok(false),
-                    Ok(1) => Ok(true),
-                    _ => Err(MetricError::new(
-                        "multilabel indicators must be booleans, zero, or one",
-                    )),
-                })
-                .collect()
-        })
+        .map(|row| row.array()?.iter().map(indicator).collect())
         .collect()
+}
+
+pub(super) fn indicator(value: &Value) -> Result<bool> {
+    match value.integer() {
+        Ok(0) => Ok(false),
+        Ok(1) => Ok(true),
+        _ => Err(MetricError::new(
+            "multilabel indicators must be booleans, zero, or one",
+        )),
+    }
 }
 
 fn evaluate_multilabel(

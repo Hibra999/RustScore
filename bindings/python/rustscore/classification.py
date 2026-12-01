@@ -13,6 +13,15 @@ from ._metrics import (
     hamming_loss,
     log_loss,
     top_k_accuracy,
+    brier_score_loss,
+    roc_auc_score,
+    average_precision_score,
+    roc_curve,
+    precision_recall_curve,
+    expected_calibration_error,
+    coverage_error,
+    label_ranking_average_precision_score,
+    label_ranking_loss,
 )
 
-__all__ = ['accuracy_score', 'precision_score', 'recall_score', 'balanced_accuracy', 'matthews_correlation_coefficient', 'cohens_kappa', 'f1_score', 'confusion_matrix', 'fbeta_score', 'jaccard_score', 'hamming_loss', 'log_loss', 'top_k_accuracy']
+__all__ = ['accuracy_score', 'precision_score', 'recall_score', 'balanced_accuracy', 'matthews_correlation_coefficient', 'cohens_kappa', 'f1_score', 'confusion_matrix', 'fbeta_score', 'jaccard_score', 'hamming_loss', 'log_loss', 'top_k_accuracy', 'brier_score_loss', 'roc_auc_score', 'average_precision_score', 'roc_curve', 'precision_recall_curve', 'expected_calibration_error', 'coverage_error', 'label_ranking_average_precision_score', 'label_ranking_loss']

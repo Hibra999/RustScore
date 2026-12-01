@@ -1,23 +1,31 @@
 use extendr_api::{error::Result, prelude::*};
 use rustscore_api::Value;
 
-fn from_r(value: &Robj) -> Result<Value> {
+fn from_r(value: &Robj, allow_missing: bool) -> Result<Value> {
     if value.is_null() {
         Ok(Value::Null)
     } else if let Some(items) = value.as_list() {
         items
             .values()
-            .map(|item| from_r(&item))
+            .map(|item| from_r(&item, allow_missing))
             .collect::<Result<_>>()
             .map(Value::Array)
     } else if value.is_na() {
-        Err(Error::Other("missing values are not supported".to_owned()))
+        if allow_missing {
+            Ok(Value::Null)
+        } else {
+            Err(Error::Other("missing values are not supported".to_owned()))
+        }
     } else if let Some(value) = value.as_bool() {
         Ok(Value::Bool(value))
     } else if let Some(value) = value.as_integer() {
         Ok(Value::Integer(value.into()))
     } else if let Some(value) = value.as_real() {
-        Ok(Value::Float(value))
+        if allow_missing && value.is_nan() {
+            Ok(Value::Null)
+        } else {
+            Ok(Value::Float(value))
+        }
     } else if let Some(value) = value.as_str() {
         Ok(Value::Text(value.to_owned()))
     } else {
@@ -48,13 +56,23 @@ fn native_evaluate(
     y_pred: Robj,
     options: List,
 ) -> Result<Robj> {
+    let allow_missing = family == "pairwise" && name == "nan_euclidean_distances";
     let options = options
         .iter()
-        .map(|(key, value)| Ok((key.to_owned(), from_r(&value)?)))
+        .map(|(key, value)| {
+            let allow_missing_option = allow_missing && key == "missing_values";
+            Ok((key.to_owned(), from_r(&value, allow_missing_option)?))
+        })
         .collect::<Result<Vec<_>>>()?;
-    rustscore_api::evaluate(family, name, &from_r(&y_true)?, &from_r(&y_pred)?, &options)
-        .map(to_r)
-        .map_err(|error| Error::Other(error.to_string()))
+    rustscore_api::evaluate(
+        family,
+        name,
+        &from_r(&y_true, allow_missing)?,
+        &from_r(&y_pred, allow_missing)?,
+        &options,
+    )
+    .map(to_r)
+    .map_err(|error| Error::Other(error.to_string()))
 }
 
 extendr_module! {

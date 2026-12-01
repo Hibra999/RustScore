@@ -3,6 +3,8 @@
 pub mod classification;
 pub mod clustering;
 pub mod image;
+pub mod pairwise;
+pub mod probability;
 pub mod regression;
 pub mod segmentation;
 
