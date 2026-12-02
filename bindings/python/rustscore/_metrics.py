@@ -979,6 +979,114 @@ def gini_coef(y_true, y_pred, *, sample_weights=None, na_rm=True):
 
 gini_coef_vec = gini_coef
 
+def zero_one_loss(y_true, y_pred, *, normalize=True, sample_weight=None):
+    """Zero-one loss for class labels or multilabel rows."""
+    return _score('classification', 'zero_one_loss', y_true, y_pred, normalize=normalize, sample_weight=sample_weight)
+
+def hinge_loss(y_true, pred_decision, *, labels=None, sample_weight=None):
+    """Binary or multiclass hinge loss."""
+    return _score('classification', 'hinge_loss', y_true, pred_decision, labels=labels, sample_weight=sample_weight)
+
+def multilabel_confusion_matrix(y_true, y_pred, *, labels=None, samplewise=False, sample_weight=None):
+    """One-vs-rest confusion matrices or per-observation multilabel matrices."""
+    return _score('classification', 'multilabel_confusion_matrix', y_true, y_pred, labels=labels, samplewise=samplewise, sample_weight=sample_weight)
+
+def precision_recall_fscore_support(y_true, y_pred, *, beta=1, labels=None, pos_label=1, average=None, sample_weight=None, zero_division='warn'):
+    """Precision, recall, F-beta, and true-label support."""
+    return _score('classification', 'precision_recall_fscore_support', y_true, y_pred, beta=beta, labels=labels, pos_label=pos_label, average=average, sample_weight=sample_weight, zero_division=zero_division)
+
+def d2_log_loss_score(y_true, y_proba, *, sample_weight=None, labels=None):
+    """Fraction of log loss explained by a probabilistic classifier."""
+    return _score('classification', 'd2_log_loss_score', y_true, y_proba, sample_weight=sample_weight, labels=labels)
+
+def d2_brier_score(y_true, y_proba, *, sample_weight=None, pos_label=None, labels=None):
+    """Fraction of Brier score explained by a probabilistic classifier."""
+    return _score('classification', 'd2_brier_score', y_true, y_proba, sample_weight=sample_weight, pos_label=pos_label, labels=labels)
+
+def auc(curve_x, curve_y):
+    """Integrate a curve using the trapezoid rule."""
+    return _score('ranking', 'auc', curve_x, curve_y)
+
+def dcg_score(document_relevance, ranking_scores, *, k=None, ignore_ties=False, sample_weight=None, log_base=2.0):
+    """Compute discounted cumulative gain."""
+    return _score('ranking', 'dcg_score', document_relevance, ranking_scores, k=k, ignore_ties=ignore_ties, sample_weight=sample_weight, log_base=log_base)
+
+def ndcg_score(document_relevance, ranking_scores, *, k=None, ignore_ties=False, sample_weight=None):
+    """Compute normalized discounted cumulative gain."""
+    return _score('ranking', 'ndcg_score', document_relevance, ranking_scores, k=k, ignore_ties=ignore_ties, sample_weight=sample_weight)
+
+def confusion_matrix_at_thresholds(y_true, y_pred, *, pos_label=None, sample_weight=None):
+    """Count each confusion-matrix cell at every score threshold."""
+    return _score('ranking', 'confusion_matrix_at_thresholds', y_true, y_pred, pos_label=pos_label, sample_weight=sample_weight)
+
+def det_curve(y_true, y_pred, *, pos_label=None, sample_weight=None, drop_intermediate=False):
+    """Compute the detection error tradeoff curve."""
+    return _score('ranking', 'det_curve', y_true, y_pred, pos_label=pos_label, sample_weight=sample_weight, drop_intermediate=drop_intermediate)
+
+def classification_report(y_true, y_pred, *, labels=None, target_names=None, sample_weight=None, zero_division='warn'):
+    """Structured report of classification scores."""
+    return _score('classification', 'classification_report', y_true, y_pred, labels=labels, target_names=target_names, sample_weight=sample_weight, zero_division=zero_division)
+
+def continuous_ranked_probability_score(y_true, y_pred):
+    """Continuous ranked probability score for an ensemble forecast."""
+    return _score('regression', 'continuous_ranked_probability_score', y_true, y_pred)
+
+crps = continuous_ranked_probability_score
+
+def critical_success_index(y_true, y_pred, *, threshold, keep_sequence_dim=None):
+    """Intersection over union of thresholded events."""
+    return _score('regression', 'critical_success_index', y_true, y_pred, threshold=threshold, keep_sequence_dim=keep_sequence_dim)
+
+csi = critical_success_index
+
+def jensen_shannon_divergence(y_true, y_pred, *, log_prob=False, reduction='mean'):
+    """Symmetric divergence between corresponding pairs of distributions."""
+    return _score('regression', 'jensen_shannon_divergence', y_true, y_pred, log_prob=log_prob, reduction=reduction)
+
+jsd = jensen_shannon_divergence
+
+def kl_divergence(y_true, y_pred, *, log_prob=False, reduction='mean'):
+    """Directional Kullback–Leibler divergence in natural-log units."""
+    return _score('regression', 'kl_divergence', y_true, y_pred, log_prob=log_prob, reduction=reduction)
+
+kld = kl_divergence
+
+def minkowski_distance(y_true, y_pred, *, p):
+    """Minkowski distance across all elements of paired inputs."""
+    return _score('regression', 'minkowski_distance', y_true, y_pred, p=p)
+
+def normalized_root_mean_squared_error(y_true, y_pred, *, normalization='mean', num_outputs=1):
+    """Root mean squared error relative to a reference statistic."""
+    return _score('regression', 'normalized_root_mean_squared_error', y_true, y_pred, normalization=normalization, num_outputs=num_outputs)
+
+nrmse = normalized_root_mean_squared_error
+
+def torchmetrics_relative_squared_error(y_true, y_pred, *, squared=True):
+    """Relative squared error with TorchMetrics column reduction."""
+    return _score('regression', 'torchmetrics_relative_squared_error', y_true, y_pred, squared=squared)
+
+def weighted_mean_absolute_percentage_error(y_true, y_pred):
+    """Absolute prediction error relative to total absolute reference magnitude."""
+    return _score('regression', 'weighted_mean_absolute_percentage_error', y_true, y_pred)
+
+wmape = weighted_mean_absolute_percentage_error
+
+def dunn_index(data, labels, *, p=2):
+    """TorchMetrics Dunn index based on centroid separation and maximum cluster radius."""
+    return _score('clustering', 'dunn_index', data, labels, p=p)
+
+def cluster_accuracy(y_true, y_pred, *, num_classes=None):
+    """Maximum fraction of labels that agree under one-to-one cluster assignment."""
+    return _score('clustering', 'cluster_accuracy', y_true, y_pred, num_classes=num_classes)
+
+def consensus_score(a, b, *, similarity='jaccard'):
+    """Consensus between two sets of biclusters based on optimal Jaccard matching."""
+    return _score('clustering', 'consensus_score', a, b, similarity=similarity)
+
+def expected_mutual_information(contingency, n_samples):
+    """Expected mutual information for random partitions with fixed cluster sizes."""
+    return _score('clustering', 'expected_mutual_information', contingency, n_samples)
+
 __all__ = [
     'mean_absolute_error',
     'mean_squared_error',
@@ -1258,4 +1366,34 @@ __all__ = [
     'rsq_vec',
     'gini_coef',
     'gini_coef_vec',
+    'zero_one_loss',
+    'hinge_loss',
+    'multilabel_confusion_matrix',
+    'precision_recall_fscore_support',
+    'd2_log_loss_score',
+    'd2_brier_score',
+    'auc',
+    'dcg_score',
+    'ndcg_score',
+    'confusion_matrix_at_thresholds',
+    'det_curve',
+    'classification_report',
+    'continuous_ranked_probability_score',
+    'crps',
+    'critical_success_index',
+    'csi',
+    'jensen_shannon_divergence',
+    'jsd',
+    'kl_divergence',
+    'kld',
+    'minkowski_distance',
+    'normalized_root_mean_squared_error',
+    'nrmse',
+    'torchmetrics_relative_squared_error',
+    'weighted_mean_absolute_percentage_error',
+    'wmape',
+    'dunn_index',
+    'cluster_accuracy',
+    'consensus_score',
+    'expected_mutual_information',
 ]

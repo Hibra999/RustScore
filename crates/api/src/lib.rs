@@ -6,9 +6,12 @@ use std::collections::BTreeSet;
 mod audio;
 mod benchmark;
 mod classification;
+mod classification_d2;
+mod classification_evaluation;
 mod classification_likelihood;
 pub mod classification_rates;
 mod clustering;
+mod clustering_extra;
 mod coco;
 mod correlation;
 mod detection;
@@ -22,6 +25,7 @@ mod nominal;
 mod pairwise;
 mod panoptic;
 mod probability;
+mod ranking_extra;
 mod regression;
 mod regression_extra;
 mod retrieval;
@@ -33,6 +37,7 @@ mod survival;
 mod text;
 mod text_overlap;
 mod text_ter;
+mod torch_regression;
 mod video;
 mod vision;
 pub mod yardstick_numeric;
@@ -268,6 +273,12 @@ pub fn evaluate(
         }
         "audio" => audio::evaluate(name, y_true, y_pred, options),
         "benchmark" => benchmark::evaluate(name, y_true, y_pred, options),
+        "classification" if classification_evaluation::supports_name(name) => {
+            classification_evaluation::evaluate(name, y_true, y_pred, options)
+        }
+        "classification" if matches!(name, "d2_brier_score" | "d2_log_loss_score") => {
+            classification_d2::evaluate(name, y_true, y_pred, options)
+        }
         "classification" if name == "class_likelihood_ratios" => {
             classification_likelihood::evaluate(y_true, y_pred, options)
         }
@@ -287,6 +298,9 @@ pub fn evaluate(
             probability::evaluate(name, y_true, y_pred, options)
         }
         "classification" => classification::evaluate(name, y_true, y_pred, options),
+        "clustering" if clustering_extra::supports_name(name) => {
+            clustering_extra::evaluate(name, y_true, y_pred, options)
+        }
         "clustering" => clustering::evaluate(name, y_true, y_pred, options),
         "detection" => detection::evaluate(name, y_true, y_pred, options),
         "fairness" => fairness::evaluate(name, y_true, y_pred, options),
@@ -306,6 +320,9 @@ pub fn evaluate(
         "multimodal" => generation::evaluate(name, y_true, y_pred, options),
         "nominal" => nominal::evaluate(name, y_true, y_pred, options),
         "pairwise" => pairwise::evaluate(name, y_true, y_pred, options),
+        "ranking" if ranking_extra::supports_name(name) => {
+            ranking_extra::evaluate(name, y_true, y_pred, options)
+        }
         "regression"
             if matches!(
                 name,
@@ -333,6 +350,9 @@ pub fn evaluate(
             ) =>
         {
             regression_extra::evaluate(name, y_true, y_pred, options)
+        }
+        "regression" if torch_regression::supports_name(name) => {
+            torch_regression::evaluate(name, y_true, y_pred, options)
         }
         "regression" if yardstick_numeric::supports_name(name) => {
             yardstick_numeric::evaluate(name, y_true, y_pred, options)

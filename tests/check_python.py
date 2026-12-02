@@ -90,6 +90,28 @@ class InstalledRustScore(unittest.TestCase):
                     expected = 1.0 - math.comb(attempts - passed, k) / math.comb(attempts, k)
                     self.assert_result(rustscore.pass_at_k([passed], [attempts], k=k), expected)
 
+    @unittest.skipUnless(importlib.util.find_spec("sklearn"), "scikit-learn is not installed")
+    def test_sklearn_threshold_and_gain_scores(self):
+        from sklearn import metrics
+
+        truth = [0, 1, 0, 1, 0, 1]
+        scores = [0.1, 0.7, 0.8, 0.95, 0.8, 0.1]
+        weights = [1.0, 0.5, 0.25, 2.0, 1.5, 0.75]
+        self.assert_result(
+            rustscore.confusion_matrix_at_thresholds(truth, scores, sample_weight=weights),
+            list(metrics.confusion_matrix_at_thresholds(truth, scores, sample_weight=weights)),
+        )
+        for prune in (False, True):
+            self.assert_result(
+                rustscore.det_curve(truth, scores, sample_weight=weights, drop_intermediate=prune),
+                list(metrics.det_curve(truth, scores, sample_weight=weights, drop_intermediate=prune)),
+            )
+        relevance = [[3, 1, 2], [0, 0, 0]]
+        ranked = [[0.2, 0.9, 0.9], [0.0, 0.0, 1.0]]
+        for actual, expected in ((rustscore.dcg_score, metrics.dcg_score),
+                                 (rustscore.ndcg_score, metrics.ndcg_score)):
+            self.assert_result(actual(relevance, ranked, k=2), expected(relevance, ranked, k=2))
+
     def test_multilabel_indicator_matrices(self):
         classification = rustscore.classification
         truth = [[True, False, True], [False, True, False]]

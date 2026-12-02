@@ -32,6 +32,7 @@ FAMILIES = {
     "retrieval": "Information retrieval",
     "benchmark": "Benchmark suites",
     "nominal": "Nominal association",
+    "ranking": "Ranking evaluation",
 }
 FEATURE_METRICS = {"silhouette_score", "silhouette_samples", "calinski_harabasz_index", "davies_bouldin_index"}
 CODE = chr(96)

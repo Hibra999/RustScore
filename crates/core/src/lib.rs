@@ -2,6 +2,8 @@
 
 pub mod audio;
 pub mod classification;
+pub mod classification_d2;
+pub mod classification_evaluation;
 pub mod classification_likelihood;
 pub mod classification_rates;
 pub mod clustering;
@@ -18,6 +20,7 @@ pub mod nominal;
 pub mod pairwise;
 pub mod panoptic;
 pub mod probability;
+pub mod ranking_extra;
 pub mod regression;
 pub mod regression_extra;
 pub mod retrieval;
@@ -29,6 +32,7 @@ pub mod survival;
 pub mod text;
 pub mod text_overlap;
 pub mod text_ter;
+pub mod torch_regression;
 pub mod video;
 pub mod vision;
 pub mod yardstick_numeric;

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- Added classification reports, precision/recall/F-score support, cost-based classification losses, and multilabel confusion matrices.
+- Added trapezoidal AUC, DCG and nDCG, threshold confusion counts, and detection error tradeoff curves.
+- Added clustering alignment and biclustering scores, distribution divergences, and additional regression scores.
+
 ## 0.5.0
 
 - Added classification rates, likelihood ratios, nominal association, and additional clustering scores.

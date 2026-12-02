@@ -69,6 +69,8 @@ fn native_evaluate(
                 || ((interval_score || class_rate) && key == "case_weights")
                 || (yardstick && key == "sample_weights")
                 || (name == "class_likelihood_ratios" && key == "replace_undefined_by")
+                || (matches!(name, "precision_recall_fscore_support" | "classification_report")
+                    && key == "zero_division")
                 || (family == "survival" && key == "censoring_weights");
             Ok((key.to_owned(), from_r(&value, allow_missing_option)?))
         })
