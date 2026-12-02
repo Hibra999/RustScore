@@ -4,6 +4,8 @@ use crate::{MetricError, Result};
 use std::collections::HashMap;
 use std::hash::Hash;
 
+pub mod meteor;
+pub mod sequence;
 pub mod translation;
 
 fn validate_pairs(truth: &[&str], prediction: &[&str]) -> Result<()> {

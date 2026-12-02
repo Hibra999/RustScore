@@ -3,6 +3,7 @@ from ._metrics import (
     video_psnr,
     video_ssim,
     vmaf_mean,
+    vmaf_from_features,
 )
 
-__all__ = ['video_psnr', 'video_ssim', 'vmaf_mean']
+__all__ = ['video_psnr', 'video_ssim', 'vmaf_mean', 'vmaf_from_features']

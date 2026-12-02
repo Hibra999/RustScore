@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0
+
+- Added TorchMetrics classification counts, kappa, confusion matrices, and negative predictive value.
+- Added yardstick ROC and precision-recall curves and areas, AUNP, AUNU, and gain capture.
+- Added Seqeval and token-level METEOR, and a Rust evaluator for libvmaf RBF models on extracted frame features.
+- Parallelized release artifact builds and kept the checks as a requirement for publishing.
+
 ## 0.9.0
 
 - Added binary, multiclass, and multilabel operating points, equal error rates, and log AUC.

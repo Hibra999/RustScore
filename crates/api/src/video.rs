@@ -7,6 +7,9 @@ pub fn evaluate(
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
+    if name == "vmaf_from_features" {
+        return crate::vmaf::evaluate(y_true, options);
+    }
     if name == "vmaf_mean" {
         return video::vmaf_mean(&y_true.numbers()?).map(Value::from);
     }

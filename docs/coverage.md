@@ -71,9 +71,9 @@ Partial entries remain open for the 1.0.0 coverage gate.
 | Source | Catalog entries | Implemented | Partial | Pending |
 | --- | ---: | ---: | ---: | ---: |
 | sklearn | 86 | 46 | 12 | 28 |
-| yardstick | 63 | 39 | 0 | 24 |
-| torchmetrics | 233 | 80 | 90 | 63 |
-| evaluate | 127 | 64 | 23 | 40 |
+| yardstick | 63 | 47 | 0 | 16 |
+| torchmetrics | 233 | 91 | 97 | 45 |
+| evaluate | 127 | 65 | 24 | 38 |
 
 ## sklearn 1.9.1
 
@@ -179,7 +179,7 @@ Exported numeric, probability, classification, fairness, interval, confusion and
 | Upstream entry | Family | Target | Coverage |
 | --- | --- | --- | --- |
 | `accuracy` | classification | 0.1.0 | Pending verification |
-| `average_precision` | classification | 0.1.0 | Pending verification |
+| `average_precision` | classification | 0.10.0 | Implemented |
 | `bal_accuracy` | classification | 0.1.0 | Pending verification |
 | `brier_class` | classification | 0.9.0 | Implemented |
 | `brier_survival` | survival | 0.2.0 | Implemented |
@@ -195,7 +195,7 @@ Exported numeric, probability, classification, fairness, interval, confusion and
 | `equalized_odds` | fairness | 0.2.0 | Implemented |
 | `f_meas` | classification | 0.1.0 | Pending verification |
 | `fall_out` | classification | 0.5.0 | Implemented |
-| `gain_capture` | classification | 0.1.0 | Pending verification |
+| `gain_capture` | classification | 0.10.0 | Implemented |
 | `gain_curve` | classification | 0.9.0 | Implemented |
 | `gini_coef` | regression | 0.5.0 | Implemented |
 | `huber_loss` | regression | 0.1.0 | Pending verification |
@@ -217,18 +217,18 @@ Exported numeric, probability, classification, fairness, interval, confusion and
 | `npv` | classification | 0.5.0 | Implemented |
 | `poisson_log_loss` | regression | 0.5.0 | Implemented |
 | `ppv` | classification | 0.5.0 | Implemented |
-| `pr_auc` | classification | 0.1.0 | Pending verification |
-| `pr_curve` | classification | 0.1.0 | Pending verification |
+| `pr_auc` | classification | 0.10.0 | Implemented |
+| `pr_curve` | classification | 0.10.0 | Implemented |
 | `precision` | classification | 0.1.0 | Pending verification |
 | `ranked_prob_score` | classification | 0.9.0 | Implemented |
 | `recall` | classification | 0.1.0 | Pending verification |
 | `rmse` | regression | 0.1.0 | Pending verification |
 | `rmse_relative` | regression | 0.5.0 | Implemented |
-| `roc_auc` | classification | 0.1.0 | Pending verification |
+| `roc_auc` | classification | 0.10.0 | Implemented |
 | `roc_auc_survival` | survival | 0.2.0 | Implemented |
-| `roc_aunp` | classification | 0.1.0 | Pending verification |
-| `roc_aunu` | classification | 0.1.0 | Pending verification |
-| `roc_curve` | classification | 0.1.0 | Pending verification |
+| `roc_aunp` | classification | 0.10.0 | Implemented |
+| `roc_aunu` | classification | 0.10.0 | Implemented |
+| `roc_curve` | classification | 0.10.0 | Implemented |
 | `roc_curve_survival` | survival | 0.2.0 | Implemented |
 | `roc_dist` | classification | 0.9.0 | Implemented |
 | `royston_survival` | survival | 0.2.0 | Implemented |
@@ -266,8 +266,8 @@ Public family exports and documented metric entry points, including optional dep
 | `binary_auroc` | classification | 0.8.0 | Partial · `binary_auroc` |
 | `binary_average_precision` | classification | 0.8.0 | Partial · `binary_average_precision` |
 | `binary_calibration_error` | classification | 0.8.0 | Implemented |
-| `binary_cohen_kappa` | classification | 0.1.0 | Pending verification |
-| `binary_confusion_matrix` | classification | 0.1.0 | Pending verification |
+| `binary_cohen_kappa` | classification | 0.10.0 | Implemented |
+| `binary_confusion_matrix` | classification | 0.10.0 | Implemented |
 | `binary_eer` | classification | 0.9.0 | Implemented |
 | `binary_f1_score` | classification | 0.7.0 | Partial · `binary_f1_score` |
 | `binary_fairness` | classification | 0.1.0 | Pending verification |
@@ -277,8 +277,8 @@ Public family exports and documented metric entry points, including optional dep
 | `binary_hinge_loss` | classification | 0.6.0 | Partial · `hinge_loss` |
 | `binary_jaccard_index` | classification | 0.7.0 | Implemented |
 | `binary_logauc` | classification | 0.9.0 | Implemented |
-| `binary_matthews_corrcoef` | classification | 0.1.0 | Pending verification |
-| `binary_negative_predictive_value` | classification | 0.1.0 | Pending verification |
+| `binary_matthews_corrcoef` | classification | 0.10.0 | Implemented |
+| `binary_negative_predictive_value` | classification | 0.10.0 | Partial · `binary_negative_predictive_value` |
 | `binary_precision` | classification | 0.7.0 | Partial · `binary_precision` |
 | `binary_precision_at_fixed_recall` | classification | 0.9.0 | Implemented |
 | `binary_precision_recall_curve` | classification | 0.8.0 | Partial · `binary_precision_recall_curve` |
@@ -288,7 +288,7 @@ Public family exports and documented metric entry points, including optional dep
 | `binary_sensitivity_at_specificity` | classification | 0.9.0 | Implemented |
 | `binary_specificity` | classification | 0.7.0 | Partial · `binary_specificity` |
 | `binary_specificity_at_sensitivity` | classification | 0.9.0 | Implemented |
-| `binary_stat_scores` | classification | 0.1.0 | Pending verification |
+| `binary_stat_scores` | classification | 0.10.0 | Partial · `binary_stat_scores` |
 | `bleu_score` | text | 0.4.0 | Implemented |
 | `calibration_error` | classification | 0.1.0 | Pending verification |
 | `calinski_harabasz_score` | clustering | 0.1.0 | Pending verification |
@@ -297,12 +297,12 @@ Public family exports and documented metric entry points, including optional dep
 | `clip_image_quality_assessment` | multimodal | 0.4.0 | Partial · `clip_iqa_from_embeddings` |
 | `clip_score` | multimodal | 0.4.0 | Partial · `clip_score_from_embeddings` |
 | `cluster_accuracy` | clustering | 0.6.0 | Implemented |
-| `cohen_kappa` | classification | 0.1.0 | Pending verification |
+| `cohen_kappa` | classification | 0.10.0 | Implemented |
 | `complete_intersection_over_union` | detection | 0.3.0 | Partial · `complete_intersection_over_union` |
 | `completeness_score` | clustering | 0.1.0 | Pending verification |
 | `complex_scale_invariant_signal_noise_ratio` | audio | 0.4.0 | Implemented |
 | `concordance_corrcoef` | regression | 0.5.0 | Partial · `concordance_corrcoef` |
-| `confusion_matrix` | classification | 0.1.0 | Pending verification |
+| `confusion_matrix` | classification | 0.10.0 | Implemented |
 | `continuous_ranked_probability_score` | regression | 0.6.0 | Implemented |
 | `cosine_similarity` | regression | 0.7.0 | Implemented |
 | `cramers_v` | nominal | 0.5.0 | Partial · `cramers_v` |
@@ -343,7 +343,7 @@ Public family exports and documented metric entry points, including optional dep
 | `log_cosh_error` | regression | 0.7.0 | Implemented |
 | `logauc` | classification | 0.1.0 | Pending verification |
 | `match_error_rate` | text | 0.4.0 | Implemented |
-| `matthews_corrcoef` | classification | 0.1.0 | Pending verification |
+| `matthews_corrcoef` | classification | 0.10.0 | Implemented |
 | `mean_absolute_error` | regression | 0.7.0 | Implemented |
 | `mean_absolute_percentage_error` | regression | 0.7.0 | Implemented |
 | `mean_average_precision` | detection | 0.3.0 | Partial · `mean_average_precision` |
@@ -356,8 +356,8 @@ Public family exports and documented metric entry points, including optional dep
 | `multiclass_auroc` | classification | 0.8.0 | Partial · `multiclass_auroc` |
 | `multiclass_average_precision` | classification | 0.8.0 | Partial · `multiclass_average_precision` |
 | `multiclass_calibration_error` | classification | 0.8.0 | Implemented |
-| `multiclass_cohen_kappa` | classification | 0.1.0 | Pending verification |
-| `multiclass_confusion_matrix` | classification | 0.1.0 | Pending verification |
+| `multiclass_cohen_kappa` | classification | 0.10.0 | Implemented |
+| `multiclass_confusion_matrix` | classification | 0.10.0 | Implemented |
 | `multiclass_eer` | classification | 0.9.0 | Implemented |
 | `multiclass_exact_match` | classification | 0.7.0 | Implemented |
 | `multiclass_f1_score` | classification | 0.7.0 | Partial · `multiclass_f1_score` |
@@ -366,8 +366,8 @@ Public family exports and documented metric entry points, including optional dep
 | `multiclass_hinge_loss` | classification | 0.6.0 | Partial · `hinge_loss` |
 | `multiclass_jaccard_index` | classification | 0.7.0 | Implemented |
 | `multiclass_logauc` | classification | 0.9.0 | Implemented |
-| `multiclass_matthews_corrcoef` | classification | 0.1.0 | Pending verification |
-| `multiclass_negative_predictive_value` | classification | 0.1.0 | Pending verification |
+| `multiclass_matthews_corrcoef` | classification | 0.10.0 | Implemented |
+| `multiclass_negative_predictive_value` | classification | 0.10.0 | Partial · `multiclass_negative_predictive_value` |
 | `multiclass_precision` | classification | 0.7.0 | Partial · `multiclass_precision` |
 | `multiclass_precision_at_fixed_recall` | classification | 0.9.0 | Implemented |
 | `multiclass_precision_recall_curve` | classification | 0.8.0 | Partial · `multiclass_precision_recall_curve` |
@@ -377,11 +377,11 @@ Public family exports and documented metric entry points, including optional dep
 | `multiclass_sensitivity_at_specificity` | classification | 0.9.0 | Implemented |
 | `multiclass_specificity` | classification | 0.7.0 | Partial · `multiclass_specificity` |
 | `multiclass_specificity_at_sensitivity` | classification | 0.9.0 | Implemented |
-| `multiclass_stat_scores` | classification | 0.1.0 | Pending verification |
+| `multiclass_stat_scores` | classification | 0.10.0 | Partial · `multiclass_stat_scores` |
 | `multilabel_accuracy` | classification | 0.7.0 | Partial · `multilabel_accuracy` |
 | `multilabel_auroc` | classification | 0.8.0 | Partial · `multilabel_auroc` |
 | `multilabel_average_precision` | classification | 0.8.0 | Partial · `multilabel_average_precision` |
-| `multilabel_confusion_matrix` | classification | 0.6.0 | Partial · `multilabel_confusion_matrix` |
+| `multilabel_confusion_matrix` | classification | 0.10.0 | Implemented |
 | `multilabel_coverage_error` | classification | 0.1.0 | Pending verification |
 | `multilabel_eer` | classification | 0.9.0 | Implemented |
 | `multilabel_exact_match` | classification | 0.7.0 | Implemented |
@@ -390,8 +390,8 @@ Public family exports and documented metric entry points, including optional dep
 | `multilabel_hamming_distance` | classification | 0.7.0 | Partial · `multilabel_hamming_distance` |
 | `multilabel_jaccard_index` | classification | 0.7.0 | Implemented |
 | `multilabel_logauc` | classification | 0.9.0 | Implemented |
-| `multilabel_matthews_corrcoef` | classification | 0.1.0 | Pending verification |
-| `multilabel_negative_predictive_value` | classification | 0.1.0 | Pending verification |
+| `multilabel_matthews_corrcoef` | classification | 0.10.0 | Implemented |
+| `multilabel_negative_predictive_value` | classification | 0.10.0 | Partial · `multilabel_negative_predictive_value` |
 | `multilabel_precision` | classification | 0.7.0 | Partial · `multilabel_precision` |
 | `multilabel_precision_at_fixed_recall` | classification | 0.9.0 | Implemented |
 | `multilabel_precision_recall_curve` | classification | 0.8.0 | Partial · `multilabel_precision_recall_curve` |
@@ -403,10 +403,10 @@ Public family exports and documented metric entry points, including optional dep
 | `multilabel_sensitivity_at_specificity` | classification | 0.9.0 | Implemented |
 | `multilabel_specificity` | classification | 0.7.0 | Partial · `multilabel_specificity` |
 | `multilabel_specificity_at_sensitivity` | classification | 0.9.0 | Implemented |
-| `multilabel_stat_scores` | classification | 0.1.0 | Pending verification |
+| `multilabel_stat_scores` | classification | 0.10.0 | Partial · `multilabel_stat_scores` |
 | `multiscale_structural_similarity_index_measure` | image | 0.3.0 | Partial · `multiscale_structural_similarity_index_measure` |
 | `mutual_info_score` | clustering | 0.1.0 | Pending verification |
-| `negative_predictive_value` | classification | 0.1.0 | Pending verification |
+| `negative_predictive_value` | classification | 0.10.0 | Partial · `negative_predictive_value` |
 | `non_intrusive_speech_quality_assessment` | audio | 0.4.0 | Pending verification |
 | `normalized_mutual_info_score` | clustering | 0.1.0 | Pending verification |
 | `normalized_root_mean_squared_error` | regression | 0.6.0 | Implemented |
@@ -465,7 +465,7 @@ Public family exports and documented metric entry points, including optional dep
 | `spectral_distortion_index` | image | 0.3.0 | Implemented |
 | `speech_reverberation_modulation_energy_ratio` | audio | 0.4.0 | Pending verification |
 | `squad` | text | 0.4.0 | Partial · `squad` |
-| `stat_scores` | classification | 0.1.0 | Pending verification |
+| `stat_scores` | classification | 0.10.0 | Partial · `stat_scores` |
 | `structural_similarity_index_measure` | image | 0.9.0 | Partial · `structural_similarity_index_measure` |
 | `symmetric_mean_absolute_percentage_error` | regression | 0.5.0 | Implemented |
 | `theils_u` | nominal | 0.5.0 | Partial · `theils_u` |
@@ -477,7 +477,7 @@ Public family exports and documented metric entry points, including optional dep
 | `tweedie_deviance_score` | regression | 0.7.0 | Implemented |
 | `universal_image_quality_index` | image | 0.3.0 | Implemented |
 | `v_measure_score` | clustering | 0.1.0 | Pending verification |
-| `video_multi_method_assessment_fusion` | video | 0.3.0 | Partial · `vmaf_mean` |
+| `video_multi_method_assessment_fusion` | video | 0.10.0 | Partial · `vmaf_from_features` |
 | `visual_information_fidelity` | image | 0.3.0 | Implemented |
 | `weighted_mean_absolute_percentage_error` | regression | 0.6.0 | Implemented |
 | `word_error_rate` | text | 0.4.0 | Implemented |
@@ -566,7 +566,7 @@ Metrics and comparisons bundled in the tagged repository, plus configurations ex
 | `metrics/matthews_correlation/multilabel` | classification | 0.9.0 | Implemented |
 | `metrics/mauve` | text | 0.4.0 | Pending verification |
 | `metrics/mean_iou` | segmentation | 0.3.0 | Partial · `mean_iou` |
-| `metrics/meteor` | text | 0.4.0 | Pending verification |
+| `metrics/meteor` | text | 0.10.0 | Partial · `meteor` |
 | `metrics/mse` | regression | 0.9.0 | Implemented |
 | `metrics/mse/multilist` | regression | 0.9.0 | Implemented |
 | `metrics/nist_mt` | text | 0.8.0 | Implemented |
@@ -587,7 +587,7 @@ Metrics and comparisons bundled in the tagged repository, plus configurations ex
 | `metrics/rouge` | text | 0.4.0 | Partial · `rouge_score` |
 | `metrics/sacrebleu` | text | 0.4.0 | Pending verification |
 | `metrics/sari` | text | 0.8.0 | Implemented |
-| `metrics/seqeval` | text | 0.4.0 | Pending verification |
+| `metrics/seqeval` | text | 0.10.0 | Implemented |
 | `metrics/smape` | regression | 0.5.0 | Implemented |
 | `metrics/smape/multilist` | regression | 0.5.0 | Implemented |
 | `metrics/spearmanr` | regression | 0.5.0 | Partial · `spearman_corrcoef` |

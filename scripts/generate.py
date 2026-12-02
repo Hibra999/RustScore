@@ -196,7 +196,7 @@ def readable_example(row, language):
         for name, key in zip(arguments, ("y_true", "y_pred"))
     ]
     for key, value in example["options"].items():
-        if isinstance(value, list):
+        if isinstance(value, list) or len(literal(value)) > 80:
             assignments.append(f"{key}{assign}{literal(value)}")
             args.append(f"{key}{keyword}{key}")
         else:

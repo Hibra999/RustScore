@@ -1,11 +1,12 @@
 use crate::{classification_rates, LabelEncoding, Options, Value};
+use rustscore_core::yardstick_curves::{self, Area, Curve, Estimator};
 use rustscore_core::yardstick_probability::{gain_or_lift, probability_loss, ProbabilityLoss};
 use rustscore_core::{MetricError, Result};
 use std::collections::BTreeMap;
 
 pub fn supports_name(name: &str) -> bool {
     matches!(
-        name.strip_suffix("_vec").unwrap_or(name),
+        canonical_name(name),
         "classification_cost"
             | "ranked_prob_score"
             | "brier_class"
@@ -13,7 +14,33 @@ pub fn supports_name(name: &str) -> bool {
             | "gain_curve"
             | "lift_curve"
             | "roc_dist"
+            | "yardstick_roc_auc"
+            | "yardstick_roc_curve"
+            | "yardstick_pr_auc"
+            | "yardstick_pr_curve"
+            | "yardstick_average_precision"
+            | "roc_aunu"
+            | "roc_aunp"
+            | "gain_capture"
     )
+}
+
+fn canonical_name(name: &str) -> &str {
+    match name.strip_suffix("_vec").unwrap_or(name) {
+        "roc_auc" => "yardstick_roc_auc",
+        "pr_auc" => "yardstick_pr_auc",
+        "pr_curve" => "yardstick_pr_curve",
+        "average_precision" => "yardstick_average_precision",
+        name => name,
+    }
+}
+
+fn event_position(options: &Options<'_>) -> Result<usize> {
+    match options.text("event_level", "first")? {
+        "first" => Ok(0),
+        "second" => Ok(1),
+        _ => Err(MetricError::new("event_level must be first or second")),
+    }
 }
 
 fn missing(value: &Value) -> bool {
@@ -26,7 +53,7 @@ pub fn evaluate(
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
-    let name = name.strip_suffix("_vec").unwrap_or(name);
+    let name = canonical_name(name);
     if name == "roc_dist" {
         return classification_rates::evaluate(name, y_true, y_pred, options);
     }
@@ -87,17 +114,12 @@ pub fn evaluate(
             "provide a score column per class. A vector is valid for binary events",
         ));
     }
-    let event = if matrix {
-        0
-    } else {
-        match options.text("event_level", "first")? {
-            "first" => 0,
-            "second" => 1,
-            _ => return Err(MetricError::new("event_level must be first or second")),
-        }
-    };
+    let event = if matrix { 0 } else { event_position(options)? };
     let na_rm = options.boolean("na_rm", true)?;
-    let curve = matches!(name, "gain_curve" | "lift_curve");
+    let curve = matches!(
+        name,
+        "gain_curve" | "lift_curve" | "yardstick_roc_curve" | "yardstick_pr_curve"
+    );
     let (mut labels, mut rows, mut case_weights) = (Vec::new(), Vec::new(), Vec::new());
     for (index, (truth, estimate)) in truth.iter().zip(estimates).enumerate() {
         let weight = weights.map_or(&Value::Integer(1), |weights| &weights[index]);
@@ -140,14 +162,39 @@ pub fn evaluate(
     }
     let case_weights = weights.map(|_| case_weights.as_slice());
     if curve {
-        let lift = name == "lift_curve";
+        let thresholds = if name == "yardstick_roc_curve" {
+            match options.get("thresholds") {
+                Value::Null => None,
+                value @ Value::Array(_) => Some(value.numbers()?),
+                value => Some(vec![value.number()?]),
+            }
+        } else {
+            None
+        };
         let run = |column| {
             let targets = labels
                 .iter()
                 .map(|target| *target == column)
                 .collect::<Vec<_>>();
             let scores = rows.iter().map(|row| row[column]).collect::<Vec<_>>();
-            gain_or_lift(&targets, &scores, case_weights, lift).map(Value::from)
+            match name {
+                "yardstick_roc_curve" => yardstick_curves::curve(
+                    Curve::Roc,
+                    &targets,
+                    &scores,
+                    case_weights,
+                    thresholds.as_deref(),
+                ),
+                "yardstick_pr_curve" => yardstick_curves::curve(
+                    Curve::PrecisionRecall,
+                    &targets,
+                    &scores,
+                    case_weights,
+                    None,
+                ),
+                _ => gain_or_lift(&targets, &scores, case_weights, name == "lift_curve"),
+            }
+            .map(Value::from)
         };
         return if matrix {
             (0..classes)
@@ -157,6 +204,42 @@ pub fn evaluate(
         } else {
             run(event)
         };
+    }
+    let area = match name {
+        "yardstick_roc_auc" | "roc_aunu" | "roc_aunp" => Some(Area::Roc),
+        "yardstick_pr_auc" => Some(Area::PrecisionRecall),
+        "yardstick_average_precision" => Some(Area::AveragePrecision),
+        "gain_capture" => Some(Area::GainCapture),
+        _ => None,
+    };
+    if let Some(area) = area {
+        let estimator = match name {
+            "roc_aunu" => Estimator::Macro,
+            "roc_aunp" => Estimator::MacroWeighted,
+            _ => match options.get("estimator") {
+                Value::Null if classes == 2 => Estimator::Binary(event_position(options)?),
+                Value::Null if area == Area::Roc && case_weights.is_none() => Estimator::HandTill,
+                Value::Null => Estimator::Macro,
+                value => match value.text()? {
+                    "binary" => Estimator::Binary(event_position(options)?),
+                    "macro" => Estimator::Macro,
+                    "macro_weighted" => Estimator::MacroWeighted,
+                    "hand_till" if area == Area::Roc => Estimator::HandTill,
+                    _ => {
+                        return Err(MetricError::new(
+                            "invalid estimator for the requested probability metric",
+                        ))
+                    }
+                },
+            },
+        };
+        if !matrix && !matches!(estimator, Estimator::Binary(_)) {
+            return Err(MetricError::new(
+                "nonbinary estimators require a score matrix",
+            ));
+        }
+        return yardstick_curves::area(area, estimator, &labels, &rows, classes, case_weights)
+            .map(Value::from);
     }
     let costs;
     let metric = match name {
@@ -193,6 +276,50 @@ mod tests {
             .map(|name| Value::Text((*name).to_owned()))
             .collect::<Vec<_>>()
             .into()
+    }
+
+    #[test]
+    fn yardstick_roc_switches_default_estimator_when_weighted() {
+        let truth = levels(&["z", "m", "a", "z", "m"]);
+        let pred = vec![
+            vec![0.7, 0.2, 0.1],
+            vec![0.1, 0.1, 0.8],
+            vec![0.2, 0.5, 0.3],
+            vec![0.4, 0.3, 0.3],
+            vec![0.2, 0.6, 0.2],
+        ]
+        .into();
+        let labels = ("labels".into(), levels(&["z", "a", "m"]));
+        let raw = evaluate(
+            "roc_auc_vec",
+            &truth,
+            &pred,
+            &Options(std::slice::from_ref(&labels)),
+        )
+        .unwrap()
+        .number()
+        .unwrap();
+        assert!((raw - 0.791666666666667).abs() < 1e-12);
+        let options = [
+            labels,
+            ("case_weights".into(), vec![2., 1., 3., 0., 4.].into()),
+        ];
+        let weighted = evaluate("yardstick_roc_auc", &truth, &pred, &Options(&options))
+            .unwrap()
+            .number()
+            .unwrap();
+        let aunu = evaluate("roc_aunu", &truth, &pred, &Options(&options))
+            .unwrap()
+            .number()
+            .unwrap();
+        assert_eq!(weighted, aunu);
+        assert!((weighted - 0.64952380952381).abs() < 1e-12);
+        let curves = evaluate("yardstick_roc_curve", &truth, &pred, &Options(&options)).unwrap();
+        let classes = curves.array().unwrap();
+        assert_eq!(classes.len(), 3);
+        let first = classes[0].array().unwrap()[0].array().unwrap();
+        assert!(matches!(first.first(), Some(Value::Float(value)) if *value == f64::NEG_INFINITY));
+        assert_eq!(first[1].number().unwrap(), 0.1);
     }
 
     #[test]

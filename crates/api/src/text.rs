@@ -2,6 +2,8 @@ use crate::{Options, Value};
 use rustscore_core::text::{self, BleuOptions, ChrfOptions, ExactMatchOptions, SpeechMetric};
 use rustscore_core::{MetricError, Result};
 
+mod meteor;
+mod sequence;
 mod translation;
 
 pub fn evaluate(
@@ -10,6 +12,12 @@ pub fn evaluate(
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
+    if name == "meteor" {
+        return meteor::evaluate(y_true, y_pred, options);
+    }
+    if name == "seqeval" {
+        return sequence::evaluate(y_true, y_pred, options);
+    }
     if translation::supports_name(name) {
         return translation::evaluate(name, y_true, y_pred, options);
     }

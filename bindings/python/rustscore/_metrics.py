@@ -1509,6 +1509,142 @@ def xnli_score(y_true, y_pred, *, task='default'):
     """Evaluate XNLI label accuracy."""
     return _score('classification', 'xnli_score', y_true, y_pred, task=task)
 
+def binary_stat_scores(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None):
+    """Binary support and confusion counts."""
+    return _score('classification', 'binary_stat_scores', y_true, y_pred, threshold=threshold, multidim_average=multidim_average, ignore_index=ignore_index)
+
+def binary_negative_predictive_value(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None, zero_division=0):
+    """Binary negative predictive value."""
+    return _score('classification', 'binary_negative_predictive_value', y_true, y_pred, threshold=threshold, multidim_average=multidim_average, ignore_index=ignore_index, zero_division=zero_division)
+
+def binary_matthews_corrcoef(y_true, y_pred, *, threshold=0.5, ignore_index=None):
+    """Binary Matthews correlation coefficient."""
+    return _score('classification', 'binary_matthews_corrcoef', y_true, y_pred, threshold=threshold, ignore_index=ignore_index)
+
+def binary_confusion_matrix(y_true, y_pred, *, threshold=0.5, normalize=None, ignore_index=None):
+    """Binary confusion matrix."""
+    return _score('classification', 'binary_confusion_matrix', y_true, y_pred, threshold=threshold, normalize=normalize, ignore_index=ignore_index)
+
+def binary_cohen_kappa(y_true, y_pred, *, threshold=0.5, weights=None, ignore_index=None):
+    """Binary Cohen’s kappa."""
+    return _score('classification', 'binary_cohen_kappa', y_true, y_pred, threshold=threshold, weights=weights, ignore_index=ignore_index)
+
+def multiclass_stat_scores(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None):
+    """Multiclass support and confusion counts."""
+    return _score('classification', 'multiclass_stat_scores', y_true, y_pred, num_classes=num_classes, average=average, top_k=top_k, multidim_average=multidim_average, ignore_index=ignore_index)
+
+def multiclass_negative_predictive_value(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None, zero_division=0):
+    """Multiclass negative predictive value."""
+    return _score('classification', 'multiclass_negative_predictive_value', y_true, y_pred, num_classes=num_classes, average=average, top_k=top_k, multidim_average=multidim_average, ignore_index=ignore_index, zero_division=zero_division)
+
+def multiclass_matthews_corrcoef(y_true, y_pred, *, num_classes, ignore_index=None):
+    """Multiclass Matthews correlation coefficient."""
+    return _score('classification', 'multiclass_matthews_corrcoef', y_true, y_pred, num_classes=num_classes, ignore_index=ignore_index)
+
+def multiclass_confusion_matrix(y_true, y_pred, *, num_classes, normalize=None, ignore_index=None):
+    """Multiclass confusion matrix."""
+    return _score('classification', 'multiclass_confusion_matrix', y_true, y_pred, num_classes=num_classes, normalize=normalize, ignore_index=ignore_index)
+
+def multiclass_cohen_kappa(y_true, y_pred, *, num_classes, weights=None, ignore_index=None):
+    """Multiclass Cohen’s kappa."""
+    return _score('classification', 'multiclass_cohen_kappa', y_true, y_pred, num_classes=num_classes, weights=weights, ignore_index=ignore_index)
+
+def multilabel_stat_scores(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None):
+    """Multilabel support and confusion counts."""
+    return _score('classification', 'multilabel_stat_scores', y_true, y_pred, num_labels=num_labels, threshold=threshold, average=average, multidim_average=multidim_average, ignore_index=ignore_index)
+
+def multilabel_negative_predictive_value(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None, zero_division=0):
+    """Multilabel negative predictive value."""
+    return _score('classification', 'multilabel_negative_predictive_value', y_true, y_pred, num_labels=num_labels, threshold=threshold, average=average, multidim_average=multidim_average, ignore_index=ignore_index, zero_division=zero_division)
+
+def multilabel_matthews_corrcoef(y_true, y_pred, *, num_labels, threshold=0.5, ignore_index=None):
+    """Multilabel Matthews correlation coefficient."""
+    return _score('classification', 'multilabel_matthews_corrcoef', y_true, y_pred, num_labels=num_labels, threshold=threshold, ignore_index=ignore_index)
+
+def torch_multilabel_confusion_matrix(y_true, y_pred, *, num_labels, threshold=0.5, normalize=None, ignore_index=None):
+    """Multilabel confusion matrix."""
+    return _score('classification', 'torch_multilabel_confusion_matrix', y_true, y_pred, num_labels=num_labels, threshold=threshold, normalize=normalize, ignore_index=ignore_index)
+
+def stat_scores(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None):
+    """TorchMetrics support and confusion counts by task."""
+    return _score('classification', 'stat_scores', y_true, y_pred, task=task, threshold=threshold, num_classes=num_classes, num_labels=num_labels, average=average, multidim_average=multidim_average, top_k=top_k, ignore_index=ignore_index)
+
+def negative_predictive_value(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, zero_division=0):
+    """TorchMetrics negative predictive value by task."""
+    return _score('classification', 'negative_predictive_value', y_true, y_pred, task=task, threshold=threshold, num_classes=num_classes, num_labels=num_labels, average=average, multidim_average=multidim_average, top_k=top_k, ignore_index=ignore_index, zero_division=zero_division)
+
+def matthews_corrcoef(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, ignore_index=None):
+    """TorchMetrics Matthews correlation coefficient by task."""
+    return _score('classification', 'matthews_corrcoef', y_true, y_pred, task=task, threshold=threshold, num_classes=num_classes, num_labels=num_labels, ignore_index=ignore_index)
+
+def torch_confusion_matrix(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, normalize=None, ignore_index=None):
+    """TorchMetrics confusion matrix by task."""
+    return _score('classification', 'torch_confusion_matrix', y_true, y_pred, task=task, threshold=threshold, num_classes=num_classes, num_labels=num_labels, normalize=normalize, ignore_index=ignore_index)
+
+def cohen_kappa(y_true, y_pred, *, task, threshold=0.5, num_classes=None, weights=None, ignore_index=None):
+    """TorchMetrics Cohen’s kappa by task."""
+    return _score('classification', 'cohen_kappa', y_true, y_pred, task=task, threshold=threshold, num_classes=num_classes, weights=weights, ignore_index=ignore_index)
+
+def yardstick_roc_auc(y_true, y_pred, *, estimator=None, event_level='first', labels=None, case_weights=None, na_rm=True):
+    """ROC area with yardstick event and multiclass conventions."""
+    return _score('classification', 'yardstick_roc_auc', y_true, y_pred, estimator=estimator, event_level=event_level, labels=labels, case_weights=case_weights, na_rm=na_rm)
+
+roc_auc = yardstick_roc_auc
+roc_auc_vec = yardstick_roc_auc
+
+def yardstick_roc_curve(y_true, y_pred, *, event_level='first', labels=None, case_weights=None, na_rm=True, thresholds=None):
+    """ROC operating points with ascending thresholds and both endpoints."""
+    return _score('classification', 'yardstick_roc_curve', y_true, y_pred, event_level=event_level, labels=labels, case_weights=case_weights, na_rm=na_rm, thresholds=thresholds)
+
+def yardstick_pr_auc(y_true, y_pred, *, estimator=None, event_level='first', labels=None, case_weights=None, na_rm=True):
+    """Trapezoidal precision–recall area."""
+    return _score('classification', 'yardstick_pr_auc', y_true, y_pred, estimator=estimator, event_level=event_level, labels=labels, case_weights=case_weights, na_rm=na_rm)
+
+pr_auc = yardstick_pr_auc
+pr_auc_vec = yardstick_pr_auc
+
+def yardstick_pr_curve(y_true, y_pred, *, event_level='first', labels=None, case_weights=None, na_rm=True):
+    """Precision–recall operating points in descending threshold order."""
+    return _score('classification', 'yardstick_pr_curve', y_true, y_pred, event_level=event_level, labels=labels, case_weights=case_weights, na_rm=na_rm)
+
+pr_curve = yardstick_pr_curve
+
+def yardstick_average_precision(y_true, y_pred, *, estimator=None, event_level='first', labels=None, case_weights=None, na_rm=True):
+    """Noninterpolated precision–recall area with yardstick defaults."""
+    return _score('classification', 'yardstick_average_precision', y_true, y_pred, estimator=estimator, event_level=event_level, labels=labels, case_weights=case_weights, na_rm=na_rm)
+
+average_precision_vec = yardstick_average_precision
+
+def roc_aunu(y_true, y_pred, *, labels=None, case_weights=None, na_rm=True):
+    """Unweighted macro mean of one-vs-rest ROC areas."""
+    return _score('classification', 'roc_aunu', y_true, y_pred, labels=labels, case_weights=case_weights, na_rm=na_rm)
+
+roc_aunu_vec = roc_aunu
+
+def roc_aunp(y_true, y_pred, *, labels=None, case_weights=None, na_rm=True):
+    """Prevalence-weighted mean of one-vs-rest ROC areas."""
+    return _score('classification', 'roc_aunp', y_true, y_pred, labels=labels, case_weights=case_weights, na_rm=na_rm)
+
+roc_aunp_vec = roc_aunp
+
+def gain_capture(y_true, y_pred, *, estimator=None, event_level='first', labels=None, case_weights=None, na_rm=True):
+    """Gain-curve area above random ordering relative to perfect ordering."""
+    return _score('classification', 'gain_capture', y_true, y_pred, estimator=estimator, event_level=event_level, labels=labels, case_weights=case_weights, na_rm=na_rm)
+
+gain_capture_vec = gain_capture
+
+def vmaf_from_features(frame_features, *, model_json, enable_transform=False, enable_clip=True, reduction='mean'):
+    """Evaluate a libvmaf RBF regressor on extracted frame features."""
+    return _score('video', 'vmaf_from_features', frame_features, None, model_json=model_json, enable_transform=enable_transform, enable_clip=enable_clip, reduction=reduction)
+
+def seqeval(references, predictions, *, suffix=False, scheme=None, mode=None, sample_weight=None, zero_division='warn'):
+    """Named-entity span scores and token accuracy for sequence labels."""
+    return _score('text', 'seqeval', references, predictions, suffix=suffix, scheme=scheme, mode=mode, sample_weight=sample_weight, zero_division=zero_division)
+
+def meteor(references, predictions, *, alpha=0.9, beta=3, gamma=0.5, stem_pairs=None, synonym_pairs=None):
+    """METEOR for tokenized text with explicit lexical mappings."""
+    return _score('text', 'meteor', references, predictions, alpha=alpha, beta=beta, gamma=gamma, stem_pairs=stem_pairs, synonym_pairs=synonym_pairs)
+
 __all__ = [
     'mean_absolute_error',
     'mean_squared_error',
@@ -1926,4 +2062,43 @@ __all__ = [
     'evaluate_mse',
     'evaluate_brier_score',
     'xnli_score',
+    'binary_stat_scores',
+    'binary_negative_predictive_value',
+    'binary_matthews_corrcoef',
+    'binary_confusion_matrix',
+    'binary_cohen_kappa',
+    'multiclass_stat_scores',
+    'multiclass_negative_predictive_value',
+    'multiclass_matthews_corrcoef',
+    'multiclass_confusion_matrix',
+    'multiclass_cohen_kappa',
+    'multilabel_stat_scores',
+    'multilabel_negative_predictive_value',
+    'multilabel_matthews_corrcoef',
+    'torch_multilabel_confusion_matrix',
+    'stat_scores',
+    'negative_predictive_value',
+    'matthews_corrcoef',
+    'torch_confusion_matrix',
+    'cohen_kappa',
+    'yardstick_roc_auc',
+    'roc_auc',
+    'roc_auc_vec',
+    'yardstick_roc_curve',
+    'yardstick_pr_auc',
+    'pr_auc',
+    'pr_auc_vec',
+    'yardstick_pr_curve',
+    'pr_curve',
+    'yardstick_average_precision',
+    'average_precision_vec',
+    'roc_aunu',
+    'roc_aunu_vec',
+    'roc_aunp',
+    'roc_aunp_vec',
+    'gain_capture',
+    'gain_capture_vec',
+    'vmaf_from_features',
+    'seqeval',
+    'meteor',
 ]

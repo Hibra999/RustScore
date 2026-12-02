@@ -12,6 +12,7 @@
 | 0.7.0 | TorchMetrics classification, regression, and pairwise variants, plus paired model comparisons. |
 | 0.8.0 | Probability curves and calibration, translation, perceptual image metrics, and reinforcement learning reliability. |
 | 0.9.0 | Operating points, classification costs, Evaluate variants, and expanded image PSNR and SSIM. |
+| 0.10.0 | Classification counts, yardstick curves, sequence tagging, and VMAF inference from features. |
 | 1.0.0 | Verified coverage of the five frozen references and a stable Python and R API. |
 
 ## Coverage rules
