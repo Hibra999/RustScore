@@ -13,6 +13,11 @@ pub enum Rate {
     JIndex,
     Markedness,
     Sensitivity,
+    Precision,
+    FMeasure { beta: f64 },
+    BalancedAccuracy,
+    Accuracy,
+    Matthews,
     Specificity,
     RocDistance,
     Sedi,
@@ -102,6 +107,18 @@ fn evaluate(rate: Rate, c: Confusion, prevalence: Option<f64>) -> f64 {
         Rate::MissRate => c.false_negative / c.actual_positive(),
         Rate::FallOut => c.fp / c.actual_negative(),
         Rate::Sensitivity => sensitivity,
+        Rate::Precision => c.tp / (c.tp + c.fp),
+        Rate::BalancedAccuracy => (sensitivity + specificity) / 2.0,
+        Rate::FMeasure { beta } => {
+            let precision = c.tp / (c.tp + c.fp);
+            if precision == 0.0 && sensitivity == 0.0 {
+                return 0.0;
+            }
+            let beta_squared = beta * beta;
+            (1.0 + beta_squared) * precision * sensitivity
+                / (beta_squared * precision + sensitivity)
+        }
+        Rate::Accuracy | Rate::Matthews => unreachable!("these metrics use global class counts"),
         Rate::Specificity => specificity,
         Rate::RocDistance => (1.0 - sensitivity).hypot(1.0 - specificity),
         Rate::JIndex => sensitivity + specificity - 1.0,
@@ -174,6 +191,22 @@ pub fn classification_rate(
     }
     if !total.is_finite() {
         return Err(MetricError::new("case weights must have a finite sum"));
+    }
+    if matches!(metric, Rate::Accuracy) {
+        return Ok(classes.iter().map(|class| class.matched).sum::<f64>() / total);
+    }
+    if matches!(metric, Rate::Matthews) {
+        let mut correct = 0.0;
+        let (mut product, mut marg_actual, mut marg_predicted) = (0.0, 0.0, 0.0);
+        for class in classes {
+            let actual = class.actual / total;
+            let predicted = class.predicted / total;
+            correct += class.matched / total;
+            product += actual * predicted;
+            marg_actual += actual * actual;
+            marg_predicted += predicted * predicted;
+        }
+        return Ok((correct - product) / ((1.0 - marg_actual) * (1.0 - marg_predicted)).sqrt());
     }
     if matches!(estimator, Estimator::Binary) {
         let event = Confusion::new(classes[usize::from(options.event_is_second)], total);

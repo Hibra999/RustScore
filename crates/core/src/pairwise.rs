@@ -81,7 +81,7 @@ impl<'a> Matrices<'a> {
     }
 }
 
-fn dot(left: &[f64], right: &[f64]) -> f64 {
+pub(crate) fn dot(left: &[f64], right: &[f64]) -> f64 {
     left.iter()
         .zip(right)
         .fold(0.0, |sum, (&left, &right)| left.mul_add(right, sum))
@@ -130,7 +130,7 @@ fn shifted_dot(left: &[f64], right: &[f64], gamma: f64, coef0: f64) -> f64 {
     }
 }
 
-fn normalized(row: &[f64]) -> Vec<f64> {
+pub(crate) fn normalized(row: &[f64]) -> Vec<f64> {
     let scale = row.iter().map(|value| value.abs()).fold(0.0, f64::max);
     if scale == 0.0 {
         return row.to_vec();

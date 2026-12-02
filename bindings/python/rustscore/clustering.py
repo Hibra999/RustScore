@@ -26,6 +26,9 @@ from ._metrics import (
     consensus_score,
     expected_mutual_information,
     sklearn_normalized_mutual_info_score,
+    sklearn_silhouette_samples,
+    sklearn_silhouette_score,
+    sklearn_davies_bouldin_score,
 )
 
-__all__ = ['adjusted_rand_index', 'adjusted_rand_score', 'normalized_mutual_info_score', 'homogeneity_score', 'completeness_score', 'mutual_information', 'mutual_info_score', 'v_measure_score', 'rand_score', 'adjusted_mutual_info_score', 'fowlkes_mallows_score', 'contingency_matrix', 'silhouette_score', 'calinski_harabasz_index', 'calinski_harabasz_score', 'davies_bouldin_index', 'davies_bouldin_score', 'silhouette_samples', 'pair_confusion_matrix', 'homogeneity_completeness_v_measure', 'entropy', 'dunn_index', 'cluster_accuracy', 'consensus_score', 'expected_mutual_information', 'sklearn_normalized_mutual_info_score']
+__all__ = ['adjusted_rand_index', 'adjusted_rand_score', 'normalized_mutual_info_score', 'homogeneity_score', 'completeness_score', 'mutual_information', 'mutual_info_score', 'v_measure_score', 'rand_score', 'adjusted_mutual_info_score', 'fowlkes_mallows_score', 'contingency_matrix', 'silhouette_score', 'calinski_harabasz_index', 'calinski_harabasz_score', 'davies_bouldin_index', 'davies_bouldin_score', 'silhouette_samples', 'pair_confusion_matrix', 'homogeneity_completeness_v_measure', 'entropy', 'dunn_index', 'cluster_accuracy', 'consensus_score', 'expected_mutual_information', 'sklearn_normalized_mutual_info_score', 'sklearn_silhouette_samples', 'sklearn_silhouette_score', 'sklearn_davies_bouldin_score']

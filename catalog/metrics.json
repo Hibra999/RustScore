@@ -1111,8 +1111,8 @@
     "family": "image",
     "id": "multiscale_structural_similarity_index_measure",
     "since": "0.3.0",
-    "summary": "Multiscale structural similarity for 2D images.",
-    "formula": "Combine cropped contrast-structure factors and final-scale SSIM after repeated 2-by-2 average pooling. Set normalize to none to disable the default ReLU.",
+    "summary": "Compute multiscale structural similarity for planar images or volumes.",
+    "formula": "Raise the cropped contrast-structure factors and the final-scale SSIM to the corresponding betas and multiply. Each scale uses 2-by-2 average pooling for images or 2-by-2-by-2 pooling for NCDHW volumes. Volumetric sigma and kernel_size accept scalars or D, H, W triples. Use normalize='none' to disable the default ReLU or normalize='simple' to shift factors to the unit interval. RustScore uses float64 exponents. Volumetric support is available since 0.14.0.",
     "params": [
       [
         "gaussian_kernel",
@@ -1160,7 +1160,11 @@
     "aliases": [
       "ms_ssim"
     ],
-    "upstream": {},
+    "upstream": {
+      "torchmetrics": [
+        "multiscale_structural_similarity_index_measure"
+      ]
+    },
     "example": {
       "y_true": [
         [
@@ -1224,11 +1228,6 @@
         ]
       },
       "expected": 0.8944361345116276
-    },
-    "upstream_partial": {
-      "torchmetrics": [
-        "multiscale_structural_similarity_index_measure"
-      ]
     }
   },
   {
@@ -19812,8 +19811,8 @@
     "family": "image",
     "id": "structural_similarity_index_measure",
     "since": "0.9.0",
-    "summary": "Compute structural similarity for planar images with reflection padding.",
-    "formula": "Compute SSIM on aligned HW, CHW, or NCHW images with reflected boundaries. Gaussian window sizes follow sigma; set gaussian_kernel=False for the uniform kernel sizes. Use a scalar or height-width pair for each window parameter. Pass data_range to set the intensity difference or give clipping bounds. By default the largest observed image range is used. Optionally return the full SSIM map or mean contrast over its valid interior. Volumetric SSIM remains open.",
+    "summary": "Compute structural similarity for planar images or volumes with reflection padding.",
+    "formula": "Compute SSIM on aligned HW, CHW, NCHW, or NCDHW tensors with reflected boundaries. Pass scalar window parameters or spatial values in H, W or D, H, W order. Gaussian window sizes follow sigma. In volumetric Gaussian mode, the last-axis reflection follows kernel_size, so the spatial map can change width. Use gaussian_kernel=False for uniform windows. Pass data_range to set the intensity difference or give clipping bounds. Otherwise RustScore uses the largest observed range. Optionally return the full map or mean contrast over its interior. Volumetric support is available since 0.14.0.",
     "params": [
       [
         "gaussian_kernel",
@@ -19853,8 +19852,7 @@
       ]
     ],
     "nested": true,
-    "upstream": {},
-    "upstream_partial": {
+    "upstream": {
       "torchmetrics": [
         "structural_similarity_index_measure"
       ]
@@ -26391,5 +26389,656 @@
       "options": {},
       "expected": -0.36
     }
+  },
+  {
+    "family": "clustering",
+    "id": "sklearn_silhouette_samples",
+    "since": "0.14.0",
+    "summary": "Sample silhouette coefficients with scikit-learn conventions.",
+    "formula": "For each row, compare its mean within-cluster distance to the smallest mean distance to another cluster. Singletons score zero. Dense float64 inputs with euclidean/l2, sqeuclidean, manhattan/cityblock/l1, cosine, or precomputed distances. Set squared for euclidean or l2. Precomputed matrices can be asymmetric, with nonnegative values and diagonal entries within 100 machine epsilons of zero.",
+    "arguments": [
+      "x",
+      "labels"
+    ],
+    "params": [
+      [
+        "metric",
+        "euclidean"
+      ],
+      [
+        "squared",
+        null
+      ]
+    ],
+    "upstream_partial": {
+      "sklearn": [
+        "silhouette_samples"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          1,
+          1e-15,
+          4
+        ],
+        [
+          3,
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        2,
+        2,
+        1
+      ],
+      "options": {
+        "metric": "precomputed"
+      },
+      "expected": [
+        0.5,
+        0.7499999999999998,
+        0
+      ]
+    }
+  },
+  {
+    "family": "clustering",
+    "id": "sklearn_silhouette_score",
+    "since": "0.14.0",
+    "summary": "Mean silhouette coefficient with scikit-learn conventions.",
+    "formula": "Average the silhouette coefficients across all rows. Dense float64 inputs with euclidean/l2, sqeuclidean, manhattan/cityblock/l1, cosine, or precomputed distances. Set squared for euclidean or l2. Precomputed matrices can be asymmetric, with nonnegative values and diagonal entries within 100 machine epsilons of zero.",
+    "arguments": [
+      "x",
+      "labels"
+    ],
+    "params": [
+      [
+        "metric",
+        "euclidean"
+      ],
+      [
+        "squared",
+        null
+      ]
+    ],
+    "upstream_partial": {
+      "sklearn": [
+        "silhouette_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "y_pred": [
+        0,
+        0,
+        1
+      ],
+      "options": {},
+      "expected": 0.3111111111111111
+    }
+  },
+  {
+    "family": "clustering",
+    "id": "sklearn_davies_bouldin_score",
+    "since": "0.14.0",
+    "summary": "Davies–Bouldin score with scikit-learn conventions.",
+    "formula": "Average each cluster's largest scatter-to-separation ratio using Euclidean distances. Pairs with coincident centroids contribute zero. If all cluster scatters or all centroid distances are within 10⁻⁸ of zero, return zero.",
+    "arguments": [
+      "x",
+      "labels"
+    ],
+    "params": [],
+    "upstream": {
+      "sklearn": [
+        "davies_bouldin_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          -1
+        ],
+        [
+          1
+        ],
+        [
+          -2
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ]
+      ],
+      "y_pred": [
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "options": {},
+      "expected": 0.4166666666666667
+    }
+  },
+  {
+    "family": "regression",
+    "id": "evaluate_pearsonr",
+    "since": "0.14.0",
+    "summary": "Evaluate Pearson correlation with optional two-sided p-value.",
+    "formula": "Convert vectors through Evaluate's float32 storage before calculating Pearson correlation. Set return_pvalue=True to return [correlation, p-value] using the exact beta null distribution. Two nonconstant samples give p-value one. Constant data or nonfinite inputs return NaN.",
+    "params": [
+      [
+        "return_pvalue",
+        false
+      ]
+    ],
+    "upstream": {
+      "evaluate": [
+        "metrics/pearsonr"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        2,
+        3
+      ],
+      "y_pred": [
+        1,
+        3,
+        2
+      ],
+      "options": {
+        "return_pvalue": true
+      },
+      "expected": [
+        0.5,
+        0.6666666666666666
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "evaluate_spearmanr",
+    "since": "0.14.0",
+    "summary": "Evaluate Spearman correlation with optional two-sided p-value.",
+    "formula": "Convert vectors through Evaluate's float32 storage, rank each independently and assign average ranks to ties. Calculate Pearson correlation of ranks. Set return_pvalue=True to return [correlation, p-value] with the usual Student t approximation. For two observations the p-value is NaN. Infinities participate in ranking and NaNs propagate.",
+    "params": [
+      [
+        "return_pvalue",
+        false
+      ]
+    ],
+    "upstream": {
+      "evaluate": [
+        "metrics/spearmanr"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        2,
+        3
+      ],
+      "y_pred": [
+        1,
+        3,
+        2
+      ],
+      "options": {
+        "return_pvalue": true
+      },
+      "expected": [
+        0.5,
+        0.6666666666666666
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "yardstick_accuracy",
+    "since": "0.14.0",
+    "summary": "Yardstick accuracy.",
+    "formula": "Take the fraction of matching labels. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.",
+    "arguments": [
+      "truth",
+      "estimate"
+    ],
+    "params": [
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "accuracy"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "options": {},
+      "expected": 0.75
+    }
+  },
+  {
+    "family": "classification",
+    "id": "yardstick_bal_accuracy",
+    "since": "0.14.0",
+    "summary": "Yardstick balanced accuracy.",
+    "formula": "Average sensitivity and specificity. Use the binary event at the first level by default. A second event level is optional. Multiclass supports macro, micro, and macro_weighted, which uses actual support. Undefined class results are omitted when averaging. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.",
+    "arguments": [
+      "truth",
+      "estimate"
+    ],
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "bal_accuracy"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "options": {},
+      "expected": 0.75
+    }
+  },
+  {
+    "family": "classification",
+    "id": "yardstick_precision",
+    "since": "0.14.0",
+    "summary": "Yardstick precision.",
+    "formula": "Divide true positives by predictions of the event. Use the binary event at the first level by default. A second event level is optional. Multiclass supports macro, micro, and macro_weighted, which uses actual support. Undefined class results are omitted when averaging. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.",
+    "arguments": [
+      "truth",
+      "estimate"
+    ],
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "precision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "options": {},
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "classification",
+    "id": "yardstick_recall",
+    "since": "0.14.0",
+    "summary": "Yardstick recall.",
+    "formula": "Divide true positives by actual observations of the event. Use the binary event at the first level by default. A second event level is optional. Multiclass supports macro, micro, and macro_weighted, which uses actual support. Undefined class results are omitted when averaging. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.",
+    "arguments": [
+      "truth",
+      "estimate"
+    ],
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "recall"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "options": {},
+      "expected": 1.0
+    }
+  },
+  {
+    "family": "classification",
+    "id": "yardstick_f_meas",
+    "since": "0.14.0",
+    "summary": "Yardstick F-measure.",
+    "formula": "Combine precision and recall with beta. An undefined precision or recall gives NaN for that class. Use the binary event at the first level by default. A second event level is optional. Multiclass supports macro, micro, and macro_weighted, which uses actual support. Undefined class results are omitted when averaging. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.",
+    "arguments": [
+      "truth",
+      "estimate"
+    ],
+    "params": [
+      [
+        "beta",
+        1.0
+      ],
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "f_meas"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "options": {},
+      "expected": 0.8
+    }
+  },
+  {
+    "family": "classification",
+    "id": "yardstick_mcc",
+    "since": "0.14.0",
+    "summary": "Yardstick Matthews correlation coefficient.",
+    "formula": "Compare observed agreement with agreement expected from the class marginals. Degenerate marginals return NaN. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.",
+    "arguments": [
+      "truth",
+      "estimate"
+    ],
+    "params": [
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "mcc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "options": {},
+      "expected": 0.5773502691896258
+    }
+  },
+  {
+    "family": "classification",
+    "id": "yardstick_kap",
+    "since": "0.14.0",
+    "summary": "Yardstick Cohen kappa.",
+    "formula": "Scale weighted disagreement by chance disagreement. Use none, linear, or quadratic weighting over the given label order. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.",
+    "arguments": [
+      "truth",
+      "estimate"
+    ],
+    "params": [
+      [
+        "weighting",
+        "none"
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "kap"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "options": {},
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "classification",
+    "id": "yardstick_conf_mat",
+    "since": "0.14.0",
+    "summary": "Yardstick confusion table.",
+    "formula": "Return the ordered class labels and a matrix with predictions as rows and truth as columns. Missing pairs are omitted. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required.",
+    "arguments": [
+      "truth",
+      "estimate"
+    ],
+    "params": [
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "conf_mat"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "options": {},
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ]
+    },
+    "nested": true
   }
 ]

@@ -70,10 +70,10 @@ Partial entries remain open for the 1.0.0 coverage gate.
 
 | Source | Catalog entries | Implemented | Partial | Pending |
 | --- | ---: | ---: | ---: | ---: |
-| sklearn | 86 | 62 | 20 | 4 |
-| yardstick | 63 | 55 | 0 | 8 |
-| torchmetrics | 233 | 110 | 94 | 29 |
-| evaluate | 127 | 73 | 27 | 27 |
+| sklearn | 86 | 63 | 21 | 2 |
+| yardstick | 63 | 63 | 0 | 0 |
+| torchmetrics | 233 | 112 | 92 | 29 |
+| evaluate | 127 | 75 | 25 | 27 |
 
 ## sklearn 1.9.1
 
@@ -109,7 +109,7 @@ Public classification, ranking, regression, clustering and named pairwise comput
 | `d2_log_loss_score` | classification | 0.6.0 | Implemented |
 | `d2_pinball_score` | regression | 0.5.0 | Implemented |
 | `d2_tweedie_score` | regression | 0.5.0 | Implemented |
-| `davies_bouldin_score` | clustering | 0.1.0 | Pending verification |
+| `davies_bouldin_score` | clustering | 0.14.0 | Implemented |
 | `dcg_score` | ranking | 0.6.0 | Partial · `dcg_score` |
 | `det_curve` | ranking | 0.6.0 | Partial · `det_curve` |
 | `entropy` | clustering | 0.5.0 | Implemented |
@@ -165,7 +165,7 @@ Public classification, ranking, regression, clustering and named pairwise comput
 | `root_mean_squared_log_error` | regression | 0.11.0 | Implemented |
 | `sigmoid_kernel` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `silhouette_samples` | clustering | 0.1.0 | Implemented |
-| `silhouette_score` | clustering | 0.1.0 | Pending verification |
+| `silhouette_score` | clustering | 0.14.0 | Partial · `sklearn_silhouette_score` |
 | `top_k_accuracy_score` | ranking | 0.1.0 | Pending verification |
 | `v_measure_score` | clustering | 0.0.0 | Implemented |
 | `zero_one_loss` | classification | 0.6.0 | Partial · `zero_one_loss` |
@@ -178,22 +178,22 @@ Exported numeric, probability, classification, fairness, interval, confusion and
 
 | Upstream entry | Family | Target | Coverage |
 | --- | --- | --- | --- |
-| `accuracy` | classification | 0.1.0 | Pending verification |
+| `accuracy` | classification | 0.14.0 | Implemented |
 | `average_precision` | classification | 0.10.0 | Implemented |
-| `bal_accuracy` | classification | 0.1.0 | Pending verification |
+| `bal_accuracy` | classification | 0.14.0 | Implemented |
 | `brier_class` | classification | 0.9.0 | Implemented |
 | `brier_survival` | survival | 0.2.0 | Implemented |
 | `brier_survival_integrated` | survival | 0.2.0 | Implemented |
 | `ccc` | regression | 0.5.0 | Implemented |
 | `classification_cost` | classification | 0.9.0 | Implemented |
 | `concordance_survival` | survival | 0.2.0 | Implemented |
-| `conf_mat` | classification | 0.1.0 | Pending verification |
+| `conf_mat` | classification | 0.14.0 | Implemented |
 | `demographic_parity` | fairness | 0.2.0 | Implemented |
 | `detection_prevalence` | classification | 0.5.0 | Implemented |
 | `detection_rate` | classification | 0.5.0 | Implemented |
 | `equal_opportunity` | fairness | 0.2.0 | Implemented |
 | `equalized_odds` | fairness | 0.2.0 | Implemented |
-| `f_meas` | classification | 0.1.0 | Pending verification |
+| `f_meas` | classification | 0.14.0 | Implemented |
 | `fall_out` | classification | 0.5.0 | Implemented |
 | `gain_capture` | classification | 0.10.0 | Implemented |
 | `gain_curve` | classification | 0.9.0 | Implemented |
@@ -202,13 +202,13 @@ Exported numeric, probability, classification, fairness, interval, confusion and
 | `huber_loss_pseudo` | regression | 0.5.0 | Implemented |
 | `iic` | regression | 0.5.0 | Implemented |
 | `j_index` | classification | 0.5.0 | Implemented |
-| `kap` | classification | 0.1.0 | Pending verification |
+| `kap` | classification | 0.14.0 | Implemented |
 | `lift_curve` | classification | 0.9.0 | Implemented |
 | `mae` | regression | 0.13.0 | Implemented |
 | `mape` | regression | 0.13.0 | Implemented |
 | `markedness` | classification | 0.5.0 | Implemented |
 | `mase` | regression | 0.13.0 | Implemented |
-| `mcc` | classification | 0.1.0 | Pending verification |
+| `mcc` | classification | 0.14.0 | Implemented |
 | `miss_rate` | classification | 0.5.0 | Implemented |
 | `mn_log_loss` | classification | 0.9.0 | Implemented |
 | `mpe` | regression | 0.5.0 | Implemented |
@@ -219,9 +219,9 @@ Exported numeric, probability, classification, fairness, interval, confusion and
 | `ppv` | classification | 0.5.0 | Implemented |
 | `pr_auc` | classification | 0.10.0 | Implemented |
 | `pr_curve` | classification | 0.10.0 | Implemented |
-| `precision` | classification | 0.1.0 | Pending verification |
+| `precision` | classification | 0.14.0 | Implemented |
 | `ranked_prob_score` | classification | 0.9.0 | Implemented |
-| `recall` | classification | 0.1.0 | Pending verification |
+| `recall` | classification | 0.14.0 | Implemented |
 | `rmse` | regression | 0.13.0 | Implemented |
 | `rmse_relative` | regression | 0.5.0 | Implemented |
 | `roc_auc` | classification | 0.10.0 | Implemented |
@@ -404,7 +404,7 @@ Public family exports and documented metric entry points, including optional dep
 | `multilabel_specificity` | classification | 0.7.0 | Partial · `multilabel_specificity` |
 | `multilabel_specificity_at_sensitivity` | classification | 0.9.0 | Implemented |
 | `multilabel_stat_scores` | classification | 0.10.0 | Partial · `multilabel_stat_scores` |
-| `multiscale_structural_similarity_index_measure` | image | 0.3.0 | Partial · `multiscale_structural_similarity_index_measure` |
+| `multiscale_structural_similarity_index_measure` | image | 0.3.0 | Implemented |
 | `mutual_info_score` | clustering | 0.1.0 | Pending verification |
 | `negative_predictive_value` | classification | 0.10.0 | Partial · `negative_predictive_value` |
 | `non_intrusive_speech_quality_assessment` | audio | 0.4.0 | Pending verification |
@@ -466,7 +466,7 @@ Public family exports and documented metric entry points, including optional dep
 | `speech_reverberation_modulation_energy_ratio` | audio | 0.12.0 | Implemented |
 | `squad` | text | 0.4.0 | Partial · `squad` |
 | `stat_scores` | classification | 0.10.0 | Partial · `stat_scores` |
-| `structural_similarity_index_measure` | image | 0.9.0 | Partial · `structural_similarity_index_measure` |
+| `structural_similarity_index_measure` | image | 0.9.0 | Implemented |
 | `symmetric_mean_absolute_percentage_error` | regression | 0.5.0 | Implemented |
 | `theils_u` | nominal | 0.5.0 | Partial · `theils_u` |
 | `theils_u_matrix` | nominal | 0.5.0 | Partial · `theils_u_matrix` |
@@ -570,7 +570,7 @@ Metrics and comparisons bundled in the tagged repository, plus configurations ex
 | `metrics/mse` | regression | 0.9.0 | Implemented |
 | `metrics/mse/multilist` | regression | 0.9.0 | Implemented |
 | `metrics/nist_mt` | text | 0.8.0 | Implemented |
-| `metrics/pearsonr` | regression | 0.5.0 | Partial · `pearson_corrcoef` |
+| `metrics/pearsonr` | regression | 0.14.0 | Implemented |
 | `metrics/perplexity` | text | 0.4.0 | Partial · `perplexity` |
 | `metrics/poseval` | text | 0.4.0 | Pending verification |
 | `metrics/precision` | classification | 0.9.0 | Implemented |
@@ -590,7 +590,7 @@ Metrics and comparisons bundled in the tagged repository, plus configurations ex
 | `metrics/seqeval` | text | 0.10.0 | Implemented |
 | `metrics/smape` | regression | 0.5.0 | Implemented |
 | `metrics/smape/multilist` | regression | 0.5.0 | Implemented |
-| `metrics/spearmanr` | regression | 0.5.0 | Partial · `spearman_corrcoef` |
+| `metrics/spearmanr` | regression | 0.14.0 | Implemented |
 | `metrics/squad` | text | 0.13.0 | Partial · `evaluate_squad` |
 | `metrics/squad_v2` | text | 0.4.0 | Partial · `squad_v2` |
 | `metrics/super_glue` | benchmark | 0.5.0 | Partial · `super_glue_score` |

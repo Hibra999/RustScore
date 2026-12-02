@@ -484,7 +484,7 @@ def relative_average_spectral_error(y_true, y_pred, *, window_size=8):
 rase = relative_average_spectral_error
 
 def multiscale_structural_similarity_index_measure(y_true, y_pred, *, gaussian_kernel=True, sigma=1.5, kernel_size=11, reduction='elementwise_mean', data_range=None, k1=0.01, k2=0.03, betas=[0.0448, 0.2856, 0.3001, 0.2363, 0.1333], normalize='relu'):
-    """Multiscale structural similarity for 2D images."""
+    """Compute multiscale structural similarity for planar images or volumes."""
     return _score('image', 'multiscale_structural_similarity_index_measure', y_true, y_pred, gaussian_kernel=gaussian_kernel, sigma=sigma, kernel_size=kernel_size, reduction=reduction, data_range=data_range, k1=k1, k2=k2, betas=betas, normalize=normalize)
 
 ms_ssim = multiscale_structural_similarity_index_measure
@@ -1470,7 +1470,7 @@ def peak_signal_noise_ratio(y_true, y_pred, *, data_range, base=10, reduction='e
     return _score('image', 'peak_signal_noise_ratio', y_true, y_pred, data_range=data_range, base=base, reduction=reduction, dim=dim)
 
 def structural_similarity_index_measure(y_true, y_pred, *, gaussian_kernel=True, sigma=1.5, kernel_size=11, data_range=None, k1=0.01, k2=0.03, reduction='elementwise_mean', return_full_image=False, return_contrast_sensitivity=False):
-    """Compute structural similarity for planar images with reflection padding."""
+    """Compute structural similarity for planar images or volumes with reflection padding."""
     return _score('image', 'structural_similarity_index_measure', y_true, y_pred, gaussian_kernel=gaussian_kernel, sigma=sigma, kernel_size=kernel_size, data_range=data_range, k1=k1, k2=k2, reduction=reduction, return_full_image=return_full_image, return_contrast_sensitivity=return_contrast_sensitivity)
 
 def evaluate_accuracy(y_true, y_pred, *, normalize=True, sample_weight=None):
@@ -1908,6 +1908,58 @@ def yardstick_mase(truth, estimate, *, m=1, mae_train=None, na_rm=True, case_wei
 def yardstick_rsq_trad(truth, estimate, *, na_rm=True, case_weights=None):
     """Yardstick coefficient of determination."""
     return _score('regression', 'yardstick_rsq_trad', truth, estimate, na_rm=na_rm, case_weights=case_weights)
+
+def sklearn_silhouette_samples(x, labels, *, metric='euclidean', squared=None):
+    """Sample silhouette coefficients with scikit-learn conventions."""
+    return _score('clustering', 'sklearn_silhouette_samples', x, labels, metric=metric, squared=squared)
+
+def sklearn_silhouette_score(x, labels, *, metric='euclidean', squared=None):
+    """Mean silhouette coefficient with scikit-learn conventions."""
+    return _score('clustering', 'sklearn_silhouette_score', x, labels, metric=metric, squared=squared)
+
+def sklearn_davies_bouldin_score(x, labels):
+    """Davies–Bouldin score with scikit-learn conventions."""
+    return _score('clustering', 'sklearn_davies_bouldin_score', x, labels)
+
+def evaluate_pearsonr(y_true, y_pred, *, return_pvalue=False):
+    """Evaluate Pearson correlation with optional two-sided p-value."""
+    return _score('regression', 'evaluate_pearsonr', y_true, y_pred, return_pvalue=return_pvalue)
+
+def evaluate_spearmanr(y_true, y_pred, *, return_pvalue=False):
+    """Evaluate Spearman correlation with optional two-sided p-value."""
+    return _score('regression', 'evaluate_spearmanr', y_true, y_pred, return_pvalue=return_pvalue)
+
+def yardstick_accuracy(truth, estimate, *, na_rm=True, case_weights=None, labels=None):
+    """Yardstick accuracy."""
+    return _score('classification', 'yardstick_accuracy', truth, estimate, na_rm=na_rm, case_weights=case_weights, labels=labels)
+
+def yardstick_bal_accuracy(truth, estimate, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None):
+    """Yardstick balanced accuracy."""
+    return _score('classification', 'yardstick_bal_accuracy', truth, estimate, estimator=estimator, event_level=event_level, na_rm=na_rm, case_weights=case_weights, labels=labels)
+
+def yardstick_precision(truth, estimate, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None):
+    """Yardstick precision."""
+    return _score('classification', 'yardstick_precision', truth, estimate, estimator=estimator, event_level=event_level, na_rm=na_rm, case_weights=case_weights, labels=labels)
+
+def yardstick_recall(truth, estimate, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None):
+    """Yardstick recall."""
+    return _score('classification', 'yardstick_recall', truth, estimate, estimator=estimator, event_level=event_level, na_rm=na_rm, case_weights=case_weights, labels=labels)
+
+def yardstick_f_meas(truth, estimate, *, beta=1.0, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None):
+    """Yardstick F-measure."""
+    return _score('classification', 'yardstick_f_meas', truth, estimate, beta=beta, estimator=estimator, event_level=event_level, na_rm=na_rm, case_weights=case_weights, labels=labels)
+
+def yardstick_mcc(truth, estimate, *, na_rm=True, case_weights=None, labels=None):
+    """Yardstick Matthews correlation coefficient."""
+    return _score('classification', 'yardstick_mcc', truth, estimate, na_rm=na_rm, case_weights=case_weights, labels=labels)
+
+def yardstick_kap(truth, estimate, *, weighting='none', na_rm=True, case_weights=None, labels=None):
+    """Yardstick Cohen kappa."""
+    return _score('classification', 'yardstick_kap', truth, estimate, weighting=weighting, na_rm=na_rm, case_weights=case_weights, labels=labels)
+
+def yardstick_conf_mat(truth, estimate, *, case_weights=None, labels=None):
+    """Yardstick confusion table."""
+    return _score('classification', 'yardstick_conf_mat', truth, estimate, case_weights=case_weights, labels=labels)
 
 __all__ = [
     'mean_absolute_error',
@@ -2432,4 +2484,17 @@ __all__ = [
     'yardstick_huber_loss',
     'yardstick_mase',
     'yardstick_rsq_trad',
+    'sklearn_silhouette_samples',
+    'sklearn_silhouette_score',
+    'sklearn_davies_bouldin_score',
+    'evaluate_pearsonr',
+    'evaluate_spearmanr',
+    'yardstick_accuracy',
+    'yardstick_bal_accuracy',
+    'yardstick_precision',
+    'yardstick_recall',
+    'yardstick_f_meas',
+    'yardstick_mcc',
+    'yardstick_kap',
+    'yardstick_conf_mat',
 ]

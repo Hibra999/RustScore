@@ -29,12 +29,18 @@ fn distance(options: &Options<'_>) -> Result<Distance> {
     }
 }
 
+#[path = "clustering_sklearn_geometry.rs"]
+mod sklearn_geometry;
+
 pub fn evaluate(
     name: &str,
     y_true: &Value,
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
+    if sklearn_geometry::supports_name(name) {
+        return sklearn_geometry::evaluate(name, y_true, y_pred, options);
+    }
     if name == "entropy" {
         return Ok(clustering::entropy(&labels(y_true)?).into());
     }
