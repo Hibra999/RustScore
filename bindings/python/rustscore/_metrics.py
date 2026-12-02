@@ -1259,6 +1259,102 @@ def tweedie_deviance_score(y_true, y_pred, *, power=0.0):
     """Mean Tweedie deviance with TorchMetrics power domain."""
     return _score('regression', 'tweedie_deviance_score', y_true, y_pred, power=power)
 
+def binary_auroc(y_true, y_pred, *, max_fpr=None, thresholds=None, ignore_index=None):
+    """Binary area under the ROC curve."""
+    return _score('classification', 'binary_auroc', y_true, y_pred, max_fpr=max_fpr, thresholds=thresholds, ignore_index=ignore_index)
+
+def binary_average_precision(y_true, y_pred, *, thresholds=None, ignore_index=None):
+    """Binary average precision from recall increments."""
+    return _score('classification', 'binary_average_precision', y_true, y_pred, thresholds=thresholds, ignore_index=ignore_index)
+
+def binary_roc(y_true, y_pred, *, thresholds=None, ignore_index=None):
+    """Binary false-positive and true-positive rates by threshold."""
+    return _score('classification', 'binary_roc', y_true, y_pred, thresholds=thresholds, ignore_index=ignore_index)
+
+def binary_precision_recall_curve(y_true, y_pred, *, thresholds=None, ignore_index=None):
+    """Binary precision and recall by threshold."""
+    return _score('classification', 'binary_precision_recall_curve', y_true, y_pred, thresholds=thresholds, ignore_index=ignore_index)
+
+def binary_calibration_error(y_true, y_pred, *, n_bins=15, norm='l1', ignore_index=None):
+    """Binary calibration error across equal-width confidence bins."""
+    return _score('classification', 'binary_calibration_error', y_true, y_pred, n_bins=n_bins, norm=norm, ignore_index=ignore_index)
+
+def multiclass_auroc(y_true, y_pred, *, num_classes, average='macro', thresholds=None, ignore_index=None):
+    """Multiclass area under the ROC curve."""
+    return _score('classification', 'multiclass_auroc', y_true, y_pred, num_classes=num_classes, average=average, thresholds=thresholds, ignore_index=ignore_index)
+
+def multiclass_average_precision(y_true, y_pred, *, num_classes, average='macro', thresholds=None, ignore_index=None):
+    """Multiclass average precision from recall increments."""
+    return _score('classification', 'multiclass_average_precision', y_true, y_pred, num_classes=num_classes, average=average, thresholds=thresholds, ignore_index=ignore_index)
+
+def multiclass_roc(y_true, y_pred, *, num_classes, thresholds=None, average=None, ignore_index=None):
+    """Multiclass false-positive and true-positive rates by threshold."""
+    return _score('classification', 'multiclass_roc', y_true, y_pred, num_classes=num_classes, thresholds=thresholds, average=average, ignore_index=ignore_index)
+
+def multiclass_precision_recall_curve(y_true, y_pred, *, num_classes, thresholds=None, average=None, ignore_index=None):
+    """Multiclass precision and recall by threshold."""
+    return _score('classification', 'multiclass_precision_recall_curve', y_true, y_pred, num_classes=num_classes, thresholds=thresholds, average=average, ignore_index=ignore_index)
+
+def multiclass_calibration_error(y_true, y_pred, *, num_classes, n_bins=15, norm='l1', ignore_index=None):
+    """Multiclass calibration error across equal-width confidence bins."""
+    return _score('classification', 'multiclass_calibration_error', y_true, y_pred, num_classes=num_classes, n_bins=n_bins, norm=norm, ignore_index=ignore_index)
+
+def multilabel_auroc(y_true, y_pred, *, num_labels, average='macro', thresholds=None, ignore_index=None):
+    """Multilabel area under the ROC curve."""
+    return _score('classification', 'multilabel_auroc', y_true, y_pred, num_labels=num_labels, average=average, thresholds=thresholds, ignore_index=ignore_index)
+
+def multilabel_average_precision(y_true, y_pred, *, num_labels, average='macro', thresholds=None, ignore_index=None):
+    """Multilabel average precision from recall increments."""
+    return _score('classification', 'multilabel_average_precision', y_true, y_pred, num_labels=num_labels, average=average, thresholds=thresholds, ignore_index=ignore_index)
+
+def multilabel_roc(y_true, y_pred, *, num_labels, thresholds=None, ignore_index=None):
+    """Multilabel false-positive and true-positive rates by threshold."""
+    return _score('classification', 'multilabel_roc', y_true, y_pred, num_labels=num_labels, thresholds=thresholds, ignore_index=ignore_index)
+
+def multilabel_precision_recall_curve(y_true, y_pred, *, num_labels, thresholds=None, ignore_index=None):
+    """Multilabel precision and recall by threshold."""
+    return _score('classification', 'multilabel_precision_recall_curve', y_true, y_pred, num_labels=num_labels, thresholds=thresholds, ignore_index=ignore_index)
+
+def rl_reliability_offline(timesteps, rewards, *, baseline='default', alpha=0.05):
+    """Six offline reliability metrics across rollout returns."""
+    return _score('reinforcement_learning', 'rl_reliability_offline', timesteps, rewards, baseline=baseline, alpha=alpha)
+
+def rl_reliability_online(timesteps, rewards, *, baseline='default', freq_thresh=0.0, window_size=100000, window_size_trimmed=99000, alpha=0.05, eval_points=None):
+    """Seventeen online reliability statistics at zero filter cutoff."""
+    return _score('reinforcement_learning', 'rl_reliability_online', timesteps, rewards, baseline=baseline, freq_thresh=freq_thresh, window_size=window_size, window_size_trimmed=window_size_trimmed, alpha=alpha, eval_points=eval_points)
+
+def google_bleu(references, predictions, *, tokenize='13a', min_len=1, max_len=4):
+    """Corpus Google BLEU (GLEU) for translation with one or more references."""
+    return _score('text', 'google_bleu', references, predictions, tokenize=tokenize, min_len=min_len, max_len=max_len)
+
+def sari(references, predictions, *, sources):
+    """SARI for automatic text simplification, on a 0–100 scale."""
+    return _score('text', 'sari', references, predictions, sources=sources)
+
+def sacre_bleu_score(references, predictions, *, n_gram=4, smooth=False, tokenize='13a', lowercase=False, weights=None):
+    """TorchMetrics SacreBLEU with deterministic tokenizers."""
+    return _score('text', 'sacre_bleu_score', references, predictions, n_gram=n_gram, smooth=smooth, tokenize=tokenize, lowercase=lowercase, weights=weights)
+
+def nist_mt(references, predictions, *, n=5, lowercase=False, western_lang=True):
+    """Information-weighted NIST machine translation score."""
+    return _score('text', 'nist_mt', references, predictions, n=n, lowercase=lowercase, western_lang=western_lang)
+
+def lpips_from_features(reference_layers, predicted_layers, *, layer_weights):
+    """Compute spatially pooled LPIPS from trained encoder feature maps."""
+    return _score('image', 'lpips_from_features', reference_layers, predicted_layers, layer_weights=layer_weights)
+
+def dists_from_features(reference_layers, predicted_layers, *, alpha_weights, beta_weights):
+    """Compute DISTS from the input image and matched encoder feature stages."""
+    return _score('image', 'dists_from_features', reference_layers, predicted_layers, alpha_weights=alpha_weights, beta_weights=beta_weights)
+
+def arniqa_from_features(full_features, half_features, *, coefficients, bias=0, regressor_dataset='koniq10k', reduction='mean'):
+    """Apply the ARNIQA regressor to full- and half-scale encoder features."""
+    return _score('image', 'arniqa_from_features', full_features, half_features, coefficients=coefficients, bias=bias, regressor_dataset=regressor_dataset, reduction=reduction)
+
+def perceptual_path_length_from_distances(lpips_distances, *, epsilon=0.0001, lower_discard=0.01, upper_discard=0.99):
+    """Estimate perceptual path length from precomputed LPIPS distances."""
+    return _score('image', 'perceptual_path_length_from_distances', lpips_distances, None, epsilon=epsilon, lower_discard=lower_discard, upper_discard=upper_discard)
+
 __all__ = [
     'mean_absolute_error',
     'mean_squared_error',
@@ -1611,4 +1707,28 @@ __all__ = [
     'torchmetrics_r2_score',
     'torchmetrics_explained_variance',
     'tweedie_deviance_score',
+    'binary_auroc',
+    'binary_average_precision',
+    'binary_roc',
+    'binary_precision_recall_curve',
+    'binary_calibration_error',
+    'multiclass_auroc',
+    'multiclass_average_precision',
+    'multiclass_roc',
+    'multiclass_precision_recall_curve',
+    'multiclass_calibration_error',
+    'multilabel_auroc',
+    'multilabel_average_precision',
+    'multilabel_roc',
+    'multilabel_precision_recall_curve',
+    'rl_reliability_offline',
+    'rl_reliability_online',
+    'google_bleu',
+    'sari',
+    'sacre_bleu_score',
+    'nist_mt',
+    'lpips_from_features',
+    'dists_from_features',
+    'arniqa_from_features',
+    'perceptual_path_length_from_distances',
 ]

@@ -2,12 +2,17 @@ use crate::{Options, Value};
 use rustscore_core::text::{self, BleuOptions, ChrfOptions, ExactMatchOptions, SpeechMetric};
 use rustscore_core::{MetricError, Result};
 
+mod translation;
+
 pub fn evaluate(
     name: &str,
     y_true: &Value,
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
+    if translation::supports_name(name) {
+        return translation::evaluate(name, y_true, y_pred, options);
+    }
     let prediction = documents(y_pred)?;
     if matches!(name, "bleu_score" | "chrf_score") {
         let truth = references(y_true)?;

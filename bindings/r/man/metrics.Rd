@@ -350,6 +350,30 @@
 \alias{torchmetrics_r2_score}
 \alias{torchmetrics_explained_variance}
 \alias{tweedie_deviance_score}
+\alias{binary_auroc}
+\alias{binary_average_precision}
+\alias{binary_roc}
+\alias{binary_precision_recall_curve}
+\alias{binary_calibration_error}
+\alias{multiclass_auroc}
+\alias{multiclass_average_precision}
+\alias{multiclass_roc}
+\alias{multiclass_precision_recall_curve}
+\alias{multiclass_calibration_error}
+\alias{multilabel_auroc}
+\alias{multilabel_average_precision}
+\alias{multilabel_roc}
+\alias{multilabel_precision_recall_curve}
+\alias{rl_reliability_offline}
+\alias{rl_reliability_online}
+\alias{google_bleu}
+\alias{sari}
+\alias{sacre_bleu_score}
+\alias{nist_mt}
+\alias{lpips_from_features}
+\alias{dists_from_features}
+\alias{arniqa_from_features}
+\alias{perceptual_path_length_from_distances}
 \title{Model evaluation metrics}
 \description{Evaluate machine-learning models using metrics implemented in Rust.}
 \usage{
@@ -872,6 +896,42 @@ torchmetrics_cosine_similarity(y_true, y_pred, reduction="sum")
 torchmetrics_r2_score(y_true, y_pred, adjusted=0, multioutput="uniform_average")
 torchmetrics_explained_variance(y_true, y_pred, multioutput="uniform_average")
 tweedie_deviance_score(y_true, y_pred, power=0.0)
+binary_auroc(y_true, y_pred, max_fpr=NULL, thresholds=NULL, ignore_index=NULL)
+binary_average_precision(y_true, y_pred, thresholds=NULL, ignore_index=NULL)
+binary_roc(y_true, y_pred, thresholds=NULL, ignore_index=NULL)
+binary_precision_recall_curve(y_true, y_pred, thresholds=NULL, ignore_index=NULL)
+binary_calibration_error(y_true, y_pred, n_bins=15, norm="l1", ignore_index=NULL)
+multiclass_auroc(y_true, y_pred, num_classes, average="macro", thresholds=NULL,
+  ignore_index=NULL)
+multiclass_average_precision(y_true, y_pred, num_classes, average="macro",
+  thresholds=NULL, ignore_index=NULL)
+multiclass_roc(y_true, y_pred, num_classes, thresholds=NULL, average=NULL,
+  ignore_index=NULL)
+multiclass_precision_recall_curve(y_true, y_pred, num_classes, thresholds=NULL,
+  average=NULL, ignore_index=NULL)
+multiclass_calibration_error(y_true, y_pred, num_classes, n_bins=15, norm="l1",
+  ignore_index=NULL)
+multilabel_auroc(y_true, y_pred, num_labels, average="macro", thresholds=NULL,
+  ignore_index=NULL)
+multilabel_average_precision(y_true, y_pred, num_labels, average="macro",
+  thresholds=NULL, ignore_index=NULL)
+multilabel_roc(y_true, y_pred, num_labels, thresholds=NULL, ignore_index=NULL)
+multilabel_precision_recall_curve(y_true, y_pred, num_labels, thresholds=NULL,
+  ignore_index=NULL)
+rl_reliability_offline(timesteps, rewards, baseline="default", alpha=0.05)
+rl_reliability_online(timesteps, rewards, baseline="default", freq_thresh=0.0,
+  window_size=100000, window_size_trimmed=99000, alpha=0.05, eval_points=NULL)
+google_bleu(references, predictions, tokenize="13a", min_len=1, max_len=4)
+sari(references, predictions, sources)
+sacre_bleu_score(references, predictions, n_gram=4, smooth=FALSE, tokenize="13a",
+  lowercase=FALSE, weights=NULL)
+nist_mt(references, predictions, n=5, lowercase=FALSE, western_lang=TRUE)
+lpips_from_features(reference_layers, predicted_layers, layer_weights)
+dists_from_features(reference_layers, predicted_layers, alpha_weights, beta_weights)
+arniqa_from_features(full_features, half_features, coefficients, bias=0,
+  regressor_dataset="koniq10k", reduction="mean")
+perceptual_path_length_from_distances(lpips_distances, epsilon=0.0001,
+  lower_discard=0.01, upper_discard=0.99)
 }
 \arguments{
   \item{y_true}{Observed values or reference partition, mask, or image.}
@@ -894,11 +954,13 @@ tweedie_deviance_score(y_true, y_pred, power=0.0)
   \item{aggregation}{Metric-specific option described in the online reference.}
   \item{allow_unknown_preds_category}{Metric-specific option described in the online reference.}
   \item{alpha}{Metric-specific option described in the online reference.}
+  \item{alpha_weights}{Metric-specific option described in the online reference.}
   \item{approximate}{Metric-specific option described in the online reference.}
   \item{average}{Metric-specific option described in the online reference.}
   \item{average_method}{Metric-specific option described in the online reference.}
   \item{baseline}{Metric-specific option described in the online reference.}
   \item{beta}{Metric-specific option described in the online reference.}
+  \item{beta_weights}{Metric-specific option described in the online reference.}
   \item{betas}{Metric-specific option described in the online reference.}
   \item{bias}{Metric-specific option described in the online reference.}
   \item{bias_correction}{Metric-specific option described in the online reference.}
@@ -909,6 +971,7 @@ tweedie_deviance_score(y_true, y_pred, power=0.0)
   \item{channel_axis}{Metric-specific option described in the online reference.}
   \item{coef}{Metric-specific option described in the online reference.}
   \item{coef0}{Metric-specific option described in the online reference.}
+  \item{coefficients}{Metric-specific option described in the online reference.}
   \item{compatibility}{Metric-specific option described in the online reference.}
   \item{contingency}{Metric-specific option described in the online reference.}
   \item{cosine_distance_eps}{Metric-specific option described in the online reference.}
@@ -923,9 +986,11 @@ tweedie_deviance_score(y_true, y_pred, power=0.0)
   \item{epsilon}{Metric-specific option described in the online reference.}
   \item{estimate_quantile_levels}{Metric-specific option described in the online reference.}
   \item{estimator}{Metric-specific option described in the online reference.}
+  \item{eval_points}{Metric-specific option described in the online reference.}
   \item{event_level}{Metric-specific option described in the online reference.}
   \item{exponent}{Metric-specific option described in the online reference.}
   \item{filter_length}{Metric-specific option described in the online reference.}
+  \item{freq_thresh}{Metric-specific option described in the online reference.}
   \item{from_logits}{Metric-specific option described in the online reference.}
   \item{fs}{Metric-specific option described in the online reference.}
   \item{gamma}{Metric-specific option described in the online reference.}
@@ -950,15 +1015,19 @@ tweedie_deviance_score(y_true, y_pred, power=0.0)
   \item{keep_sequence_dim}{Metric-specific option described in the online reference.}
   \item{kernel_size}{Metric-specific option described in the online reference.}
   \item{label}{Metric-specific option described in the online reference.}
+  \item{layer_weights}{Metric-specific option described in the online reference.}
   \item{load_diag}{Metric-specific option described in the online reference.}
   \item{log_base}{Metric-specific option described in the online reference.}
   \item{log_prob}{Metric-specific option described in the online reference.}
+  \item{lower_discard}{Metric-specific option described in the online reference.}
   \item{lowercase}{Metric-specific option described in the online reference.}
   \item{max_detections}{Metric-specific option described in the online reference.}
   \item{max_fpr}{Metric-specific option described in the online reference.}
   \item{max_k}{Metric-specific option described in the online reference.}
+  \item{max_len}{Metric-specific option described in the online reference.}
   \item{method}{Metric-specific option described in the online reference.}
   \item{metric}{Metric-specific option described in the online reference.}
+  \item{min_len}{Metric-specific option described in the online reference.}
   \item{min_precision}{Metric-specific option described in the online reference.}
   \item{missing_values}{Metric-specific option described in the online reference.}
   \item{mode}{Metric-specific option described in the online reference.}
@@ -979,6 +1048,7 @@ tweedie_deviance_score(y_true, y_pred, power=0.0)
   \item{no_answer_probabilities}{Metric-specific option described in the online reference.}
   \item{no_answer_threshold}{Metric-specific option described in the online reference.}
   \item{no_punctuation}{Metric-specific option described in the online reference.}
+  \item{norm}{Metric-specific option described in the online reference.}
   \item{norm_order}{Metric-specific option described in the online reference.}
   \item{normalization}{Metric-specific option described in the online reference.}
   \item{normalize}{Metric-specific option described in the online reference.}
@@ -1006,6 +1076,7 @@ tweedie_deviance_score(y_true, y_pred, power=0.0)
   \item{reduction}{Metric-specific option described in the online reference.}
   \item{reference_weights}{Metric-specific option described in the online reference.}
   \item{references}{Metric-specific option described in the online reference.}
+  \item{regressor_dataset}{Metric-specific option described in the online reference.}
   \item{relative}{Metric-specific option described in the online reference.}
   \item{replace_undefined_by}{Metric-specific option described in the online reference.}
   \item{return_index}{Metric-specific option described in the online reference.}
@@ -1028,6 +1099,7 @@ tweedie_deviance_score(y_true, y_pred, power=0.0)
   \item{sigma_n_sq}{Metric-specific option described in the online reference.}
   \item{similarity}{Metric-specific option described in the online reference.}
   \item{smooth}{Metric-specific option described in the online reference.}
+  \item{sources}{Metric-specific option described in the online reference.}
   \item{spacing}{Metric-specific option described in the online reference.}
   \item{splits}{Metric-specific option described in the online reference.}
   \item{squared}{Metric-specific option described in the online reference.}
@@ -1040,14 +1112,19 @@ tweedie_deviance_score(y_true, y_pred, power=0.0)
   \item{tau}{Metric-specific option described in the online reference.}
   \item{things}{Metric-specific option described in the online reference.}
   \item{threshold}{Metric-specific option described in the online reference.}
+  \item{thresholds}{Metric-specific option described in the online reference.}
   \item{times}{Metric-specific option described in the online reference.}
+  \item{tokenize}{Metric-specific option described in the online reference.}
   \item{top_k}{Metric-specific option described in the online reference.}
   \item{training}{Metric-specific option described in the online reference.}
+  \item{upper_discard}{Metric-specific option described in the online reference.}
   \item{variant}{Metric-specific option described in the online reference.}
   \item{weight_type}{Metric-specific option described in the online reference.}
   \item{weights}{Metric-specific option described in the online reference.}
+  \item{western_lang}{Metric-specific option described in the online reference.}
   \item{whitespace}{Metric-specific option described in the online reference.}
   \item{window_size}{Metric-specific option described in the online reference.}
+  \item{window_size_trimmed}{Metric-specific option described in the online reference.}
   \item{zero_diagonal}{Metric-specific option described in the online reference.}
   \item{zero_division}{Metric-specific option described in the online reference.}
   \item{zero_mean}{Metric-specific option described in the online reference.}
@@ -1058,36 +1135,44 @@ tweedie_deviance_score(y_true, y_pred, power=0.0)
   \item{data}{Metric input described in the online reference.}
   \item{document_relevance}{Metric input described in the online reference.}
   \item{estimated_signal}{Metric input described in the online reference.}
+  \item{full_features}{Metric input described in the online reference.}
   \item{generated_features}{Metric input described in the online reference.}
   \item{generated_texts}{Metric input described in the online reference.}
+  \item{half_features}{Metric input described in the online reference.}
   \item{image}{Metric input described in the online reference.}
   \item{image_embeddings}{Metric input described in the online reference.}
+  \item{lpips_distances}{Metric input described in the online reference.}
   \item{matrix}{Metric input described in the online reference.}
   \item{n_samples}{Metric input described in the online reference.}
   \item{pred_decision}{Metric input described in the online reference.}
   \item{predicted_detections}{Metric input described in the online reference.}
   \item{predicted_embeddings}{Metric input described in the online reference.}
+  \item{predicted_layers}{Metric input described in the online reference.}
   \item{predicted_points}{Metric input described in the online reference.}
   \item{predicted_segments}{Metric input described in the online reference.}
   \item{predicted_vertices}{Metric input described in the online reference.}
   \item{prediction_a}{Metric input described in the online reference.}
   \item{prediction_b}{Metric input described in the online reference.}
+  \item{predictions}{Metric input described in the online reference.}
   \item{prompt_embeddings}{Metric input described in the online reference.}
   \item{ranking_scores}{Metric input described in the online reference.}
   \item{ratings}{Metric input described in the online reference.}
   \item{real_features}{Metric input described in the online reference.}
   \item{reference_detections}{Metric input described in the online reference.}
   \item{reference_embeddings}{Metric input described in the online reference.}
+  \item{reference_layers}{Metric input described in the online reference.}
   \item{reference_points}{Metric input described in the online reference.}
   \item{reference_segments}{Metric input described in the online reference.}
   \item{reference_signal}{Metric input described in the online reference.}
   \item{reference_vertices}{Metric input described in the online reference.}
   \item{relevance}{Metric input described in the online reference.}
+  \item{rewards}{Metric input described in the online reference.}
   \item{scores}{Metric input described in the online reference.}
   \item{scores_a}{Metric input described in the online reference.}
   \item{scores_b}{Metric input described in the online reference.}
   \item{source_embeddings}{Metric input described in the online reference.}
   \item{target_embeddings}{Metric input described in the online reference.}
+  \item{timesteps}{Metric input described in the online reference.}
   \item{y_proba}{Metric input described in the online reference.}
 }
 \value{A numeric score, vector, or matrix, depending on the metric and its options.}

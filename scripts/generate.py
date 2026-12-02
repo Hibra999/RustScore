@@ -34,6 +34,7 @@ FAMILIES = {
     "nominal": "Nominal association",
     "ranking": "Ranking evaluation",
     "comparison": "Paired model comparisons",
+    "reinforcement_learning": "Reinforcement learning reliability",
 }
 FEATURE_METRICS = {"silhouette_score", "silhouette_samples", "calinski_harabasz_index", "davies_bouldin_index"}
 CODE = chr(96)

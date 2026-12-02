@@ -18,6 +18,10 @@ For panoptic quality, each pixel carries a category ID and an instance ID. Suppl
 
 FID, KID, and MiFID take one feature vector per image. Inception Score uses the classifier's output per image. Keep the checkpoint, preprocessing, extraction layer, and numerical settings fixed when comparing runs. The input pipeline supplies the model outputs. [FID](reference.md#frechet_inception_distance) · [KID](reference.md#kernel_inception_distance) · [Inception Score](reference.md#inception_score)
 
+## Perceptual comparisons from features
+
+LPIPS and DISTS use paired layer maps in channel, height, width order and the checkpoint's learned channel weights. ARNIQA uses the encoder features at full and half scale and the corresponding linear regressor. Perceptual path length pools distances computed along latent paths by the generator pipeline. Keep all model and preprocessing settings fixed between comparisons. [LPIPS](reference.md#lpips_from_features) · [DISTS](reference.md#dists_from_features) · [ARNIQA](reference.md#arniqa_from_features) · [Perceptual path length](reference.md#perceptual_path_length_from_distances)
+
 ## Aligned video
 
 Supply clips in time, height, width order, with a final channel axis for color. Synchronize the clips and decode them to the same frame grid and intensity range before scoring. Global PSNR uses the squared errors of every pixel and frame. Frame-mean PSNR averages individual decibel scores. Video SSIM averages individual frame SSIM scores.

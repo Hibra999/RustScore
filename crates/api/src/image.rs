@@ -7,6 +7,9 @@ pub fn evaluate(
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
+    if crate::image_perceptual::supports_name(name) {
+        return crate::image_perceptual::evaluate(name, y_true, y_pred, options);
+    }
     if matches!(
         name,
         "kernel_inception_distance"

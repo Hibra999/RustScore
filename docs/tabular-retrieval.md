@@ -27,3 +27,7 @@ DCG and nDCG take a matrix of true document relevance and a matching matrix of r
 Binary functions can take labels, probabilities, or logits. Multiclass scores put the class dimension immediately after the sample dimension. Multilabel scores use the same layout with one independent label per column. Choose a global aggregation or per-sample output where supported. [Binary F1](reference.md#binary_f1_score) · [Multiclass accuracy](reference.md#multiclass_accuracy) · [Multilabel Jaccard](reference.md#multilabel_jaccard_index)
 
 Pass predictions in the same order for both models. Prediction agreement compares the outputs directly. McNemar also uses the reference labels. Wilcoxon ranks the differences between paired numeric results and reports a two-sided p-value. [Agreement](reference.md#prediction_agreement) · [McNemar](reference.md#mcnemar_test) · [Wilcoxon](reference.md#wilcoxon_signed_rank)
+
+## Reliability across training runs
+
+Reinforcement learning reliability accepts one reward series per independent run and the corresponding timestep series. The offline report compares dispersion, tail risk, and median returns. The online report also measures drawdown and time-local variability. The online implementation currently accepts `freq_thresh=0` for unfiltered trajectories. [Offline reliability](reference.md#rl_reliability_offline) · [Online reliability](reference.md#rl_reliability_online)

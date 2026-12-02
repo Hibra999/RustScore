@@ -1184,3 +1184,99 @@ torchmetrics_explained_variance <- function(y_true, y_pred, multioutput="uniform
 tweedie_deviance_score <- function(y_true, y_pred, power=0.0) {
   score_metric("regression", "tweedie_deviance_score", y_true, y_pred, list(power = power))
 }
+
+binary_auroc <- function(y_true, y_pred, max_fpr=NULL, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "binary_auroc", y_true, y_pred, list(max_fpr = max_fpr, thresholds = thresholds, ignore_index = ignore_index))
+}
+
+binary_average_precision <- function(y_true, y_pred, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "binary_average_precision", y_true, y_pred, list(thresholds = thresholds, ignore_index = ignore_index))
+}
+
+binary_roc <- function(y_true, y_pred, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "binary_roc", y_true, y_pred, list(thresholds = thresholds, ignore_index = ignore_index), nested = TRUE)
+}
+
+binary_precision_recall_curve <- function(y_true, y_pred, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "binary_precision_recall_curve", y_true, y_pred, list(thresholds = thresholds, ignore_index = ignore_index), nested = TRUE)
+}
+
+binary_calibration_error <- function(y_true, y_pred, n_bins=15, norm="l1", ignore_index=NULL) {
+  score_metric("classification", "binary_calibration_error", y_true, y_pred, list(n_bins = n_bins, norm = norm, ignore_index = ignore_index))
+}
+
+multiclass_auroc <- function(y_true, y_pred, num_classes, average="macro", thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "multiclass_auroc", y_true, y_pred, list(num_classes = num_classes, average = average, thresholds = thresholds, ignore_index = ignore_index))
+}
+
+multiclass_average_precision <- function(y_true, y_pred, num_classes, average="macro", thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "multiclass_average_precision", y_true, y_pred, list(num_classes = num_classes, average = average, thresholds = thresholds, ignore_index = ignore_index))
+}
+
+multiclass_roc <- function(y_true, y_pred, num_classes, thresholds=NULL, average=NULL, ignore_index=NULL) {
+  score_metric("classification", "multiclass_roc", y_true, y_pred, list(num_classes = num_classes, thresholds = thresholds, average = average, ignore_index = ignore_index), nested = TRUE)
+}
+
+multiclass_precision_recall_curve <- function(y_true, y_pred, num_classes, thresholds=NULL, average=NULL, ignore_index=NULL) {
+  score_metric("classification", "multiclass_precision_recall_curve", y_true, y_pred, list(num_classes = num_classes, thresholds = thresholds, average = average, ignore_index = ignore_index), nested = TRUE)
+}
+
+multiclass_calibration_error <- function(y_true, y_pred, num_classes, n_bins=15, norm="l1", ignore_index=NULL) {
+  score_metric("classification", "multiclass_calibration_error", y_true, y_pred, list(num_classes = num_classes, n_bins = n_bins, norm = norm, ignore_index = ignore_index))
+}
+
+multilabel_auroc <- function(y_true, y_pred, num_labels, average="macro", thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "multilabel_auroc", y_true, y_pred, list(num_labels = num_labels, average = average, thresholds = thresholds, ignore_index = ignore_index))
+}
+
+multilabel_average_precision <- function(y_true, y_pred, num_labels, average="macro", thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "multilabel_average_precision", y_true, y_pred, list(num_labels = num_labels, average = average, thresholds = thresholds, ignore_index = ignore_index))
+}
+
+multilabel_roc <- function(y_true, y_pred, num_labels, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "multilabel_roc", y_true, y_pred, list(num_labels = num_labels, thresholds = thresholds, ignore_index = ignore_index), nested = TRUE)
+}
+
+multilabel_precision_recall_curve <- function(y_true, y_pred, num_labels, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "multilabel_precision_recall_curve", y_true, y_pred, list(num_labels = num_labels, thresholds = thresholds, ignore_index = ignore_index), nested = TRUE)
+}
+
+rl_reliability_offline <- function(timesteps, rewards, baseline="default", alpha=0.05) {
+  score_metric("reinforcement_learning", "rl_reliability_offline", timesteps, rewards, list(baseline = baseline, alpha = alpha))
+}
+
+rl_reliability_online <- function(timesteps, rewards, baseline="default", freq_thresh=0.0, window_size=100000, window_size_trimmed=99000, alpha=0.05, eval_points=NULL) {
+  score_metric("reinforcement_learning", "rl_reliability_online", timesteps, rewards, list(baseline = baseline, freq_thresh = freq_thresh, window_size = window_size, window_size_trimmed = window_size_trimmed, alpha = alpha, eval_points = eval_points), nested = TRUE)
+}
+
+google_bleu <- function(references, predictions, tokenize="13a", min_len=1, max_len=4) {
+  score_metric("text", "google_bleu", references, predictions, list(tokenize = tokenize, min_len = min_len, max_len = max_len))
+}
+
+sari <- function(references, predictions, sources) {
+  score_metric("text", "sari", references, predictions, list(sources = sources))
+}
+
+sacre_bleu_score <- function(references, predictions, n_gram=4, smooth=FALSE, tokenize="13a", lowercase=FALSE, weights=NULL) {
+  score_metric("text", "sacre_bleu_score", references, predictions, list(n_gram = n_gram, smooth = smooth, tokenize = tokenize, lowercase = lowercase, weights = weights))
+}
+
+nist_mt <- function(references, predictions, n=5, lowercase=FALSE, western_lang=TRUE) {
+  score_metric("text", "nist_mt", references, predictions, list(n = n, lowercase = lowercase, western_lang = western_lang))
+}
+
+lpips_from_features <- function(reference_layers, predicted_layers, layer_weights) {
+  score_metric("image", "lpips_from_features", reference_layers, predicted_layers, list(layer_weights = layer_weights))
+}
+
+dists_from_features <- function(reference_layers, predicted_layers, alpha_weights, beta_weights) {
+  score_metric("image", "dists_from_features", reference_layers, predicted_layers, list(alpha_weights = alpha_weights, beta_weights = beta_weights))
+}
+
+arniqa_from_features <- function(full_features, half_features, coefficients, bias=0, regressor_dataset="koniq10k", reduction="mean") {
+  score_metric("image", "arniqa_from_features", full_features, half_features, list(coefficients = coefficients, bias = bias, regressor_dataset = regressor_dataset, reduction = reduction))
+}
+
+perceptual_path_length_from_distances <- function(lpips_distances, epsilon=0.0001, lower_discard=0.01, upper_discard=0.99) {
+  score_metric("image", "perceptual_path_length_from_distances", lpips_distances, NULL, list(epsilon = epsilon, lower_discard = lower_discard, upper_discard = upper_discard), nested = TRUE)
+}

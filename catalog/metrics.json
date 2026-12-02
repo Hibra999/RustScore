@@ -16238,5 +16238,1709 @@
       },
       "expected": 1.7346198777616315
     }
+  },
+  {
+    "family": "classification",
+    "id": "binary_auroc",
+    "since": "0.8.0",
+    "summary": "Binary area under the ROC curve.",
+    "formula": "Use paired target and score arrays (N, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Use max_fpr to compute standardized partial AUROC.",
+    "params": [
+      [
+        "max_fpr",
+        null
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "binary_auroc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.4,
+        0.35,
+        0.8
+      ],
+      "options": {
+        "max_fpr": 0.5
+      },
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_average_precision",
+    "since": "0.8.0",
+    "summary": "Binary average precision from recall increments.",
+    "formula": "Use paired target and score arrays (N, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision.",
+    "params": [
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "binary_average_precision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.4,
+        0.35,
+        0.8
+      ],
+      "options": {
+        "thresholds": 3
+      },
+      "expected": 0.75
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_roc",
+    "since": "0.8.0",
+    "summary": "Binary false-positive and true-positive rates by threshold.",
+    "formula": "Use paired target and score arrays (N, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Return [FPR, TPR, thresholds].",
+    "params": [
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "binary_roc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.4,
+        0.35,
+        0.8
+      ],
+      "options": {
+        "thresholds": 3
+      },
+      "expected": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0.5,
+          1
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_precision_recall_curve",
+    "since": "0.8.0",
+    "summary": "Binary precision and recall by threshold.",
+    "formula": "Use paired target and score arrays (N, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Return [precision, recall, thresholds].",
+    "params": [
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "binary_precision_recall_curve"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.4,
+        0.35,
+        0.8
+      ],
+      "options": {},
+      "expected": [
+        [
+          0.5,
+          0.6666666666666666,
+          0.5,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0.5,
+          0.5,
+          0
+        ],
+        [
+          0.1,
+          0.35,
+          0.4,
+          0.8
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_calibration_error",
+    "since": "0.8.0",
+    "summary": "Binary calibration error across equal-width confidence bins.",
+    "formula": "Use paired target and score arrays (N, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Compare each bin’s mean probability of the event to its event frequency. Choose l1, l2, or max across uniform confidence bins.",
+    "params": [
+      [
+        "n_bins",
+        15
+      ],
+      [
+        "norm",
+        "l1"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "binary_calibration_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.4,
+        0.35,
+        0.8
+      ],
+      "options": {
+        "n_bins": 2
+      },
+      "expected": 0.0875
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_auroc",
+    "since": "0.8.0",
+    "summary": "Multiclass area under the ROC curve.",
+    "formula": "Use score tensors (N, C, ...) and zero-based integer targets (N, ...). If any scored value is outside [0, 1], apply softmax across the classes. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Reduce one-vs-rest scores with macro, weighted, or none.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multiclass_auroc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "y_pred": [
+        [
+          0.6,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.4,
+          0.3
+        ],
+        [
+          0.1,
+          0.7,
+          0.2
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_classes": 3
+      },
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_average_precision",
+    "since": "0.8.0",
+    "summary": "Multiclass average precision from recall increments.",
+    "formula": "Use score tensors (N, C, ...) and zero-based integer targets (N, ...). If any scored value is outside [0, 1], apply softmax across the classes. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Reduce one-vs-rest scores with macro, weighted, or none.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multiclass_average_precision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "y_pred": [
+        [
+          0.6,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.4,
+          0.3
+        ],
+        [
+          0.1,
+          0.7,
+          0.2
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_classes": 3,
+        "average": "weighted"
+      },
+      "expected": 0.625
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_roc",
+    "since": "0.8.0",
+    "summary": "Multiclass false-positive and true-positive rates by threshold.",
+    "formula": "Use score tensors (N, C, ...) and zero-based integer targets (N, ...). If any scored value is outside [0, 1], apply softmax across the classes. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Return [FPR, TPR, thresholds]. Class-wise output shares a single threshold vector for a fixed grid and uses one vector per class otherwise. Choose micro or macro for a single curve, or none for each class.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "average",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multiclass_roc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "y_pred": [
+        [
+          0.6,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.4,
+          0.3
+        ],
+        [
+          0.1,
+          0.7,
+          0.2
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_classes": 3,
+        "thresholds": 3
+      },
+      "expected": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0.5,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0.5,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_precision_recall_curve",
+    "since": "0.8.0",
+    "summary": "Multiclass precision and recall by threshold.",
+    "formula": "Use score tensors (N, C, ...) and zero-based integer targets (N, ...). If any scored value is outside [0, 1], apply softmax across the classes. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Return [precision, recall, thresholds]. Class-wise output shares a single threshold vector for a fixed grid and uses one vector per class otherwise. Choose micro or macro for a single curve, or none for each class.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "average",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multiclass_precision_recall_curve"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "y_pred": [
+        [
+          0.6,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.4,
+          0.3
+        ],
+        [
+          0.1,
+          0.7,
+          0.2
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_classes": 3,
+        "thresholds": 3,
+        "average": "micro"
+      },
+      "expected": [
+        [
+          0.3333333333333333,
+          0.6666666666666666,
+          "NaN",
+          1
+        ],
+        [
+          1,
+          0.5,
+          0,
+          0
+        ],
+        [
+          0,
+          0.5,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_calibration_error",
+    "since": "0.8.0",
+    "summary": "Multiclass calibration error across equal-width confidence bins.",
+    "formula": "Use score tensors (N, C, ...) and zero-based integer targets (N, ...). If any scored value is outside [0, 1], apply softmax across the classes. Mask observations selected by ignore_index. Compare each bin’s mean top-class confidence to its accuracy. Choose l1, l2, or max across uniform confidence bins. The example compares the analytic value with the mixed-precision bin accumulation used by the upstream calculation.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "n_bins",
+        15
+      ],
+      [
+        "norm",
+        "l1"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "multiclass_calibration_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "y_pred": [
+        [
+          0.6,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.4,
+          0.3
+        ],
+        [
+          0.1,
+          0.7,
+          0.2
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_classes": 3,
+        "n_bins": 2,
+        "norm": "l2"
+      },
+      "expected": 0.3013856886670854,
+      "abs_tol": 1e-08
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_auroc",
+    "since": "0.8.0",
+    "summary": "Multilabel area under the ROC curve.",
+    "formula": "Use score and indicator tensors (N, C, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Reduce one-vs-rest scores with micro, macro, weighted, or none.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multilabel_auroc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          0.8,
+          0.3
+        ],
+        [
+          0.4,
+          0.9
+        ],
+        [
+          0.35,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_labels": 2,
+        "average": "micro"
+      },
+      "expected": 0.625
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_average_precision",
+    "since": "0.8.0",
+    "summary": "Multilabel average precision from recall increments.",
+    "formula": "Use score and indicator tensors (N, C, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Reduce one-vs-rest scores with micro, macro, weighted, or none.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multilabel_average_precision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          0.8,
+          0.3
+        ],
+        [
+          0.4,
+          0.9
+        ],
+        [
+          0.35,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_labels": 2
+      },
+      "expected": 0.8333333333333334
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_roc",
+    "since": "0.8.0",
+    "summary": "Multilabel false-positive and true-positive rates by threshold.",
+    "formula": "Use score and indicator tensors (N, C, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Return [FPR, TPR, thresholds]. Class-wise output shares a single threshold vector for a fixed grid and uses one vector per class otherwise.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multilabel_roc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          0.8,
+          0.3
+        ],
+        [
+          0.4,
+          0.9
+        ],
+        [
+          0.35,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_labels": 2,
+        "thresholds": [
+          0.25,
+          0.5,
+          0.75
+        ]
+      },
+      "expected": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0.5,
+            0.5,
+            1
+          ],
+          [
+            0.5,
+            0.5,
+            0.5
+          ]
+        ],
+        [
+          0.75,
+          0.5,
+          0.25
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_precision_recall_curve",
+    "since": "0.8.0",
+    "summary": "Multilabel precision and recall by threshold.",
+    "formula": "Use score and indicator tensors (N, C, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Return [precision, recall, thresholds]. Class-wise output shares a single threshold vector for a fixed grid and uses one vector per class otherwise.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multilabel_precision_recall_curve"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          0.8,
+          0.3
+        ],
+        [
+          0.4,
+          0.9
+        ],
+        [
+          0.35,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_labels": 2
+      },
+      "expected": [
+        [
+          [
+            0.6666666666666666,
+            0.5,
+            1,
+            1
+          ],
+          [
+            0.6666666666666666,
+            0.5,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0.5,
+            0.5,
+            0
+          ],
+          [
+            1,
+            0.5,
+            0.5,
+            0
+          ]
+        ],
+        [
+          [
+            0.35,
+            0.4,
+            0.8
+          ],
+          [
+            0.2,
+            0.3,
+            0.9
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "family": "reinforcement_learning",
+    "id": "rl_reliability_offline",
+    "since": "0.8.0",
+    "summary": "Six offline reliability metrics across rollout returns.",
+    "formula": "Each row of rewards contains the returns of one rollout set. The six output rows follow MadAcrossRollouts, IqrAcrossRollouts, StddevAcrossRollouts, LowerCVaRAcrossRollouts, UpperCVaRAcrossRollouts, and MedianPerfAcrossRollouts, with one column per rollout set. MAD is unscaled, IQR uses linear quartiles, and standard deviation uses n − 1. CVaR averages all values at or beyond the linearly interpolated tail quantile, including ties. The default baseline divides dispersion and CVaR by the median of each rollout set. CVaR applies normalization before selecting its tail. Use baseline='none' for raw returns or pass a numeric divisor. Median performance always uses raw returns.",
+    "arguments": [
+      "timesteps",
+      "rewards"
+    ],
+    "params": [
+      [
+        "baseline",
+        "default"
+      ],
+      [
+        "alpha",
+        0.05
+      ]
+    ],
+    "upstream": {
+      "evaluate": [
+        "metrics/rl_reliability/offline"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          3,
+          7,
+          9,
+          10
+        ],
+        [
+          1,
+          2,
+          9,
+          15
+        ],
+        [
+          0,
+          2,
+          10
+        ]
+      ],
+      "y_pred": [
+        [
+          10,
+          20,
+          30,
+          40
+        ],
+        [
+          -8,
+          -4,
+          -2,
+          -2
+        ],
+        [
+          1,
+          3,
+          9
+        ]
+      ],
+      "options": {
+        "alpha": 0.25
+      },
+      "expected": [
+        [
+          0.4,
+          -0.3333333333333333,
+          0.6666666666666666
+        ],
+        [
+          0.6,
+          -1.0,
+          1.3333333333333333
+        ],
+        [
+          0.5163977794943222,
+          -0.9428090415820635,
+          1.3877773329774221
+        ],
+        [
+          0.4,
+          0.6666666666666666,
+          0.3333333333333333
+        ],
+        [
+          1.6,
+          2.6666666666666665,
+          3.0
+        ],
+        [
+          25.0,
+          -3.0,
+          3.0
+        ]
+      ]
+    }
+  },
+  {
+    "family": "reinforcement_learning",
+    "id": "rl_reliability_online",
+    "since": "0.8.0",
+    "summary": "Seventeen online reliability statistics at zero filter cutoff.",
+    "formula": "Each run pairs a reward series with strictly increasing timesteps. Within-run dispersion uses slope differences in trailing windows. Across-run dispersion and CVaR use the input samples nearest each evaluation point in centered windows. The default curve_range baseline is the 95th percentile minus the first reward. Across-run dispersion divides by the median range, and across-run CVaR normalizes each run first. Drawdown is the gap below the running peak. Alpha sets the lower raw tail and all upper tails. Other lower tails use 0.05. The unfiltered suite requires freq_thresh=0. HighFreqEnergy is one when positive-frequency power exists and NaN otherwise. Default eval_points run from 50,000 to 1,950,000 in steps of 100,000. The output order is HighFreqEnergyWithinRuns, IqrWithinRuns, IqrAcrossRuns, LowerCVaROnDiffs, LowerCVaROnDrawdown, LowerCVaROnAcross, LowerCVaROnRaw, MadAcrossRuns, MadWithinRuns, MaxDrawdown, StddevAcrossRuns, StddevWithinRuns, UpperCVaROnAcross, UpperCVaROnDiffs, UpperCVaROnDrawdown, UpperCVaROnRaw, MedianPerfDuringTraining. Outputs indexed by run and evaluation point are matrices. The remaining outputs are vectors.",
+    "arguments": [
+      "timesteps",
+      "rewards"
+    ],
+    "params": [
+      [
+        "baseline",
+        "default"
+      ],
+      [
+        "freq_thresh",
+        0.0
+      ],
+      [
+        "window_size",
+        100000
+      ],
+      [
+        "window_size_trimmed",
+        99000
+      ],
+      [
+        "alpha",
+        0.05
+      ],
+      [
+        "eval_points",
+        null
+      ]
+    ],
+    "upstream_partial": {
+      "evaluate": [
+        "metrics/rl_reliability",
+        "metrics/rl_reliability/online"
+      ]
+    },
+    "nested": true,
+    "example": {
+      "y_true": [
+        [
+          0,
+          1,
+          2,
+          4,
+          6,
+          7,
+          8
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7
+        ],
+        [
+          0,
+          2,
+          3,
+          5,
+          6,
+          8
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          2,
+          2,
+          5,
+          4,
+          6,
+          3
+        ],
+        [
+          2,
+          5,
+          3,
+          5,
+          7,
+          4
+        ],
+        [
+          4,
+          3,
+          2,
+          0,
+          1,
+          1
+        ]
+      ],
+      "options": {
+        "eval_points": [
+          4,
+          6
+        ],
+        "window_size": 5,
+        "window_size_trimmed": 4,
+        "alpha": 0.35
+      },
+      "expected": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          [
+            0.15957446808510642,
+            0.21276595744680854
+          ],
+          [
+            0.4444444444444444,
+            0.3333333333333333
+          ],
+          [
+            -1.0,
+            -4.0
+          ]
+        ],
+        [
+          0.3333333333333333,
+          0.6666666666666666
+        ],
+        [
+          -0.6382978723404257,
+          -0.6666666666666667,
+          -4.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -8.0,
+          -4.0
+        ],
+        [
+          0.3546099290780142,
+          0.5555555555555556,
+          -14.0
+        ],
+        [
+          0.0,
+          0.6666666666666666
+        ],
+        [
+          [
+            0.10638297872340427,
+            0.21276595744680854
+          ],
+          [
+            0.2222222222222222,
+            0.2222222222222222
+          ],
+          [
+            -1.0,
+            0.0
+          ]
+        ],
+        [
+          3.0,
+          3.0,
+          4.0
+        ],
+        [
+          0.38490017945975047,
+          0.6666666666666666
+        ],
+        [
+          [
+            0.16250268421829223,
+            0.3008965026325735
+          ],
+          [
+            0.46259244432580726,
+            0.33945005147821034
+          ],
+          [
+            -1.4142135623730951,
+            -4.618802153517007
+          ]
+        ],
+        [
+          1.1111111111111112,
+          1.5555555555555556
+        ],
+        [
+          0.37234042553191504,
+          0.5555555555555556,
+          4.0
+        ],
+        [
+          0.12158054711246204,
+          0.5555555555555556,
+          4.0
+        ],
+        [
+          1.0638297872340428,
+          1.2592592592592593,
+          -2.6666666666666665
+        ],
+        [
+          [
+            2.0,
+            4.0
+          ],
+          [
+            4.0,
+            5.0
+          ],
+          [
+            3.0,
+            1.5
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "family": "text",
+    "id": "google_bleu",
+    "since": "0.8.0",
+    "arguments": [
+      "references",
+      "predictions"
+    ],
+    "summary": "Corpus Google BLEU (GLEU) for translation with one or more references.",
+    "formula": "For each segment, choose the reference that maximizes clipped n-gram overlap divided by the larger of reference and prediction n-gram counts. Sum the chosen matches and counts before dividing. The supported tokenizers are 13a, none (whitespace), and char.",
+    "params": [
+      [
+        "tokenize",
+        "13a"
+      ],
+      [
+        "min_len",
+        1
+      ],
+      [
+        "max_len",
+        4
+      ]
+    ],
+    "upstream_partial": {
+      "evaluate": [
+        "metrics/google_bleu"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          "the cat is on the mat",
+          "spare reference"
+        ],
+        [
+          "we read two books"
+        ]
+      ],
+      "y_pred": [
+        "the the the the the the the",
+        "we read two books"
+      ],
+      "options": {},
+      "expected": 0.375
+    }
+  },
+  {
+    "family": "text",
+    "id": "sari",
+    "since": "0.8.0",
+    "arguments": [
+      "references",
+      "predictions"
+    ],
+    "summary": "SARI for automatic text simplification, on a 0–100 scale.",
+    "formula": "Compare additions, deletions and retained n-grams against references. Average addition and retention F1 scores and deletion precision across orders 1–4 and corpus segments. Sources, references and predictions are lowercased and tokenized with 13a. Absent operation denominators score one.",
+    "params": [
+      [
+        "sources"
+      ]
+    ],
+    "upstream": {
+      "evaluate": [
+        "metrics/sari"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          "About 95 species are currently known .",
+          "About 95 species are now accepted .",
+          "95 species are now accepted ."
+        ]
+      ],
+      "y_pred": [
+        "About 95 you now get in ."
+      ],
+      "options": {
+        "sources": [
+          "About 95 species are currently accepted ."
+        ]
+      },
+      "expected": 26.953601953601954
+    }
+  },
+  {
+    "family": "text",
+    "id": "sacre_bleu_score",
+    "since": "0.8.0",
+    "arguments": [
+      "references",
+      "predictions"
+    ],
+    "summary": "TorchMetrics SacreBLEU with deterministic tokenizers.",
+    "formula": "Tokenize the corpus with 13a, none (whitespace), or char, then calculate BLEU with clipped n-gram precision and the closest-reference brevity penalty. The score uses the TorchMetrics 0–1 scale. Supply one or more reference strings per prediction.",
+    "params": [
+      [
+        "n_gram",
+        4
+      ],
+      [
+        "smooth",
+        false
+      ],
+      [
+        "tokenize",
+        "13a"
+      ],
+      [
+        "lowercase",
+        false
+      ],
+      [
+        "weights",
+        null
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "sacre_bleu_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          "A short sentence ends here."
+        ]
+      ],
+      "y_pred": [
+        "a short sentence ends here ."
+      ],
+      "options": {
+        "lowercase": true
+      },
+      "expected": 1
+    }
+  },
+  {
+    "family": "text",
+    "id": "nist_mt",
+    "since": "0.8.0",
+    "arguments": [
+      "references",
+      "predictions"
+    ],
+    "summary": "Information-weighted NIST machine translation score.",
+    "formula": "Weight each clipped n-gram hit by the base-2 log of its reference-corpus prefix frequency divided by its frequency. Choose the best reference per segment and order, sum precision across orders and apply the NIST length penalty. Western tokenization enables the lowercase option. At least one hypothesis must contain an n-gram of the highest order.",
+    "params": [
+      [
+        "n",
+        5
+      ],
+      [
+        "lowercase",
+        false
+      ],
+      [
+        "western_lang",
+        true
+      ]
+    ],
+    "upstream": {
+      "evaluate": [
+        "metrics/nist_mt"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          "cat &amp; dog"
+        ]
+      ],
+      "y_pred": [
+        "cat & dog"
+      ],
+      "options": {
+        "n": 2
+      },
+      "expected": 1.584962500721156
+    }
+  },
+  {
+    "family": "image",
+    "id": "lpips_from_features",
+    "since": "0.8.0",
+    "summary": "Compute spatially pooled LPIPS from trained encoder feature maps.",
+    "formula": "Normalize channels at each spatial location, square differences between paired normalized features, apply the learned per-channel weights, and average spatially. Pass a list of channel-height-width encoder maps for one image on each side. Concatenate the v0.1 net-lin weights in the same layer and channel order. Use the same AlexNet, SqueezeNet, or VGG checkpoint, scaling layer, and preprocessing for both images. The feature extractor and its weights are supplied by your model pipeline.",
+    "arguments": [
+      "reference_layers",
+      "predicted_layers"
+    ],
+    "params": [
+      [
+        "layer_weights"
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "learned_perceptual_image_patch_similarity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          [
+            [
+              1
+            ]
+          ],
+          [
+            [
+              0
+            ]
+          ]
+        ]
+      ],
+      "y_pred": [
+        [
+          [
+            [
+              0
+            ]
+          ],
+          [
+            [
+              1
+            ]
+          ]
+        ]
+      ],
+      "options": {
+        "layer_weights": [
+          0.25,
+          0.75
+        ]
+      },
+      "expected": 0.9999999900000002
+    }
+  },
+  {
+    "family": "image",
+    "id": "dists_from_features",
+    "since": "0.8.0",
+    "summary": "Compute DISTS from the input image and matched encoder feature stages.",
+    "formula": "Compare channel means and spatial covariance using the DISTS stabilizers and learned alpha and beta coefficients. Pass one list of channel-height-width arrays per image, with the input image followed by the DISTS VGG-16 layers that use L2 pooling. Flatten the published weights in layer and channel order. The example uses one synthetic layer and illustrates the scoring step. Use the same network revision, input range, and preprocessing for both sets of features.",
+    "arguments": [
+      "reference_layers",
+      "predicted_layers"
+    ],
+    "params": [
+      [
+        "alpha_weights"
+      ],
+      [
+        "beta_weights"
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "deep_image_structure_and_texture_similarity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          [
+            [
+              1
+            ]
+          ],
+          [
+            [
+              0
+            ]
+          ]
+        ]
+      ],
+      "y_pred": [
+        [
+          [
+            [
+              0
+            ]
+          ],
+          [
+            [
+              1
+            ]
+          ]
+        ]
+      ],
+      "options": {
+        "alpha_weights": [
+          1,
+          1
+        ],
+        "beta_weights": [
+          1,
+          1
+        ]
+      },
+      "expected": 0.4999995000005
+    }
+  },
+  {
+    "family": "image",
+    "id": "arniqa_from_features",
+    "since": "0.8.0",
+    "summary": "Apply the ARNIQA regressor to full- and half-scale encoder features.",
+    "formula": "Normalize each encoder scale separately and apply the trained linear regressor. Concatenate the regressor coefficients in full-scale then half-scale order and supply its trained bias. The raw score is rescaled from 1–100 for KonIQ-10k or 1–5 for KADID-10k. Pass one vector per image per scale from the same ARNIQA ResNet-50 encoder, using the official full- and half-resolution preprocessing. The example uses synthetic encoder features and regressor parameters.",
+    "arguments": [
+      "full_features",
+      "half_features"
+    ],
+    "params": [
+      [
+        "coefficients"
+      ],
+      [
+        "bias",
+        0
+      ],
+      [
+        "regressor_dataset",
+        "koniq10k"
+      ],
+      [
+        "reduction",
+        "mean"
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "arniqa"
+      ]
+    },
+    "example": {
+      "y_true": [
+        3,
+        4
+      ],
+      "y_pred": [
+        0,
+        2
+      ],
+      "options": {
+        "coefficients": [
+          5,
+          0,
+          0,
+          2
+        ],
+        "regressor_dataset": "kadid10k"
+      },
+      "expected": 1
+    }
+  },
+  {
+    "family": "image",
+    "id": "perceptual_path_length_from_distances",
+    "since": "0.8.0",
+    "summary": "Estimate perceptual path length from precomputed LPIPS distances.",
+    "formula": "Divide each LPIPS distance by the square of the latent interpolation step. Use lower order statistics for quantile trimming and retain values at both endpoints. Return the mean, sample standard deviation, and retained distances in original order. Match the generator, interpolation, LPIPS checkpoint, sampling, and step size across runs. Generate images and calculate their paired LPIPS distances in the model pipeline first.",
+    "arguments": [
+      "lpips_distances"
+    ],
+    "params": [
+      [
+        "epsilon",
+        0.0001
+      ],
+      [
+        "lower_discard",
+        0.01
+      ],
+      [
+        "upper_discard",
+        0.99
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "perceptual_path_length"
+      ]
+    },
+    "example": {
+      "y_true": [
+        9,
+        1,
+        4,
+        16
+      ],
+      "y_pred": null,
+      "options": {
+        "epsilon": 1,
+        "lower_discard": 0.34,
+        "upper_discard": 0.67
+      },
+      "expected": [
+        6.5,
+        3.5355339059327373,
+        [
+          9,
+          4
+        ]
+      ]
+    }
   }
 ]

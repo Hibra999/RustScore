@@ -10,6 +10,7 @@
 | 0.5.0 | Tabular metrics, nominal association, retrieval, and benchmark task scores. |
 | 0.6.0 | Classification reports, ranking curves, clustering scores, and regression distributions. |
 | 0.7.0 | TorchMetrics classification, regression, and pairwise variants, plus paired model comparisons. |
+| 0.8.0 | Probability curves and calibration, translation, perceptual image metrics, and reinforcement learning reliability. |
 | 1.0.0 | Verified coverage of the five frozen references and a stable Python and R API. |
 
 ## Coverage rules

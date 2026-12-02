@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+
+- Added binary, multiclass, and multilabel ROC and precision-recall curves, AUROC, average precision, and classification calibration scores.
+- Added Google BLEU, SARI, SacreBLEU, and NIST translation scoring.
+- Added perceptual image scoring from extracted feature maps and reinforcement learning reliability reports.
+
 ## 0.7.0
 
 - Added TorchMetrics-style binary, multiclass, and multilabel classification scores with thresholds, top-k, and samplewise options where applicable.
