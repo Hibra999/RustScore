@@ -1836,10 +1836,78 @@ def evaluate_r_squared(y_true, y_pred):
     return _score('regression', 'evaluate_r_squared', y_true, y_pred)
 
 def speech_reverberation_modulation_energy_ratio(waveform, fs, *, n_cochlear_filters=23, low_freq=125, min_cf=4, max_cf=None, norm=False, fast=False):
-    """Speech-to-reverberation modulation energy ratio from a time-domain gammatone filterbank."""
+    """Speech-to-reverberation modulation energy ratio with time-domain and FFT gammatone analysis."""
     return _score('audio', 'speech_reverberation_modulation_energy_ratio', waveform, fs, n_cochlear_filters=n_cochlear_filters, low_freq=low_freq, min_cf=min_cf, max_cf=max_cf, norm=norm, fast=fast)
 
 srmr = speech_reverberation_modulation_energy_ratio
+
+def sklearn_normalized_mutual_info_score(labels_true, labels_pred, *, average_method='arithmetic'):
+    """Normalized mutual information with scikit-learn defaults."""
+    return _score('clustering', 'sklearn_normalized_mutual_info_score', labels_true, labels_pred, average_method=average_method)
+
+def pairwise_distances(x, y=None, *, metric='euclidean', squared=None, missing_values=None, p=None):
+    """Compute a dense distance matrix."""
+    return _score('pairwise', 'pairwise_distances', x, y, metric=metric, squared=squared, missing_values=missing_values, p=p)
+
+def pairwise_kernels(x, y=None, *, metric='linear', filter_params=False, gamma=None, degree=None, coef0=None, dense_output=None):
+    """Compute a dense kernel matrix."""
+    return _score('pairwise', 'pairwise_kernels', x, y, metric=metric, filter_params=filter_params, gamma=gamma, degree=degree, coef0=coef0, dense_output=dense_output)
+
+def paired_distances(x, y, *, metric='euclidean'):
+    """Compute the distances between corresponding rows."""
+    return _score('pairwise', 'paired_distances', x, y, metric=metric)
+
+def pairwise_distances_argmin(x, y, *, axis=1, metric='euclidean', squared=None, missing_values=None, p=None):
+    """Find the index of a closest row."""
+    return _score('pairwise', 'pairwise_distances_argmin', x, y, axis=axis, metric=metric, squared=squared, missing_values=missing_values, p=p)
+
+def pairwise_distances_argmin_min(x, y, *, axis=1, metric='euclidean', squared=None, missing_values=None, p=None):
+    """Find the index and distance of a closest row."""
+    return _score('pairwise', 'pairwise_distances_argmin_min', x, y, axis=axis, metric=metric, squared=squared, missing_values=missing_values, p=p)
+
+def competition_math(references, predictions):
+    """Competition MATH accuracy after canonicalizing LaTeX notation."""
+    return _score('text', 'competition_math', references, predictions)
+
+def wiki_split(references, predictions, *, sources):
+    """WikiSplit SARI, corpus SacreBLEU and normalized exact match."""
+    return _score('text', 'wiki_split', references, predictions, sources=sources)
+
+def evaluate_squad(references, predictions, *, reference_ids=None, prediction_ids=None):
+    """Evaluate SQuAD 1.1 exact match and token F1 with question ID alignment."""
+    return _score('text', 'evaluate_squad', references, predictions, reference_ids=reference_ids, prediction_ids=prediction_ids)
+
+def yardstick_mae(truth, estimate, *, na_rm=True, case_weights=None):
+    """Yardstick mean absolute error."""
+    return _score('regression', 'yardstick_mae', truth, estimate, na_rm=na_rm, case_weights=case_weights)
+
+def yardstick_mse(truth, estimate, *, na_rm=True, case_weights=None):
+    """Yardstick mean squared error."""
+    return _score('regression', 'yardstick_mse', truth, estimate, na_rm=na_rm, case_weights=case_weights)
+
+def yardstick_rmse(truth, estimate, *, na_rm=True, case_weights=None):
+    """Yardstick root mean squared error."""
+    return _score('regression', 'yardstick_rmse', truth, estimate, na_rm=na_rm, case_weights=case_weights)
+
+def yardstick_mape(truth, estimate, *, na_rm=True, case_weights=None):
+    """Yardstick mean absolute percentage error."""
+    return _score('regression', 'yardstick_mape', truth, estimate, na_rm=na_rm, case_weights=case_weights)
+
+def yardstick_msd(truth, estimate, *, na_rm=True, case_weights=None):
+    """Yardstick mean signed deviation."""
+    return _score('regression', 'yardstick_msd', truth, estimate, na_rm=na_rm, case_weights=case_weights)
+
+def yardstick_huber_loss(truth, estimate, *, delta=1.0, na_rm=True, case_weights=None):
+    """Yardstick Huber loss."""
+    return _score('regression', 'yardstick_huber_loss', truth, estimate, delta=delta, na_rm=na_rm, case_weights=case_weights)
+
+def yardstick_mase(truth, estimate, *, m=1, mae_train=None, na_rm=True, case_weights=None):
+    """Yardstick mean absolute scaled error."""
+    return _score('regression', 'yardstick_mase', truth, estimate, m=m, mae_train=mae_train, na_rm=na_rm, case_weights=case_weights)
+
+def yardstick_rsq_trad(truth, estimate, *, na_rm=True, case_weights=None):
+    """Yardstick coefficient of determination."""
+    return _score('regression', 'yardstick_rsq_trad', truth, estimate, na_rm=na_rm, case_weights=case_weights)
 
 __all__ = [
     'mean_absolute_error',
@@ -2347,4 +2415,21 @@ __all__ = [
     'evaluate_r_squared',
     'speech_reverberation_modulation_energy_ratio',
     'srmr',
+    'sklearn_normalized_mutual_info_score',
+    'pairwise_distances',
+    'pairwise_kernels',
+    'paired_distances',
+    'pairwise_distances_argmin',
+    'pairwise_distances_argmin_min',
+    'competition_math',
+    'wiki_split',
+    'evaluate_squad',
+    'yardstick_mae',
+    'yardstick_mse',
+    'yardstick_rmse',
+    'yardstick_mape',
+    'yardstick_msd',
+    'yardstick_huber_loss',
+    'yardstick_mase',
+    'yardstick_rsq_trad',
 ]

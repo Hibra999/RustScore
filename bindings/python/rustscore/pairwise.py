@@ -22,6 +22,11 @@ from ._metrics import (
     pairwise_linear_similarity,
     pairwise_manhattan_distance,
     pairwise_minkowski_distance,
+    pairwise_distances,
+    pairwise_kernels,
+    paired_distances,
+    pairwise_distances_argmin,
+    pairwise_distances_argmin_min,
 )
 
-__all__ = ['euclidean_distances', 'nan_euclidean_distances', 'haversine_distances', 'manhattan_distances', 'cosine_similarity', 'cosine_distances', 'linear_kernel', 'polynomial_kernel', 'poly_kernel', 'sigmoid_kernel', 'rbf_kernel', 'laplacian_kernel', 'additive_chi2_kernel', 'chi2_kernel', 'paired_euclidean_distances', 'paired_manhattan_distances', 'paired_cosine_distances', 'pairwise_cosine_similarity', 'pairwise_euclidean_distance', 'pairwise_linear_similarity', 'pairwise_manhattan_distance', 'pairwise_minkowski_distance']
+__all__ = ['euclidean_distances', 'nan_euclidean_distances', 'haversine_distances', 'manhattan_distances', 'cosine_similarity', 'cosine_distances', 'linear_kernel', 'polynomial_kernel', 'poly_kernel', 'sigmoid_kernel', 'rbf_kernel', 'laplacian_kernel', 'additive_chi2_kernel', 'chi2_kernel', 'paired_euclidean_distances', 'paired_manhattan_distances', 'paired_cosine_distances', 'pairwise_cosine_similarity', 'pairwise_euclidean_distance', 'pairwise_linear_similarity', 'pairwise_manhattan_distance', 'pairwise_minkowski_distance', 'pairwise_distances', 'pairwise_kernels', 'paired_distances', 'pairwise_distances_argmin', 'pairwise_distances_argmin_min']

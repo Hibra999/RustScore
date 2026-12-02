@@ -1,14 +1,18 @@
 # Vision, detection, and video
 
-RustScore 0.3.0 adds multiclass mask scores, overlap and ranking scores for object detection, image quality scores, and comparisons of aligned video frames. The [metric reference](reference.md) gives the shape, options, formula, and expected result for each calculation.
+Use RustScore to score segmentation masks, bounding boxes, image quality, and synchronized video. Each [metric reference](reference.md) entry shows the expected input shape, options, formula, and a worked result.
 
 ## Semantic segmentation
 
 Pass one 2D or 3D integer label mask per input. The masks must share an axis order and shape. Background uses label `0`. Use `ignore_index` for unlabeled reference pixels. A class absent from both masks has IoU `-1` in the per-class result and is omitted from the mean. [Mean IoU](reference.md#mean_iou) · [Generalized Dice](reference.md#generalized_dice_score)
 
+For batches, supply one sample per leading-axis entry. Index masks contain a class ID at each pixel. One-hot masks add a class axis immediately after the batch axis. Batch Dice can return each sample's class scores or aggregate them, and batch mean IoU can return one score per class. [Batch Dice](reference.md#torchmetrics_dice_score) · [Batch mean IoU](reference.md#torchmetrics_mean_iou)
+
 ## Object detection
 
 Pass boxes as `[x_min, y_min, x_max, y_max]` on the same coordinate scale. IoU and its generalized, distance, and complete variants compare aligned boxes by default. Set `pairwise=True` in Python or `pairwise=TRUE` in R for a matrix whose rows are reference boxes and columns are predicted boxes.
+
+For a labeled report across images, supply aligned `reference_detections` and `predicted_detections` lists. Each image contains rows of the form `[x_min, y_min, x_max, y_max, class_id]`. The default compares boxes with the same class ID. Enable `class_metrics` to get an overall score and one score per class. [Labeled IoU](reference.md#torchmetrics_intersection_over_union)
 
 For COCO-style mAP, include the image ID, class ID, and prediction confidence. This release reports overall bounding-box mAP for non-crowd references. Each threshold uses greedy matching by descending confidence within an image and class. [Bounding-box IoU](reference.md#intersection_over_union) · [Mean average precision](reference.md#mean_average_precision)
 

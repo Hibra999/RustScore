@@ -61,6 +61,7 @@ mod vision;
 mod vmaf;
 pub mod yardstick_numeric;
 pub mod yardstick_probability;
+mod yardstick_residuals;
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Value {
@@ -417,6 +418,9 @@ pub fn evaluate(
         }
         "regression" if sklearn_regression::supports_name(name) => {
             sklearn_regression::evaluate(name, y_true, y_pred, options)
+        }
+        "regression" if yardstick_residuals::supports_name(name) => {
+            yardstick_residuals::evaluate(name, y_true, y_pred, options)
         }
         "regression" => regression::evaluate(name, y_true, y_pred, options),
         "retrieval" => retrieval::evaluate(name, y_true, y_pred, options),

@@ -414,5 +414,22 @@
   "torchmetrics_complete_intersection_over_union": "\\operatorname{CIoU}=\\operatorname{DIoU}-\\frac{v^2}{1-\\operatorname{IoU}+v},\\quad v=\\frac{4}{\\pi^2}\\left(\\arctan\\frac{w_A}{h_A}-\\arctan\\frac{w_B}{h_B}\\right)^2",
   "evaluate_mape": "L_j=\\frac{\\sum_i w_i\\frac{\\lvert y_{ij}-\\hat y_{ij}\\rvert}{\\max(\\lvert y_{ij}\\rvert,\\varepsilon_{64})}}{\\sum_i w_i}",
   "evaluate_r_squared": "R^2=\\operatorname{round}_3\\left(1-\\frac{\\sum_i(y_i-\\hat y_i)^2}{\\sum_i(y_i-\\bar y)^2}\\right)",
-  "speech_reverberation_modulation_energy_ratio": "\\mathrm{SRMR}=\\frac{\\sum_c\\sum_{m=1}^{4}\\bar E_{c,m}}{\\sum_c\\sum_{m=5}^{m^*}\\bar E_{c,m}}"
+  "speech_reverberation_modulation_energy_ratio": "\\mathrm{SRMR}=\\frac{\\sum_c\\sum_{m=1}^{4}\\bar E_{c,m}}{\\sum_c\\sum_{m=5}^{m^*}\\bar E_{c,m}}",
+  "sklearn_normalized_mutual_info_score": "\\operatorname{NMI}(Y,\\widehat{Y})=\\frac{I(Y;\\widehat{Y})}{M\\!\\left(H(Y),H(\\widehat{Y})\\right)},\\qquad M_{\\mathrm{default}}(a,b)=\\frac{a+b}{2}",
+  "pairwise_distances": "D_{ij}=d(x_i,y_j)",
+  "pairwise_kernels": "K_{ij}=k(x_i,y_j)",
+  "paired_distances": "d_i=d(x_i,y_i)",
+  "pairwise_distances_argmin": "j_i=\\operatorname*{arg\\,min}_{j} d(x_i,y_j)",
+  "pairwise_distances_argmin_min": "(j_i,m_i)=\\left(\\operatorname*{arg\\,min}_{j} d(x_i,y_j),\\ \\min_j d(x_i,y_j)\\right)",
+  "competition_math": "A=\\frac{1}{N}\\sum_i\\mathbf{1}\\bigl[M(y_i)=M(\\hat y_i)\\bigr]",
+  "wiki_split": "\\begin{gathered}\\mathrm{SARI}=\\frac{100}{12N}\\sum_{i,k}(F_{1,\\mathrm{add}}^{(i,k)}+F_{1,\\mathrm{keep}}^{(i,k)}+P_{\\mathrm{del}}^{(i,k)}),\\\\\\mathrm{BLEU}=100\\,\\mathrm{BP}\\exp\\!\\left(\\frac{1}{4}\\sum_{k=1}^4\\log p_k\\right),\\\\\\mathrm{Exact}=\\frac{100}{N}\\sum_i\\mathbf{1}\\bigl[\\exists r:\\,M(y_{ir})=M(\\hat y_i)\\bigr]\\end{gathered}",
+  "evaluate_squad": "\\mathrm{EM}=\\frac{100}{N}\\sum_i\\max_r\\mathbf{1}\\bigl[M(y_{ir})=M(\\hat y_i)\\bigr],\\quad F_1=\\frac{100}{N}\\sum_i\\max_r\\frac{2m_{ir}}{n_{ir}+\\hat n_i}",
+  "yardstick_mae": "\\operatorname{MAE}_w=\\sum_i w_i|y_i-\\hat y_i|/\\sum_i w_i",
+  "yardstick_mse": "\\operatorname{MSE}_w=\\sum_i w_i(y_i-\\hat y_i)^2/\\sum_i w_i",
+  "yardstick_rmse": "\\operatorname{RMSE}_w=\\sqrt{\\operatorname{MSE}_w}",
+  "yardstick_mape": "\\operatorname{MAPE}_w=100\\sum_i w_i\\left|\\frac{y_i-\\hat y_i}{y_i}\\right|/\\sum_i w_i",
+  "yardstick_msd": "\\operatorname{MSD}_w=\\sum_i w_i(y_i-\\hat y_i)/\\sum_i w_i",
+  "yardstick_huber_loss": "L_\\delta(e)=\\begin{cases}e^2/2&|e|\\le\\delta\\\\\\delta(|e|-\\delta/2)&|e|>\\delta\\end{cases}",
+  "yardstick_mase": "\\operatorname{MASE}=\\operatorname{MAE}_w\\bigg/\\left(\\frac{\\sum_{i=m+1}^n|y_i-y_{i-m}|}{n-m}\\right)",
+  "yardstick_rsq_trad": "R_w^2=1-\\frac{\\sum_i w_i(y_i-\\hat y_i)^2}{\\sum_i w_i(y_i-\\bar y_w)^2}"
 }

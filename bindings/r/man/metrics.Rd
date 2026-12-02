@@ -504,6 +504,23 @@
 \alias{evaluate_r_squared}
 \alias{speech_reverberation_modulation_energy_ratio}
 \alias{srmr}
+\alias{sklearn_normalized_mutual_info_score}
+\alias{pairwise_distances}
+\alias{pairwise_kernels}
+\alias{paired_distances}
+\alias{pairwise_distances_argmin}
+\alias{pairwise_distances_argmin_min}
+\alias{competition_math}
+\alias{wiki_split}
+\alias{evaluate_squad}
+\alias{yardstick_mae}
+\alias{yardstick_mse}
+\alias{yardstick_rmse}
+\alias{yardstick_mape}
+\alias{yardstick_msd}
+\alias{yardstick_huber_loss}
+\alias{yardstick_mase}
+\alias{yardstick_rsq_trad}
 \title{Model evaluation metrics}
 \description{Evaluate machine-learning models using metrics implemented in Rust.}
 \usage{
@@ -1303,6 +1320,28 @@ speech_reverberation_modulation_energy_ratio(waveform, fs, n_cochlear_filters=23
   low_freq=125, min_cf=4, max_cf=NULL, norm=FALSE, fast=FALSE)
 srmr(waveform, fs, n_cochlear_filters=23, low_freq=125, min_cf=4, max_cf=NULL,
   norm=FALSE, fast=FALSE)
+sklearn_normalized_mutual_info_score(labels_true, labels_pred,
+  average_method="arithmetic")
+pairwise_distances(x, y=NULL, metric="euclidean", squared=NULL, missing_values=NULL,
+  p=NULL)
+pairwise_kernels(x, y=NULL, metric="linear", filter_params=FALSE, gamma=NULL,
+  degree=NULL, coef0=NULL, dense_output=NULL)
+paired_distances(x, y, metric="euclidean")
+pairwise_distances_argmin(x, y, axis=1, metric="euclidean", squared=NULL,
+  missing_values=NULL, p=NULL)
+pairwise_distances_argmin_min(x, y, axis=1, metric="euclidean", squared=NULL,
+  missing_values=NULL, p=NULL)
+competition_math(references, predictions)
+wiki_split(references, predictions, sources)
+evaluate_squad(references, predictions, reference_ids=NULL, prediction_ids=NULL)
+yardstick_mae(truth, estimate, na_rm=TRUE, case_weights=NULL)
+yardstick_mse(truth, estimate, na_rm=TRUE, case_weights=NULL)
+yardstick_rmse(truth, estimate, na_rm=TRUE, case_weights=NULL)
+yardstick_mape(truth, estimate, na_rm=TRUE, case_weights=NULL)
+yardstick_msd(truth, estimate, na_rm=TRUE, case_weights=NULL)
+yardstick_huber_loss(truth, estimate, delta=1.0, na_rm=TRUE, case_weights=NULL)
+yardstick_mase(truth, estimate, m=1, mae_train=NULL, na_rm=TRUE, case_weights=NULL)
+yardstick_rsq_trad(truth, estimate, na_rm=TRUE, case_weights=NULL)
 }
 \arguments{
   \item{y_true}{Observed values or reference partition, mask, or image.}
@@ -1330,6 +1369,7 @@ srmr(waveform, fs, n_cochlear_filters=23, low_freq=125, min_cf=4, max_cf=NULL,
   \item{approximate}{Metric-specific option described in the online reference.}
   \item{average}{Metric-specific option described in the online reference.}
   \item{average_method}{Metric-specific option described in the online reference.}
+  \item{axis}{Metric-specific option described in the online reference.}
   \item{base}{Metric-specific option described in the online reference.}
   \item{baseline}{Metric-specific option described in the online reference.}
   \item{beta}{Metric-specific option described in the online reference.}
@@ -1371,6 +1411,7 @@ srmr(waveform, fs, n_cochlear_filters=23, low_freq=125, min_cf=4, max_cf=NULL,
   \item{exponent}{Metric-specific option described in the online reference.}
   \item{fast}{Metric-specific option described in the online reference.}
   \item{filter_length}{Metric-specific option described in the online reference.}
+  \item{filter_params}{Metric-specific option described in the online reference.}
   \item{force}{Metric-specific option described in the online reference.}
   \item{force_finite}{Metric-specific option described in the online reference.}
   \item{fpr_range}{Metric-specific option described in the online reference.}
@@ -1408,6 +1449,8 @@ srmr(waveform, fs, n_cochlear_filters=23, low_freq=125, min_cf=4, max_cf=NULL,
   \item{low_freq}{Metric-specific option described in the online reference.}
   \item{lower_discard}{Metric-specific option described in the online reference.}
   \item{lowercase}{Metric-specific option described in the online reference.}
+  \item{m}{Metric-specific option described in the online reference.}
+  \item{mae_train}{Metric-specific option described in the online reference.}
   \item{max_cf}{Metric-specific option described in the online reference.}
   \item{max_detections}{Metric-specific option described in the online reference.}
   \item{max_fpr}{Metric-specific option described in the online reference.}
@@ -1462,6 +1505,7 @@ srmr(waveform, fs, n_cochlear_filters=23, low_freq=125, min_cf=4, max_cf=NULL,
   \item{pooling}{Metric-specific option described in the online reference.}
   \item{pos_label}{Metric-specific option described in the online reference.}
   \item{power}{Metric-specific option described in the online reference.}
+  \item{prediction_ids}{Metric-specific option described in the online reference.}
   \item{prediction_weights}{Metric-specific option described in the online reference.}
   \item{prevalence}{Metric-specific option described in the online reference.}
   \item{quantile_estimate_nas}{Metric-specific option described in the online reference.}
@@ -1470,6 +1514,7 @@ srmr(waveform, fs, n_cochlear_filters=23, low_freq=125, min_cf=4, max_cf=NULL,
   \item{ratio}{Metric-specific option described in the online reference.}
   \item{rec_thresholds}{Metric-specific option described in the online reference.}
   \item{reduction}{Metric-specific option described in the online reference.}
+  \item{reference_ids}{Metric-specific option described in the online reference.}
   \item{reference_weights}{Metric-specific option described in the online reference.}
   \item{references}{Metric-specific option described in the online reference.}
   \item{regressor_dataset}{Metric-specific option described in the online reference.}
@@ -1541,6 +1586,7 @@ srmr(waveform, fs, n_cochlear_filters=23, low_freq=125, min_cf=4, max_cf=NULL,
   \item{curve_y}{Metric input described in the online reference.}
   \item{data}{Metric input described in the online reference.}
   \item{document_relevance}{Metric input described in the online reference.}
+  \item{estimate}{Metric input described in the online reference.}
   \item{estimated_signal}{Metric input described in the online reference.}
   \item{frame_features}{Metric input described in the online reference.}
   \item{full_features}{Metric input described in the online reference.}
@@ -1549,6 +1595,8 @@ srmr(waveform, fs, n_cochlear_filters=23, low_freq=125, min_cf=4, max_cf=NULL,
   \item{half_features}{Metric input described in the online reference.}
   \item{image}{Metric input described in the online reference.}
   \item{image_embeddings}{Metric input described in the online reference.}
+  \item{labels_pred}{Metric input described in the online reference.}
+  \item{labels_true}{Metric input described in the online reference.}
   \item{lpips_distances}{Metric input described in the online reference.}
   \item{matrix}{Metric input described in the online reference.}
   \item{n_samples}{Metric input described in the online reference.}
@@ -1585,6 +1633,7 @@ srmr(waveform, fs, n_cochlear_filters=23, low_freq=125, min_cf=4, max_cf=NULL,
   \item{source_embeddings}{Metric input described in the online reference.}
   \item{target_embeddings}{Metric input described in the online reference.}
   \item{timesteps}{Metric input described in the online reference.}
+  \item{truth}{Metric input described in the online reference.}
   \item{waveform}{Metric input described in the online reference.}
   \item{y1}{Metric input described in the online reference.}
   \item{y2}{Metric input described in the online reference.}

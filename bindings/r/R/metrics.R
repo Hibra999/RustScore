@@ -1752,3 +1752,71 @@ speech_reverberation_modulation_energy_ratio <- function(waveform, fs, n_cochlea
   score_metric("audio", "speech_reverberation_modulation_energy_ratio", waveform, fs, list(n_cochlear_filters = n_cochlear_filters, low_freq = low_freq, min_cf = min_cf, max_cf = max_cf, norm = norm, fast = fast))
 }
 srmr <- speech_reverberation_modulation_energy_ratio
+
+sklearn_normalized_mutual_info_score <- function(labels_true, labels_pred, average_method="arithmetic") {
+  score_metric("clustering", "sklearn_normalized_mutual_info_score", labels_true, labels_pred, list(average_method = average_method))
+}
+
+pairwise_distances <- function(x, y=NULL, metric="euclidean", squared=NULL, missing_values=NULL, p=NULL) {
+  score_metric("pairwise", "pairwise_distances", x, y, list(metric = metric, squared = squared, missing_values = missing_values, p = p))
+}
+
+pairwise_kernels <- function(x, y=NULL, metric="linear", filter_params=FALSE, gamma=NULL, degree=NULL, coef0=NULL, dense_output=NULL) {
+  score_metric("pairwise", "pairwise_kernels", x, y, list(metric = metric, filter_params = filter_params, gamma = gamma, degree = degree, coef0 = coef0, dense_output = dense_output))
+}
+
+paired_distances <- function(x, y, metric="euclidean") {
+  score_metric("pairwise", "paired_distances", x, y, list(metric = metric))
+}
+
+pairwise_distances_argmin <- function(x, y, axis=1, metric="euclidean", squared=NULL, missing_values=NULL, p=NULL) {
+  score_metric("pairwise", "pairwise_distances_argmin", x, y, list(axis = axis, metric = metric, squared = squared, missing_values = missing_values, p = p))
+}
+
+pairwise_distances_argmin_min <- function(x, y, axis=1, metric="euclidean", squared=NULL, missing_values=NULL, p=NULL) {
+  score_metric("pairwise", "pairwise_distances_argmin_min", x, y, list(axis = axis, metric = metric, squared = squared, missing_values = missing_values, p = p), series = TRUE)
+}
+
+competition_math <- function(references, predictions) {
+  score_metric("text", "competition_math", references, predictions, list())
+}
+
+wiki_split <- function(references, predictions, sources) {
+  score_metric("text", "wiki_split", references, predictions, list(sources = sources), nested = TRUE)
+}
+
+evaluate_squad <- function(references, predictions, reference_ids=NULL, prediction_ids=NULL) {
+  score_metric("text", "evaluate_squad", references, predictions, list(reference_ids = reference_ids, prediction_ids = prediction_ids), nested = TRUE)
+}
+
+yardstick_mae <- function(truth, estimate, na_rm=TRUE, case_weights=NULL) {
+  score_metric("regression", "yardstick_mae", truth, estimate, list(na_rm = na_rm, case_weights = case_weights))
+}
+
+yardstick_mse <- function(truth, estimate, na_rm=TRUE, case_weights=NULL) {
+  score_metric("regression", "yardstick_mse", truth, estimate, list(na_rm = na_rm, case_weights = case_weights))
+}
+
+yardstick_rmse <- function(truth, estimate, na_rm=TRUE, case_weights=NULL) {
+  score_metric("regression", "yardstick_rmse", truth, estimate, list(na_rm = na_rm, case_weights = case_weights))
+}
+
+yardstick_mape <- function(truth, estimate, na_rm=TRUE, case_weights=NULL) {
+  score_metric("regression", "yardstick_mape", truth, estimate, list(na_rm = na_rm, case_weights = case_weights))
+}
+
+yardstick_msd <- function(truth, estimate, na_rm=TRUE, case_weights=NULL) {
+  score_metric("regression", "yardstick_msd", truth, estimate, list(na_rm = na_rm, case_weights = case_weights))
+}
+
+yardstick_huber_loss <- function(truth, estimate, delta=1.0, na_rm=TRUE, case_weights=NULL) {
+  score_metric("regression", "yardstick_huber_loss", truth, estimate, list(delta = delta, na_rm = na_rm, case_weights = case_weights))
+}
+
+yardstick_mase <- function(truth, estimate, m=1, mae_train=NULL, na_rm=TRUE, case_weights=NULL) {
+  score_metric("regression", "yardstick_mase", truth, estimate, list(m = m, mae_train = mae_train, na_rm = na_rm, case_weights = case_weights))
+}
+
+yardstick_rsq_trad <- function(truth, estimate, na_rm=TRUE, case_weights=NULL) {
+  score_metric("regression", "yardstick_rsq_trad", truth, estimate, list(na_rm = na_rm, case_weights = case_weights))
+}

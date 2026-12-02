@@ -18,7 +18,7 @@ class InstalledRustScore(unittest.TestCase):
             expected = float(expected)
         if hasattr(expected, "tolist"):
             expected = expected.tolist()
-        if isinstance(expected, list):
+        if isinstance(expected, (list, tuple)):
             self.assertIsInstance(actual, (list, tuple))
             self.assertEqual(len(actual), len(expected))
             for actual_item, expected_item in zip(actual, expected):

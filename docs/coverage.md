@@ -70,10 +70,10 @@ Partial entries remain open for the 1.0.0 coverage gate.
 
 | Source | Catalog entries | Implemented | Partial | Pending |
 | --- | ---: | ---: | ---: | ---: |
-| sklearn | 86 | 62 | 19 | 5 |
-| yardstick | 63 | 47 | 0 | 16 |
-| torchmetrics | 233 | 109 | 95 | 29 |
-| evaluate | 127 | 72 | 26 | 29 |
+| sklearn | 86 | 62 | 20 | 4 |
+| yardstick | 63 | 55 | 0 | 8 |
+| torchmetrics | 233 | 110 | 94 | 29 |
+| evaluate | 127 | 73 | 27 | 27 |
 
 ## sklearn 1.9.1
 
@@ -146,7 +146,7 @@ Public classification, ranking, regression, clustering and named pairwise comput
 | `mutual_info_score` | clustering | 0.0.0 | Partial · `mutual_information` |
 | `nan_euclidean_distances` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `ndcg_score` | ranking | 0.6.0 | Partial · `ndcg_score` |
-| `normalized_mutual_info_score` | clustering | 0.1.0 | Pending verification |
+| `normalized_mutual_info_score` | clustering | 0.13.0 | Partial · `sklearn_normalized_mutual_info_score` |
 | `pair_confusion_matrix` | clustering | 0.1.0 | Implemented |
 | `paired_cosine_distances` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `paired_euclidean_distances` | pairwise | 0.1.0 | Implemented for dense arrays |
@@ -198,22 +198,22 @@ Exported numeric, probability, classification, fairness, interval, confusion and
 | `gain_capture` | classification | 0.10.0 | Implemented |
 | `gain_curve` | classification | 0.9.0 | Implemented |
 | `gini_coef` | regression | 0.5.0 | Implemented |
-| `huber_loss` | regression | 0.1.0 | Pending verification |
+| `huber_loss` | regression | 0.13.0 | Implemented |
 | `huber_loss_pseudo` | regression | 0.5.0 | Implemented |
 | `iic` | regression | 0.5.0 | Implemented |
 | `j_index` | classification | 0.5.0 | Implemented |
 | `kap` | classification | 0.1.0 | Pending verification |
 | `lift_curve` | classification | 0.9.0 | Implemented |
-| `mae` | regression | 0.1.0 | Pending verification |
-| `mape` | regression | 0.1.0 | Pending verification |
+| `mae` | regression | 0.13.0 | Implemented |
+| `mape` | regression | 0.13.0 | Implemented |
 | `markedness` | classification | 0.5.0 | Implemented |
-| `mase` | regression | 0.1.0 | Pending verification |
+| `mase` | regression | 0.13.0 | Implemented |
 | `mcc` | classification | 0.1.0 | Pending verification |
 | `miss_rate` | classification | 0.5.0 | Implemented |
 | `mn_log_loss` | classification | 0.9.0 | Implemented |
 | `mpe` | regression | 0.5.0 | Implemented |
-| `msd` | regression | 0.1.0 | Pending verification |
-| `mse` | regression | 0.1.0 | Pending verification |
+| `msd` | regression | 0.13.0 | Implemented |
+| `mse` | regression | 0.13.0 | Implemented |
 | `npv` | classification | 0.5.0 | Implemented |
 | `poisson_log_loss` | regression | 0.5.0 | Implemented |
 | `ppv` | classification | 0.5.0 | Implemented |
@@ -222,7 +222,7 @@ Exported numeric, probability, classification, fairness, interval, confusion and
 | `precision` | classification | 0.1.0 | Pending verification |
 | `ranked_prob_score` | classification | 0.9.0 | Implemented |
 | `recall` | classification | 0.1.0 | Pending verification |
-| `rmse` | regression | 0.1.0 | Pending verification |
+| `rmse` | regression | 0.13.0 | Implemented |
 | `rmse_relative` | regression | 0.5.0 | Implemented |
 | `roc_auc` | classification | 0.10.0 | Implemented |
 | `roc_auc_survival` | survival | 0.2.0 | Implemented |
@@ -235,7 +235,7 @@ Exported numeric, probability, classification, fairness, interval, confusion and
 | `rpd` | regression | 0.5.0 | Implemented |
 | `rpiq` | regression | 0.5.0 | Implemented |
 | `rsq` | regression | 0.5.0 | Implemented |
-| `rsq_trad` | regression | 0.1.0 | Pending verification |
+| `rsq_trad` | regression | 0.13.0 | Implemented |
 | `sedi` | classification | 0.5.0 | Implemented |
 | `sens` | classification | 0.5.0 | Implemented |
 | `smape` | regression | 0.5.0 | Implemented |
@@ -463,7 +463,7 @@ Public family exports and documented metric entry points, including optional dep
 | `specificity_at_sensitivity` | classification | 0.11.0 | Implemented |
 | `spectral_angle_mapper` | image | 0.3.0 | Implemented |
 | `spectral_distortion_index` | image | 0.3.0 | Implemented |
-| `speech_reverberation_modulation_energy_ratio` | audio | 0.12.0 | Partial · `speech_reverberation_modulation_energy_ratio` |
+| `speech_reverberation_modulation_energy_ratio` | audio | 0.12.0 | Implemented |
 | `squad` | text | 0.4.0 | Partial · `squad` |
 | `stat_scores` | classification | 0.10.0 | Partial · `stat_scores` |
 | `structural_similarity_index_measure` | image | 0.9.0 | Partial · `structural_similarity_index_measure` |
@@ -518,7 +518,7 @@ Metrics and comparisons bundled in the tagged repository, plus configurations ex
 | `metrics/chrf` | text | 0.4.0 | Partial · `chrf_score` |
 | `metrics/code_eval` | code | 0.4.0 | Partial · `pass_at_k` |
 | `metrics/comet` | text | 0.4.0 | Pending verification |
-| `metrics/competition_math` | text | 0.4.0 | Pending verification |
+| `metrics/competition_math` | text | 0.13.0 | Implemented |
 | `metrics/confusion_matrix` | classification | 0.1.0 | Pending verification |
 | `metrics/confusion_matrix/multilabel` | classification | 0.1.0 | Pending verification |
 | `metrics/coval` | text | 0.4.0 | Pending verification |
@@ -591,7 +591,7 @@ Metrics and comparisons bundled in the tagged repository, plus configurations ex
 | `metrics/smape` | regression | 0.5.0 | Implemented |
 | `metrics/smape/multilist` | regression | 0.5.0 | Implemented |
 | `metrics/spearmanr` | regression | 0.5.0 | Partial · `spearman_corrcoef` |
-| `metrics/squad` | text | 0.4.0 | Partial · `squad` |
+| `metrics/squad` | text | 0.13.0 | Partial · `evaluate_squad` |
 | `metrics/squad_v2` | text | 0.4.0 | Partial · `squad_v2` |
 | `metrics/super_glue` | benchmark | 0.5.0 | Partial · `super_glue_score` |
 | `metrics/super_glue/axb` | benchmark | 0.5.0 | Implemented |
@@ -608,7 +608,7 @@ Metrics and comparisons bundled in the tagged repository, plus configurations ex
 | `metrics/ter` | text | 0.4.0 | Partial · `translation_edit_rate` |
 | `metrics/trec_eval` | information_retrieval | 0.1.0 | Pending verification |
 | `metrics/wer` | text | 0.4.0 | Partial · `word_error_rate` |
-| `metrics/wiki_split` | text | 0.4.0 | Pending verification |
+| `metrics/wiki_split` | text | 0.13.0 | Partial · `wiki_split` |
 | `metrics/xnli` | classification | 0.9.0 | Implemented |
 | `metrics/xnli/sts-b` | classification | 0.9.0 | Implemented |
 | `metrics/xtreme_s` | benchmark | 0.5.0 | Partial · `xtreme_s_score` |
