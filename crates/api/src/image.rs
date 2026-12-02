@@ -7,6 +7,12 @@ pub fn evaluate(
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
+    if name == "peak_signal_noise_ratio" {
+        return crate::image_psnr::evaluate(y_true, y_pred, options);
+    }
+    if name == "structural_similarity_index_measure" {
+        return crate::image_ssim::evaluate(y_true, y_pred, options);
+    }
     if crate::image_perceptual::supports_name(name) {
         return crate::image_perceptual::evaluate(name, y_true, y_pred, options);
     }

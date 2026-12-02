@@ -14,6 +14,7 @@ pub enum Rate {
     Markedness,
     Sensitivity,
     Specificity,
+    RocDistance,
     Sedi,
 }
 
@@ -102,6 +103,7 @@ fn evaluate(rate: Rate, c: Confusion, prevalence: Option<f64>) -> f64 {
         Rate::FallOut => c.fp / c.actual_negative(),
         Rate::Sensitivity => sensitivity,
         Rate::Specificity => specificity,
+        Rate::RocDistance => (1.0 - sensitivity).hypot(1.0 - specificity),
         Rate::JIndex => sensitivity + specificity - 1.0,
         Rate::Markedness => c.tp / (c.tp + c.fp) + c.tn / (c.tn + c.false_negative) - 1.0,
         Rate::Ppv | Rate::Npv => {

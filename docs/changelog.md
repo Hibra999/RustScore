@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0
+
+- Added binary, multiclass, and multilabel operating points, equal error rates, and log AUC.
+- Added yardstick classification costs, probability losses, gain and lift curves, and ROC distance.
+- Added Evaluate-compatible classification and regression entry points and extended image PSNR and SSIM options.
+
 ## 0.8.0
 
 - Added binary, multiclass, and multilabel ROC and precision-recall curves, AUROC, average precision, and classification calibration scores.

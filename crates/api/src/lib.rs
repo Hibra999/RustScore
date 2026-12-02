@@ -18,17 +18,21 @@ mod comparison;
 mod correlation;
 mod detection;
 mod directional;
+mod evaluate_compat;
 mod fairness;
 mod forecasting;
 mod generation;
 mod image;
 mod image_distribution;
 mod image_perceptual;
+mod image_psnr;
+mod image_ssim;
 mod nominal;
 mod pairwise;
 mod pairwise_torch;
 mod panoptic;
 mod probability;
+mod probability_operating;
 mod probability_torch;
 mod ranking_extra;
 mod regression;
@@ -48,6 +52,7 @@ mod torch_regression_compat;
 mod video;
 mod vision;
 pub mod yardstick_numeric;
+pub mod yardstick_probability;
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Value {
@@ -280,6 +285,15 @@ pub fn evaluate(
         }
         "audio" => audio::evaluate(name, y_true, y_pred, options),
         "benchmark" => benchmark::evaluate(name, y_true, y_pred, options),
+        "classification" | "regression" if evaluate_compat::supports_name(name) => {
+            evaluate_compat::evaluate(name, y_true, y_pred, options)
+        }
+        "classification" if probability_operating::supports_name(name) => {
+            probability_operating::evaluate(name, y_true, y_pred, options)
+        }
+        "classification" if yardstick_probability::supports_name(name) => {
+            yardstick_probability::evaluate(name, y_true, y_pred, options)
+        }
         "classification" if probability_torch::supports_name(name) => {
             probability_torch::evaluate(name, y_true, y_pred, options)
         }

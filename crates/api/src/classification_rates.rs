@@ -15,6 +15,7 @@ fn metric(name: &str) -> Option<Rate> {
         "markedness" => Rate::Markedness,
         "sens" => Rate::Sensitivity,
         "spec" => Rate::Specificity,
+        "roc_dist" => Rate::RocDistance,
         "sedi" => Rate::Sedi,
         _ => return None,
     })

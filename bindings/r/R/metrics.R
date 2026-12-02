@@ -1280,3 +1280,152 @@ arniqa_from_features <- function(full_features, half_features, coefficients, bia
 perceptual_path_length_from_distances <- function(lpips_distances, epsilon=0.0001, lower_discard=0.01, upper_discard=0.99) {
   score_metric("image", "perceptual_path_length_from_distances", lpips_distances, NULL, list(epsilon = epsilon, lower_discard = lower_discard, upper_discard = upper_discard), nested = TRUE)
 }
+
+binary_eer <- function(y_true, y_pred, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "binary_eer", y_true, y_pred, list(thresholds = thresholds, ignore_index = ignore_index))
+}
+
+binary_logauc <- function(y_true, y_pred, fpr_range=list(0.001, 0.1), thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "binary_logauc", y_true, y_pred, list(fpr_range = fpr_range, thresholds = thresholds, ignore_index = ignore_index))
+}
+
+binary_precision_at_fixed_recall <- function(y_true, y_pred, min_recall, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "binary_precision_at_fixed_recall", y_true, y_pred, list(min_recall = min_recall, thresholds = thresholds, ignore_index = ignore_index))
+}
+
+binary_recall_at_fixed_precision <- function(y_true, y_pred, min_precision, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "binary_recall_at_fixed_precision", y_true, y_pred, list(min_precision = min_precision, thresholds = thresholds, ignore_index = ignore_index))
+}
+
+binary_sensitivity_at_specificity <- function(y_true, y_pred, min_specificity, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "binary_sensitivity_at_specificity", y_true, y_pred, list(min_specificity = min_specificity, thresholds = thresholds, ignore_index = ignore_index))
+}
+
+binary_specificity_at_sensitivity <- function(y_true, y_pred, min_sensitivity, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "binary_specificity_at_sensitivity", y_true, y_pred, list(min_sensitivity = min_sensitivity, thresholds = thresholds, ignore_index = ignore_index))
+}
+
+multiclass_eer <- function(y_true, y_pred, num_classes, thresholds=NULL, average=NULL, ignore_index=NULL) {
+  score_metric("classification", "multiclass_eer", y_true, y_pred, list(num_classes = num_classes, thresholds = thresholds, average = average, ignore_index = ignore_index))
+}
+
+multiclass_logauc <- function(y_true, y_pred, num_classes, fpr_range=list(0.001, 0.1), average="macro", thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "multiclass_logauc", y_true, y_pred, list(num_classes = num_classes, fpr_range = fpr_range, average = average, thresholds = thresholds, ignore_index = ignore_index))
+}
+
+multiclass_precision_at_fixed_recall <- function(y_true, y_pred, num_classes, min_recall, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "multiclass_precision_at_fixed_recall", y_true, y_pred, list(num_classes = num_classes, min_recall = min_recall, thresholds = thresholds, ignore_index = ignore_index), nested = TRUE)
+}
+
+multiclass_recall_at_fixed_precision <- function(y_true, y_pred, num_classes, min_precision, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "multiclass_recall_at_fixed_precision", y_true, y_pred, list(num_classes = num_classes, min_precision = min_precision, thresholds = thresholds, ignore_index = ignore_index), nested = TRUE)
+}
+
+multiclass_sensitivity_at_specificity <- function(y_true, y_pred, num_classes, min_specificity, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "multiclass_sensitivity_at_specificity", y_true, y_pred, list(num_classes = num_classes, min_specificity = min_specificity, thresholds = thresholds, ignore_index = ignore_index), nested = TRUE)
+}
+
+multiclass_specificity_at_sensitivity <- function(y_true, y_pred, num_classes, min_sensitivity, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "multiclass_specificity_at_sensitivity", y_true, y_pred, list(num_classes = num_classes, min_sensitivity = min_sensitivity, thresholds = thresholds, ignore_index = ignore_index), nested = TRUE)
+}
+
+multilabel_eer <- function(y_true, y_pred, num_labels, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "multilabel_eer", y_true, y_pred, list(num_labels = num_labels, thresholds = thresholds, ignore_index = ignore_index))
+}
+
+multilabel_logauc <- function(y_true, y_pred, num_labels, fpr_range=list(0.001, 0.1), average="macro", thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "multilabel_logauc", y_true, y_pred, list(num_labels = num_labels, fpr_range = fpr_range, average = average, thresholds = thresholds, ignore_index = ignore_index))
+}
+
+multilabel_precision_at_fixed_recall <- function(y_true, y_pred, num_labels, min_recall, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "multilabel_precision_at_fixed_recall", y_true, y_pred, list(num_labels = num_labels, min_recall = min_recall, thresholds = thresholds, ignore_index = ignore_index), nested = TRUE)
+}
+
+multilabel_recall_at_fixed_precision <- function(y_true, y_pred, num_labels, min_precision, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "multilabel_recall_at_fixed_precision", y_true, y_pred, list(num_labels = num_labels, min_precision = min_precision, thresholds = thresholds, ignore_index = ignore_index), nested = TRUE)
+}
+
+multilabel_sensitivity_at_specificity <- function(y_true, y_pred, num_labels, min_specificity, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "multilabel_sensitivity_at_specificity", y_true, y_pred, list(num_labels = num_labels, min_specificity = min_specificity, thresholds = thresholds, ignore_index = ignore_index), nested = TRUE)
+}
+
+multilabel_specificity_at_sensitivity <- function(y_true, y_pred, num_labels, min_sensitivity, thresholds=NULL, ignore_index=NULL) {
+  score_metric("classification", "multilabel_specificity_at_sensitivity", y_true, y_pred, list(num_labels = num_labels, min_sensitivity = min_sensitivity, thresholds = thresholds, ignore_index = ignore_index), nested = TRUE)
+}
+
+classification_cost <- function(y_true, y_pred, costs=NULL, event_level="first", labels=NULL, case_weights=NULL, na_rm=TRUE) {
+  score_metric("classification", "classification_cost", y_true, y_pred, list(costs = costs, event_level = event_level, labels = labels, case_weights = case_weights, na_rm = na_rm), factor_levels = TRUE)
+}
+classification_cost_vec <- classification_cost
+
+ranked_prob_score <- function(y_true, y_pred, labels=NULL, case_weights=NULL, na_rm=TRUE) {
+  score_metric("classification", "ranked_prob_score", y_true, y_pred, list(labels = labels, case_weights = case_weights, na_rm = na_rm), factor_levels = TRUE)
+}
+ranked_prob_score_vec <- ranked_prob_score
+
+brier_class <- function(y_true, y_pred, event_level="first", labels=NULL, case_weights=NULL, na_rm=TRUE) {
+  score_metric("classification", "brier_class", y_true, y_pred, list(event_level = event_level, labels = labels, case_weights = case_weights, na_rm = na_rm), factor_levels = TRUE)
+}
+brier_class_vec <- brier_class
+
+mn_log_loss <- function(y_true, y_pred, sum=FALSE, event_level="first", labels=NULL, case_weights=NULL, na_rm=TRUE) {
+  score_metric("classification", "mn_log_loss", y_true, y_pred, list(sum = sum, event_level = event_level, labels = labels, case_weights = case_weights, na_rm = na_rm), factor_levels = TRUE)
+}
+mn_log_loss_vec <- mn_log_loss
+
+gain_curve <- function(y_true, y_pred, event_level="first", labels=NULL, case_weights=NULL, na_rm=TRUE) {
+  score_metric("classification", "gain_curve", y_true, y_pred, list(event_level = event_level, labels = labels, case_weights = case_weights, na_rm = na_rm), nested = TRUE, factor_levels = TRUE)
+}
+
+lift_curve <- function(y_true, y_pred, event_level="first", labels=NULL, case_weights=NULL, na_rm=TRUE) {
+  score_metric("classification", "lift_curve", y_true, y_pred, list(event_level = event_level, labels = labels, case_weights = case_weights, na_rm = na_rm), nested = TRUE, factor_levels = TRUE)
+}
+
+roc_dist <- function(y_true, y_pred, estimator=NULL, event_level="first", labels=NULL, case_weights=NULL, na_rm=TRUE) {
+  score_metric("classification", "roc_dist", y_true, y_pred, list(estimator = estimator, event_level = event_level, labels = labels, case_weights = case_weights, na_rm = na_rm), factor_levels = TRUE)
+}
+roc_dist_vec <- roc_dist
+
+peak_signal_noise_ratio <- function(y_true, y_pred, data_range, base=10, reduction="elementwise_mean", dim=NULL) {
+  score_metric("image", "peak_signal_noise_ratio", y_true, y_pred, list(data_range = data_range, base = base, reduction = reduction, dim = dim), nested = TRUE)
+}
+
+structural_similarity_index_measure <- function(y_true, y_pred, gaussian_kernel=TRUE, sigma=1.5, kernel_size=11, data_range=NULL, k1=0.01, k2=0.03, reduction="elementwise_mean", return_full_image=FALSE, return_contrast_sensitivity=FALSE) {
+  score_metric("image", "structural_similarity_index_measure", y_true, y_pred, list(gaussian_kernel = gaussian_kernel, sigma = sigma, kernel_size = kernel_size, data_range = data_range, k1 = k1, k2 = k2, reduction = reduction, return_full_image = return_full_image, return_contrast_sensitivity = return_contrast_sensitivity), nested = TRUE)
+}
+
+evaluate_accuracy <- function(y_true, y_pred, normalize=TRUE, sample_weight=NULL) {
+  score_metric("classification", "evaluate_accuracy", y_true, y_pred, list(normalize = normalize, sample_weight = sample_weight))
+}
+
+evaluate_precision <- function(y_true, y_pred, labels=NULL, pos_label=1, average="binary", sample_weight=NULL, zero_division="warn") {
+  score_metric("classification", "evaluate_precision", y_true, y_pred, list(labels = labels, pos_label = pos_label, average = average, sample_weight = sample_weight, zero_division = zero_division))
+}
+
+evaluate_recall <- function(y_true, y_pred, labels=NULL, pos_label=1, average="binary", sample_weight=NULL, zero_division="warn") {
+  score_metric("classification", "evaluate_recall", y_true, y_pred, list(labels = labels, pos_label = pos_label, average = average, sample_weight = sample_weight, zero_division = zero_division))
+}
+
+evaluate_f1 <- function(y_true, y_pred, labels=NULL, pos_label=1, average="binary", sample_weight=NULL) {
+  score_metric("classification", "evaluate_f1", y_true, y_pred, list(labels = labels, pos_label = pos_label, average = average, sample_weight = sample_weight))
+}
+
+evaluate_matthews_correlation <- function(y_true, y_pred, sample_weight=NULL, average=NULL) {
+  score_metric("classification", "evaluate_matthews_correlation", y_true, y_pred, list(sample_weight = sample_weight, average = average))
+}
+
+evaluate_mae <- function(y_true, y_pred, sample_weight=NULL, multioutput="uniform_average") {
+  score_metric("regression", "evaluate_mae", y_true, y_pred, list(sample_weight = sample_weight, multioutput = multioutput))
+}
+
+evaluate_mse <- function(y_true, y_pred, sample_weight=NULL, multioutput="uniform_average", squared=TRUE) {
+  score_metric("regression", "evaluate_mse", y_true, y_pred, list(sample_weight = sample_weight, multioutput = multioutput, squared = squared))
+}
+
+evaluate_brier_score <- function(y_true, y_pred, sample_weight=NULL, pos_label=1) {
+  score_metric("classification", "evaluate_brier_score", y_true, y_pred, list(sample_weight = sample_weight, pos_label = pos_label))
+}
+
+xnli_score <- function(y_true, y_pred, task="default") {
+  score_metric("classification", "xnli_score", y_true, y_pred, list(task = task))
+}

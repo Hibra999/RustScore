@@ -374,6 +374,47 @@
 \alias{dists_from_features}
 \alias{arniqa_from_features}
 \alias{perceptual_path_length_from_distances}
+\alias{binary_eer}
+\alias{binary_logauc}
+\alias{binary_precision_at_fixed_recall}
+\alias{binary_recall_at_fixed_precision}
+\alias{binary_sensitivity_at_specificity}
+\alias{binary_specificity_at_sensitivity}
+\alias{multiclass_eer}
+\alias{multiclass_logauc}
+\alias{multiclass_precision_at_fixed_recall}
+\alias{multiclass_recall_at_fixed_precision}
+\alias{multiclass_sensitivity_at_specificity}
+\alias{multiclass_specificity_at_sensitivity}
+\alias{multilabel_eer}
+\alias{multilabel_logauc}
+\alias{multilabel_precision_at_fixed_recall}
+\alias{multilabel_recall_at_fixed_precision}
+\alias{multilabel_sensitivity_at_specificity}
+\alias{multilabel_specificity_at_sensitivity}
+\alias{classification_cost}
+\alias{classification_cost_vec}
+\alias{ranked_prob_score}
+\alias{ranked_prob_score_vec}
+\alias{brier_class}
+\alias{brier_class_vec}
+\alias{mn_log_loss}
+\alias{mn_log_loss_vec}
+\alias{gain_curve}
+\alias{lift_curve}
+\alias{roc_dist}
+\alias{roc_dist_vec}
+\alias{peak_signal_noise_ratio}
+\alias{structural_similarity_index_measure}
+\alias{evaluate_accuracy}
+\alias{evaluate_precision}
+\alias{evaluate_recall}
+\alias{evaluate_f1}
+\alias{evaluate_matthews_correlation}
+\alias{evaluate_mae}
+\alias{evaluate_mse}
+\alias{evaluate_brier_score}
+\alias{xnli_score}
 \title{Model evaluation metrics}
 \description{Evaluate machine-learning models using metrics implemented in Rust.}
 \usage{
@@ -932,6 +973,80 @@ arniqa_from_features(full_features, half_features, coefficients, bias=0,
   regressor_dataset="koniq10k", reduction="mean")
 perceptual_path_length_from_distances(lpips_distances, epsilon=0.0001,
   lower_discard=0.01, upper_discard=0.99)
+binary_eer(y_true, y_pred, thresholds=NULL, ignore_index=NULL)
+binary_logauc(y_true, y_pred, fpr_range=list(0.001, 0.1), thresholds=NULL,
+  ignore_index=NULL)
+binary_precision_at_fixed_recall(y_true, y_pred, min_recall, thresholds=NULL,
+  ignore_index=NULL)
+binary_recall_at_fixed_precision(y_true, y_pred, min_precision, thresholds=NULL,
+  ignore_index=NULL)
+binary_sensitivity_at_specificity(y_true, y_pred, min_specificity, thresholds=NULL,
+  ignore_index=NULL)
+binary_specificity_at_sensitivity(y_true, y_pred, min_sensitivity, thresholds=NULL,
+  ignore_index=NULL)
+multiclass_eer(y_true, y_pred, num_classes, thresholds=NULL, average=NULL,
+  ignore_index=NULL)
+multiclass_logauc(y_true, y_pred, num_classes, fpr_range=list(0.001, 0.1),
+  average="macro", thresholds=NULL, ignore_index=NULL)
+multiclass_precision_at_fixed_recall(y_true, y_pred, num_classes, min_recall,
+  thresholds=NULL, ignore_index=NULL)
+multiclass_recall_at_fixed_precision(y_true, y_pred, num_classes, min_precision,
+  thresholds=NULL, ignore_index=NULL)
+multiclass_sensitivity_at_specificity(y_true, y_pred, num_classes, min_specificity,
+  thresholds=NULL, ignore_index=NULL)
+multiclass_specificity_at_sensitivity(y_true, y_pred, num_classes, min_sensitivity,
+  thresholds=NULL, ignore_index=NULL)
+multilabel_eer(y_true, y_pred, num_labels, thresholds=NULL, ignore_index=NULL)
+multilabel_logauc(y_true, y_pred, num_labels, fpr_range=list(0.001, 0.1),
+  average="macro", thresholds=NULL, ignore_index=NULL)
+multilabel_precision_at_fixed_recall(y_true, y_pred, num_labels, min_recall,
+  thresholds=NULL, ignore_index=NULL)
+multilabel_recall_at_fixed_precision(y_true, y_pred, num_labels, min_precision,
+  thresholds=NULL, ignore_index=NULL)
+multilabel_sensitivity_at_specificity(y_true, y_pred, num_labels, min_specificity,
+  thresholds=NULL, ignore_index=NULL)
+multilabel_specificity_at_sensitivity(y_true, y_pred, num_labels, min_sensitivity,
+  thresholds=NULL, ignore_index=NULL)
+classification_cost(y_true, y_pred, costs=NULL, event_level="first", labels=NULL,
+  case_weights=NULL, na_rm=TRUE)
+classification_cost_vec(y_true, y_pred, costs=NULL, event_level="first", labels=NULL,
+  case_weights=NULL, na_rm=TRUE)
+ranked_prob_score(y_true, y_pred, labels=NULL, case_weights=NULL, na_rm=TRUE)
+ranked_prob_score_vec(y_true, y_pred, labels=NULL, case_weights=NULL, na_rm=TRUE)
+brier_class(y_true, y_pred, event_level="first", labels=NULL, case_weights=NULL,
+  na_rm=TRUE)
+brier_class_vec(y_true, y_pred, event_level="first", labels=NULL, case_weights=NULL,
+  na_rm=TRUE)
+mn_log_loss(y_true, y_pred, sum=FALSE, event_level="first", labels=NULL,
+  case_weights=NULL, na_rm=TRUE)
+mn_log_loss_vec(y_true, y_pred, sum=FALSE, event_level="first", labels=NULL,
+  case_weights=NULL, na_rm=TRUE)
+gain_curve(y_true, y_pred, event_level="first", labels=NULL, case_weights=NULL,
+  na_rm=TRUE)
+lift_curve(y_true, y_pred, event_level="first", labels=NULL, case_weights=NULL,
+  na_rm=TRUE)
+roc_dist(y_true, y_pred, estimator=NULL, event_level="first", labels=NULL,
+  case_weights=NULL, na_rm=TRUE)
+roc_dist_vec(y_true, y_pred, estimator=NULL, event_level="first", labels=NULL,
+  case_weights=NULL, na_rm=TRUE)
+peak_signal_noise_ratio(y_true, y_pred, data_range, base=10,
+  reduction="elementwise_mean", dim=NULL)
+structural_similarity_index_measure(y_true, y_pred, gaussian_kernel=TRUE, sigma=1.5,
+  kernel_size=11, data_range=NULL, k1=0.01, k2=0.03, reduction="elementwise_mean",
+  return_full_image=FALSE, return_contrast_sensitivity=FALSE)
+evaluate_accuracy(y_true, y_pred, normalize=TRUE, sample_weight=NULL)
+evaluate_precision(y_true, y_pred, labels=NULL, pos_label=1, average="binary",
+  sample_weight=NULL, zero_division="warn")
+evaluate_recall(y_true, y_pred, labels=NULL, pos_label=1, average="binary",
+  sample_weight=NULL, zero_division="warn")
+evaluate_f1(y_true, y_pred, labels=NULL, pos_label=1, average="binary",
+  sample_weight=NULL)
+evaluate_matthews_correlation(y_true, y_pred, sample_weight=NULL, average=NULL)
+evaluate_mae(y_true, y_pred, sample_weight=NULL, multioutput="uniform_average")
+evaluate_mse(y_true, y_pred, sample_weight=NULL, multioutput="uniform_average",
+  squared=TRUE)
+evaluate_brier_score(y_true, y_pred, sample_weight=NULL, pos_label=1)
+xnli_score(y_true, y_pred, task="default")
 }
 \arguments{
   \item{y_true}{Observed values or reference partition, mask, or image.}
@@ -958,6 +1073,7 @@ perceptual_path_length_from_distances(lpips_distances, epsilon=0.0001,
   \item{approximate}{Metric-specific option described in the online reference.}
   \item{average}{Metric-specific option described in the online reference.}
   \item{average_method}{Metric-specific option described in the online reference.}
+  \item{base}{Metric-specific option described in the online reference.}
   \item{baseline}{Metric-specific option described in the online reference.}
   \item{beta}{Metric-specific option described in the online reference.}
   \item{beta_weights}{Metric-specific option described in the online reference.}
@@ -975,10 +1091,12 @@ perceptual_path_length_from_distances(lpips_distances, epsilon=0.0001,
   \item{compatibility}{Metric-specific option described in the online reference.}
   \item{contingency}{Metric-specific option described in the online reference.}
   \item{cosine_distance_eps}{Metric-specific option described in the online reference.}
+  \item{costs}{Metric-specific option described in the online reference.}
   \item{data_range}{Metric-specific option described in the online reference.}
   \item{degree}{Metric-specific option described in the online reference.}
   \item{delta}{Metric-specific option described in the online reference.}
   \item{dense_output}{Metric-specific option described in the online reference.}
+  \item{dim}{Metric-specific option described in the online reference.}
   \item{drop_intermediate}{Metric-specific option described in the online reference.}
   \item{dynamic_range}{Metric-specific option described in the online reference.}
   \item{empty_target_action}{Metric-specific option described in the online reference.}
@@ -990,6 +1108,7 @@ perceptual_path_length_from_distances(lpips_distances, epsilon=0.0001,
   \item{event_level}{Metric-specific option described in the online reference.}
   \item{exponent}{Metric-specific option described in the online reference.}
   \item{filter_length}{Metric-specific option described in the online reference.}
+  \item{fpr_range}{Metric-specific option described in the online reference.}
   \item{freq_thresh}{Metric-specific option described in the online reference.}
   \item{from_logits}{Metric-specific option described in the online reference.}
   \item{fs}{Metric-specific option described in the online reference.}
@@ -1029,6 +1148,9 @@ perceptual_path_length_from_distances(lpips_distances, epsilon=0.0001,
   \item{metric}{Metric-specific option described in the online reference.}
   \item{min_len}{Metric-specific option described in the online reference.}
   \item{min_precision}{Metric-specific option described in the online reference.}
+  \item{min_recall}{Metric-specific option described in the online reference.}
+  \item{min_sensitivity}{Metric-specific option described in the online reference.}
+  \item{min_specificity}{Metric-specific option described in the online reference.}
   \item{missing_values}{Metric-specific option described in the online reference.}
   \item{mode}{Metric-specific option described in the online reference.}
   \item{mouth_map}{Metric-specific option described in the online reference.}
@@ -1079,6 +1201,8 @@ perceptual_path_length_from_distances(lpips_distances, epsilon=0.0001,
   \item{regressor_dataset}{Metric-specific option described in the online reference.}
   \item{relative}{Metric-specific option described in the online reference.}
   \item{replace_undefined_by}{Metric-specific option described in the online reference.}
+  \item{return_contrast_sensitivity}{Metric-specific option described in the online reference.}
+  \item{return_full_image}{Metric-specific option described in the online reference.}
   \item{return_index}{Metric-specific option described in the online reference.}
   \item{return_per_class}{Metric-specific option described in the online reference.}
   \item{return_rmse_map}{Metric-specific option described in the online reference.}
@@ -1107,6 +1231,7 @@ perceptual_path_length_from_distances(lpips_distances, epsilon=0.0001,
   \item{subset_size}{Metric-specific option described in the online reference.}
   \item{subsets}{Metric-specific option described in the online reference.}
   \item{substitution_cost}{Metric-specific option described in the online reference.}
+  \item{sum}{Metric-specific option described in the online reference.}
   \item{target_names}{Metric-specific option described in the online reference.}
   \item{task}{Metric-specific option described in the online reference.}
   \item{tau}{Metric-specific option described in the online reference.}

@@ -716,7 +716,7 @@ pub fn multiscale_structural_similarity_index_measure(
             ..prediction
         };
         let last = level + 1 == levels;
-        let scores = ms_ssim_scale(a, b, &windows, options, !last)?;
+        let scores = ms_ssim_scale(a, b, &windows, options.into(), !last, None)?;
         for (value, score) in product.iter_mut().zip(scores) {
             let normalized = match options.normalize {
                 MsSsimNormalize::Simple => (score + 1.0) / 2.0,
@@ -735,12 +735,98 @@ pub fn multiscale_structural_similarity_index_measure(
     Ok(product)
 }
 
+#[derive(Clone, Copy)]
+pub struct SsimOptions {
+    pub gaussian_kernel: bool,
+    pub sigma: [f64; 2],
+    pub kernel_size: [usize; 2],
+    pub data_range: Option<DataRange>,
+    pub k1: f64,
+    pub k2: f64,
+}
+
+impl From<MsSsimOptions<'_>> for SsimOptions {
+    fn from(options: MsSsimOptions<'_>) -> Self {
+        Self {
+            gaussian_kernel: options.gaussian_kernel,
+            sigma: options.sigma,
+            kernel_size: options.kernel_size,
+            data_range: options.data_range,
+            k1: options.k1,
+            k2: options.k2,
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
+pub enum SsimAuxiliary {
+    None,
+    Map,
+    Contrast,
+}
+
+/// Single-scale SSIM for 2D batches, with optional full map or cropped contrast.
+pub fn structural_similarity_index_measure(
+    truth: Image<'_>,
+    prediction: Image<'_>,
+    options: SsimOptions,
+    auxiliary: SsimAuxiliary,
+) -> Result<(Vec<f64>, Option<Vec<f64>>)> {
+    truth.match_shape(prediction)?;
+    if options
+        .kernel_size
+        .iter()
+        .any(|&size| size.is_multiple_of(2))
+        || options.sigma.iter().any(|&s| !s.is_finite() || s <= 0.0)
+        || !options.k1.is_finite()
+        || !options.k2.is_finite()
+    {
+        return Err(MetricError::new(
+            "SSIM requires positive odd kernel sizes, positive sigma, and finite k1 and k2",
+        ));
+    }
+    let radii = if options.gaussian_kernel {
+        options.sigma.map(|sigma| (3.5 * sigma + 0.5) as usize)
+    } else {
+        options.kernel_size.map(|size| size / 2)
+    };
+    if radii[0] >= truth.h || radii[1] >= truth.w {
+        return Err(MetricError::new(
+            "SSIM reflection padding must fit both image axes",
+        ));
+    }
+    let windows = [0, 1].map(|axis| {
+        let size = 2 * radii[axis] + 1;
+        if options.gaussian_kernel {
+            gaussian(size, options.sigma[axis])
+        } else {
+            vec![1.0 / size as f64; size]
+        }
+    });
+    let mut map = matches!(auxiliary, SsimAuxiliary::Map).then(|| vec![0.0; truth.data.len()]);
+    let result = ms_ssim_scale(
+        truth,
+        prediction,
+        &windows,
+        options,
+        false,
+        map.as_deref_mut(),
+    )?;
+    if matches!(auxiliary, SsimAuxiliary::Contrast) {
+        map = Some(ms_ssim_scale(
+            truth, prediction, &windows, options, true, None,
+        )?);
+    }
+    Ok((result, map))
+}
+
 fn ms_ssim_scale(
     truth: Image<'_>,
     prediction: Image<'_>,
     windows: &[Vec<f64>; 2],
-    options: MsSsimOptions<'_>,
+    options: SsimOptions,
     contrast: bool,
+    mut map: Option<&mut [f64]>,
 ) -> Result<Vec<f64>> {
     let image_range = |values: &[f64]| {
         let (min, max) = values
@@ -802,6 +888,10 @@ fn ms_ssim_scale(
                     } else {
                         (2.0 * a * b + c1) / (a * a + b * b + c1) * cs
                     };
+                    if let Some(map) = map.as_deref_mut() {
+                        let i = ((sample * truth.c + band) * truth.h + y) * truth.w + x;
+                        map[i] = value;
+                    }
                     *score += factor * value;
                 }
             }
