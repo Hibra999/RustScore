@@ -3,6 +3,7 @@
 import argparse
 import json
 import textwrap
+import tomllib
 from pathlib import Path
 
 from latex2mathml.converter import convert as latex_to_mathml
@@ -24,6 +25,10 @@ FAMILIES = {
     "fairness": "Fairness metrics",
     "survival": "Survival analysis",
     "video": "Video comparison",
+    "text": "Text evaluation",
+    "audio": "Audio comparison",
+    "generation": "Generation evaluation",
+    "multimodal": "Multimodal evaluation",
 }
 FEATURE_METRICS = {"silhouette_score", "silhouette_samples", "calinski_harabasz_index", "davies_bouldin_index"}
 CODE = chr(96)
@@ -123,6 +128,10 @@ def r_manual():
         "frame_scores": "One precomputed quality score per video frame.",
         "reference_boxes": "Reference boxes in x-minimum, y-minimum, x-maximum, y-maximum order.",
         "predicted_boxes": "Predicted boxes in the same coordinate order as reference boxes.",
+        "target_tokens": "Zero-based vocabulary indices of the observed tokens.",
+        "logits": "One vocabulary score row per observed token.",
+        "passed": "Count of successful attempts for each task.",
+        "attempts": "Count of all attempts for each task.",
     }
     for key in sorted({key for row in METRICS for key, *_ in row["params"]}):
         descriptions.setdefault(key, "Metric-specific option described in the online reference.")
@@ -131,7 +140,7 @@ def r_manual():
     return "\n".join([
         r"\name{rustscore_metrics}", *aliases,
         r"\title{Model evaluation metrics}",
-        r"\description{Evaluate model predictions, masks, images, detections, and video using Rust.}",
+        r"\description{Evaluate machine-learning models using metrics implemented in Rust.}",
         r"\usage{", *usage, "}", r"\arguments{",
         *(r"  \item{" + key + "}{" + value + "}" for key, value in descriptions.items()),
         "}", r"\value{A numeric score, vector, or matrix, depending on the metric and its options.}",
@@ -230,6 +239,17 @@ def reference():
     return "\n".join(lines)
 
 
+def upstream_mapping():
+    return {
+        (project, source_id): row
+        for row in METRICS
+        for project, identifiers in row.get(
+            "upstream", {"sklearn": [row["id"]]} if "since" in row else {}
+        ).items()
+        for source_id in identifiers
+    }
+
+
 def coverage():
     lines = ["# Coverage", "", "This catalog tracks the five frozen references for RustScore 1.0.0.", "",
              "## AllMetrics 0.1.0", "", f'[Pinned source archive]({SOURCES["allmetrics"]["url"]})', "",
@@ -238,13 +258,7 @@ def coverage():
     for row in METRICS:
         if "since" not in row:
             lines.append(f'| {FAMILIES[row["family"]]} | {CODE}{row["id"]}{CODE} | 0.0.0 |')
-    additions = {
-        (project, source_id): row
-        for row in METRICS
-        if "since" in row
-        for project, identifiers in row.get("upstream", {"sklearn": [row["id"]]}).items()
-        for source_id in identifiers
-    }
+    additions = upstream_mapping()
     partial = {
         (project, source_id): row
         for row in METRICS
@@ -281,7 +295,7 @@ def coverage():
                 counterpart = additions.get((name, entry["id"]))
                 if counterpart:
                     state = "Implemented for dense arrays" if family == "pairwise" else "Implemented"
-                    target = counterpart["since"]
+                    target = counterpart.get("since", "0.0.0")
                 elif (counterpart := partial.get((name, entry["id"]))):
                     state = f'Partial · {CODE}{counterpart["id"]}{CODE}'
                     target = counterpart["since"]
@@ -328,6 +342,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
+    manifest = tomllib.loads((ROOT / "Cargo.toml").read_text(encoding="utf-8"))
+    version = manifest["workspace"]["package"]["version"]
+    if int(version.split(".", 1)[0]) >= 1:
+        verified = upstream_mapping()
+        upstream = json.loads((ROOT / "catalog/upstream.json").read_text(encoding="utf-8"))
+        missing = [f'{source}:{row["id"]}' for source, rows in upstream.items()
+                   for row in rows if (source, row["id"]) not in verified]
+        if missing:
+            parser.exit(1, f"{version} has {len(missing)} uncovered upstream entries. See docs/coverage.md.\n")
     exports = ["useDynLib(rustscore, .registration = TRUE)",
                *(f"export({name})" for row in METRICS for name in names(row))]
     outputs = {

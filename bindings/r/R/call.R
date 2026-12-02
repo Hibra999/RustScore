@@ -42,7 +42,8 @@ as_metric_option <- function(x, name) {
   vector_options <- c(
     "sample_weights", "case_weights", "labels", "spacing", "groups", "training",
     "quantile_levels", "estimate_quantile_levels", "times", "iou_thresholds",
-    "rec_thresholds", "things", "stuffs", "betas"
+    "rec_thresholds", "things", "stuffs", "betas", "reference_weights",
+    "prediction_weights", "mouth_map", "no_answer_probabilities", "rouge_keys"
   )
   if (name %in% vector_options || !is.null(dim(x)) ||
       (name == "multioutput" && is.numeric(x)) || length(x) != 1L) {

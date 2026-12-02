@@ -515,3 +515,123 @@ memorization_informed_frechet_inception_distance <- function(real_features, gene
   score_metric("image", "memorization_informed_frechet_inception_distance", real_features, generated_features, list(cosine_distance_eps = cosine_distance_eps))
 }
 mifid <- memorization_informed_frechet_inception_distance
+
+signal_noise_ratio <- function(reference_signal, estimated_signal, zero_mean=FALSE, epsilon=2.220446049250313e-16, reduction="none") {
+  score_metric("audio", "signal_noise_ratio", reference_signal, estimated_signal, list(zero_mean = zero_mean, epsilon = epsilon, reduction = reduction))
+}
+snr <- signal_noise_ratio
+
+scale_invariant_signal_noise_ratio <- function(reference_signal, estimated_signal, epsilon=2.220446049250313e-16, reduction="none") {
+  score_metric("audio", "scale_invariant_signal_noise_ratio", reference_signal, estimated_signal, list(epsilon = epsilon, reduction = reduction))
+}
+si_snr <- scale_invariant_signal_noise_ratio
+
+scale_invariant_signal_distortion_ratio <- function(reference_signal, estimated_signal, zero_mean=FALSE, epsilon=2.220446049250313e-16, reduction="none") {
+  score_metric("audio", "scale_invariant_signal_distortion_ratio", reference_signal, estimated_signal, list(zero_mean = zero_mean, epsilon = epsilon, reduction = reduction))
+}
+si_sdr <- scale_invariant_signal_distortion_ratio
+
+source_aggregated_signal_distortion_ratio <- function(reference_signal, estimated_signal, scale_invariant=TRUE, zero_mean=FALSE, epsilon=2.220446049250313e-16, reduction="none") {
+  score_metric("audio", "source_aggregated_signal_distortion_ratio", reference_signal, estimated_signal, list(scale_invariant = scale_invariant, zero_mean = zero_mean, epsilon = epsilon, reduction = reduction))
+}
+sa_sdr <- source_aggregated_signal_distortion_ratio
+
+complex_scale_invariant_signal_noise_ratio <- function(reference_signal, estimated_signal, zero_mean=FALSE, epsilon=2.220446049250313e-16, reduction="none") {
+  score_metric("audio", "complex_scale_invariant_signal_noise_ratio", reference_signal, estimated_signal, list(zero_mean = zero_mean, epsilon = epsilon, reduction = reduction))
+}
+complex_si_snr <- complex_scale_invariant_signal_noise_ratio
+
+signal_distortion_ratio <- function(reference_signal, estimated_signal, filter_length=512, zero_mean=FALSE, load_diag=NULL, reduction="none") {
+  score_metric("audio", "signal_distortion_ratio", reference_signal, estimated_signal, list(filter_length = filter_length, zero_mean = zero_mean, load_diag = load_diag, reduction = reduction))
+}
+sdr <- signal_distortion_ratio
+
+edit_distance <- function(y_true, y_pred, substitution_cost=1, reduction="mean") {
+  score_metric("text", "edit_distance", y_true, y_pred, list(substitution_cost = substitution_cost, reduction = reduction))
+}
+
+word_error_rate <- function(y_true, y_pred) {
+  score_metric("text", "word_error_rate", y_true, y_pred, list())
+}
+wer <- word_error_rate
+
+char_error_rate <- function(y_true, y_pred) {
+  score_metric("text", "char_error_rate", y_true, y_pred, list())
+}
+cer <- char_error_rate
+
+match_error_rate <- function(y_true, y_pred) {
+  score_metric("text", "match_error_rate", y_true, y_pred, list())
+}
+mer <- match_error_rate
+
+word_information_preserved <- function(y_true, y_pred) {
+  score_metric("text", "word_information_preserved", y_true, y_pred, list())
+}
+wip <- word_information_preserved
+
+word_information_lost <- function(y_true, y_pred) {
+  score_metric("text", "word_information_lost", y_true, y_pred, list())
+}
+wil <- word_information_lost
+
+exact_match <- function(y_true, y_pred, ignore_case=FALSE, ignore_punctuation=FALSE, ignore_numbers=FALSE) {
+  score_metric("text", "exact_match", y_true, y_pred, list(ignore_case = ignore_case, ignore_punctuation = ignore_punctuation, ignore_numbers = ignore_numbers))
+}
+
+bleu_score <- function(y_true, y_pred, n_gram=4, smooth=FALSE, weights=NULL) {
+  score_metric("text", "bleu_score", y_true, y_pred, list(n_gram = n_gram, smooth = smooth, weights = weights))
+}
+
+chrf_score <- function(y_true, y_pred, n_char_order=6, n_word_order=2, beta=2, lowercase=FALSE, whitespace=FALSE, return_sentence_level_score=FALSE) {
+  score_metric("text", "chrf_score", y_true, y_pred, list(n_char_order = n_char_order, n_word_order = n_word_order, beta = beta, lowercase = lowercase, whitespace = whitespace, return_sentence_level_score = return_sentence_level_score), nested = TRUE)
+}
+
+pass_at_k <- function(passed, attempts, k) {
+  score_metric("generation", "pass_at_k", passed, attempts, list(k = k))
+}
+
+perplexity <- function(target_tokens, logits, ignore_index=NULL, pooling="token") {
+  score_metric("generation", "perplexity", target_tokens, logits, list(ignore_index = ignore_index, pooling = pooling))
+}
+
+distinct_n <- function(generated_texts, n=2) {
+  score_metric("generation", "distinct_n", generated_texts, NULL, list(n = n))
+}
+
+bertscore_from_embeddings <- function(reference_embeddings, predicted_embeddings, reference_weights=NULL, prediction_weights=NULL) {
+  score_metric("generation", "bertscore_from_embeddings", reference_embeddings, predicted_embeddings, list(reference_weights = reference_weights, prediction_weights = prediction_weights))
+}
+
+short_time_objective_intelligibility <- function(reference_signal, estimated_signal, fs, reduction="none") {
+  score_metric("audio", "short_time_objective_intelligibility", reference_signal, estimated_signal, list(fs = fs, reduction = reduction))
+}
+stoi <- short_time_objective_intelligibility
+
+clip_score_from_embeddings <- function(source_embeddings, target_embeddings) {
+  score_metric("multimodal", "clip_score_from_embeddings", source_embeddings, target_embeddings, list())
+}
+
+clip_iqa_from_embeddings <- function(image_embeddings, prompt_embeddings) {
+  score_metric("multimodal", "clip_iqa_from_embeddings", image_embeddings, prompt_embeddings, list())
+}
+
+lip_vertex_error <- function(reference_vertices, predicted_vertices, mouth_map) {
+  score_metric("multimodal", "lip_vertex_error", reference_vertices, predicted_vertices, list(mouth_map = mouth_map))
+}
+
+rouge_score <- function(y_true, y_pred, rouge_keys=list("rouge1", "rouge2", "rougeL", "rougeLsum"), accumulate="best") {
+  score_metric("text", "rouge_score", y_true, y_pred, list(rouge_keys = rouge_keys, accumulate = accumulate), nested = TRUE)
+}
+
+squad <- function(y_true, y_pred) {
+  score_metric("text", "squad", y_true, y_pred, list(), nested = TRUE)
+}
+
+squad_v2 <- function(y_true, y_pred, no_answer_probabilities, no_answer_threshold=1) {
+  score_metric("text", "squad_v2", y_true, y_pred, list(no_answer_probabilities = no_answer_probabilities, no_answer_threshold = no_answer_threshold), nested = TRUE)
+}
+
+translation_edit_rate <- function(y_true, y_pred, lowercase=TRUE, no_punctuation=FALSE, return_sentence_level_score=FALSE) {
+  score_metric("text", "translation_edit_rate", y_true, y_pred, list(lowercase = lowercase, no_punctuation = no_punctuation, return_sentence_level_score = return_sentence_level_score), nested = TRUE)
+}

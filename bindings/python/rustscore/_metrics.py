@@ -545,6 +545,138 @@ def memorization_informed_frechet_inception_distance(real_features, generated_fe
 
 mifid = memorization_informed_frechet_inception_distance
 
+def signal_noise_ratio(reference_signal, estimated_signal, *, zero_mean=False, epsilon=2.220446049250313e-16, reduction='none'):
+    """Signal-to-noise ratio in decibels."""
+    return _score('audio', 'signal_noise_ratio', reference_signal, estimated_signal, zero_mean=zero_mean, epsilon=epsilon, reduction=reduction)
+
+snr = signal_noise_ratio
+
+def scale_invariant_signal_noise_ratio(reference_signal, estimated_signal, *, epsilon=2.220446049250313e-16, reduction='none'):
+    """Centered scale-invariant signal-to-noise ratio."""
+    return _score('audio', 'scale_invariant_signal_noise_ratio', reference_signal, estimated_signal, epsilon=epsilon, reduction=reduction)
+
+si_snr = scale_invariant_signal_noise_ratio
+
+def scale_invariant_signal_distortion_ratio(reference_signal, estimated_signal, *, zero_mean=False, epsilon=2.220446049250313e-16, reduction='none'):
+    """Scale-invariant signal-to-distortion ratio."""
+    return _score('audio', 'scale_invariant_signal_distortion_ratio', reference_signal, estimated_signal, zero_mean=zero_mean, epsilon=epsilon, reduction=reduction)
+
+si_sdr = scale_invariant_signal_distortion_ratio
+
+def source_aggregated_signal_distortion_ratio(reference_signal, estimated_signal, *, scale_invariant=True, zero_mean=False, epsilon=2.220446049250313e-16, reduction='none'):
+    """Source-aggregated signal-to-distortion ratio."""
+    return _score('audio', 'source_aggregated_signal_distortion_ratio', reference_signal, estimated_signal, scale_invariant=scale_invariant, zero_mean=zero_mean, epsilon=epsilon, reduction=reduction)
+
+sa_sdr = source_aggregated_signal_distortion_ratio
+
+def complex_scale_invariant_signal_noise_ratio(reference_signal, estimated_signal, *, zero_mean=False, epsilon=2.220446049250313e-16, reduction='none'):
+    """Scale-invariant signal-to-noise ratio for complex frequency representations."""
+    return _score('audio', 'complex_scale_invariant_signal_noise_ratio', reference_signal, estimated_signal, zero_mean=zero_mean, epsilon=epsilon, reduction=reduction)
+
+complex_si_snr = complex_scale_invariant_signal_noise_ratio
+
+def signal_distortion_ratio(reference_signal, estimated_signal, *, filter_length=512, zero_mean=False, load_diag=None, reduction='none'):
+    """Filtered signal-to-distortion ratio in decibels."""
+    return _score('audio', 'signal_distortion_ratio', reference_signal, estimated_signal, filter_length=filter_length, zero_mean=zero_mean, load_diag=load_diag, reduction=reduction)
+
+sdr = signal_distortion_ratio
+
+def edit_distance(y_true, y_pred, *, substitution_cost=1, reduction='mean'):
+    """Levenshtein edit distance."""
+    return _score('text', 'edit_distance', y_true, y_pred, substitution_cost=substitution_cost, reduction=reduction)
+
+def word_error_rate(y_true, y_pred):
+    """Word error rate."""
+    return _score('text', 'word_error_rate', y_true, y_pred)
+
+wer = word_error_rate
+
+def char_error_rate(y_true, y_pred):
+    """Character error rate."""
+    return _score('text', 'char_error_rate', y_true, y_pred)
+
+cer = char_error_rate
+
+def match_error_rate(y_true, y_pred):
+    """Match error rate."""
+    return _score('text', 'match_error_rate', y_true, y_pred)
+
+mer = match_error_rate
+
+def word_information_preserved(y_true, y_pred):
+    """Word information preserved."""
+    return _score('text', 'word_information_preserved', y_true, y_pred)
+
+wip = word_information_preserved
+
+def word_information_lost(y_true, y_pred):
+    """Word information lost."""
+    return _score('text', 'word_information_lost', y_true, y_pred)
+
+wil = word_information_lost
+
+def exact_match(y_true, y_pred, *, ignore_case=False, ignore_punctuation=False, ignore_numbers=False):
+    """Exact string match rate."""
+    return _score('text', 'exact_match', y_true, y_pred, ignore_case=ignore_case, ignore_punctuation=ignore_punctuation, ignore_numbers=ignore_numbers)
+
+def bleu_score(y_true, y_pred, *, n_gram=4, smooth=False, weights=None):
+    """Corpus BLEU score."""
+    return _score('text', 'bleu_score', y_true, y_pred, n_gram=n_gram, smooth=smooth, weights=weights)
+
+def chrf_score(y_true, y_pred, *, n_char_order=6, n_word_order=2, beta=2, lowercase=False, whitespace=False, return_sentence_level_score=False):
+    """Character and word n-gram F-score."""
+    return _score('text', 'chrf_score', y_true, y_pred, n_char_order=n_char_order, n_word_order=n_word_order, beta=beta, lowercase=lowercase, whitespace=whitespace, return_sentence_level_score=return_sentence_level_score)
+
+def pass_at_k(passed, attempts, *, k):
+    """Estimate the probability of finding an accepted generation in k attempts."""
+    return _score('generation', 'pass_at_k', passed, attempts, k=k)
+
+def perplexity(target_tokens, logits, *, ignore_index=None, pooling='token'):
+    """Compute perplexity from model logits and their target token IDs."""
+    return _score('generation', 'perplexity', target_tokens, logits, ignore_index=ignore_index, pooling=pooling)
+
+def distinct_n(generated_texts, *, n=2):
+    """Measure the share of distinct n-grams in generated text."""
+    return _score('generation', 'distinct_n', generated_texts, None, n=n)
+
+def bertscore_from_embeddings(reference_embeddings, predicted_embeddings, *, reference_weights=None, prediction_weights=None):
+    """Compute BERTScore precision, recall and F1 for one pair of token matrices."""
+    return _score('generation', 'bertscore_from_embeddings', reference_embeddings, predicted_embeddings, reference_weights=reference_weights, prediction_weights=prediction_weights)
+
+def short_time_objective_intelligibility(reference_signal, estimated_signal, *, fs, reduction='none'):
+    """Classical short-time objective intelligibility."""
+    return _score('audio', 'short_time_objective_intelligibility', reference_signal, estimated_signal, fs=fs, reduction=reduction)
+
+stoi = short_time_objective_intelligibility
+
+def clip_score_from_embeddings(source_embeddings, target_embeddings):
+    """Score aligned image or text pairs using projected CLIP features."""
+    return _score('multimodal', 'clip_score_from_embeddings', source_embeddings, target_embeddings)
+
+def clip_iqa_from_embeddings(image_embeddings, prompt_embeddings):
+    """Score image quality from positive and negative CLIP prompt pairs."""
+    return _score('multimodal', 'clip_iqa_from_embeddings', image_embeddings, prompt_embeddings)
+
+def lip_vertex_error(reference_vertices, predicted_vertices, *, mouth_map):
+    """Average maximum squared mouth-vertex error across aligned frames."""
+    return _score('multimodal', 'lip_vertex_error', reference_vertices, predicted_vertices, mouth_map=mouth_map)
+
+def rouge_score(y_true, y_pred, *, rouge_keys=['rouge1', 'rouge2', 'rougeL', 'rougeLsum'], accumulate='best'):
+    """ROUGE n-gram and longest common subsequence scores."""
+    return _score('text', 'rouge_score', y_true, y_pred, rouge_keys=rouge_keys, accumulate=accumulate)
+
+def squad(y_true, y_pred):
+    """SQuAD answer exact-match and token F1 percentages."""
+    return _score('text', 'squad', y_true, y_pred)
+
+def squad_v2(y_true, y_pred, *, no_answer_probabilities, no_answer_threshold=1):
+    """SQuAD v2 answer scores and no-answer thresholds."""
+    return _score('text', 'squad_v2', y_true, y_pred, no_answer_probabilities=no_answer_probabilities, no_answer_threshold=no_answer_threshold)
+
+def translation_edit_rate(y_true, y_pred, *, lowercase=True, no_punctuation=False, return_sentence_level_score=False):
+    """Translation edit rate with block shifts."""
+    return _score('text', 'translation_edit_rate', y_true, y_pred, lowercase=lowercase, no_punctuation=no_punctuation, return_sentence_level_score=return_sentence_level_score)
+
 __all__ = [
     'mean_absolute_error',
     'mean_squared_error',
@@ -696,4 +828,43 @@ __all__ = [
     'fid',
     'memorization_informed_frechet_inception_distance',
     'mifid',
+    'signal_noise_ratio',
+    'snr',
+    'scale_invariant_signal_noise_ratio',
+    'si_snr',
+    'scale_invariant_signal_distortion_ratio',
+    'si_sdr',
+    'source_aggregated_signal_distortion_ratio',
+    'sa_sdr',
+    'complex_scale_invariant_signal_noise_ratio',
+    'complex_si_snr',
+    'signal_distortion_ratio',
+    'sdr',
+    'edit_distance',
+    'word_error_rate',
+    'wer',
+    'char_error_rate',
+    'cer',
+    'match_error_rate',
+    'mer',
+    'word_information_preserved',
+    'wip',
+    'word_information_lost',
+    'wil',
+    'exact_match',
+    'bleu_score',
+    'chrf_score',
+    'pass_at_k',
+    'perplexity',
+    'distinct_n',
+    'bertscore_from_embeddings',
+    'short_time_objective_intelligibility',
+    'stoi',
+    'clip_score_from_embeddings',
+    'clip_iqa_from_embeddings',
+    'lip_vertex_error',
+    'rouge_score',
+    'squad',
+    'squad_v2',
+    'translation_edit_rate',
 ]

@@ -1,6 +1,6 @@
 # Metric reference
 
-RustScore exposes 122 definitions in Python and R.
+RustScore exposes 149 definitions in Python and R.
 
 Run `import rustscore` before using the Python examples.
 
@@ -2841,3 +2841,633 @@ rustscore::vmaf_mean(frame_scores = frame_scores)
 ```
 
 Expected result is `92`.
+
+## Text evaluation
+
+### edit_distance
+
+Count the minimum insertions, deletions, and substitutions to transform each prediction into its reference. Insertions and deletions cost one. Set reduction to mean, sum, or none.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>ED</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>min</mo><mrow><mi>&#x003C0;</mi></mrow></msub><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><msub><mi>I</mi><mi>&#x003C0;</mi></msub><mo>&#x0002B;</mo><msub><mi>D</mi><mi>&#x003C0;</mi></msub><mo>&#x0002B;</mo><msub><mi>c</mi><mi>s</mi></msub><msub><mi>S</mi><mi>&#x003C0;</mi></msub><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></div>
+
+`edit_distance(y_true, y_pred, *, substitution_cost=1, reduction='mean')`
+
+```python
+y_true = ['kitten', 'café']
+y_pred = ['sitting', 'Café']
+rustscore.edit_distance(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c("kitten", "café")
+y_pred <- c("sitting", "Café")
+rustscore::edit_distance(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `2`.
+
+### word_error_rate
+
+Divide the total word edits across reference–prediction pairs by the total reference words. Split words on whitespace.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>d</mi><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>R</mi><mi>i</mi></msub><msub><mo stretchy="false">&#x0007C;</mo><mi>w</mi></msub></mrow></mfrac></mrow></math></div>
+
+`word_error_rate(y_true, y_pred)`
+
+Aliases include `wer`.
+
+```python
+y_true = ['a b c', 'd e f g']
+y_pred = ['b a c', 'd e extras x g']
+rustscore.word_error_rate(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c("a b c", "d e f g")
+y_pred <- c("b a c", "d e extras x g")
+rustscore::word_error_rate(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.57142857`.
+
+### char_error_rate
+
+Divide the total Unicode character edits by the total reference characters. Include whitespace in the counts.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>d</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>R</mi><mi>i</mi></msub><msub><mo stretchy="false">&#x0007C;</mo><mi>c</mi></msub></mrow></mfrac></mrow></math></div>
+
+`char_error_rate(y_true, y_pred)`
+
+Aliases include `cer`.
+
+```python
+y_true = ['é a']
+y_pred = ['éa!']
+rustscore.char_error_rate(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c("é a")
+y_pred <- c("éa!")
+rustscore::char_error_rate(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.66666667`.
+
+### match_error_rate
+
+Divide total word edits by the sum of the greater word count of each reference–prediction pair.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>d</mi><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo>max</mo><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>R</mi><mi>i</mi></msub><msub><mo stretchy="false">&#x0007C;</mo><mi>w</mi></msub><mo>&#x0002C;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>P</mi><mi>i</mi></msub><msub><mo stretchy="false">&#x0007C;</mo><mi>w</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`match_error_rate(y_true, y_pred)`
+
+Aliases include `mer`.
+
+```python
+y_true = ['a b c', 'd e f g']
+y_pred = ['b a c', 'd e extras x g']
+rustscore.match_error_rate(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c("a b c", "d e f g")
+y_pred <- c("b a c", "d e extras x g")
+rustscore::match_error_rate(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.5`.
+
+### word_information_preserved
+
+Square the count of matched words and divide by the product of total reference words and total predicted words. Matches equal the sum of each pair’s greater word count minus total edits.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mi>M</mi><mo>&#x02212;</mo><mi>D</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><mo stretchy="false">&#x00028;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>R</mi><mi>i</mi></msub><msub><mo stretchy="false">&#x0007C;</mo><mi>w</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>P</mi><mi>i</mi></msub><msub><mo stretchy="false">&#x0007C;</mo><mi>w</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>M</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo>max</mo><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>R</mi><mi>i</mi></msub><msub><mo stretchy="false">&#x0007C;</mo><mi>w</mi></msub><mo>&#x0002C;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>P</mi><mi>i</mi></msub><msub><mo stretchy="false">&#x0007C;</mo><mi>w</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>D</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>d</mi><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`word_information_preserved(y_true, y_pred)`
+
+Aliases include `wip`.
+
+```python
+y_true = ['a b c', 'd e f g']
+y_pred = ['b a c', 'd e extras x g']
+rustscore.word_information_preserved(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c("a b c", "d e f g")
+y_pred <- c("b a c", "d e extras x g")
+rustscore::word_information_preserved(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.28571429`.
+
+### word_information_lost
+
+Subtract word information preserved from one.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">L</mi></mrow><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">P</mi></mrow></mrow></math></div>
+
+`word_information_lost(y_true, y_pred)`
+
+Aliases include `wil`.
+
+```python
+y_true = ['a b c', 'd e f g']
+y_pred = ['b a c', 'd e extras x g']
+rustscore.word_information_lost(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c("a b c", "d e f g")
+y_pred <- c("b a c", "d e extras x g")
+rustscore::word_information_lost(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.71428571`.
+
+### exact_match
+
+Average normalized string equality. Options lowercase Unicode and remove ASCII punctuation or digits. Whitespace stays significant.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">M</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
+
+`exact_match(y_true, y_pred, *, ignore_case=False, ignore_punctuation=False, ignore_numbers=False)`
+
+```python
+y_true = ['Hello, 42!', 'ABC?']
+y_pred = ['hello ', 'xyz2']
+rustscore.exact_match(y_true=y_true, y_pred=y_pred, ignore_case=True, ignore_punctuation=True, ignore_numbers=True)
+```
+
+```r
+y_true <- c("Hello, 42!", "ABC?")
+y_pred <- c("hello ", "xyz2")
+rustscore::exact_match(y_true = y_true, y_pred = y_pred, ignore_case = TRUE, ignore_punctuation = TRUE, ignore_numbers = TRUE)
+```
+
+Expected result is `0.5`.
+
+### bleu_score
+
+Combine clipped whitespace-delimited n-gram precision with a weighted geometric mean and the closest-reference brevity penalty. Scores use the TorchMetrics 0–1 scale. Supply one reference string or a list of references per prediction.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">U</mi></mrow><mo>&#x0003D;</mo><mi>exp</mi><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>min</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><mi>r</mi><mo>&#x0002F;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></msubsup><msub><mi>w</mi><mi>k</mi></msub><mi>log</mi><msub><mi>p</mi><mi>k</mi></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`bleu_score(y_true, y_pred, *, n_gram=4, smooth=False, weights=None)`
+
+```python
+y_true = [['the cat is on the mat']]
+y_pred = ['the cat is on the rug']
+rustscore.bleu_score(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- matrix(c("the cat is on the mat"), nrow = 1, byrow = TRUE)
+y_pred <- c("the cat is on the rug")
+rustscore::bleu_score(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.75983569`.
+
+### chrf_score
+
+Average overlap F-beta across requested n-gram orders after choosing each sentence’s best reference. Scores use the TorchMetrics 0–1 scale. Optional sentence output is a pair of corpus score and per-sentence scores.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">F</mi></mrow><mrow><mi>&#x003B2;</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>K</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></munderover><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><msub><mi>p</mi><mi>k</mi></msub><msub><mi>r</mi><mi>k</mi></msub></mrow><mrow><msup><mi>&#x003B2;</mi><mn>2</mn></msup><msub><mi>p</mi><mi>k</mi></msub><mo>&#x0002B;</mo><msub><mi>r</mi><mi>k</mi></msub></mrow></mfrac></mrow></math></div>
+
+`chrf_score(y_true, y_pred, *, n_char_order=6, n_word_order=2, beta=2, lowercase=False, whitespace=False, return_sentence_level_score=False)`
+
+```python
+y_true = [['ddd', 'abd']]
+y_pred = ['abc']
+rustscore.chrf_score(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- matrix(c("ddd", "abd"), nrow = 1, byrow = TRUE)
+y_pred <- c("abc")
+rustscore::chrf_score(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.14583333`.
+
+### rouge_score
+
+Compute precision, recall, and F1 from clipped n-gram overlap (rouge1 through rouge9), longest common subsequence (rougeL), or union longest common subsequence across newline-delimited sentences (rougeLsum). The default tokenizer lowercases and extracts runs of ASCII letters and digits. Select the best reference by F1 for each key, or set accumulate to avg. The result is a pair of parallel lists of names and values. For each requested key, columns are precision, recall, and fmeasure in that order.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>H</mi><mi>i</mi></msub><mo>&#x0002F;</mo><msub><mi>N</mi><mrow><msub><mi>P</mi><mi>i</mi></msub></mrow></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>R</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>H</mi><mi>i</mi></msub><mo>&#x0002F;</mo><msub><mi>N</mi><mrow><msub><mi>R</mi><mi>i</mi></msub></mrow></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>F</mi><mrow><mn>1</mn><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><msub><mi>H</mi><mi>i</mi></msub></mrow><mrow><msub><mi>N</mi><mrow><msub><mi>P</mi><mi>i</mi></msub></mrow></msub><mo>&#x0002B;</mo><msub><mi>N</mi><mrow><msub><mi>R</mi><mi>i</mi></msub></mrow></msub></mrow></mfrac><mi>;</mi><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><mover><mi>P</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0002C;</mo><mover><mi>R</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0002C;</mo><msub><mover><mi>F</mi><mo stretchy="true">&#x000AF;</mo></mover><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>R</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>F</mi><mrow><mn>1</mn><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`rouge_score(y_true, y_pred, *, rouge_keys=['rouge1', 'rouge2', 'rougeL', 'rougeLsum'], accumulate='best')`
+
+```python
+y_true = [['alpha beta\ngamma alpha', 'nothing matches']]
+y_pred = ['gamma alpha\nalpha beta']
+rustscore.rouge_score(y_true=y_true, y_pred=y_pred, accumulate='avg')
+```
+
+```r
+y_true <- matrix(c("alpha beta\ngamma alpha", "nothing matches"), nrow = 1, byrow = TRUE)
+y_pred <- c("gamma alpha\nalpha beta")
+rustscore::rouge_score(y_true = y_true, y_pred = y_pred, accumulate = "avg")
+```
+
+Expected result is `[[rouge1_precision, rouge1_recall, rouge1_fmeasure, rouge2_precision, rouge2_recall, rouge2_fmeasure, rougeL_precision, rougeL_recall, rougeL_fmeasure, rougeLsum_precision, rougeLsum_recall, rougeLsum_fmeasure], [0.5, 0.5, 0.5, 0.33333333, 0.33333333, 0.33333333, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5]]`.
+
+### squad
+
+Lowercase answers, remove punctuation and English articles, and collapse whitespace. For each question, take the best normalized match and best token-overlap F1 across reference answers. Supply predictions and reference alternatives in the same question order. A null prediction scores zero. The result is a pair of parallel lists with exact_match and f1 in percent.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">M</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>100</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mo>max</mo><mrow><mi>r</mi><mo>&#x02208;</mo><msub><mi>R</mi><mi>i</mi></msub></mrow></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007D;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mrow><mi mathvariant="normal">F</mi><mn>1</mn></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>100</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mo>max</mo><mrow><mi>r</mi><mo>&#x02208;</mo><msub><mi>R</mi><mi>i</mi></msub></mrow></msub><mfrac><mrow><mn>2</mn><mspace width="0.167em" /><mo stretchy="false">&#x0007C;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02229;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x0007C;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></mfrac></mrow></math></div>
+
+`squad(y_true, y_pred)`
+
+```python
+y_true = [['An Arctic fox!', 'silver fox'], ['read this'], ['other']]
+y_pred = ['ARCTIC Fox.', 'read', None]
+rustscore.squad(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- list(list("An Arctic fox!", "silver fox"), list("read this"), list("other"))
+y_pred <- list("ARCTIC Fox.", "read", NULL)
+rustscore::squad(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `[[exact_match, f1], [33.333333, 55.555556]]`.
+
+### squad_v2
+
+An empty reference list identifies an unanswerable question. Predict no answer when its probability exceeds no_answer_threshold. Report overall exact and F1 percentages and count, HasAns and NoAns groups when present, and best exact and F1 percentages and their thresholds. The result is a pair of parallel lists of names and values. Probability ties in the best-threshold sweep follow input order.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C4;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>100</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">[</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>q</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mi>&#x003C4;</mi><mo stretchy="false">&#x0007D;</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>R</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mo>&#x02205;</mo><mo stretchy="false">&#x0007D;</mo><mo>&#x0002B;</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>q</mi><mi>i</mi></msub><mo>&#x02264;</mo><mi>&#x003C4;</mi><mo stretchy="false">&#x0007D;</mo><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">]</mo></mrow></math></div>
+
+`squad_v2(y_true, y_pred, *, no_answer_probabilities, no_answer_threshold=1)`
+
+```python
+y_true = [['red apple'], [], ['The Tree', 'Oak'], []]
+y_pred = ['apple', 'wrong', 'tree', '']
+no_answer_probabilities = [0.1, 0.8, 0.6, 0.2]
+rustscore.squad_v2(y_true=y_true, y_pred=y_pred, no_answer_probabilities=no_answer_probabilities, no_answer_threshold=0.6)
+```
+
+```r
+y_true <- list(list("red apple"), list(), list("The Tree", "Oak"), list())
+y_pred <- c("apple", "wrong", "tree", "")
+no_answer_probabilities <- c(0.1, 0.8, 0.6, 0.2)
+rustscore::squad_v2(y_true = y_true, y_pred = y_pred, no_answer_probabilities = no_answer_probabilities, no_answer_threshold = 0.6)
+```
+
+Expected result is `[[exact, f1, total, HasAns_exact, HasAns_f1, HasAns_total, NoAns_exact, NoAns_f1, NoAns_total, best_exact, best_exact_thresh, best_f1, best_f1_thresh], [75, 91.666667, 4, 50, 83.333333, 2, 100, 100, 2, 75, 0.6, 91.666667, 0.6]]`.
+
+### translation_edit_rate
+
+Count unit token insertions, deletions, substitutions, and greedy block shifts. For each prediction, select the fewest edits across references and use their mean token count. Divide the total edits by the sum of these mean reference lengths. The whitespace tokenizer can lowercase and remove selected ASCII punctuation. Optional sentence output is a pair of corpus score and per-sentence scores.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>TER</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mo>min</mo><mrow><mi>r</mi><mo>&#x02208;</mo><msub><mi>R</mi><mi>i</mi></msub></mrow></msub><msub><mi>D</mi><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x0002C;</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>R</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></mfrac><msub><mo>&#x02211;</mo><mrow><mi>r</mi><mo>&#x02208;</mo><msub><mi>R</mi><mi>i</mi></msub></mrow></msub><mo stretchy="false">&#x0007C;</mo><mi>r</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac></mrow></math></div>
+
+`translation_edit_rate(y_true, y_pred, *, lowercase=True, no_punctuation=False, return_sentence_level_score=False)`
+
+```python
+y_true = [['a b c d'], ['there is a cat on the mat', 'a cat is on the mat']]
+y_pred = ['c d a b', 'the cat is on the mat']
+rustscore.translation_edit_rate(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- list(list("a b c d"), list("there is a cat on the mat", "a cat is on the mat"))
+y_pred <- c("c d a b", "the cat is on the mat")
+rustscore::translation_edit_rate(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.19047619`.
+
+## Audio comparison
+
+### signal_noise_ratio
+
+Take ten times the base-ten logarithm of the stabilized reference energy divided by stabilized residual energy. The last axis is time. Optional centering subtracts the mean from each signal. The default stabilization uses float64 machine epsilon. Leading axes are returned unless reduction is mean.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mo>&#x02016;</mo><mi>x</mi><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow><mrow><mo>&#x02016;</mo><mi>x</mi><mo>&#x02212;</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`signal_noise_ratio(reference_signal, estimated_signal, *, zero_mean=False, epsilon=2.220446049250313e-16, reduction='none')`
+
+Aliases include `snr`.
+
+```python
+reference_signal = [3, -0.5, 2, 7]
+estimated_signal = [2.5, 0, 2, 8]
+rustscore.signal_noise_ratio(reference_signal=reference_signal, estimated_signal=estimated_signal)
+```
+
+```r
+reference_signal <- c(3, -0.5, 2, 7)
+estimated_signal <- c(2.5, 0, 2, 8)
+rustscore::signal_noise_ratio(reference_signal = reference_signal, estimated_signal = estimated_signal)
+```
+
+Expected result is `16.180481`.
+
+### scale_invariant_signal_noise_ratio
+
+Center both signals along the last axis, then project the estimate onto the centered reference. Express the stabilized projected energy divided by stabilized residual energy in decibels.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0002C;</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x02212;</mo><mover><mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover></mrow><mo accent="true">&#x02015;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`scale_invariant_signal_noise_ratio(reference_signal, estimated_signal, *, epsilon=2.220446049250313e-16, reduction='none')`
+
+Aliases include `si_snr`.
+
+```python
+reference_signal = [3, -0.5, 2, 7]
+estimated_signal = [2.5, 0, 2, 8]
+rustscore.scale_invariant_signal_noise_ratio(reference_signal=reference_signal, estimated_signal=estimated_signal)
+```
+
+```r
+reference_signal <- c(3, -0.5, 2, 7)
+estimated_signal <- c(2.5, 0, 2, 8)
+rustscore::scale_invariant_signal_noise_ratio(reference_signal = reference_signal, estimated_signal = estimated_signal)
+```
+
+Expected result is `15.091756`.
+
+### scale_invariant_signal_distortion_ratio
+
+Fit a single scale to the reference along the last axis using its stabilized inner product with the estimate. Compare stabilized projected energy to stabilized residual energy in decibels. Centering is optional.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x027E8;</mi><mi>x</mi><mo>&#x0002C;</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><mi>&#x027E9;</mi><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow><mrow><mo>&#x02016;</mo><mi>x</mi><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mo>&#x02016;</mo><mi>&#x003B1;</mi><mi>x</mi><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow><mrow><mo>&#x02016;</mo><mi>&#x003B1;</mi><mi>x</mi><mo>&#x02212;</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`scale_invariant_signal_distortion_ratio(reference_signal, estimated_signal, *, zero_mean=False, epsilon=2.220446049250313e-16, reduction='none')`
+
+Aliases include `si_sdr`.
+
+```python
+reference_signal = [3, -0.5, 2, 7]
+estimated_signal = [2.5, 0, 2, 8]
+rustscore.scale_invariant_signal_distortion_ratio(reference_signal=reference_signal, estimated_signal=estimated_signal)
+```
+
+```r
+reference_signal <- c(3, -0.5, 2, 7)
+estimated_signal <- c(2.5, 0, 2, 8)
+rustscore::scale_invariant_signal_distortion_ratio(reference_signal = reference_signal, estimated_signal = estimated_signal)
+```
+
+Expected result is `18.402992`.
+
+### source_aggregated_signal_distortion_ratio
+
+Inputs end in speaker and time axes. Pool reference and residual power across every aligned speaker and time sample. A single shared gain projects the estimate onto the joint reference by default. Optional centering subtracts a separate mean for each speaker.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">A</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><mo>&#x02016;</mo><mi>&#x003B1;</mi><msub><mi>x</mi><mi>c</mi></msub><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><mo>&#x02016;</mo><mi>&#x003B1;</mi><msub><mi>x</mi><mi>c</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><mi>c</mi></msub><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`source_aggregated_signal_distortion_ratio(reference_signal, estimated_signal, *, scale_invariant=True, zero_mean=False, epsilon=2.220446049250313e-16, reduction='none')`
+
+Aliases include `sa_sdr`.
+
+```python
+reference_signal = [[1, -1, 0], [0, 2, -2]]
+estimated_signal = [[2, -1, 0.2], [0.3, 1.2, -1.8]]
+rustscore.source_aggregated_signal_distortion_ratio(reference_signal=reference_signal, estimated_signal=estimated_signal)
+```
+
+```r
+reference_signal <- matrix(c(1, -1, 0, 0, 2, -2), nrow = 2, byrow = TRUE)
+estimated_signal <- matrix(c(2, -1, 0.2, 0.3, 1.2, -1.8), nrow = 2, byrow = TRUE)
+rustscore::source_aggregated_signal_distortion_ratio(reference_signal = reference_signal, estimated_signal = estimated_signal)
+```
+
+Expected result is `6.7548891`.
+
+### complex_scale_invariant_signal_noise_ratio
+
+Inputs end in frequency, time and a two-element real/imaginary axis. Flatten those three axes and apply the real scale-invariant projection used by TorchMetrics. The caller supplies the frequency representation.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">C</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mo>vec</mo><mo stretchy="false">[</mo><mi>&#x0211C;</mi><mi>X</mi><mo>&#x0002C;</mo><mi>&#x02111;</mi><mi>X</mi><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mo>vec</mo><mo stretchy="false">[</mo><mi>&#x0211C;</mi><mover accent="true"><mrow><mi>X</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x0002C;</mo><mi>&#x02111;</mi><mover accent="true"><mrow><mi>X</mi></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">]</mo><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`complex_scale_invariant_signal_noise_ratio(reference_signal, estimated_signal, *, zero_mean=False, epsilon=2.220446049250313e-16, reduction='none')`
+
+Aliases include `complex_si_snr`.
+
+```python
+reference_signal = [[[1, 0], [0, 1]]]
+estimated_signal = [[[0.5, 0.1], [0, 1.2]]]
+rustscore.complex_scale_invariant_signal_noise_ratio(reference_signal=reference_signal, estimated_signal=estimated_signal)
+```
+
+```r
+reference_signal <- list(list(list(1, 0), list(0, 1)))
+estimated_signal <- list(list(list(0.5, 0.1), list(0, 1.2)))
+rustscore::complex_scale_invariant_signal_noise_ratio(reference_signal = reference_signal, estimated_signal = estimated_signal)
+```
+
+Expected result is `7.5332767`.
+
+### signal_distortion_ratio
+
+Normalize each waveform and fit the reference distortion filter using the autocorrelation Toeplitz system. Divide the resulting coherence by one minus coherence and convert to decibels. The direct solver supports optional centering, diagonal loading and batched waveforms. Conjugate-gradient mode remains pending.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>h</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo>&#x0002B;</mo><mi>&#x003BB;</mi><mi>I</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>b</mi><mo>&#x0002C;</mo><mspace width="2em" /><mi>c</mi><mo>&#x0003D;</mo><msup><mi>b</mi><mo>&#x022A4;</mo></msup><mi>h</mi><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>c</mi></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>c</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`signal_distortion_ratio(reference_signal, estimated_signal, *, filter_length=512, zero_mean=False, load_diag=None, reduction='none')`
+
+Aliases include `sdr`.
+
+```python
+reference_signal = [1, 2, 3, 0]
+estimated_signal = [2.1, 0.9, -1, 1.6]
+rustscore.signal_distortion_ratio(reference_signal=reference_signal, estimated_signal=estimated_signal, filter_length=2)
+```
+
+```r
+reference_signal <- c(1, 2, 3, 0)
+estimated_signal <- c(2.1, 0.9, -1, 1.6)
+rustscore::signal_distortion_ratio(reference_signal = reference_signal, estimated_signal = estimated_signal, filter_length = 2)
+```
+
+Expected result is `-8.2871464`.
+
+### short_time_objective_intelligibility
+
+Resample the aligned waveforms to 10 kHz, remove silent reference frames, and compare 30-frame third-octave envelopes after normalization and clipping. Waveform time is the final axis. Signals with fewer than 30 analysis frames return 1e-5, as in this example. This release implements classical STOI. Extended STOI is pending.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">I</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>J</mi><mi>M</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>J</mi></munderover><munderover><mo>&#x02211;</mo><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>M</mi></munderover><mo>corr</mo><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>j</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub><mo>&#x0002C;</mo><msub><mover><mi>y</mi><mo>&#x0007E;</mo></mover><mrow><mi>j</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`short_time_objective_intelligibility(reference_signal, estimated_signal, *, fs, reduction='none')`
+
+Aliases include `stoi`.
+
+```python
+reference_signal = [0, 1, 0, -1]
+estimated_signal = [0, 0.8, 0.1, -0.9]
+rustscore.short_time_objective_intelligibility(reference_signal=reference_signal, estimated_signal=estimated_signal, fs=10000)
+```
+
+```r
+reference_signal <- c(0, 1, 0, -1)
+estimated_signal <- c(0, 0.8, 0.1, -0.9)
+rustscore::short_time_objective_intelligibility(reference_signal = reference_signal, estimated_signal = estimated_signal, fs = 10000)
+```
+
+Expected result is `1e-05`.
+
+## Generation evaluation
+
+### pass_at_k
+
+Average the unbiased pass@k estimator over tasks. Supply independent test outcomes aggregated into one passed count and one attempt count per task. Every task needs at least k attempts. The calculation matches the estimator used by HumanEval and Evaluate code_eval. Run candidate tests in your evaluation system and pass only their counts to RustScore.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">@</mi></mrow><mi>k</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>M</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>M</mi></munderover><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>c</mi><mi>i</mi></msub></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo></mrow><mrow><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
+
+`pass_at_k(passed, attempts, *, k)`
+
+```python
+passed = [1, 3, 0]
+attempts = [5, 6, 8]
+rustscore.pass_at_k(passed=passed, attempts=attempts, k=2)
+```
+
+```r
+passed <- c(1, 3, 0)
+attempts <- c(5, 6, 8)
+rustscore::pass_at_k(passed = passed, attempts = attempts, k = 2)
+```
+
+Expected result is `0.4`.
+
+### perplexity
+
+Exponentiate the mean negative log probability of the zero-based target tokens. Use a tokens-by-vocabulary matrix for one sequence or a batch with an initial sequence axis. Each target sequence has a matching logits row per token. Align logits with the next token before calling, and pass ignore_index to mask padding. Token pooling matches the TorchMetrics aggregation. Sequence pooling averages per-sequence perplexities, and none returns one score per sequence. Use the same checkpoint, tokenizer, sequence boundaries, and truncation to compare scores.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">L</mi></mrow><mo>&#x0003D;</mo><mi>exp</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mi>I</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x02208;</mo><mi>I</mi></mrow></msub><mi>log</mi><mi>p</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`perplexity(target_tokens, logits, *, ignore_index=None, pooling='token')`
+
+```python
+target_tokens = [[0, -100], [0, 1]]
+logits = [[[1000, 1000], [-99, 99]], [[0, 0], [0, 0]]]
+rustscore.perplexity(target_tokens=target_tokens, logits=logits, ignore_index=-100)
+```
+
+```r
+target_tokens <- matrix(c(0, -100, 0, 1), nrow = 2, byrow = TRUE)
+logits <- list(list(list(1000, 1000), list(-99, 99)), list(list(0, 0), list(0, 0)))
+rustscore::perplexity(target_tokens = target_tokens, logits = logits, ignore_index = -100)
+```
+
+Expected result is `2`.
+
+### distinct_n
+
+Divide the number of unique n-grams by the number of n-gram occurrences in the corpus. Token boundaries follow Unicode whitespace. Letter case and punctuation are retained. N-grams stay inside a text. The numerical zero indicates there were no n-grams at the requested order.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow><mi>n</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mrow><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">q</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>G</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>G</mi><mi>n</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></mfrac></mrow></math></div>
+
+`distinct_n(generated_texts, *, n=2)`
+
+```python
+generated_texts = ['a b a b', 'b a']
+rustscore.distinct_n(generated_texts=generated_texts)
+```
+
+```r
+generated_texts <- c("a b a b", "b a")
+rustscore::distinct_n(generated_texts = generated_texts)
+```
+
+Expected result is `0.5`.
+
+### bertscore_from_embeddings
+
+For each predicted token take its largest cosine similarity to an eligible reference token, then average for precision. Reverse the roles for recall and calculate the harmonic mean. Supply contextual embeddings from the same checkpoint, tokenizer, and hidden layer for both texts. For the standard English RoBERTa-large protocol use layer 17. Remove padding and special tokens before scoring. Weights replace uniform averaging and may carry corpus IDF. The result is [precision, recall, F1] before optional model-specific rescaling. An empty eligible token set gives three zeros.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><msub><mo>max</mo><mi>i</mi></msub><mi>cos</mi><mo stretchy="false">&#x00028;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>R</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>v</mi><mi>i</mi></msub><msub><mo>max</mo><mi>j</mi></msub><mi>cos</mi><mo stretchy="false">&#x00028;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>P</mi><mi>R</mi></mrow><mrow><mi>P</mi><mo>&#x0002B;</mo><mi>R</mi></mrow></mfrac></mrow></math></div>
+
+`bertscore_from_embeddings(reference_embeddings, predicted_embeddings, *, reference_weights=None, prediction_weights=None)`
+
+```python
+reference_embeddings = [[1, 0], [0, 1]]
+predicted_embeddings = [[9, 0]]
+reference_weights = [1, 3]
+rustscore.bertscore_from_embeddings(reference_embeddings=reference_embeddings, predicted_embeddings=predicted_embeddings, reference_weights=reference_weights)
+```
+
+```r
+reference_embeddings <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+predicted_embeddings <- matrix(c(9, 0), nrow = 1, byrow = TRUE)
+reference_weights <- c(1, 3)
+rustscore::bertscore_from_embeddings(reference_embeddings = reference_embeddings, predicted_embeddings = predicted_embeddings, reference_weights = reference_weights)
+```
+
+Expected result is `[1, 0.25, 0.4]`.
+
+## Multimodal evaluation
+
+### clip_score_from_embeddings
+
+Compute cosine similarity in each aligned pair, average across pairs, multiply by 100, and floor the result at zero. Supply projected text or image embeddings from the same CLIP checkpoint. TorchMetrics defaults to openai/clip-vit-large-patch14; use its matching image processor or tokenizer for both sets.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>max</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mfrac><mrow><mn>100</mn></mrow><mrow><mi>N</mi></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>N</mi></msubsup><mi>cos</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`clip_score_from_embeddings(source_embeddings, target_embeddings)`
+
+```python
+source_embeddings = [[1, 0], [1, 0]]
+target_embeddings = [[1, 0], [0, 1]]
+rustscore.clip_score_from_embeddings(source_embeddings=source_embeddings, target_embeddings=target_embeddings)
+```
+
+```r
+source_embeddings <- matrix(c(1, 0, 1, 0), nrow = 2, byrow = TRUE)
+target_embeddings <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+rustscore::clip_score_from_embeddings(source_embeddings = source_embeddings, target_embeddings = target_embeddings)
+```
+
+Expected result is `50`.
+
+### clip_iqa_from_embeddings
+
+Apply a two-way softmax to scaled cosine similarities for each prompt pair and return the positive probability. Supply prompt features as alternating positive and negative rows. The result has one row per image and one column per prompt pair. Keep the prompts, checkpoint, and preprocessing fixed. For the CLIP-IQA quality prompt, use Good photo. and Bad photo. as the positive and negative texts.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>exp</mi><mo stretchy="false">&#x00028;</mo><mn>100</mn><mo stretchy="false">[</mo><mi>cos</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>cos</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`clip_iqa_from_embeddings(image_embeddings, prompt_embeddings)`
+
+```python
+image_embeddings = [[1, 0], [0, 1]]
+prompt_embeddings = [[1, 0], [1, 0]]
+rustscore.clip_iqa_from_embeddings(image_embeddings=image_embeddings, prompt_embeddings=prompt_embeddings)
+```
+
+```r
+image_embeddings <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+prompt_embeddings <- matrix(c(1, 0, 1, 0), nrow = 2, byrow = TRUE)
+rustscore::clip_iqa_from_embeddings(image_embeddings = image_embeddings, prompt_embeddings = prompt_embeddings)
+```
+
+Expected result is `[[0.5], [0.5]]`.
+
+### lip_vertex_error
+
+For each common frame, find the largest squared XYZ error over the zero-based vertex indices in mouth_map. Average those errors over the shared prefix if the clips have different lengths. Supply both meshes in frames-by-vertices-by-XYZ order and use the same coordinate scale.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">V</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mo>max</mo><mrow><mi>v</mi><mo>&#x02208;</mo><mi>M</mi></mrow></msub><mo>&#x02016;</mo><msub><mi>x</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>v</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>v</mi></mrow></msub><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup></mrow></math></div>
+
+`lip_vertex_error(reference_vertices, predicted_vertices, *, mouth_map)`
+
+```python
+reference_vertices = [[[0, 0, 0]], [[0, 0, 0]]]
+predicted_vertices = [[[1, 0, 0]], [[0, 2, 0]]]
+mouth_map = [0]
+rustscore.lip_vertex_error(reference_vertices=reference_vertices, predicted_vertices=predicted_vertices, mouth_map=mouth_map)
+```
+
+```r
+reference_vertices <- list(list(list(0, 0, 0)), list(list(0, 0, 0)))
+predicted_vertices <- list(list(list(1, 0, 0)), list(list(0, 2, 0)))
+mouth_map <- c(0)
+rustscore::lip_vertex_error(reference_vertices = reference_vertices, predicted_vertices = predicted_vertices, mouth_map = mouth_map)
+```
+
+Expected result is `2.5`.

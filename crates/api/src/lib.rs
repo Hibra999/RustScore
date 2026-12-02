@@ -3,21 +3,28 @@
 use rustscore_core::{MetricError, Result};
 use std::collections::BTreeSet;
 
+mod audio;
 mod classification;
 mod clustering;
 mod coco;
 mod detection;
 mod fairness;
 mod forecasting;
+mod generation;
 mod image;
 mod image_distribution;
 mod pairwise;
 mod panoptic;
 mod probability;
 mod regression;
+mod sdr;
 mod segmentation;
 mod shape;
+mod stoi;
 mod survival;
+mod text;
+mod text_overlap;
+mod text_ter;
 mod video;
 mod vision;
 
@@ -246,6 +253,11 @@ pub fn evaluate(
 ) -> Result<Value> {
     let options = &Options(options);
     match family {
+        "audio" if name == "signal_distortion_ratio" => sdr::evaluate(y_true, y_pred, options),
+        "audio" if name == "short_time_objective_intelligibility" => {
+            stoi::evaluate(y_true, y_pred, options)
+        }
+        "audio" => audio::evaluate(name, y_true, y_pred, options),
         "classification"
             if matches!(
                 name,
@@ -263,12 +275,19 @@ pub fn evaluate(
         "detection" => detection::evaluate(name, y_true, y_pred, options),
         "fairness" => fairness::evaluate(name, y_true, y_pred, options),
         "forecasting" => forecasting::evaluate(name, y_true, y_pred, options),
+        "generation" => generation::evaluate(name, y_true, y_pred, options),
         "image" => image::evaluate(name, y_true, y_pred, options),
+        "multimodal" => generation::evaluate(name, y_true, y_pred, options),
         "pairwise" => pairwise::evaluate(name, y_true, y_pred, options),
         "regression" => regression::evaluate(name, y_true, y_pred, options),
         "segmentation" => segmentation::evaluate(name, y_true, y_pred, options),
         "shape" => shape::evaluate(name, y_true, y_pred, options),
         "survival" => survival::evaluate(name, y_true, y_pred, options),
+        "text" if matches!(name, "rouge_score" | "squad" | "squad_v2") => {
+            text_overlap::evaluate(name, y_true, y_pred, options)
+        }
+        "text" if name == "translation_edit_rate" => text_ter::evaluate(y_true, y_pred, options),
+        "text" => text::evaluate(name, y_true, y_pred, options),
         "video" => video::evaluate(name, y_true, y_pred, options),
         _ => Err(MetricError::new(format!("unknown metric family: {family}"))),
     }

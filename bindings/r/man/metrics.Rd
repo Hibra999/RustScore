@@ -149,8 +149,47 @@
 \alias{fid}
 \alias{memorization_informed_frechet_inception_distance}
 \alias{mifid}
+\alias{signal_noise_ratio}
+\alias{snr}
+\alias{scale_invariant_signal_noise_ratio}
+\alias{si_snr}
+\alias{scale_invariant_signal_distortion_ratio}
+\alias{si_sdr}
+\alias{source_aggregated_signal_distortion_ratio}
+\alias{sa_sdr}
+\alias{complex_scale_invariant_signal_noise_ratio}
+\alias{complex_si_snr}
+\alias{signal_distortion_ratio}
+\alias{sdr}
+\alias{edit_distance}
+\alias{word_error_rate}
+\alias{wer}
+\alias{char_error_rate}
+\alias{cer}
+\alias{match_error_rate}
+\alias{mer}
+\alias{word_information_preserved}
+\alias{wip}
+\alias{word_information_lost}
+\alias{wil}
+\alias{exact_match}
+\alias{bleu_score}
+\alias{chrf_score}
+\alias{pass_at_k}
+\alias{perplexity}
+\alias{distinct_n}
+\alias{bertscore_from_embeddings}
+\alias{short_time_objective_intelligibility}
+\alias{stoi}
+\alias{clip_score_from_embeddings}
+\alias{clip_iqa_from_embeddings}
+\alias{lip_vertex_error}
+\alias{rouge_score}
+\alias{squad}
+\alias{squad_v2}
+\alias{translation_edit_rate}
 \title{Model evaluation metrics}
-\description{Evaluate model predictions, masks, images, detections, and video using Rust.}
+\description{Evaluate machine-learning models using metrics implemented in Rust.}
 \usage{
 mean_absolute_error(y_true, y_pred, sample_weights=NULL, method="mean",
   multioutput="uniform_average")
@@ -373,6 +412,64 @@ fid(real_features, generated_features)
 memorization_informed_frechet_inception_distance(real_features, generated_features,
   cosine_distance_eps=0.1)
 mifid(real_features, generated_features, cosine_distance_eps=0.1)
+signal_noise_ratio(reference_signal, estimated_signal, zero_mean=FALSE,
+  epsilon=2.220446049250313e-16, reduction="none")
+snr(reference_signal, estimated_signal, zero_mean=FALSE,
+  epsilon=2.220446049250313e-16, reduction="none")
+scale_invariant_signal_noise_ratio(reference_signal, estimated_signal,
+  epsilon=2.220446049250313e-16, reduction="none")
+si_snr(reference_signal, estimated_signal, epsilon=2.220446049250313e-16,
+  reduction="none")
+scale_invariant_signal_distortion_ratio(reference_signal, estimated_signal,
+  zero_mean=FALSE, epsilon=2.220446049250313e-16, reduction="none")
+si_sdr(reference_signal, estimated_signal, zero_mean=FALSE,
+  epsilon=2.220446049250313e-16, reduction="none")
+source_aggregated_signal_distortion_ratio(reference_signal, estimated_signal,
+  scale_invariant=TRUE, zero_mean=FALSE, epsilon=2.220446049250313e-16,
+  reduction="none")
+sa_sdr(reference_signal, estimated_signal, scale_invariant=TRUE, zero_mean=FALSE,
+  epsilon=2.220446049250313e-16, reduction="none")
+complex_scale_invariant_signal_noise_ratio(reference_signal, estimated_signal,
+  zero_mean=FALSE, epsilon=2.220446049250313e-16, reduction="none")
+complex_si_snr(reference_signal, estimated_signal, zero_mean=FALSE,
+  epsilon=2.220446049250313e-16, reduction="none")
+signal_distortion_ratio(reference_signal, estimated_signal, filter_length=512,
+  zero_mean=FALSE, load_diag=NULL, reduction="none")
+sdr(reference_signal, estimated_signal, filter_length=512, zero_mean=FALSE,
+  load_diag=NULL, reduction="none")
+edit_distance(y_true, y_pred, substitution_cost=1, reduction="mean")
+word_error_rate(y_true, y_pred)
+wer(y_true, y_pred)
+char_error_rate(y_true, y_pred)
+cer(y_true, y_pred)
+match_error_rate(y_true, y_pred)
+mer(y_true, y_pred)
+word_information_preserved(y_true, y_pred)
+wip(y_true, y_pred)
+word_information_lost(y_true, y_pred)
+wil(y_true, y_pred)
+exact_match(y_true, y_pred, ignore_case=FALSE, ignore_punctuation=FALSE,
+  ignore_numbers=FALSE)
+bleu_score(y_true, y_pred, n_gram=4, smooth=FALSE, weights=NULL)
+chrf_score(y_true, y_pred, n_char_order=6, n_word_order=2, beta=2, lowercase=FALSE,
+  whitespace=FALSE, return_sentence_level_score=FALSE)
+pass_at_k(passed, attempts, k)
+perplexity(target_tokens, logits, ignore_index=NULL, pooling="token")
+distinct_n(generated_texts, n=2)
+bertscore_from_embeddings(reference_embeddings, predicted_embeddings,
+  reference_weights=NULL, prediction_weights=NULL)
+short_time_objective_intelligibility(reference_signal, estimated_signal, fs,
+  reduction="none")
+stoi(reference_signal, estimated_signal, fs, reduction="none")
+clip_score_from_embeddings(source_embeddings, target_embeddings)
+clip_iqa_from_embeddings(image_embeddings, prompt_embeddings)
+lip_vertex_error(reference_vertices, predicted_vertices, mouth_map)
+rouge_score(y_true, y_pred, rouge_keys=list("rouge1", "rouge2", "rougeL",
+  "rougeLsum"), accumulate="best")
+squad(y_true, y_pred)
+squad_v2(y_true, y_pred, no_answer_probabilities, no_answer_threshold=1)
+translation_edit_rate(y_true, y_pred, lowercase=TRUE, no_punctuation=FALSE,
+  return_sentence_level_score=FALSE)
 }
 \arguments{
   \item{y_true}{Observed values or reference partition, mask, or image.}
@@ -385,6 +482,11 @@ mifid(real_features, generated_features, cosine_distance_eps=0.1)
   \item{frame_scores}{One precomputed quality score per video frame.}
   \item{reference_boxes}{Reference boxes in x-minimum, y-minimum, x-maximum, y-maximum order.}
   \item{predicted_boxes}{Predicted boxes in the same coordinate order as reference boxes.}
+  \item{target_tokens}{Zero-based vocabulary indices of the observed tokens.}
+  \item{logits}{One vocabulary score row per observed token.}
+  \item{passed}{Count of successful attempts for each task.}
+  \item{attempts}{Count of all attempts for each task.}
+  \item{accumulate}{Metric-specific option described in the online reference.}
   \item{adjusted}{Metric-specific option described in the online reference.}
   \item{allow_unknown_preds_category}{Metric-specific option described in the online reference.}
   \item{alpha}{Metric-specific option described in the online reference.}
@@ -409,13 +511,18 @@ mifid(real_features, generated_features, cosine_distance_eps=0.1)
   \item{dynamic_range}{Metric-specific option described in the online reference.}
   \item{epsilon}{Metric-specific option described in the online reference.}
   \item{estimate_quantile_levels}{Metric-specific option described in the online reference.}
+  \item{filter_length}{Metric-specific option described in the online reference.}
   \item{from_logits}{Metric-specific option described in the online reference.}
+  \item{fs}{Metric-specific option described in the online reference.}
   \item{gamma}{Metric-specific option described in the online reference.}
   \item{gaussian_kernel}{Metric-specific option described in the online reference.}
   \item{groups}{Metric-specific option described in the online reference.}
   \item{hp_filter}{Metric-specific option described in the online reference.}
   \item{ignore_background}{Metric-specific option described in the online reference.}
+  \item{ignore_case}{Metric-specific option described in the online reference.}
   \item{ignore_index}{Metric-specific option described in the online reference.}
+  \item{ignore_numbers}{Metric-specific option described in the online reference.}
+  \item{ignore_punctuation}{Metric-specific option described in the online reference.}
   \item{include_background}{Metric-specific option described in the online reference.}
   \item{iou_thresholds}{Metric-specific option described in the online reference.}
   \item{is_binary}{Metric-specific option described in the online reference.}
@@ -426,16 +533,26 @@ mifid(real_features, generated_features, cosine_distance_eps=0.1)
   \item{k2}{Metric-specific option described in the online reference.}
   \item{kernel_size}{Metric-specific option described in the online reference.}
   \item{label}{Metric-specific option described in the online reference.}
+  \item{load_diag}{Metric-specific option described in the online reference.}
+  \item{lowercase}{Metric-specific option described in the online reference.}
   \item{max_detections}{Metric-specific option described in the online reference.}
   \item{method}{Metric-specific option described in the online reference.}
   \item{metric}{Metric-specific option described in the online reference.}
   \item{missing_values}{Metric-specific option described in the online reference.}
+  \item{mouth_map}{Metric-specific option described in the online reference.}
   \item{multichannel}{Metric-specific option described in the online reference.}
   \item{multioutput}{Metric-specific option described in the online reference.}
+  \item{n}{Metric-specific option described in the online reference.}
   \item{n_bins}{Metric-specific option described in the online reference.}
+  \item{n_char_order}{Metric-specific option described in the online reference.}
   \item{n_classes}{Metric-specific option described in the online reference.}
   \item{n_features}{Metric-specific option described in the online reference.}
+  \item{n_gram}{Metric-specific option described in the online reference.}
+  \item{n_word_order}{Metric-specific option described in the online reference.}
   \item{na_rm}{Metric-specific option described in the online reference.}
+  \item{no_answer_probabilities}{Metric-specific option described in the online reference.}
+  \item{no_answer_threshold}{Metric-specific option described in the online reference.}
+  \item{no_punctuation}{Metric-specific option described in the online reference.}
   \item{norm_order}{Metric-specific option described in the online reference.}
   \item{normalize}{Metric-specific option described in the online reference.}
   \item{p}{Metric-specific option described in the online reference.}
@@ -447,20 +564,25 @@ mifid(real_features, generated_features, cosine_distance_eps=0.1)
   \item{periodicity}{Metric-specific option described in the online reference.}
   \item{pooling}{Metric-specific option described in the online reference.}
   \item{pos_label}{Metric-specific option described in the online reference.}
+  \item{prediction_weights}{Metric-specific option described in the online reference.}
   \item{quantile_estimate_nas}{Metric-specific option described in the online reference.}
   \item{quantile_levels}{Metric-specific option described in the online reference.}
   \item{ratio}{Metric-specific option described in the online reference.}
   \item{rec_thresholds}{Metric-specific option described in the online reference.}
   \item{reduction}{Metric-specific option described in the online reference.}
+  \item{reference_weights}{Metric-specific option described in the online reference.}
   \item{relative}{Metric-specific option described in the online reference.}
   \item{return_index}{Metric-specific option described in the online reference.}
   \item{return_per_class}{Metric-specific option described in the online reference.}
   \item{return_rmse_map}{Metric-specific option described in the online reference.}
+  \item{return_sentence_level_score}{Metric-specific option described in the online reference.}
   \item{return_sq_and_rq}{Metric-specific option described in the online reference.}
+  \item{rouge_keys}{Metric-specific option described in the online reference.}
   \item{safe_log}{Metric-specific option described in the online reference.}
   \item{sample_weights}{Metric-specific option described in the online reference.}
   \item{scale}{Metric-specific option described in the online reference.}
   \item{scale_by_half}{Metric-specific option described in the online reference.}
+  \item{scale_invariant}{Metric-specific option described in the online reference.}
   \item{seed}{Metric-specific option described in the online reference.}
   \item{sigma}{Metric-specific option described in the online reference.}
   \item{sigma_n_sq}{Metric-specific option described in the online reference.}
@@ -471,6 +593,7 @@ mifid(real_features, generated_features, cosine_distance_eps=0.1)
   \item{stuffs}{Metric-specific option described in the online reference.}
   \item{subset_size}{Metric-specific option described in the online reference.}
   \item{subsets}{Metric-specific option described in the online reference.}
+  \item{substitution_cost}{Metric-specific option described in the online reference.}
   \item{tau}{Metric-specific option described in the online reference.}
   \item{things}{Metric-specific option described in the online reference.}
   \item{threshold}{Metric-specific option described in the online reference.}
@@ -478,18 +601,31 @@ mifid(real_features, generated_features, cosine_distance_eps=0.1)
   \item{training}{Metric-specific option described in the online reference.}
   \item{weight_type}{Metric-specific option described in the online reference.}
   \item{weights}{Metric-specific option described in the online reference.}
+  \item{whitespace}{Metric-specific option described in the online reference.}
   \item{window_size}{Metric-specific option described in the online reference.}
   \item{zero_division}{Metric-specific option described in the online reference.}
+  \item{zero_mean}{Metric-specific option described in the online reference.}
+  \item{estimated_signal}{Metric input described in the online reference.}
   \item{generated_features}{Metric input described in the online reference.}
+  \item{generated_texts}{Metric input described in the online reference.}
   \item{image}{Metric input described in the online reference.}
+  \item{image_embeddings}{Metric input described in the online reference.}
   \item{predicted_detections}{Metric input described in the online reference.}
+  \item{predicted_embeddings}{Metric input described in the online reference.}
   \item{predicted_points}{Metric input described in the online reference.}
   \item{predicted_segments}{Metric input described in the online reference.}
+  \item{predicted_vertices}{Metric input described in the online reference.}
+  \item{prompt_embeddings}{Metric input described in the online reference.}
   \item{real_features}{Metric input described in the online reference.}
   \item{reference_detections}{Metric input described in the online reference.}
+  \item{reference_embeddings}{Metric input described in the online reference.}
   \item{reference_points}{Metric input described in the online reference.}
   \item{reference_segments}{Metric input described in the online reference.}
+  \item{reference_signal}{Metric input described in the online reference.}
+  \item{reference_vertices}{Metric input described in the online reference.}
   \item{scores}{Metric input described in the online reference.}
+  \item{source_embeddings}{Metric input described in the online reference.}
+  \item{target_embeddings}{Metric input described in the online reference.}
 }
 \value{A numeric score, vector, or matrix, depending on the metric and its options.}
 \details{See the \href{https://hibra999.github.io/RustScore/reference/}{online reference} for formulas and conventions.}

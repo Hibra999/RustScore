@@ -30,18 +30,18 @@
   {"family":"classification","id":"hamming_loss","summary":"Hamming loss.","formula":"Fraction of incorrect labels.","params":[],"example":{"y_true":[0,0,1,1],"y_pred":[0,1,1,1],"options":{},"expected":0.25}},
   {"family":"classification","id":"log_loss","summary":"Cross-entropy loss.","formula":"Negative mean log probability assigned to the observed class.","params":[["labels",null]],"example":{"y_true":[0,0,1,1],"y_pred":[[0.7,0.3],[0.4,0.6],[0.2,0.8],[0.3,0.7]],"options":{},"expected":0.4631960427664574}},
   {"family":"classification","id":"top_k_accuracy","summary":"Top-k accuracy.","formula":"Fraction of true classes among the k highest scores.","params":[["labels",null],["k",2]],"example":{"y_true":[0,0,1,1],"y_pred":[[0.7,0.3],[0.4,0.6],[0.2,0.8],[0.3,0.7]],"options":{"k":1},"expected":0.75}},
-  {"family":"clustering","id":"adjusted_rand_index","summary":"Adjusted Rand index.","formula":"Pairwise agreement adjusted for chance.","params":[],"aliases":["adjusted_rand_score"],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
+  {"family":"clustering","id":"adjusted_rand_index","upstream":{"sklearn":["adjusted_rand_score"]},"summary":"Adjusted Rand index.","formula":"Pairwise agreement adjusted for chance.","params":[],"aliases":["adjusted_rand_score"],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
   {"family":"clustering","id":"normalized_mutual_info_score","summary":"Normalized mutual information.","formula":"Mutual information divided by an average of partition entropies.","params":[["average_method","geometric"]],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
-  {"family":"clustering","id":"homogeneity_score","summary":"Cluster homogeneity.","formula":"1 − conditional class entropy / class entropy.","params":[],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
-  {"family":"clustering","id":"completeness_score","summary":"Cluster completeness.","formula":"1 − conditional cluster entropy / cluster entropy.","params":[],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
+  {"family":"clustering","id":"homogeneity_score","upstream":{"sklearn":["homogeneity_score"]},"summary":"Cluster homogeneity.","formula":"1 − conditional class entropy / class entropy.","params":[],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
+  {"family":"clustering","id":"completeness_score","upstream":{"sklearn":["completeness_score"]},"summary":"Cluster completeness.","formula":"1 − conditional cluster entropy / cluster entropy.","params":[],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
   {"family":"clustering","id":"mutual_information","summary":"Mutual information in nats.","formula":"Sum of p(i,j) × log(p(i,j)/(p(i) × p(j))).","params":[],"aliases":["mutual_info_score"],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":0.6931471805599453}},
-  {"family":"clustering","id":"v_measure_score","summary":"V-measure.","formula":"Weighted harmonic mean of homogeneity and completeness.","params":[["beta",1]],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
-  {"family":"clustering","id":"rand_score","summary":"Rand index.","formula":"Fraction of pairs with the same co-membership decision in both partitions.","params":[],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
+  {"family":"clustering","id":"v_measure_score","upstream":{"sklearn":["v_measure_score"]},"summary":"V-measure.","formula":"Weighted harmonic mean of homogeneity and completeness.","params":[["beta",1]],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
+  {"family":"clustering","id":"rand_score","upstream":{"sklearn":["rand_score"]},"summary":"Rand index.","formula":"Fraction of pairs with the same co-membership decision in both partitions.","params":[],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
   {"family":"clustering","id":"adjusted_mutual_info_score","summary":"Adjusted mutual information.","formula":"Mutual information adjusted for chance and normalized.","params":[["average_method","arithmetic"]],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
-  {"family":"clustering","id":"fowlkes_mallows_score","summary":"Fowlkes–Mallows score.","formula":"Geometric mean of pairwise precision and pairwise recall.","params":[],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
+  {"family":"clustering","id":"fowlkes_mallows_score","upstream":{"sklearn":["fowlkes_mallows_score"]},"summary":"Fowlkes–Mallows score.","formula":"Geometric mean of pairwise precision and pairwise recall.","params":[],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
   {"family":"clustering","id":"contingency_matrix","summary":"Cluster contingency matrix.","formula":"Counts of samples in each pair of true and predicted clusters.","params":[],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":[[2,0],[0,2]]}},
   {"family":"clustering","id":"silhouette_score","summary":"Mean silhouette coefficient.","formula":"Mean of (b − a)/max(a,b), using mean within-cluster distance a and nearest-cluster distance b.","params":[["metric","euclidean"]],"example":{"y_true":[[0],[2],[10],[12]],"y_pred":[0,0,1,1],"options":{},"expected":0.7979797979797979}},
-  {"family":"clustering","id":"calinski_harabasz_index","summary":"Calinski–Harabasz index.","formula":"Ratio of between-cluster to within-cluster dispersions, adjusted by degrees of freedom.","params":[],"aliases":["calinski_harabasz_score"],"example":{"y_true":[[0],[2],[10],[12]],"y_pred":[0,0,1,1],"options":{},"expected":50}},
+  {"family":"clustering","id":"calinski_harabasz_index","upstream":{"sklearn":["calinski_harabasz_score"]},"summary":"Calinski–Harabasz index.","formula":"Ratio of between-cluster to within-cluster dispersions, adjusted by degrees of freedom.","params":[],"aliases":["calinski_harabasz_score"],"example":{"y_true":[[0],[2],[10],[12]],"y_pred":[0,0,1,1],"options":{},"expected":50}},
   {"family":"clustering","id":"davies_bouldin_index","summary":"Davies–Bouldin index.","formula":"Mean over clusters of the largest scatter-to-separation ratio to another cluster.","params":[["metric","euclidean"]],"aliases":["davies_bouldin_score"],"example":{"y_true":[[0],[2],[10],[12]],"y_pred":[0,0,1,1],"options":{},"expected":0.2}},
   {"family":"segmentation","id":"dice_score","summary":"Dice overlap.","formula":"(2TP + smooth) / (2TP + FP + FN + smooth).","params":[["label",1],["is_probabilistic",false],["threshold",0.5],["smooth",0.000001],["is_binary",false],["is_multiclass",false],["n_classes",null],["ignore_background",false],["average","macro"]],"example":{"y_true":[[1,1],[0,0]],"y_pred":[[1,0],[1,0]],"options":{"smooth":0},"expected":0.5}},
   {"family":"segmentation","id":"iou_score","summary":"Intersection over union.","formula":"(TP + smooth) / (TP + FP + FN + smooth).","params":[["label",1],["is_probabilistic",false],["threshold",0.5],["smooth",0.000001],["is_binary",false],["is_multiclass",false],["n_classes",null],["ignore_background",false],["average","macro"]],"example":{"y_true":[[1,1],[0,0]],"y_pred":[[1,0],[1,0]],"options":{"smooth":0},"expected":0.3333333333333333}},
@@ -7719,6 +7719,1299 @@
       ],
       "options": {},
       "expected": 5.499999999999945
+    }
+  },
+  {
+    "family": "audio",
+    "id": "signal_noise_ratio",
+    "since": "0.4.0",
+    "arguments": [
+      "reference_signal",
+      "estimated_signal"
+    ],
+    "summary": "Signal-to-noise ratio in decibels.",
+    "formula": "Take ten times the base-ten logarithm of the stabilized reference energy divided by stabilized residual energy. The last axis is time. Optional centering subtracts the mean from each signal. The default stabilization uses float64 machine epsilon. Leading axes are returned unless reduction is mean.",
+    "params": [
+      [
+        "zero_mean",
+        false
+      ],
+      [
+        "epsilon",
+        2.220446049250313e-16
+      ],
+      [
+        "reduction",
+        "none"
+      ]
+    ],
+    "aliases": [
+      "snr"
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "signal_noise_ratio"
+      ]
+    },
+    "example": {
+      "y_true": [
+        3,
+        -0.5,
+        2,
+        7
+      ],
+      "y_pred": [
+        2.5,
+        0,
+        2,
+        8
+      ],
+      "options": {},
+      "expected": 16.18048096712093
+    }
+  },
+  {
+    "family": "audio",
+    "id": "scale_invariant_signal_noise_ratio",
+    "since": "0.4.0",
+    "arguments": [
+      "reference_signal",
+      "estimated_signal"
+    ],
+    "summary": "Centered scale-invariant signal-to-noise ratio.",
+    "formula": "Center both signals along the last axis, then project the estimate onto the centered reference. Express the stabilized projected energy divided by stabilized residual energy in decibels.",
+    "params": [
+      [
+        "epsilon",
+        2.220446049250313e-16
+      ],
+      [
+        "reduction",
+        "none"
+      ]
+    ],
+    "aliases": [
+      "si_snr"
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "scale_invariant_signal_noise_ratio"
+      ]
+    },
+    "example": {
+      "y_true": [
+        3,
+        -0.5,
+        2,
+        7
+      ],
+      "y_pred": [
+        2.5,
+        0,
+        2,
+        8
+      ],
+      "options": {},
+      "expected": 15.091756165757422
+    }
+  },
+  {
+    "family": "audio",
+    "id": "scale_invariant_signal_distortion_ratio",
+    "since": "0.4.0",
+    "arguments": [
+      "reference_signal",
+      "estimated_signal"
+    ],
+    "summary": "Scale-invariant signal-to-distortion ratio.",
+    "formula": "Fit a single scale to the reference along the last axis using its stabilized inner product with the estimate. Compare stabilized projected energy to stabilized residual energy in decibels. Centering is optional.",
+    "params": [
+      [
+        "zero_mean",
+        false
+      ],
+      [
+        "epsilon",
+        2.220446049250313e-16
+      ],
+      [
+        "reduction",
+        "none"
+      ]
+    ],
+    "aliases": [
+      "si_sdr"
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "scale_invariant_signal_distortion_ratio"
+      ]
+    },
+    "example": {
+      "y_true": [
+        3,
+        -0.5,
+        2,
+        7
+      ],
+      "y_pred": [
+        2.5,
+        0,
+        2,
+        8
+      ],
+      "options": {},
+      "expected": 18.40299157132488
+    }
+  },
+  {
+    "family": "audio",
+    "id": "source_aggregated_signal_distortion_ratio",
+    "since": "0.4.0",
+    "arguments": [
+      "reference_signal",
+      "estimated_signal"
+    ],
+    "summary": "Source-aggregated signal-to-distortion ratio.",
+    "formula": "Inputs end in speaker and time axes. Pool reference and residual power across every aligned speaker and time sample. A single shared gain projects the estimate onto the joint reference by default. Optional centering subtracts a separate mean for each speaker.",
+    "params": [
+      [
+        "scale_invariant",
+        true
+      ],
+      [
+        "zero_mean",
+        false
+      ],
+      [
+        "epsilon",
+        2.220446049250313e-16
+      ],
+      [
+        "reduction",
+        "none"
+      ]
+    ],
+    "aliases": [
+      "sa_sdr"
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "source_aggregated_signal_distortion_ratio"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          2,
+          -2
+        ]
+      ],
+      "y_pred": [
+        [
+          2,
+          -1,
+          0.2
+        ],
+        [
+          0.3,
+          1.2,
+          -1.8
+        ]
+      ],
+      "options": {},
+      "expected": 6.754889084864958
+    }
+  },
+  {
+    "family": "audio",
+    "id": "complex_scale_invariant_signal_noise_ratio",
+    "since": "0.4.0",
+    "arguments": [
+      "reference_signal",
+      "estimated_signal"
+    ],
+    "summary": "Scale-invariant signal-to-noise ratio for complex frequency representations.",
+    "formula": "Inputs end in frequency, time and a two-element real/imaginary axis. Flatten those three axes and apply the real scale-invariant projection used by TorchMetrics. The caller supplies the frequency representation.",
+    "params": [
+      [
+        "zero_mean",
+        false
+      ],
+      [
+        "epsilon",
+        2.220446049250313e-16
+      ],
+      [
+        "reduction",
+        "none"
+      ]
+    ],
+    "aliases": [
+      "complex_si_snr"
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "complex_scale_invariant_signal_noise_ratio"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "y_pred": [
+        [
+          [
+            0.5,
+            0.1
+          ],
+          [
+            0,
+            1.2
+          ]
+        ]
+      ],
+      "options": {},
+      "expected": 7.533276666586114
+    }
+  },
+  {
+    "family": "audio",
+    "id": "signal_distortion_ratio",
+    "since": "0.4.0",
+    "arguments": [
+      "reference_signal",
+      "estimated_signal"
+    ],
+    "summary": "Filtered signal-to-distortion ratio in decibels.",
+    "formula": "Normalize each waveform and fit the reference distortion filter using the autocorrelation Toeplitz system. Divide the resulting coherence by one minus coherence and convert to decibels. The direct solver supports optional centering, diagonal loading and batched waveforms. Conjugate-gradient mode remains pending.",
+    "params": [
+      [
+        "filter_length",
+        512
+      ],
+      [
+        "zero_mean",
+        false
+      ],
+      [
+        "load_diag",
+        null
+      ],
+      [
+        "reduction",
+        "none"
+      ]
+    ],
+    "aliases": [
+      "sdr"
+    ],
+    "example": {
+      "y_true": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "y_pred": [
+        2.1,
+        0.9,
+        -1,
+        1.6
+      ],
+      "options": {
+        "filter_length": 2
+      },
+      "expected": -8.28714636477882
+    },
+    "upstream_partial": {
+      "torchmetrics": [
+        "signal_distortion_ratio"
+      ]
+    }
+  },
+  {
+    "family": "text",
+    "id": "edit_distance",
+    "since": "0.4.0",
+    "summary": "Levenshtein edit distance.",
+    "formula": "Count the minimum insertions, deletions, and substitutions to transform each prediction into its reference. Insertions and deletions cost one. Set reduction to mean, sum, or none.",
+    "params": [
+      [
+        "substitution_cost",
+        1
+      ],
+      [
+        "reduction",
+        "mean"
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "edit_distance"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "kitten",
+        "café"
+      ],
+      "y_pred": [
+        "sitting",
+        "Café"
+      ],
+      "options": {},
+      "expected": 2
+    }
+  },
+  {
+    "family": "text",
+    "id": "word_error_rate",
+    "since": "0.4.0",
+    "summary": "Word error rate.",
+    "formula": "Divide the total word edits across reference–prediction pairs by the total reference words. Split words on whitespace.",
+    "params": [],
+    "upstream": {
+      "torchmetrics": [
+        "word_error_rate"
+      ]
+    },
+    "aliases": [
+      "wer"
+    ],
+    "upstream_partial": {
+      "evaluate": [
+        "metrics/wer"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "a b c",
+        "d e f g"
+      ],
+      "y_pred": [
+        "b a c",
+        "d e extras x g"
+      ],
+      "options": {},
+      "expected": 0.5714285714285714
+    }
+  },
+  {
+    "family": "text",
+    "id": "char_error_rate",
+    "since": "0.4.0",
+    "summary": "Character error rate.",
+    "formula": "Divide the total Unicode character edits by the total reference characters. Include whitespace in the counts.",
+    "params": [],
+    "upstream": {
+      "torchmetrics": [
+        "char_error_rate"
+      ]
+    },
+    "aliases": [
+      "cer"
+    ],
+    "upstream_partial": {
+      "evaluate": [
+        "metrics/cer"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "é a"
+      ],
+      "y_pred": [
+        "éa!"
+      ],
+      "options": {},
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "text",
+    "id": "match_error_rate",
+    "since": "0.4.0",
+    "summary": "Match error rate.",
+    "formula": "Divide total word edits by the sum of the greater word count of each reference–prediction pair.",
+    "params": [],
+    "upstream": {
+      "torchmetrics": [
+        "match_error_rate"
+      ]
+    },
+    "aliases": [
+      "mer"
+    ],
+    "example": {
+      "y_true": [
+        "a b c",
+        "d e f g"
+      ],
+      "y_pred": [
+        "b a c",
+        "d e extras x g"
+      ],
+      "options": {},
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "text",
+    "id": "word_information_preserved",
+    "since": "0.4.0",
+    "summary": "Word information preserved.",
+    "formula": "Square the count of matched words and divide by the product of total reference words and total predicted words. Matches equal the sum of each pair’s greater word count minus total edits.",
+    "params": [],
+    "upstream": {
+      "torchmetrics": [
+        "word_information_preserved"
+      ]
+    },
+    "aliases": [
+      "wip"
+    ],
+    "example": {
+      "y_true": [
+        "a b c",
+        "d e f g"
+      ],
+      "y_pred": [
+        "b a c",
+        "d e extras x g"
+      ],
+      "options": {},
+      "expected": 0.2857142857142857
+    }
+  },
+  {
+    "family": "text",
+    "id": "word_information_lost",
+    "since": "0.4.0",
+    "summary": "Word information lost.",
+    "formula": "Subtract word information preserved from one.",
+    "params": [],
+    "upstream": {
+      "torchmetrics": [
+        "word_information_lost"
+      ]
+    },
+    "aliases": [
+      "wil"
+    ],
+    "example": {
+      "y_true": [
+        "a b c",
+        "d e f g"
+      ],
+      "y_pred": [
+        "b a c",
+        "d e extras x g"
+      ],
+      "options": {},
+      "expected": 0.7142857142857143
+    }
+  },
+  {
+    "family": "text",
+    "id": "exact_match",
+    "since": "0.4.0",
+    "summary": "Exact string match rate.",
+    "formula": "Average normalized string equality. Options lowercase Unicode and remove ASCII punctuation or digits. Whitespace stays significant.",
+    "params": [
+      [
+        "ignore_case",
+        false
+      ],
+      [
+        "ignore_punctuation",
+        false
+      ],
+      [
+        "ignore_numbers",
+        false
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "evaluate": [
+        "metrics/exact_match"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "Hello, 42!",
+        "ABC?"
+      ],
+      "y_pred": [
+        "hello ",
+        "xyz2"
+      ],
+      "options": {
+        "ignore_case": true,
+        "ignore_punctuation": true,
+        "ignore_numbers": true
+      },
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "text",
+    "id": "bleu_score",
+    "since": "0.4.0",
+    "summary": "Corpus BLEU score.",
+    "formula": "Combine clipped whitespace-delimited n-gram precision with a weighted geometric mean and the closest-reference brevity penalty. Scores use the TorchMetrics 0–1 scale. Supply one reference string or a list of references per prediction.",
+    "params": [
+      [
+        "n_gram",
+        4
+      ],
+      [
+        "smooth",
+        false
+      ],
+      [
+        "weights",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "bleu_score"
+      ]
+    },
+    "upstream_partial": {
+      "evaluate": [
+        "metrics/bleu"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          "the cat is on the mat"
+        ]
+      ],
+      "y_pred": [
+        "the cat is on the rug"
+      ],
+      "options": {},
+      "expected": 0.7598356856515925
+    }
+  },
+  {
+    "family": "text",
+    "id": "chrf_score",
+    "since": "0.4.0",
+    "summary": "Character and word n-gram F-score.",
+    "formula": "Average overlap F-beta across requested n-gram orders after choosing each sentence’s best reference. Scores use the TorchMetrics 0–1 scale. Optional sentence output is a pair of corpus score and per-sentence scores.",
+    "params": [
+      [
+        "n_char_order",
+        6
+      ],
+      [
+        "n_word_order",
+        2
+      ],
+      [
+        "beta",
+        2
+      ],
+      [
+        "lowercase",
+        false
+      ],
+      [
+        "whitespace",
+        false
+      ],
+      [
+        "return_sentence_level_score",
+        false
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "chrf_score"
+      ]
+    },
+    "nested": true,
+    "upstream_partial": {
+      "evaluate": [
+        "metrics/chrf"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          "ddd",
+          "abd"
+        ]
+      ],
+      "y_pred": [
+        "abc"
+      ],
+      "options": {},
+      "expected": 0.14583333333333334
+    }
+  },
+  {
+    "family": "generation",
+    "id": "pass_at_k",
+    "since": "0.4.0",
+    "summary": "Estimate the probability of finding an accepted generation in k attempts.",
+    "formula": "Average the unbiased pass@k estimator over tasks. Supply independent test outcomes aggregated into one passed count and one attempt count per task. Every task needs at least k attempts. The calculation matches the estimator used by HumanEval and Evaluate code_eval. Run candidate tests in your evaluation system and pass only their counts to RustScore.",
+    "arguments": [
+      "passed",
+      "attempts"
+    ],
+    "params": [
+      [
+        "k"
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "evaluate": [
+        "metrics/code_eval"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        3,
+        0
+      ],
+      "y_pred": [
+        5,
+        6,
+        8
+      ],
+      "options": {
+        "k": 2
+      },
+      "expected": 0.4
+    }
+  },
+  {
+    "family": "generation",
+    "id": "perplexity",
+    "since": "0.4.0",
+    "summary": "Compute perplexity from model logits and their target token IDs.",
+    "formula": "Exponentiate the mean negative log probability of the zero-based target tokens. Use a tokens-by-vocabulary matrix for one sequence or a batch with an initial sequence axis. Each target sequence has a matching logits row per token. Align logits with the next token before calling, and pass ignore_index to mask padding. Token pooling matches the TorchMetrics aggregation. Sequence pooling averages per-sequence perplexities, and none returns one score per sequence. Use the same checkpoint, tokenizer, sequence boundaries, and truncation to compare scores.",
+    "arguments": [
+      "target_tokens",
+      "logits"
+    ],
+    "params": [
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "pooling",
+        "token"
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "perplexity"
+      ],
+      "evaluate": [
+        "metrics/perplexity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          -100
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          [
+            1000,
+            1000
+          ],
+          [
+            -99,
+            99
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "options": {
+        "ignore_index": -100
+      },
+      "expected": 2.0
+    }
+  },
+  {
+    "family": "generation",
+    "id": "distinct_n",
+    "since": "0.4.0",
+    "summary": "Measure the share of distinct n-grams in generated text.",
+    "formula": "Divide the number of unique n-grams by the number of n-gram occurrences in the corpus. Token boundaries follow Unicode whitespace. Letter case and punctuation are retained. N-grams stay inside a text. The numerical zero indicates there were no n-grams at the requested order.",
+    "arguments": [
+      "generated_texts"
+    ],
+    "params": [
+      [
+        "n",
+        2
+      ]
+    ],
+    "upstream": {},
+    "example": {
+      "y_true": [
+        "a b a b",
+        "b a"
+      ],
+      "y_pred": null,
+      "options": {},
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "generation",
+    "id": "bertscore_from_embeddings",
+    "since": "0.4.0",
+    "summary": "Compute BERTScore precision, recall and F1 for one pair of token matrices.",
+    "formula": "For each predicted token take its largest cosine similarity to an eligible reference token, then average for precision. Reverse the roles for recall and calculate the harmonic mean. Supply contextual embeddings from the same checkpoint, tokenizer, and hidden layer for both texts. For the standard English RoBERTa-large protocol use layer 17. Remove padding and special tokens before scoring. Weights replace uniform averaging and may carry corpus IDF. The result is [precision, recall, F1] before optional model-specific rescaling. An empty eligible token set gives three zeros.",
+    "arguments": [
+      "reference_embeddings",
+      "predicted_embeddings"
+    ],
+    "params": [
+      [
+        "reference_weights",
+        null
+      ],
+      [
+        "prediction_weights",
+        null
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "bert_score"
+      ],
+      "evaluate": [
+        "metrics/bertscore"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          9,
+          0
+        ]
+      ],
+      "options": {
+        "reference_weights": [
+          1,
+          3
+        ]
+      },
+      "expected": [
+        1,
+        0.25,
+        0.4
+      ]
+    }
+  },
+  {
+    "family": "audio",
+    "id": "short_time_objective_intelligibility",
+    "since": "0.4.0",
+    "arguments": [
+      "reference_signal",
+      "estimated_signal"
+    ],
+    "summary": "Classical short-time objective intelligibility.",
+    "formula": "Resample the aligned waveforms to 10 kHz, remove silent reference frames, and compare 30-frame third-octave envelopes after normalization and clipping. Waveform time is the final axis. Signals with fewer than 30 analysis frames return 1e-5, as in this example. This release implements classical STOI. Extended STOI is pending.",
+    "params": [
+      [
+        "fs"
+      ],
+      [
+        "reduction",
+        "none"
+      ]
+    ],
+    "aliases": [
+      "stoi"
+    ],
+    "example": {
+      "y_true": [
+        0,
+        1,
+        0,
+        -1
+      ],
+      "y_pred": [
+        0,
+        0.8,
+        0.1,
+        -0.9
+      ],
+      "options": {
+        "fs": 10000
+      },
+      "expected": 1e-05
+    },
+    "upstream_partial": {
+      "torchmetrics": [
+        "short_time_objective_intelligibility"
+      ]
+    }
+  },
+  {
+    "family": "multimodal",
+    "id": "clip_score_from_embeddings",
+    "since": "0.4.0",
+    "arguments": [
+      "source_embeddings",
+      "target_embeddings"
+    ],
+    "summary": "Score aligned image or text pairs using projected CLIP features.",
+    "formula": "Compute cosine similarity in each aligned pair, average across pairs, multiply by 100, and floor the result at zero. Supply projected text or image embeddings from the same CLIP checkpoint. TorchMetrics defaults to openai/clip-vit-large-patch14; use its matching image processor or tokenizer for both sets.",
+    "params": [],
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "clip_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "options": {},
+      "expected": 50
+    }
+  },
+  {
+    "family": "multimodal",
+    "id": "clip_iqa_from_embeddings",
+    "since": "0.4.0",
+    "arguments": [
+      "image_embeddings",
+      "prompt_embeddings"
+    ],
+    "summary": "Score image quality from positive and negative CLIP prompt pairs.",
+    "formula": "Apply a two-way softmax to scaled cosine similarities for each prompt pair and return the positive probability. Supply prompt features as alternating positive and negative rows. The result has one row per image and one column per prompt pair. Keep the prompts, checkpoint, and preprocessing fixed. For the CLIP-IQA quality prompt, use Good photo. and Bad photo. as the positive and negative texts.",
+    "params": [],
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "clip_image_quality_assessment"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "options": {},
+      "expected": [
+        [
+          0.5
+        ],
+        [
+          0.5
+        ]
+      ]
+    }
+  },
+  {
+    "family": "multimodal",
+    "id": "lip_vertex_error",
+    "since": "0.4.0",
+    "arguments": [
+      "reference_vertices",
+      "predicted_vertices"
+    ],
+    "summary": "Average maximum squared mouth-vertex error across aligned frames.",
+    "formula": "For each common frame, find the largest squared XYZ error over the zero-based vertex indices in mouth_map. Average those errors over the shared prefix if the clips have different lengths. Supply both meshes in frames-by-vertices-by-XYZ order and use the same coordinate scale.",
+    "params": [
+      [
+        "mouth_map"
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "lip_vertex_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "y_pred": [
+        [
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            0
+          ]
+        ]
+      ],
+      "options": {
+        "mouth_map": [
+          0
+        ]
+      },
+      "expected": 2.5
+    }
+  },
+  {
+    "family": "text",
+    "id": "rouge_score",
+    "since": "0.4.0",
+    "summary": "ROUGE n-gram and longest common subsequence scores.",
+    "formula": "Compute precision, recall, and F1 from clipped n-gram overlap (rouge1 through rouge9), longest common subsequence (rougeL), or union longest common subsequence across newline-delimited sentences (rougeLsum). The default tokenizer lowercases and extracts runs of ASCII letters and digits. Select the best reference by F1 for each key, or set accumulate to avg. The result is a pair of parallel lists of names and values. For each requested key, columns are precision, recall, and fmeasure in that order.",
+    "params": [
+      [
+        "rouge_keys",
+        [
+          "rouge1",
+          "rouge2",
+          "rougeL",
+          "rougeLsum"
+        ]
+      ],
+      [
+        "accumulate",
+        "best"
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "rouge_score"
+      ],
+      "evaluate": [
+        "metrics/rouge"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          "alpha beta\ngamma alpha",
+          "nothing matches"
+        ]
+      ],
+      "y_pred": [
+        "gamma alpha\nalpha beta"
+      ],
+      "options": {
+        "accumulate": "avg"
+      },
+      "expected": [
+        [
+          "rouge1_precision",
+          "rouge1_recall",
+          "rouge1_fmeasure",
+          "rouge2_precision",
+          "rouge2_recall",
+          "rouge2_fmeasure",
+          "rougeL_precision",
+          "rougeL_recall",
+          "rougeL_fmeasure",
+          "rougeLsum_precision",
+          "rougeLsum_recall",
+          "rougeLsum_fmeasure"
+        ],
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.25,
+          0.25,
+          0.25,
+          0.5,
+          0.5,
+          0.5
+        ]
+      ]
+    }
+  },
+  {
+    "family": "text",
+    "id": "squad",
+    "since": "0.4.0",
+    "summary": "SQuAD answer exact-match and token F1 percentages.",
+    "formula": "Lowercase answers, remove punctuation and English articles, and collapse whitespace. For each question, take the best normalized match and best token-overlap F1 across reference answers. Supply predictions and reference alternatives in the same question order. A null prediction scores zero. The result is a pair of parallel lists with exact_match and f1 in percent.",
+    "params": [],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "squad"
+      ],
+      "evaluate": [
+        "metrics/squad"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          "An Arctic fox!",
+          "silver fox"
+        ],
+        [
+          "read this"
+        ],
+        [
+          "other"
+        ]
+      ],
+      "y_pred": [
+        "ARCTIC Fox.",
+        "read",
+        null
+      ],
+      "options": {},
+      "expected": [
+        [
+          "exact_match",
+          "f1"
+        ],
+        [
+          33.333333333333336,
+          55.55555555555556
+        ]
+      ]
+    }
+  },
+  {
+    "family": "text",
+    "id": "squad_v2",
+    "since": "0.4.0",
+    "summary": "SQuAD v2 answer scores and no-answer thresholds.",
+    "formula": "An empty reference list identifies an unanswerable question. Predict no answer when its probability exceeds no_answer_threshold. Report overall exact and F1 percentages and count, HasAns and NoAns groups when present, and best exact and F1 percentages and their thresholds. The result is a pair of parallel lists of names and values. Probability ties in the best-threshold sweep follow input order.",
+    "params": [
+      [
+        "no_answer_probabilities"
+      ],
+      [
+        "no_answer_threshold",
+        1
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "evaluate": [
+        "metrics/squad_v2"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          "red apple"
+        ],
+        [],
+        [
+          "The Tree",
+          "Oak"
+        ],
+        []
+      ],
+      "y_pred": [
+        "apple",
+        "wrong",
+        "tree",
+        ""
+      ],
+      "options": {
+        "no_answer_probabilities": [
+          0.1,
+          0.8,
+          0.6,
+          0.2
+        ],
+        "no_answer_threshold": 0.6
+      },
+      "expected": [
+        [
+          "exact",
+          "f1",
+          "total",
+          "HasAns_exact",
+          "HasAns_f1",
+          "HasAns_total",
+          "NoAns_exact",
+          "NoAns_f1",
+          "NoAns_total",
+          "best_exact",
+          "best_exact_thresh",
+          "best_f1",
+          "best_f1_thresh"
+        ],
+        [
+          75,
+          91.66666666666667,
+          4,
+          50,
+          83.33333333333333,
+          2,
+          100,
+          100,
+          2,
+          75,
+          0.6,
+          91.66666666666667,
+          0.6
+        ]
+      ]
+    }
+  },
+  {
+    "family": "text",
+    "id": "translation_edit_rate",
+    "since": "0.4.0",
+    "summary": "Translation edit rate with block shifts.",
+    "formula": "Count unit token insertions, deletions, substitutions, and greedy block shifts. For each prediction, select the fewest edits across references and use their mean token count. Divide the total edits by the sum of these mean reference lengths. The whitespace tokenizer can lowercase and remove selected ASCII punctuation. Optional sentence output is a pair of corpus score and per-sentence scores.",
+    "params": [
+      [
+        "lowercase",
+        true
+      ],
+      [
+        "no_punctuation",
+        false
+      ],
+      [
+        "return_sentence_level_score",
+        false
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "translation_edit_rate"
+      ],
+      "evaluate": [
+        "metrics/ter"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          "a b c d"
+        ],
+        [
+          "there is a cat on the mat",
+          "a cat is on the mat"
+        ]
+      ],
+      "y_pred": [
+        "c d a b",
+        "the cat is on the mat"
+      ],
+      "options": {},
+      "expected": 0.19047619047619047
     }
   }
 ]

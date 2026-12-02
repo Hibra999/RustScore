@@ -9,6 +9,7 @@ nav:
       - R: r.md
   - Metric reference: reference.md
   - Vision and video: vision.md
+  - Text and audio: language-audio.md
   - Coverage: coverage.md
   - Benchmarks: benchmarks.md
   - Roadmap: roadmap.md

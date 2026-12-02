@@ -154,7 +154,6 @@
   ],
   "torchmetrics": [
     {"id": "FrechetInceptionDistance", "family": "image"},
-    {"id": "GeneratorType", "family": "image"},
     {"id": "InceptionScore", "family": "image"},
     {"id": "KernelInceptionDistance", "family": "image"},
     {"id": "MemorizationInformedFrechetInceptionDistance", "family": "image"},

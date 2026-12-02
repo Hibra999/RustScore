@@ -119,7 +119,10 @@ def torchmetrics(archive):
         "audio", "classification", "clustering", "detection", "image", "multimodal",
         "nominal", "pairwise", "regression", "retrieval", "segmentation", "shape", "text", "video",
     )
-    excluded = {"image_gradients", "permutation_invariant_training", "pit_permutate", "PermutationInvariantTraining"}
+    excluded = {
+        "GeneratorType", "image_gradients", "permutation_invariant_training", "pit_permutate",
+        "PermutationInvariantTraining",
+    }
     functional_for_class = {
         "BinaryGroupStatRates": "binary_groups_stat_rates",
         "RetrievalMAP": "retrieval_average_precision",
