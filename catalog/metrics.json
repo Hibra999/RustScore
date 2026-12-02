@@ -16,7 +16,7 @@
   {"family":"regression","id":"median_absolute_error","summary":"Median absolute error.","formula":"Median of |y_true − y_pred|.","params":[["sample_weights",null],["scale",null]],"example":{"y_true":[1,2,3],"y_pred":[1,2,4],"options":{},"expected":0}},
   {"family":"regression","id":"max_error","summary":"Maximum absolute error.","formula":"Largest |y_true − y_pred|.","params":[["sample_weights",null],["return_index",false]],"example":{"y_true":[1,2,3],"y_pred":[1,2,4],"options":{},"expected":1}},
   {"family":"regression","id":"mean_tweedie_deviance","summary":"Mean Tweedie deviance.","formula":"Mean unit deviance for variance power p, including Gaussian, Poisson, and Gamma cases.","params":[["p",0],["sample_weights",null],["method","mean"],["multioutput","uniform_average"],["epsilon",1e-10],["safe_log",true]],"example":{"y_true":[1,2,3],"y_pred":[1,2,4],"options":{},"expected":0.3333333333333333}},
-  {"family":"regression","id":"mean_pinball_loss","summary":"Quantile pinball loss.","formula":"Mean of tau × positive residual and (1 − tau) × negative residual magnitude.","params":[["tau",0.5],["sample_weights",null],["method","mean"],["multioutput","uniform_average"]],"example":{"y_true":[1,2,3],"y_pred":[1,2,4],"options":{},"expected":0.16666666666666666}},
+  {"family":"regression","id":"mean_pinball_loss","aliases":["pinball_loss"],"summary":"Quantile pinball loss.","formula":"Mean of tau × positive residual and (1 − tau) × negative residual magnitude.","params":[["tau",0.5],["sample_weights",null],["method","mean"],["multioutput","uniform_average"]],"example":{"y_true":[1,2,3],"y_pred":[1,2,4],"options":{},"expected":0.16666666666666666}},
   {"family":"classification","id":"accuracy_score","summary":"Fraction or count of correct predictions.","formula":"Matches divided by the number of observations or total sample weight.","params":[["normalize",true],["sample_weights",null]],"example":{"y_true":[0,0,1,1],"y_pred":[0,1,1,1],"options":{},"expected":0.75}},
   {"family":"classification","id":"precision_score","summary":"Precision.","formula":"True positives / (true positives + false positives).","params":[["average",null],["pos_label",null],["zero_division",0],["sample_weights",null]],"example":{"y_true":[0,0,1,1],"y_pred":[0,1,1,1],"options":{},"expected":0.6666666666666666}},
   {"family":"classification","id":"recall_score","summary":"Recall.","formula":"True positives / (true positives + false negatives).","params":[["average",null],["pos_label",null],["zero_division",0],["sample_weights",null]],"example":{"y_true":[0,0,1,1],"y_pred":[0,1,1,1],"options":{},"expected":1}},
@@ -34,12 +34,12 @@
   {"family":"clustering","id":"normalized_mutual_info_score","summary":"Normalized mutual information.","formula":"Mutual information divided by an average of partition entropies.","params":[["average_method","geometric"]],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
   {"family":"clustering","id":"homogeneity_score","upstream":{"sklearn":["homogeneity_score"]},"summary":"Cluster homogeneity.","formula":"1 − conditional class entropy / class entropy.","params":[],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
   {"family":"clustering","id":"completeness_score","upstream":{"sklearn":["completeness_score"]},"summary":"Cluster completeness.","formula":"1 − conditional cluster entropy / cluster entropy.","params":[],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
-  {"family":"clustering","id":"mutual_information","summary":"Mutual information in nats.","formula":"Sum of p(i,j) × log(p(i,j)/(p(i) × p(j))).","params":[],"aliases":["mutual_info_score"],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":0.6931471805599453}},
+  {"family":"clustering","id":"mutual_information","summary":"Mutual information in nats.","formula":"Sum of p(i,j) × log(p(i,j)/(p(i) × p(j))). Set contingency to supply a dense matrix of nonnegative integral cell counts. The two label arguments are ignored in this mode and can be None or NULL.","params":[["contingency",null]],"aliases":["mutual_info_score"],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":0.6931471805599453},"upstream_partial":{"sklearn":["mutual_info_score"]}},
   {"family":"clustering","id":"v_measure_score","upstream":{"sklearn":["v_measure_score"]},"summary":"V-measure.","formula":"Weighted harmonic mean of homogeneity and completeness.","params":[["beta",1]],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
   {"family":"clustering","id":"rand_score","upstream":{"sklearn":["rand_score"]},"summary":"Rand index.","formula":"Fraction of pairs with the same co-membership decision in both partitions.","params":[],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
-  {"family":"clustering","id":"adjusted_mutual_info_score","summary":"Adjusted mutual information.","formula":"Mutual information adjusted for chance and normalized.","params":[["average_method","arithmetic"]],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
+  {"family":"clustering","id":"adjusted_mutual_info_score","summary":"Adjusted mutual information.","formula":"Mutual information adjusted for chance and normalized. The legacy default keeps the 0.4 behavior. Set compatibility to sklearn for its signed epsilon floors. With minimum-entropy normalization and exactly one nontrivial all-singleton partition, the sklearn mode returns one as the exact zero-over-zero limit. Floating-point rounding near that limit can vary in scikit-learn.","params":[["average_method","arithmetic"],["compatibility","legacy"]],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1},"upstream_partial":{"sklearn":["adjusted_mutual_info_score"]}},
   {"family":"clustering","id":"fowlkes_mallows_score","upstream":{"sklearn":["fowlkes_mallows_score"]},"summary":"Fowlkes–Mallows score.","formula":"Geometric mean of pairwise precision and pairwise recall.","params":[],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":1}},
-  {"family":"clustering","id":"contingency_matrix","summary":"Cluster contingency matrix.","formula":"Counts of samples in each pair of true and predicted clusters.","params":[],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":[[2,0],[0,2]]}},
+  {"family":"clustering","id":"contingency_matrix","summary":"Cluster contingency matrix.","formula":"Counts of samples in each pair of true and predicted clusters. Set eps to add a nonnegative constant to every cell and return real-valued entries. The default returns integral counts.","params":[["eps",null]],"example":{"y_true":[0,0,1,1],"y_pred":[4,4,7,7],"options":{},"expected":[[2,0],[0,2]]},"upstream_partial":{"sklearn":["contingency_matrix"]}},
   {"family":"clustering","id":"silhouette_score","summary":"Mean silhouette coefficient.","formula":"Mean of (b − a)/max(a,b), using mean within-cluster distance a and nearest-cluster distance b.","params":[["metric","euclidean"]],"example":{"y_true":[[0],[2],[10],[12]],"y_pred":[0,0,1,1],"options":{},"expected":0.7979797979797979}},
   {"family":"clustering","id":"calinski_harabasz_index","upstream":{"sklearn":["calinski_harabasz_score"]},"summary":"Calinski–Harabasz index.","formula":"Ratio of between-cluster to within-cluster dispersions, adjusted by degrees of freedom.","params":[],"aliases":["calinski_harabasz_score"],"example":{"y_true":[[0],[2],[10],[12]],"y_pred":[0,0,1,1],"options":{},"expected":50}},
   {"family":"clustering","id":"davies_bouldin_index","summary":"Davies–Bouldin index.","formula":"Mean over clusters of the largest scatter-to-separation ratio to another cluster.","params":[["metric","euclidean"]],"aliases":["davies_bouldin_score"],"example":{"y_true":[[0],[2],[10],[12]],"y_pred":[0,0,1,1],"options":{},"expected":0.2}},
@@ -9012,6 +9012,3424 @@
       ],
       "options": {},
       "expected": 0.19047619047619047
+    }
+  },
+  {
+    "family": "classification",
+    "id": "detection_prevalence",
+    "since": "0.5.0",
+    "summary": "Detection prevalence.",
+    "formula": "Share of observations predicted as the event. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.",
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "aliases": [
+      "detection_prevalence_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "detection_prevalence"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "b",
+        "b",
+        "a",
+        "b",
+        "a",
+        "a"
+      ],
+      "y_pred": [
+        "b",
+        "a",
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "options": {
+        "event_level": "second",
+        "case_weights": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "labels": [
+          "b",
+          "a"
+        ]
+      },
+      "expected": 0.5121951219512195
+    },
+    "factor_levels": true
+  },
+  {
+    "family": "classification",
+    "id": "detection_rate",
+    "since": "0.5.0",
+    "summary": "Detection rate.",
+    "formula": "Share of all observations correctly predicted as the event. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.",
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "aliases": [
+      "detection_rate_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "detection_rate"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "b",
+        "b",
+        "a",
+        "b",
+        "a",
+        "a"
+      ],
+      "y_pred": [
+        "b",
+        "a",
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "options": {
+        "event_level": "second",
+        "case_weights": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "labels": [
+          "b",
+          "a"
+        ]
+      },
+      "expected": 0.43902439024390244
+    },
+    "factor_levels": true
+  },
+  {
+    "family": "classification",
+    "id": "miss_rate",
+    "since": "0.5.0",
+    "summary": "False negative rate.",
+    "formula": "Share of actual events predicted as non-events. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.",
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "aliases": [
+      "miss_rate_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "miss_rate"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "b",
+        "b",
+        "a",
+        "b",
+        "a",
+        "a"
+      ],
+      "y_pred": [
+        "b",
+        "a",
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "options": {
+        "event_level": "second",
+        "case_weights": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "labels": [
+          "b",
+          "a"
+        ]
+      },
+      "expected": 0.3793103448275862
+    },
+    "factor_levels": true
+  },
+  {
+    "family": "classification",
+    "id": "fall_out",
+    "since": "0.5.0",
+    "summary": "False positive rate.",
+    "formula": "Share of actual non-events predicted as the event. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.",
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "aliases": [
+      "fall_out_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "fall_out"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "b",
+        "b",
+        "a",
+        "b",
+        "a",
+        "a"
+      ],
+      "y_pred": [
+        "b",
+        "a",
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "options": {
+        "event_level": "second",
+        "case_weights": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "labels": [
+          "b",
+          "a"
+        ]
+      },
+      "expected": 0.25
+    },
+    "factor_levels": true
+  },
+  {
+    "family": "classification",
+    "id": "npv",
+    "since": "0.5.0",
+    "summary": "Negative predictive value.",
+    "formula": "Combine sensitivity and specificity with observed or supplied event prevalence. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.",
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ],
+      [
+        "prevalence",
+        null
+      ]
+    ],
+    "aliases": [
+      "npv_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "npv"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "b",
+        "b",
+        "a",
+        "b",
+        "a",
+        "a"
+      ],
+      "y_pred": [
+        "b",
+        "a",
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "options": {
+        "event_level": "second",
+        "case_weights": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "labels": [
+          "b",
+          "a"
+        ]
+      },
+      "expected": 0.45
+    },
+    "factor_levels": true
+  },
+  {
+    "family": "classification",
+    "id": "ppv",
+    "since": "0.5.0",
+    "summary": "Positive predictive value.",
+    "formula": "Combine sensitivity and specificity with observed or supplied event prevalence. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.",
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ],
+      [
+        "prevalence",
+        null
+      ]
+    ],
+    "aliases": [
+      "ppv_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "ppv"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "b",
+        "b",
+        "a",
+        "b",
+        "a",
+        "a"
+      ],
+      "y_pred": [
+        "b",
+        "a",
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "options": {
+        "event_level": "second",
+        "case_weights": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "labels": [
+          "b",
+          "a"
+        ]
+      },
+      "expected": 0.8571428571428571
+    },
+    "factor_levels": true
+  },
+  {
+    "family": "classification",
+    "id": "j_index",
+    "since": "0.5.0",
+    "summary": "Youden’s J statistic.",
+    "formula": "Add sensitivity and specificity, then subtract one. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.",
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "aliases": [
+      "j_index_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "j_index"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "b",
+        "b",
+        "a",
+        "b",
+        "a",
+        "a"
+      ],
+      "y_pred": [
+        "b",
+        "a",
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "options": {
+        "event_level": "second",
+        "case_weights": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "labels": [
+          "b",
+          "a"
+        ]
+      },
+      "expected": 0.3706896551724137
+    },
+    "factor_levels": true
+  },
+  {
+    "family": "classification",
+    "id": "markedness",
+    "since": "0.5.0",
+    "summary": "Markedness.",
+    "formula": "Add the precision of the event and non-event predictions, then subtract one. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.",
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "aliases": [
+      "markedness_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "markedness"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "b",
+        "b",
+        "a",
+        "b",
+        "a",
+        "a"
+      ],
+      "y_pred": [
+        "b",
+        "a",
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "options": {
+        "event_level": "second",
+        "case_weights": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "labels": [
+          "b",
+          "a"
+        ]
+      },
+      "expected": 0.30714285714285716
+    },
+    "factor_levels": true
+  },
+  {
+    "family": "classification",
+    "id": "sens",
+    "since": "0.5.0",
+    "summary": "Sensitivity for class labels.",
+    "formula": "Recall of the event label. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.",
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "aliases": [
+      "sens_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "sens"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "b",
+        "b",
+        "a",
+        "b",
+        "a",
+        "a"
+      ],
+      "y_pred": [
+        "b",
+        "a",
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "options": {
+        "event_level": "second",
+        "case_weights": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "labels": [
+          "b",
+          "a"
+        ]
+      },
+      "expected": 0.6206896551724138
+    },
+    "factor_levels": true
+  },
+  {
+    "family": "classification",
+    "id": "spec",
+    "since": "0.5.0",
+    "summary": "Specificity for class labels.",
+    "formula": "Recall of the non-event label. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.",
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "aliases": [
+      "spec_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "spec"
+      ]
+    },
+    "upstream_partial": {
+      "torchmetrics": [
+        "specificity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "b",
+        "b",
+        "a",
+        "b",
+        "a",
+        "a"
+      ],
+      "y_pred": [
+        "b",
+        "a",
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "options": {
+        "event_level": "second",
+        "case_weights": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "labels": [
+          "b",
+          "a"
+        ]
+      },
+      "expected": 0.75
+    },
+    "factor_levels": true
+  },
+  {
+    "family": "classification",
+    "id": "sedi",
+    "since": "0.5.0",
+    "summary": "Symmetric extremal dependence index.",
+    "formula": "Compare the logarithms of the hit and false-alarm rates, each clamped to [1e−9, 1 − 1e−9]. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.",
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "aliases": [
+      "sedi_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "sedi"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "b",
+        "b",
+        "a",
+        "b",
+        "a",
+        "a"
+      ],
+      "y_pred": [
+        "b",
+        "a",
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      "options": {
+        "event_level": "second",
+        "case_weights": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "labels": [
+          "b",
+          "a"
+        ]
+      },
+      "expected": 0.5099151465572372
+    },
+    "factor_levels": true
+  },
+  {
+    "family": "clustering",
+    "id": "homogeneity_completeness_v_measure",
+    "since": "0.5.0",
+    "summary": "Joint homogeneity, completeness and V-measure scores.",
+    "formula": "Calculate the three scores from one contingency table and return them in that order. Beta controls the weight of completeness. Two empty labelings return [1, 1, 1].",
+    "params": [
+      [
+        "beta",
+        1.0
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "homogeneity_completeness_v_measure"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "options": {},
+      "expected": [
+        1.0,
+        0.6666666666666666,
+        0.8
+      ]
+    }
+  },
+  {
+    "family": "clustering",
+    "id": "entropy",
+    "since": "0.5.0",
+    "arguments": [
+      "labels"
+    ],
+    "summary": "Shannon entropy of cluster labels in nats.",
+    "formula": "Sum the negative product of each label frequency and its natural logarithm. The scikit-learn 1.9.1 convention returns one for empty input and zero for a constant partition.",
+    "params": [],
+    "upstream": {
+      "sklearn": [
+        "entropy"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": null,
+      "options": {},
+      "expected": 0.6931471805599453
+    }
+  },
+  {
+    "family": "retrieval",
+    "id": "retrieval_precision",
+    "since": "0.5.0",
+    "arguments": [
+      "relevance",
+      "scores"
+    ],
+    "summary": "Precision at a retrieval cutoff.",
+    "formula": "Divide relevant documents with positive scores in the retrieved prefix by the requested cutoff. Adaptive k caps the denominator at query size. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.",
+    "params": [
+      [
+        "top_k",
+        null
+      ],
+      [
+        "adaptive_k",
+        false
+      ],
+      [
+        "indexes",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "empty_target_action",
+        "neg"
+      ],
+      [
+        "aggregation",
+        "mean"
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "retrieval_precision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        0.2,
+        0.3,
+        0.5
+      ],
+      "options": {
+        "top_k": 2
+      },
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "retrieval",
+    "id": "retrieval_recall",
+    "since": "0.5.0",
+    "arguments": [
+      "relevance",
+      "scores"
+    ],
+    "summary": "Recall at a retrieval cutoff.",
+    "formula": "Divide relevant documents with positive scores in the retrieved prefix by all relevant documents in the query. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.",
+    "params": [
+      [
+        "top_k",
+        null
+      ],
+      [
+        "indexes",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "empty_target_action",
+        "neg"
+      ],
+      [
+        "aggregation",
+        "mean"
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "retrieval_recall"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        0.2,
+        0.3,
+        0.5
+      ],
+      "options": {
+        "top_k": 2
+      },
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "retrieval",
+    "id": "retrieval_fall_out",
+    "since": "0.5.0",
+    "arguments": [
+      "relevance",
+      "scores"
+    ],
+    "summary": "False positive rate at a retrieval cutoff.",
+    "formula": "Divide nonrelevant documents in the retrieved prefix by all nonrelevant documents in the query. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.",
+    "params": [
+      [
+        "top_k",
+        null
+      ],
+      [
+        "indexes",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "empty_target_action",
+        "neg"
+      ],
+      [
+        "aggregation",
+        "mean"
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "retrieval_fall_out"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        0.2,
+        0.3,
+        0.5
+      ],
+      "options": {
+        "top_k": 2
+      },
+      "expected": 1.0
+    }
+  },
+  {
+    "family": "retrieval",
+    "id": "retrieval_hit_rate",
+    "since": "0.5.0",
+    "arguments": [
+      "relevance",
+      "scores"
+    ],
+    "summary": "Hit rate at a retrieval cutoff.",
+    "formula": "Return one for a query if the retrieved prefix contains at least one relevant document and zero otherwise. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.",
+    "params": [
+      [
+        "top_k",
+        null
+      ],
+      [
+        "indexes",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "empty_target_action",
+        "neg"
+      ],
+      [
+        "aggregation",
+        "mean"
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "retrieval_hit_rate"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        0.2,
+        0.3,
+        0.5
+      ],
+      "options": {
+        "top_k": 2
+      },
+      "expected": 1.0
+    }
+  },
+  {
+    "family": "retrieval",
+    "id": "retrieval_reciprocal_rank",
+    "since": "0.5.0",
+    "arguments": [
+      "relevance",
+      "scores"
+    ],
+    "summary": "Reciprocal rank of the first retrieved relevant document.",
+    "formula": "Take the inverse rank of the first relevant document with a positive score at the cutoff. Return zero without a match. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.",
+    "params": [
+      [
+        "top_k",
+        null
+      ],
+      [
+        "indexes",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "empty_target_action",
+        "neg"
+      ],
+      [
+        "aggregation",
+        "mean"
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "retrieval_reciprocal_rank"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        0
+      ],
+      "y_pred": [
+        0.2,
+        0.3,
+        0.5
+      ],
+      "options": {},
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "retrieval",
+    "id": "retrieval_r_precision",
+    "since": "0.5.0",
+    "arguments": [
+      "relevance",
+      "scores"
+    ],
+    "summary": "Precision at the total number of relevant documents.",
+    "formula": "Count relevant documents in the first R ranks, where R is the total number of relevant documents for a query. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.",
+    "params": [
+      [
+        "indexes",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "empty_target_action",
+        "neg"
+      ],
+      [
+        "aggregation",
+        "mean"
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "retrieval_r_precision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        0.2,
+        0.3,
+        0.5
+      ],
+      "options": {},
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "retrieval",
+    "id": "retrieval_average_precision",
+    "since": "0.5.0",
+    "arguments": [
+      "relevance",
+      "scores"
+    ],
+    "summary": "Average precision of relevant retrieved documents.",
+    "formula": "Average precision at the ranks of the relevant documents with positive scores that appear inside the retrieved prefix. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.",
+    "params": [
+      [
+        "top_k",
+        null
+      ],
+      [
+        "indexes",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "empty_target_action",
+        "neg"
+      ],
+      [
+        "aggregation",
+        "mean"
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "retrieval_average_precision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        0.2,
+        0.3,
+        0.5
+      ],
+      "options": {},
+      "expected": 0.8333333333333334
+    }
+  },
+  {
+    "family": "retrieval",
+    "id": "retrieval_normalized_dcg",
+    "since": "0.5.0",
+    "arguments": [
+      "relevance",
+      "scores"
+    ],
+    "summary": "Normalized discounted cumulative gain for graded relevance.",
+    "formula": "Use linear nonnegative integer gains and logarithmic discounts. Average the gains of documents with tied scores, including across the cutoff boundary. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.",
+    "params": [
+      [
+        "top_k",
+        null
+      ],
+      [
+        "indexes",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "empty_target_action",
+        "neg"
+      ],
+      [
+        "aggregation",
+        "mean"
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "retrieval_normalized_dcg"
+      ]
+    },
+    "example": {
+      "y_true": [
+        10,
+        0,
+        0,
+        1,
+        5
+      ],
+      "y_pred": [
+        0.1,
+        0.2,
+        0.3,
+        4,
+        70
+      ],
+      "options": {},
+      "expected": 0.6956940443813074
+    }
+  },
+  {
+    "family": "retrieval",
+    "id": "retrieval_auroc",
+    "since": "0.5.0",
+    "arguments": [
+      "relevance",
+      "scores"
+    ],
+    "summary": "ROC area inside a retrieval cutoff.",
+    "formula": "Compute binary ROC AUC after selecting top-ranked documents. Return zero when the selected documents contain only one relevance class. Set max_fpr for standardized partial AUC. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.",
+    "params": [
+      [
+        "top_k",
+        null
+      ],
+      [
+        "max_fpr",
+        null
+      ],
+      [
+        "indexes",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "empty_target_action",
+        "neg"
+      ],
+      [
+        "aggregation",
+        "mean"
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "retrieval_auroc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        0.2,
+        0.3,
+        0.5
+      ],
+      "options": {},
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "retrieval",
+    "id": "retrieval_precision_recall_curve",
+    "since": "0.5.0",
+    "arguments": [
+      "relevance",
+      "scores"
+    ],
+    "summary": "Precision and recall over retrieval cutoffs.",
+    "formula": "Return three series in order: precision, recall, and ranks. The curve counts retrieved relevance at each rank. Adaptive k uses the query length as the precision denominator after exhaustion. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.",
+    "params": [
+      [
+        "max_k",
+        null
+      ],
+      [
+        "adaptive_k",
+        false
+      ],
+      [
+        "indexes",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "empty_target_action",
+        "neg"
+      ],
+      [
+        "aggregation",
+        "mean"
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "retrieval_precision_recall_curve"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        0.2,
+        0.3,
+        0.5
+      ],
+      "options": {
+        "max_k": 2
+      },
+      "expected": [
+        [
+          1,
+          0.5
+        ],
+        [
+          0.5,
+          0.5
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "series": true
+  },
+  {
+    "family": "retrieval",
+    "id": "retrieval_recall_at_fixed_precision",
+    "since": "0.5.0",
+    "arguments": [
+      "relevance",
+      "scores"
+    ],
+    "summary": "Best retrieval recall at or above a minimum precision.",
+    "formula": "Return [recall, cutoff] at the largest recall on the aggregate curve meeting min_precision. Prefer the largest cutoff when recall ties. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.",
+    "params": [
+      [
+        "min_precision"
+      ],
+      [
+        "max_k",
+        null
+      ],
+      [
+        "adaptive_k",
+        false
+      ],
+      [
+        "indexes",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "empty_target_action",
+        "neg"
+      ],
+      [
+        "aggregation",
+        "mean"
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "RetrievalRecallAtFixedPrecision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        0.4,
+        0.01,
+        0.5,
+        0.6,
+        0.2,
+        0.3,
+        0.5
+      ],
+      "options": {
+        "min_precision": 0.8,
+        "indexes": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": [
+        0.5,
+        1
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "pearson_corrcoef",
+    "since": "0.5.0",
+    "summary": "Measure linear correlation between paired observations.",
+    "formula": "Normalize the centered covariance by the product of the centered norms. Matrices produce one coefficient per column. A constant column gives NaN.",
+    "params": [],
+    "upstream": {
+      "torchmetrics": [
+        "pearson_corrcoef"
+      ]
+    },
+    "upstream_partial": {
+      "evaluate": [
+        "metrics/pearsonr"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        2,
+        2,
+        4
+      ],
+      "y_pred": [
+        3,
+        4,
+        1,
+        2
+      ],
+      "options": {},
+      "expected": -0.30779350562554625
+    }
+  },
+  {
+    "family": "regression",
+    "id": "spearman_corrcoef",
+    "since": "0.5.0",
+    "summary": "Measure rank correlation with average ranks for ties.",
+    "formula": "Rank each input and compute Pearson correlation of the ranks. Equal values share the mean of their positions. Matrices produce one coefficient per column.",
+    "params": [],
+    "upstream": {},
+    "upstream_partial": {
+      "evaluate": [
+        "metrics/spearmanr"
+      ],
+      "torchmetrics": [
+        "spearman_corrcoef"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        2,
+        2,
+        4
+      ],
+      "y_pred": [
+        3,
+        4,
+        1,
+        2
+      ],
+      "options": {},
+      "expected": -0.31622776601683794
+    }
+  },
+  {
+    "family": "regression",
+    "id": "kendall_rank_corrcoef",
+    "since": "0.5.0",
+    "summary": "Measure ordinal association with Kendall tau.",
+    "formula": "Count concordant and discordant pairs in O(n log n). Variant b adjusts the denominator for ties, c uses the smaller number of distinct ranks, and a follows TorchMetrics by counting only concordant or discordant pairs in the denominator. Use a_with_ties for all observation pairs. Matrices produce one coefficient per column. Significance tests remain pending.",
+    "params": [
+      [
+        "variant",
+        "b"
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "kendall_rank_corrcoef"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        2,
+        2,
+        4
+      ],
+      "y_pred": [
+        3,
+        4,
+        1,
+        2
+      ],
+      "options": {},
+      "expected": -0.18257418583505536
+    }
+  },
+  {
+    "family": "regression",
+    "id": "concordance_corrcoef",
+    "since": "0.5.0",
+    "summary": "Measure Lin's concordance coefficient.",
+    "formula": "Normalize twice the covariance by the two variances plus squared mean shift. The default uses sample covariance, as TorchMetrics does. Set sample=False to use population moments. Constant samples in sample mode produce NaN. Matrices produce one coefficient per column.",
+    "params": [
+      [
+        "sample",
+        true
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "concordance_corrcoef"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2
+      ],
+      "y_pred": [
+        0,
+        2,
+        4
+      ],
+      "options": {},
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "benchmark",
+    "id": "glue_score",
+    "since": "0.5.0",
+    "summary": "Compute the glue task scores.",
+    "formula": "Select the GLUE task. CoLA reports Matthews correlation. STS-B reports Pearson and Spearman correlation. MRPC and QQP report accuracy and binary F1 with event label one. The other supported tasks report accuracy. The output contains two parallel lists for metric names and values.",
+    "params": [
+      [
+        "task"
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "evaluate": [
+        "metrics/glue",
+        "metrics/glue/cola",
+        "metrics/glue/hans",
+        "metrics/glue/mnli",
+        "metrics/glue/mnli_matched",
+        "metrics/glue/mnli_mismatched",
+        "metrics/glue/mrpc",
+        "metrics/glue/qnli",
+        "metrics/glue/qqp",
+        "metrics/glue/rte",
+        "metrics/glue/sst2",
+        "metrics/glue/stsb",
+        "metrics/glue/wnli"
+      ]
+    },
+    "upstream_partial": {
+      "evaluate": []
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "y_pred": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "options": {
+        "task": "mrpc"
+      },
+      "expected": [
+        [
+          "accuracy",
+          "f1"
+        ],
+        [
+          0.75,
+          0.6666666666666666
+        ]
+      ]
+    }
+  },
+  {
+    "family": "benchmark",
+    "id": "super_glue_score",
+    "since": "0.5.0",
+    "summary": "Compute the super glue task scores.",
+    "formula": "Select the SuperGLUE task. AX-b reports Matthews correlation and CB adds macro F1 to accuracy. MultiRC accepts a question ID per answer or paragraph-question ID pairs, then reports question exact match, mean question macro F1, and global positive-class F1. ReCoRD takes aligned answer alternatives and predictions and reports exact match and F1 in percent. Other tasks report accuracy. Output is two parallel lists for names and values.",
+    "params": [
+      [
+        "task"
+      ],
+      [
+        "question_ids",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "evaluate": [
+        "metrics/super_glue/axb",
+        "metrics/super_glue/axg",
+        "metrics/super_glue/boolq",
+        "metrics/super_glue/cb",
+        "metrics/super_glue/copa",
+        "metrics/super_glue/multirc",
+        "metrics/super_glue/rte",
+        "metrics/super_glue/wic",
+        "metrics/super_glue/wsc",
+        "metrics/super_glue/wsc.fixed"
+      ]
+    },
+    "upstream_partial": {
+      "evaluate": [
+        "metrics/super_glue",
+        "metrics/super_glue/record"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "options": {
+        "task": "multirc",
+        "question_ids": [
+          10,
+          10,
+          12,
+          12
+        ]
+      },
+      "expected": [
+        [
+          "exact_match",
+          "f1_m",
+          "f1_a"
+        ],
+        [
+          0,
+          0.3333333333333333,
+          0.6666666666666666
+        ]
+      ]
+    }
+  },
+  {
+    "family": "benchmark",
+    "id": "indic_glue_score",
+    "since": "0.5.0",
+    "summary": "Compute the indic glue task scores.",
+    "formula": "Select an IndicGLUE label classification task. WikiNER reports accuracy and binary F1 with positive label one. Other supported tasks report accuracy. Scores return as two parallel lists for names and values. Cross-lingual retrieval for CVIT-MKB-CLSR remains open.",
+    "params": [
+      [
+        "task"
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "evaluate": [
+        "metrics/indic_glue/actsa-sc",
+        "metrics/indic_glue/bbca",
+        "metrics/indic_glue/copa",
+        "metrics/indic_glue/csqa",
+        "metrics/indic_glue/iitp-mr",
+        "metrics/indic_glue/iitp-pr",
+        "metrics/indic_glue/inltkh",
+        "metrics/indic_glue/md",
+        "metrics/indic_glue/sna",
+        "metrics/indic_glue/wiki-ner",
+        "metrics/indic_glue/wnli",
+        "metrics/indic_glue/wstp"
+      ]
+    },
+    "upstream_partial": {
+      "evaluate": [
+        "metrics/indic_glue"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0,
+        1,
+        0
+      ],
+      "options": {
+        "task": "wiki-ner"
+      },
+      "expected": [
+        [
+          "accuracy",
+          "f1"
+        ],
+        [
+          0.6666666666666666,
+          0.6666666666666666
+        ]
+      ]
+    }
+  },
+  {
+    "family": "benchmark",
+    "id": "xtreme_s_score",
+    "since": "0.5.0",
+    "summary": "Compute the xtreme s task scores.",
+    "formula": "Select fleurs-lang_id for language classification accuracy, or minds14 for macro F1 and accuracy. This interface accepts reference and prediction labels in the same order. Output contains two parallel lists for names and values. Speech recognition and translation tasks remain open.",
+    "params": [
+      [
+        "task"
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "evaluate": [
+        "metrics/xtreme_s/fleurs-lang_id",
+        "metrics/xtreme_s/minds14"
+      ]
+    },
+    "upstream_partial": {
+      "evaluate": [
+        "metrics/xtreme_s"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2
+      ],
+      "y_pred": [
+        0,
+        0,
+        2
+      ],
+      "options": {
+        "task": "minds14"
+      },
+      "expected": [
+        [
+          "f1",
+          "accuracy"
+        ],
+        [
+          0.5555555555555556,
+          0.6666666666666666
+        ]
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "relative_absolute_error",
+    "since": "0.5.0",
+    "summary": "Absolute error relative to the mean-reference predictor.",
+    "formula": "Divide mean absolute prediction error by mean absolute deviation around the reference mean, following mlr3measures. With sample weights, use the weighted mean and weighted absolute errors.",
+    "params": [
+      [
+        "sample_weights",
+        null
+      ]
+    ],
+    "aliases": [
+      "rae"
+    ],
+    "example": {
+      "y_true": [
+        1,
+        3,
+        9,
+        10
+      ],
+      "y_pred": [
+        2,
+        2,
+        8,
+        14
+      ],
+      "options": {},
+      "expected": 0.4666666666666667
+    }
+  },
+  {
+    "family": "regression",
+    "id": "rpd",
+    "since": "0.5.0",
+    "summary": "Ratio of performance to deviation.",
+    "formula": "Divide the reference standard deviation by RMSE. The variance uses yardstick's unbiased case-weight correction.",
+    "params": [
+      [
+        "sample_weights",
+        null
+      ]
+    ],
+    "aliases": [
+      "rpd_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "rpd"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        3,
+        9,
+        10
+      ],
+      "y_pred": [
+        2,
+        2,
+        8,
+        14
+      ],
+      "options": {
+        "sample_weights": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": 1.404728454928411
+    }
+  },
+  {
+    "family": "regression",
+    "id": "rpiq",
+    "since": "0.5.0",
+    "summary": "Ratio of performance to interquartile range.",
+    "formula": "Divide the reference interquartile range by RMSE. Use type 7 quantiles without weights and yardstick's linearly interpolated weighted empirical CDF with weights.",
+    "params": [
+      [
+        "sample_weights",
+        null
+      ]
+    ],
+    "aliases": [
+      "rpiq_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "rpiq"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        3,
+        9,
+        10
+      ],
+      "y_pred": [
+        2,
+        2,
+        8,
+        14
+      ],
+      "options": {
+        "sample_weights": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": 2.4009801919951235
+    }
+  },
+  {
+    "family": "regression",
+    "id": "rmse_relative",
+    "since": "0.5.0",
+    "summary": "Root mean squared error relative to the reference range.",
+    "formula": "Divide RMSE by the maximum minus the minimum of all reference observations, following yardstick. Weights apply to the RMSE.",
+    "params": [
+      [
+        "sample_weights",
+        null
+      ]
+    ],
+    "aliases": [
+      "rmse_relative_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "rmse_relative"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        3,
+        9,
+        10
+      ],
+      "y_pred": [
+        2,
+        2,
+        8,
+        14
+      ],
+      "options": {
+        "sample_weights": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": 0.32394177193585005
+    }
+  },
+  {
+    "family": "regression",
+    "id": "smape",
+    "since": "0.5.0",
+    "summary": "Symmetric mean absolute percentage error with a named convention.",
+    "formula": "Yardstick reports 200 times the mean absolute error divided by the sum of absolute reference and prediction values, with 0/0 undefined. Evaluate reports twice the ratio and floors each magnitude at float64 epsilon. TorchMetrics reports twice the ratio and floors their sum at 1.17e-6. AllMetrics reports 200 times the ratio and adds 1e-10 to the denominator. Multioutput accepts raw_values, uniform_average, or numeric output weights.",
+    "params": [
+      [
+        "variant",
+        "yardstick"
+      ],
+      [
+        "sample_weights",
+        null
+      ],
+      [
+        "multioutput",
+        "uniform_average"
+      ]
+    ],
+    "aliases": [
+      "smape_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "smape"
+      ],
+      "evaluate": [
+        "metrics/smape",
+        "metrics/smape/multilist"
+      ],
+      "torchmetrics": [
+        "symmetric_mean_absolute_percentage_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        3,
+        9,
+        10
+      ],
+      "y_pred": [
+        2,
+        2,
+        8,
+        14
+      ],
+      "options": {
+        "sample_weights": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": 31.960784313725494
+    }
+  },
+  {
+    "family": "regression",
+    "id": "d2_absolute_error_score",
+    "since": "0.5.0",
+    "summary": "Fraction of absolute error explained against the median baseline.",
+    "formula": "Divide the prediction absolute error by the error of the reference median and subtract the ratio from one. The weighted median uses scikit-learn's averaged inverse empirical CDF. Multioutput accepts raw_values, uniform_average, or output weights.",
+    "params": [
+      [
+        "sample_weights",
+        null
+      ],
+      [
+        "multioutput",
+        "uniform_average"
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "d2_absolute_error_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          10,
+          8
+        ]
+      ],
+      "y_pred": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          14,
+          7
+        ]
+      ],
+      "options": {
+        "sample_weights": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "multioutput": "raw_values"
+      },
+      "expected": [
+        0,
+        0.5625
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "d2_pinball_score",
+    "since": "0.5.0",
+    "summary": "Fraction of quantile loss explained against a constant quantile.",
+    "formula": "Divide mean pinball loss by the loss of the reference alpha quantile, then subtract from one. The baseline uses the averaged inverse weighted empirical CDF. Perfect constant targets score one, with zero for imperfect predictions whose baseline loss is zero. Alpha ranges from 0 to 1.",
+    "params": [
+      [
+        "alpha",
+        0.5
+      ],
+      [
+        "sample_weights",
+        null
+      ],
+      [
+        "multioutput",
+        "uniform_average"
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "d2_pinball_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          10,
+          8
+        ]
+      ],
+      "y_pred": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          14,
+          7
+        ]
+      ],
+      "options": {
+        "alpha": 0.25,
+        "sample_weights": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "multioutput": "raw_values"
+      },
+      "expected": [
+        -0.4444444444444444,
+        0.25
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "d2_tweedie_score",
+    "since": "0.5.0",
+    "summary": "Fraction of Tweedie deviance explained against the mean baseline.",
+    "formula": "Divide the prediction deviance by the deviance of a constant predictor at the weighted reference mean and subtract from one. The power determines the valid input domain.",
+    "params": [
+      [
+        "power",
+        0
+      ],
+      [
+        "sample_weights",
+        null
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "d2_tweedie_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        3,
+        9,
+        10
+      ],
+      "y_pred": [
+        2,
+        2,
+        8,
+        14
+      ],
+      "options": {
+        "power": 2,
+        "sample_weights": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": 0.557222383892209
+    }
+  },
+  {
+    "family": "regression",
+    "id": "mean_poisson_deviance",
+    "since": "0.5.0",
+    "summary": "Mean Tweedie deviance for Poisson observations.",
+    "formula": "Use Tweedie power one. Targets are nonnegative and estimates are strictly positive. A target of zero contributes twice its estimate.",
+    "params": [
+      [
+        "sample_weights",
+        null
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "mean_poisson_deviance"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        3,
+        9,
+        10
+      ],
+      "y_pred": [
+        2,
+        2,
+        8,
+        14
+      ],
+      "options": {
+        "sample_weights": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": 0.7995569569733495
+    }
+  },
+  {
+    "family": "regression",
+    "id": "mean_gamma_deviance",
+    "since": "0.5.0",
+    "summary": "Mean Tweedie deviance with gamma power.",
+    "formula": "Use Tweedie power two, with strictly positive targets and predictions.",
+    "params": [
+      [
+        "sample_weights",
+        null
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "mean_gamma_deviance"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        3,
+        9,
+        10
+      ],
+      "y_pred": [
+        2,
+        2,
+        8,
+        14
+      ],
+      "options": {
+        "sample_weights": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": 0.11618686694935636
+    }
+  },
+  {
+    "family": "forecasting",
+    "id": "mean_directional_accuracy",
+    "since": "0.5.0",
+    "summary": "Mean directional accuracy of one-step forecasts.",
+    "formula": "Compare each observation and forecast with the previous observed value. Award reward when their signs agree and penalty otherwise, and average the resulting values. A flat observation matches a flat forecast, following fabletools.",
+    "params": [
+      [
+        "reward",
+        1
+      ],
+      [
+        "penalty",
+        0
+      ]
+    ],
+    "aliases": [
+      "mda"
+    ],
+    "example": {
+      "y_true": [
+        2,
+        4,
+        4,
+        1
+      ],
+      "y_pred": [
+        0,
+        3,
+        3,
+        2
+      ],
+      "options": {},
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "forecasting",
+    "id": "mean_directional_value",
+    "since": "0.5.0",
+    "summary": "Mean change magnitude credited by forecast direction.",
+    "formula": "Average the absolute observed change, with a positive sign when forecast and observation move in the same direction relative to the previous observation and a negative sign otherwise, following fabletools.",
+    "params": [],
+    "aliases": [
+      "mdv"
+    ],
+    "example": {
+      "y_true": [
+        2,
+        4,
+        4,
+        1
+      ],
+      "y_pred": [
+        0,
+        3,
+        3,
+        2
+      ],
+      "options": {},
+      "expected": 1.6666666666666667
+    }
+  },
+  {
+    "family": "forecasting",
+    "id": "mean_directional_percentage_value",
+    "since": "0.5.0",
+    "summary": "Mean percentage change value credited by forecast direction.",
+    "formula": "Divide each signed directional value by the absolute current observation. Average the defined values and multiply by 100, following fabletools.",
+    "params": [],
+    "aliases": [
+      "mdpv"
+    ],
+    "example": {
+      "y_true": [
+        2,
+        4,
+        4,
+        1
+      ],
+      "y_pred": [
+        0,
+        3,
+        3,
+        2
+      ],
+      "options": {},
+      "expected": 116.66666666666667
+    }
+  },
+  {
+    "family": "classification",
+    "id": "class_likelihood_ratios",
+    "since": "0.5.0",
+    "summary": "Binary positive and negative likelihood ratios.",
+    "formula": "Return [LR+, LR−] using sensitivity, specificity and the two-by-two confusion matrix. Set labels to [negative, positive] to choose their order, or use ascending observed label order. Sample weights apply to the matrix entries. When false positives or true negatives are zero, use NaN, 1 for both, or a two-value fallback [LR+, LR−].",
+    "params": [
+      [
+        "labels",
+        null
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "replace_undefined_by",
+        null
+      ]
+    ],
+    "upstream_partial": {
+      "sklearn": [
+        "class_likelihood_ratios"
+      ]
+    },
+    "upstream": {},
+    "example": {
+      "y_true": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "y_pred": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "options": {},
+      "expected": [
+        1.5,
+        0.75
+      ]
+    }
+  },
+  {
+    "family": "nominal",
+    "id": "cramers_v",
+    "since": "0.5.0",
+    "arguments": [
+      "x",
+      "y"
+    ],
+    "summary": "Cramér's V between two categorical variables.",
+    "formula": "Normalize Pearson's chi-square statistic by the sample count and the smaller dimension minus one, then take the square root. Bias correction applies Yates' correction to a 2 by 2 table and adjusts the statistic and its effective dimensions for finite samples. A constant variable yields NaN. One-dimensional labels may be integer codes, Booleans or text. Two-dimensional scores choose the first maximum along each row, and rows containing missing scores are treated as missing. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.",
+    "params": [
+      [
+        "bias_correction",
+        true
+      ],
+      [
+        "nan_strategy",
+        "replace"
+      ],
+      [
+        "nan_replace_value",
+        0
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "cramers_v"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "y_pred": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "options": {},
+      "expected": 0.699702317656111
+    }
+  },
+  {
+    "family": "nominal",
+    "id": "cramers_v_matrix",
+    "since": "0.5.0",
+    "arguments": [
+      "matrix"
+    ],
+    "summary": "Pairwise Cramér's V across categorical variables.",
+    "formula": "Rows are observations and columns are variables, with one on the diagonal. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement. Bias correction applies Yates' correction to a 2 by 2 table and adjusts the statistic and its effective dimensions for finite samples.",
+    "params": [
+      [
+        "bias_correction",
+        true
+      ],
+      [
+        "nan_strategy",
+        "replace"
+      ],
+      [
+        "nan_replace_value",
+        0
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "cramers_v_matrix"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": null,
+      "options": {
+        "bias_correction": false
+      },
+      "expected": [
+        [
+          1,
+          0.5
+        ],
+        [
+          0.5,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "family": "nominal",
+    "id": "pearsons_contingency_coefficient",
+    "since": "0.5.0",
+    "arguments": [
+      "x",
+      "y"
+    ],
+    "summary": "Pearson's contingency coefficient between two categorical variables.",
+    "formula": "Divide chi-square by chi-square plus the sample count and take the square root. A constant observed variable yields zero. One-dimensional labels may be integer codes, Booleans or text. Two-dimensional scores choose the first maximum along each row, and rows containing missing scores are treated as missing. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.",
+    "params": [
+      [
+        "nan_strategy",
+        "replace"
+      ],
+      [
+        "nan_replace_value",
+        0
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "pearsons_contingency_coefficient"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "y_pred": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "options": {},
+      "expected": 0.4472135954999579
+    }
+  },
+  {
+    "family": "nominal",
+    "id": "pearsons_contingency_coefficient_matrix",
+    "since": "0.5.0",
+    "arguments": [
+      "matrix"
+    ],
+    "summary": "Pairwise Pearson contingency coefficients across categorical variables.",
+    "formula": "Rows are observations and columns are variables, with one on the diagonal. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.",
+    "params": [
+      [
+        "nan_strategy",
+        "replace"
+      ],
+      [
+        "nan_replace_value",
+        0
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "pearsons_contingency_coefficient_matrix"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": null,
+      "options": {},
+      "expected": [
+        [
+          1,
+          0.4472135954999579
+        ],
+        [
+          0.4472135954999579,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "family": "nominal",
+    "id": "theils_u",
+    "since": "0.5.0",
+    "arguments": [
+      "x",
+      "y"
+    ],
+    "summary": "Theil's uncertainty coefficient U(X given Y).",
+    "formula": "Divide mutual information by the entropy of x. The order of the variables can change the score. Zero entropy in x yields zero. One-dimensional labels may be integer codes, Booleans or text. Two-dimensional scores choose the first maximum along each row, and rows containing missing scores are treated as missing. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.",
+    "params": [
+      [
+        "nan_strategy",
+        "replace"
+      ],
+      [
+        "nan_replace_value",
+        0
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "theils_u"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "y_pred": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "options": {},
+      "expected": 1
+    }
+  },
+  {
+    "family": "nominal",
+    "id": "theils_u_matrix",
+    "since": "0.5.0",
+    "arguments": [
+      "matrix"
+    ],
+    "summary": "Pairwise directional Theil uncertainty coefficients.",
+    "formula": "Entry (i, j) measures the fraction of the uncertainty in variable i explained by variable j. Rows are observations and columns are variables, with one on the diagonal. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.",
+    "params": [
+      [
+        "nan_strategy",
+        "replace"
+      ],
+      [
+        "nan_replace_value",
+        0
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "theils_u_matrix"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "y_pred": null,
+      "options": {},
+      "expected": [
+        [
+          1,
+          1
+        ],
+        [
+          0.6666666666666666,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "family": "nominal",
+    "id": "tschuprows_t",
+    "since": "0.5.0",
+    "arguments": [
+      "x",
+      "y"
+    ],
+    "summary": "Tschuprow's T between two categorical variables.",
+    "formula": "Normalize Pearson's chi-square statistic by the sample count and geometric mean of the table dimensions minus one, then take the square root. Bias correction applies Yates' correction to a 2 by 2 table and adjusts the statistic and its effective dimensions for finite samples. A constant variable yields NaN. One-dimensional labels may be integer codes, Booleans or text. Two-dimensional scores choose the first maximum along each row, and rows containing missing scores are treated as missing. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.",
+    "params": [
+      [
+        "bias_correction",
+        true
+      ],
+      [
+        "nan_strategy",
+        "replace"
+      ],
+      [
+        "nan_replace_value",
+        0
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "tschuprows_t"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "y_pred": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "options": {},
+      "expected": 0.699702317656111
+    }
+  },
+  {
+    "family": "nominal",
+    "id": "tschuprows_t_matrix",
+    "since": "0.5.0",
+    "arguments": [
+      "matrix"
+    ],
+    "summary": "Pairwise Tschuprow's T across categorical variables.",
+    "formula": "Rows are observations and columns are variables, with one on the diagonal. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement. Bias correction applies Yates' correction to a 2 by 2 table and adjusts the statistic and its effective dimensions for finite samples.",
+    "params": [
+      [
+        "bias_correction",
+        true
+      ],
+      [
+        "nan_strategy",
+        "replace"
+      ],
+      [
+        "nan_replace_value",
+        0
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "tschuprows_t_matrix"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": null,
+      "options": {
+        "bias_correction": false
+      },
+      "expected": [
+        [
+          1,
+          0.5
+        ],
+        [
+          0.5,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "family": "nominal",
+    "id": "fleiss_kappa",
+    "since": "0.5.0",
+    "arguments": [
+      "ratings"
+    ],
+    "summary": "Fleiss' kappa for agreement among raters assigning nominal categories.",
+    "formula": "Compare average observed and chance agreement using the maximum row total as the rater count and a 1e-5 stabilizer in the denominator. Counts are a sample-by-category table. In probs mode pass a sample-by-category-by-rater tensor and take the first maximum category for each rater. Fewer than two raters yields NaN.",
+    "params": [
+      [
+        "mode",
+        "counts"
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "fleiss_kappa"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "y_pred": null,
+      "options": {},
+      "expected": 0.5499888627255298
+    }
+  },
+  {
+    "family": "regression",
+    "id": "mpe",
+    "since": "0.5.0",
+    "summary": "Mean signed percentage error.",
+    "formula": "Take the weighted mean of (truth − prediction) divided by truth and multiply by 100. An active zero reference uses ordinary floating-point division. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.",
+    "params": [
+      [
+        "sample_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "mpe_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "mpe"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        3,
+        9,
+        10
+      ],
+      "y_pred": [
+        2,
+        2,
+        8,
+        14
+      ],
+      "options": {
+        "sample_weights": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": -7.03703703703704
+    }
+  },
+  {
+    "family": "regression",
+    "id": "huber_loss_pseudo",
+    "since": "0.5.0",
+    "summary": "Smooth approximation to the Huber loss.",
+    "formula": "Average delta squared times the square root of one plus the squared residual scaled by delta, minus one inside the product. Delta is nonnegative and zero gives NaN, following yardstick. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.",
+    "params": [
+      [
+        "delta",
+        1.0
+      ],
+      [
+        "sample_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "huber_loss_pseudo_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "huber_loss_pseudo"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        3,
+        9,
+        10
+      ],
+      "y_pred": [
+        2,
+        2,
+        8,
+        14
+      ],
+      "options": {
+        "sample_weights": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": 1.7686595939953778
+    }
+  },
+  {
+    "family": "regression",
+    "id": "poisson_log_loss",
+    "since": "0.5.0",
+    "summary": "Mean negative Poisson log likelihood.",
+    "formula": "Truncate the reference to a signed 32-bit count and floor the predicted rate at 1e-15, following yardstick. Average log(count!) plus rate minus count times log(rate). Negative counts yield infinity, and counts outside R's integer range yield NaN. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.",
+    "params": [
+      [
+        "sample_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "poisson_log_loss_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "poisson_log_loss"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        3,
+        9,
+        10
+      ],
+      "y_pred": [
+        2,
+        2,
+        8,
+        14
+      ],
+      "options": {
+        "sample_weights": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": 2.275501215138033
+    }
+  },
+  {
+    "family": "regression",
+    "id": "ccc",
+    "since": "0.5.0",
+    "summary": "Lin's concordance correlation coefficient with yardstick case weights.",
+    "formula": "Divide twice the covariance by the sum of both variances and the squared difference of means. Variances and covariance use the sample correction 1 − sum of squared normalized weights. With bias=True, multiply these moments by (n − 1)/n, with n equal to the sum of raw weights or the observation count. Without weights, this gives population moments. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.",
+    "params": [
+      [
+        "bias",
+        false
+      ],
+      [
+        "sample_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "ccc_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "ccc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        3,
+        9,
+        10
+      ],
+      "y_pred": [
+        2,
+        2,
+        8,
+        14
+      ],
+      "options": {
+        "sample_weights": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": 0.8123076923076923
+    }
+  },
+  {
+    "family": "regression",
+    "id": "iic",
+    "since": "0.5.0",
+    "summary": "Index of ideality of correlation.",
+    "formula": "Multiply weighted Pearson correlation by the smaller over the larger weighted MAE for negative and nonnegative residuals. Each group normalizes its own weights. An empty group or undefined correlation yields NaN. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.",
+    "params": [
+      [
+        "sample_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "iic_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "iic"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        3,
+        9,
+        10
+      ],
+      "y_pred": [
+        2,
+        2,
+        8,
+        14
+      ],
+      "options": {
+        "sample_weights": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": 0.2392561011083684
+    }
+  },
+  {
+    "family": "regression",
+    "id": "rsq",
+    "since": "0.5.0",
+    "summary": "Squared Pearson correlation for numeric predictions.",
+    "formula": "Square the weighted Pearson correlation between references and predictions. This measures association and can equal one for an affine transformation of the reference. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.",
+    "params": [
+      [
+        "sample_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "rsq_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "rsq"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        3,
+        9,
+        10
+      ],
+      "y_pred": [
+        2,
+        2,
+        8,
+        14
+      ],
+      "options": {
+        "sample_weights": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": 0.9158957106812449
+    }
+  },
+  {
+    "family": "regression",
+    "id": "gini_coef",
+    "since": "0.5.0",
+    "summary": "Normalized Gini coefficient for ranked numeric predictions.",
+    "formula": "Integrate weighted cumulative truth against cumulative weight in descending prediction order and divide the resulting Gini by the Gini in descending truth order. Prediction ties use descending truth. A constant reference or near-zero unweighted reference sum gives NaN. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.",
+    "params": [
+      [
+        "sample_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "gini_coef_vec"
+    ],
+    "upstream": {
+      "yardstick": [
+        "gini_coef"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        3,
+        9,
+        10
+      ],
+      "y_pred": [
+        14,
+        2,
+        8,
+        2
+      ],
+      "options": {
+        "sample_weights": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": 0.8947368421052636
     }
   }
 ]

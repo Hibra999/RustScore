@@ -1,5 +1,5 @@
 use crate::{LabelEncoding, Options, Value};
-use rustscore_core::clustering::{self, AverageMethod, Distance};
+use rustscore_core::clustering::{self, AmiCompatibility, AverageMethod, Distance};
 use rustscore_core::{MetricError, Result};
 
 fn labels(value: &Value) -> Result<Vec<i64>> {
@@ -35,6 +35,26 @@ pub fn evaluate(
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
+    if name == "entropy" {
+        return Ok(clustering::entropy(&labels(y_true)?).into());
+    }
+    if matches!(name, "mutual_information" | "mutual_info_score") {
+        if let value @ Value::Array(_) = options.get("contingency") {
+            let counts = value
+                .array()?
+                .iter()
+                .map(|row| {
+                    row.array()?
+                        .iter()
+                        .map(Value::usize)
+                        .collect::<Result<Vec<_>>>()
+                })
+                .collect::<Result<Vec<_>>>()?;
+            return clustering::mutual_information_from_contingency(&counts).map(Value::from);
+        } else if !matches!(options.get("contingency"), Value::Null) {
+            return Err(MetricError::new("contingency must be a dense count matrix"));
+        }
+    }
     if matches!(
         name,
         "silhouette_score"
@@ -67,7 +87,15 @@ pub fn evaluate(
     let prediction = labels(y_pred)?;
     let score = match name {
         "contingency_matrix" => {
-            return Ok(clustering::contingency_matrix(&truth, &prediction)?.into())
+            return match options.get("eps") {
+                Value::Null => Ok(clustering::contingency_matrix(&truth, &prediction)?.into()),
+                eps => Ok(clustering::contingency_matrix_with_epsilon(
+                    &truth,
+                    &prediction,
+                    eps.number()?,
+                )?
+                .into()),
+            };
         }
         "pair_confusion_matrix" => {
             let counts = clustering::pair_confusion_matrix(&truth, &prediction)?;
@@ -97,11 +125,32 @@ pub fn evaluate(
             &prediction,
             average_method(options, "geometric")?,
         )?,
-        "adjusted_mutual_info_score" => clustering::adjusted_mutual_info_score(
-            &truth,
-            &prediction,
-            average_method(options, "arithmetic")?,
-        )?,
+        "adjusted_mutual_info_score" => {
+            let compatibility = match options.text("compatibility", "legacy")? {
+                "legacy" => AmiCompatibility::Legacy,
+                "sklearn" => AmiCompatibility::Sklearn,
+                _ => {
+                    return Err(MetricError::new(
+                        "AMI compatibility must be legacy or sklearn",
+                    ))
+                }
+            };
+            clustering::adjusted_mutual_info_score_with_compatibility(
+                &truth,
+                &prediction,
+                average_method(options, "arithmetic")?,
+                compatibility,
+            )?
+        }
+        "homogeneity_completeness_v_measure" => {
+            return Ok(clustering::homogeneity_completeness_v_measure(
+                &truth,
+                &prediction,
+                options.number("beta", 1.0)?,
+            )?
+            .to_vec()
+            .into());
+        }
         "homogeneity_score" => clustering::homogeneity_score(&truth, &prediction)?,
         "completeness_score" => clustering::completeness_score(&truth, &prediction)?,
         "v_measure_score" => {
@@ -137,6 +186,70 @@ mod tests {
         assert_eq!(
             evaluate("contingency_matrix", &actual, &predicted, &options).unwrap(),
             Value::from(vec![vec![0_i64, 2], vec![2, 0]])
+        );
+    }
+
+    #[test]
+    fn clustering_additions_use_explicit_options_and_preserve_published_defaults() {
+        let truth = vec![0_i64, 1, 2].into();
+        let prediction = vec![0_i64, 1, 1].into();
+        let legacy = [("average_method".to_owned(), Value::Text("min".to_owned()))];
+        let sklearn = [
+            legacy[0].clone(),
+            (
+                "compatibility".to_owned(),
+                Value::Text("sklearn".to_owned()),
+            ),
+        ];
+        assert_eq!(
+            evaluate(
+                "adjusted_mutual_info_score",
+                &truth,
+                &prediction,
+                &Options(&legacy)
+            )
+            .unwrap(),
+            Value::Float(0.0)
+        );
+        assert_eq!(
+            evaluate(
+                "adjusted_mutual_info_score",
+                &truth,
+                &prediction,
+                &Options(&sklearn)
+            )
+            .unwrap(),
+            Value::Float(1.0)
+        );
+        let counts = vec![vec![2_i64, 0], vec![0, 2]].into();
+        let contingency = [("contingency".to_owned(), counts)];
+        let mi = evaluate(
+            "mutual_info_score",
+            &Value::Null,
+            &Value::Null,
+            &Options(&contingency),
+        )
+        .unwrap();
+        assert_eq!(mi, Value::Float(2.0_f64.ln()));
+        let labels = vec![0_i64, 1].into();
+        let eps = [("eps".to_owned(), Value::Float(0.5))];
+        assert_eq!(
+            evaluate("contingency_matrix", &labels, &labels, &Options(&eps)).unwrap(),
+            vec![vec![1.5, 0.5], vec![0.5, 1.5]].into()
+        );
+        assert_eq!(
+            evaluate("entropy", &labels, &Value::Null, &Options(&[])).unwrap(),
+            Value::Float(2.0_f64.ln())
+        );
+        assert_eq!(
+            evaluate(
+                "homogeneity_completeness_v_measure",
+                &labels,
+                &labels,
+                &Options(&[])
+            )
+            .unwrap(),
+            vec![1.0; 3].into()
         );
     }
 }

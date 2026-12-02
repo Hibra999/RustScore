@@ -4,19 +4,27 @@ use rustscore_core::{MetricError, Result};
 use std::collections::BTreeSet;
 
 mod audio;
+mod benchmark;
 mod classification;
+mod classification_likelihood;
+pub mod classification_rates;
 mod clustering;
 mod coco;
+mod correlation;
 mod detection;
+mod directional;
 mod fairness;
 mod forecasting;
 mod generation;
 mod image;
 mod image_distribution;
+mod nominal;
 mod pairwise;
 mod panoptic;
 mod probability;
 mod regression;
+mod regression_extra;
+mod retrieval;
 mod sdr;
 mod segmentation;
 mod shape;
@@ -27,6 +35,7 @@ mod text_overlap;
 mod text_ter;
 mod video;
 mod vision;
+pub mod yardstick_numeric;
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Value {
@@ -258,6 +267,13 @@ pub fn evaluate(
             stoi::evaluate(y_true, y_pred, options)
         }
         "audio" => audio::evaluate(name, y_true, y_pred, options),
+        "benchmark" => benchmark::evaluate(name, y_true, y_pred, options),
+        "classification" if name == "class_likelihood_ratios" => {
+            classification_likelihood::evaluate(y_true, y_pred, options)
+        }
+        "classification" if classification_rates::supports_name(name) => {
+            classification_rates::evaluate(name, y_true, y_pred, options)
+        }
         "classification"
             if matches!(
                 name,
@@ -274,12 +290,55 @@ pub fn evaluate(
         "clustering" => clustering::evaluate(name, y_true, y_pred, options),
         "detection" => detection::evaluate(name, y_true, y_pred, options),
         "fairness" => fairness::evaluate(name, y_true, y_pred, options),
+        "forecasting"
+            if matches!(
+                name,
+                "mean_directional_accuracy"
+                    | "mean_directional_value"
+                    | "mean_directional_percentage_value"
+            ) =>
+        {
+            directional::evaluate(name, y_true, y_pred, options)
+        }
         "forecasting" => forecasting::evaluate(name, y_true, y_pred, options),
         "generation" => generation::evaluate(name, y_true, y_pred, options),
         "image" => image::evaluate(name, y_true, y_pred, options),
         "multimodal" => generation::evaluate(name, y_true, y_pred, options),
+        "nominal" => nominal::evaluate(name, y_true, y_pred, options),
         "pairwise" => pairwise::evaluate(name, y_true, y_pred, options),
+        "regression"
+            if matches!(
+                name,
+                "pearson_corrcoef"
+                    | "spearman_corrcoef"
+                    | "kendall_rank_corrcoef"
+                    | "concordance_corrcoef"
+            ) =>
+        {
+            correlation::evaluate(name, y_true, y_pred, options)
+        }
+        "regression"
+            if matches!(
+                name,
+                "relative_absolute_error"
+                    | "rpd"
+                    | "rpiq"
+                    | "rmse_relative"
+                    | "smape"
+                    | "d2_absolute_error_score"
+                    | "d2_pinball_score"
+                    | "d2_tweedie_score"
+                    | "mean_poisson_deviance"
+                    | "mean_gamma_deviance"
+            ) =>
+        {
+            regression_extra::evaluate(name, y_true, y_pred, options)
+        }
+        "regression" if yardstick_numeric::supports_name(name) => {
+            yardstick_numeric::evaluate(name, y_true, y_pred, options)
+        }
         "regression" => regression::evaluate(name, y_true, y_pred, options),
+        "retrieval" => retrieval::evaluate(name, y_true, y_pred, options),
         "segmentation" => segmentation::evaluate(name, y_true, y_pred, options),
         "shape" => shape::evaluate(name, y_true, y_pred, options),
         "survival" => survival::evaluate(name, y_true, y_pred, options),

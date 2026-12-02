@@ -1,6 +1,6 @@
 # Metric reference
 
-RustScore exposes 149 definitions in Python and R.
+RustScore exposes 211 definitions in Python and R.
 
 Run `import rustscore` before using the Python examples.
 
@@ -400,6 +400,8 @@ Mean of tau × positive residual and (1 − tau) × negative residual magnitude.
 
 `mean_pinball_loss(y_true, y_pred, *, tau=0.5, sample_weights=None, method='mean', multioutput='uniform_average')`
 
+Aliases include `pinball_loss`.
+
 ```python
 y_true = [1, 2, 3]
 y_pred = [1, 2, 4]
@@ -413,6 +415,524 @@ rustscore::mean_pinball_loss(y_true = y_true, y_pred = y_pred)
 ```
 
 Expected result is `0.16666667`.
+
+### pearson_corrcoef
+
+Normalize the centered covariance by the product of the centered norms. Matrices produce one coefficient per column. A constant column gives NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>r</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msqrt><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></math></div>
+
+`pearson_corrcoef(y_true, y_pred)`
+
+```python
+y_true = [1, 2, 2, 4]
+y_pred = [3, 4, 1, 2]
+rustscore.pearson_corrcoef(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(1, 2, 2, 4)
+y_pred <- c(3, 4, 1, 2)
+rustscore::pearson_corrcoef(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `-0.30779351`.
+
+### spearman_corrcoef
+
+Rank each input and compute Pearson correlation of the ranks. Equal values share the mean of their positions. Matrices produce one coefficient per column.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mi>r</mi><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">k</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">k</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></div>
+
+`spearman_corrcoef(y_true, y_pred)`
+
+```python
+y_true = [1, 2, 2, 4]
+y_pred = [3, 4, 1, 2]
+rustscore.spearman_corrcoef(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(1, 2, 2, 4)
+y_pred <- c(3, 4, 1, 2)
+rustscore::spearman_corrcoef(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `-0.31622777`.
+
+### kendall_rank_corrcoef
+
+Count concordant and discordant pairs in O(n log n). Variant b adjusts the denominator for ties, c uses the smaller number of distinct ranks, and a follows TorchMetrics by counting only concordant or discordant pairs in the denominator. Use a_with_ties for all observation pairs. Matrices produce one coefficient per column. Significance tests remain pending.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C4;</mi><mi>b</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>C</mi><mo>&#x02212;</mo><mi>D</mi></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo>&#x02212;</mo><msub><mi>T</mi><mi>x</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo>&#x02212;</mo><msub><mi>T</mi><mi>y</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
+
+`kendall_rank_corrcoef(y_true, y_pred, *, variant='b')`
+
+```python
+y_true = [1, 2, 2, 4]
+y_pred = [3, 4, 1, 2]
+rustscore.kendall_rank_corrcoef(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(1, 2, 2, 4)
+y_pred <- c(3, 4, 1, 2)
+rustscore::kendall_rank_corrcoef(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `-0.18257419`.
+
+### concordance_corrcoef
+
+Normalize twice the covariance by the two variances plus squared mean shift. The default uses sample covariance, as TorchMetrics does. Set sample=False to use population moments. Constant samples in sample mode produce NaN. Matrices produce one coefficient per column.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C1;</mi><mi>c</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mo>cov</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msubsup><mi>s</mi><mi>x</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>s</mi><mi>y</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+
+`concordance_corrcoef(y_true, y_pred, *, sample=True)`
+
+```python
+y_true = [0, 1, 2]
+y_pred = [0, 2, 4]
+rustscore.concordance_corrcoef(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 1, 2)
+y_pred <- c(0, 2, 4)
+rustscore::concordance_corrcoef(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.66666667`.
+
+### relative_absolute_error
+
+Divide mean absolute prediction error by mean absolute deviation around the reference mean, following mlr3measures. With sample weights, use the weighted mean and weighted absolute errors.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>w</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></mfrac></mrow></math></div>
+
+`relative_absolute_error(y_true, y_pred, *, sample_weights=None)`
+
+Aliases include `rae`.
+
+```python
+y_true = [1, 3, 9, 10]
+y_pred = [2, 2, 8, 14]
+rustscore.relative_absolute_error(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(1, 3, 9, 10)
+y_pred <- c(2, 2, 8, 14)
+rustscore::relative_absolute_error(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.46666667`.
+
+### rpd
+
+Divide the reference standard deviation by RMSE. The variance uses yardstick's unbiased case-weight correction.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">D</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>SD</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>w</mi></msub></mrow></mfrac></mrow></math></div>
+
+`rpd(y_true, y_pred, *, sample_weights=None)`
+
+Aliases include `rpd_vec`.
+
+```python
+y_true = [1, 3, 9, 10]
+y_pred = [2, 2, 8, 14]
+sample_weights = [0, 2, 1, 3]
+rustscore.rpd(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
+```
+
+```r
+y_true <- c(1, 3, 9, 10)
+y_pred <- c(2, 2, 8, 14)
+sample_weights <- c(0, 2, 1, 3)
+rustscore::rpd(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
+```
+
+Expected result is `1.4047285`.
+
+### rpiq
+
+Divide the reference interquartile range by RMSE. Use type 7 quantiles without weights and yardstick's linearly interpolated weighted empirical CDF with weights.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>Q</mi><mrow><mn>0.75</mn><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>Q</mi><mrow><mn>0.25</mn><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>w</mi></msub></mrow></mfrac></mrow></math></div>
+
+`rpiq(y_true, y_pred, *, sample_weights=None)`
+
+Aliases include `rpiq_vec`.
+
+```python
+y_true = [1, 3, 9, 10]
+y_pred = [2, 2, 8, 14]
+sample_weights = [0, 2, 1, 3]
+rustscore.rpiq(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
+```
+
+```r
+y_true <- c(1, 3, 9, 10)
+y_pred <- c(2, 2, 8, 14)
+sample_weights <- c(0, 2, 1, 3)
+rustscore::rpiq(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
+```
+
+Expected result is `2.4009802`.
+
+### rmse_relative
+
+Divide RMSE by the maximum minus the minimum of all reference observations, following yardstick. Weights apply to the RMSE.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>w</mi></msub></mrow><mrow><msub><mo>max</mo><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mo>min</mo><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+
+`rmse_relative(y_true, y_pred, *, sample_weights=None)`
+
+Aliases include `rmse_relative_vec`.
+
+```python
+y_true = [1, 3, 9, 10]
+y_pred = [2, 2, 8, 14]
+sample_weights = [0, 2, 1, 3]
+rustscore.rmse_relative(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
+```
+
+```r
+y_true <- c(1, 3, 9, 10)
+y_pred <- c(2, 2, 8, 14)
+sample_weights <- c(0, 2, 1, 3)
+rustscore::rmse_relative(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
+```
+
+Expected result is `0.32394177`.
+
+### smape
+
+Yardstick reports 200 times the mean absolute error divided by the sum of absolute reference and prediction values, with 0/0 undefined. Evaluate reports twice the ratio and floors each magnitude at float64 epsilon. TorchMetrics reports twice the ratio and floors their sum at 1.17e-6. AllMetrics reports 200 times the ratio and adds 1e-10 to the denominator. Multioutput accepts raw_values, uniform_average, or numeric output weights.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><mi>c</mi><mspace width="0.167em" /><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+
+`smape(y_true, y_pred, *, variant='yardstick', sample_weights=None, multioutput='uniform_average')`
+
+Aliases include `smape_vec`.
+
+```python
+y_true = [1, 3, 9, 10]
+y_pred = [2, 2, 8, 14]
+sample_weights = [0, 2, 1, 3]
+rustscore.smape(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
+```
+
+```r
+y_true <- c(1, 3, 9, 10)
+y_pred <- c(2, 2, 8, 14)
+sample_weights <- c(0, 2, 1, 3)
+rustscore::smape(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
+```
+
+Expected result is `31.960784`.
+
+### d2_absolute_error_score
+
+Divide the prediction absolute error by the error of the reference median and subtract the ratio from one. The weighted median uses scikit-learn's averaged inverse empirical CDF. Multioutput accepts raw_values, uniform_average, or output weights.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>D</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><msub><mi>Q</mi><mrow><mn>0.5</mn><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`d2_absolute_error_score(y_true, y_pred, *, sample_weights=None, multioutput='uniform_average')`
+
+```python
+y_true = [[1, 3], [3, 2], [9, 4], [10, 8]]
+y_pred = [[2, 1], [2, 3], [8, 6], [14, 7]]
+sample_weights = [0, 2, 1, 3]
+rustscore.d2_absolute_error_score(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights, multioutput='raw_values')
+```
+
+```r
+y_true <- matrix(c(1, 3, 3, 2, 9, 4, 10, 8), nrow = 4, byrow = TRUE)
+y_pred <- matrix(c(2, 1, 2, 3, 8, 6, 14, 7), nrow = 4, byrow = TRUE)
+sample_weights <- c(0, 2, 1, 3)
+rustscore::d2_absolute_error_score(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights, multioutput = "raw_values")
+```
+
+Expected result is `[0, 0.5625]`.
+
+### d2_pinball_score
+
+Divide mean pinball loss by the loss of the reference alpha quantile, then subtract from one. The baseline uses the averaged inverse weighted empirical CDF. Perfect constant targets score one, with zero for imperfect predictions whose baseline loss is zero. Alpha ranges from 0 to 1.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>D</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mi>L</mi><mi>&#x003B1;</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>L</mi><mi>&#x003B1;</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><msub><mi>Q</mi><mrow><mi>&#x003B1;</mi><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`d2_pinball_score(y_true, y_pred, *, alpha=0.5, sample_weights=None, multioutput='uniform_average')`
+
+```python
+y_true = [[1, 3], [3, 2], [9, 4], [10, 8]]
+y_pred = [[2, 1], [2, 3], [8, 6], [14, 7]]
+sample_weights = [0, 2, 1, 3]
+rustscore.d2_pinball_score(y_true=y_true, y_pred=y_pred, alpha=0.25, sample_weights=sample_weights, multioutput='raw_values')
+```
+
+```r
+y_true <- matrix(c(1, 3, 3, 2, 9, 4, 10, 8), nrow = 4, byrow = TRUE)
+y_pred <- matrix(c(2, 1, 2, 3, 8, 6, 14, 7), nrow = 4, byrow = TRUE)
+sample_weights <- c(0, 2, 1, 3)
+rustscore::d2_pinball_score(y_true = y_true, y_pred = y_pred, alpha = 0.25, sample_weights = sample_weights, multioutput = "raw_values")
+```
+
+Expected result is `[-0.44444444, 0.25]`.
+
+### d2_tweedie_score
+
+Divide the prediction deviance by the deviance of a constant predictor at the weighted reference mean and subtract from one. The power determines the valid input domain.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>D</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mi>D</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>D</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>w</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`d2_tweedie_score(y_true, y_pred, *, power=0, sample_weights=None)`
+
+```python
+y_true = [1, 3, 9, 10]
+y_pred = [2, 2, 8, 14]
+sample_weights = [0, 2, 1, 3]
+rustscore.d2_tweedie_score(y_true=y_true, y_pred=y_pred, power=2, sample_weights=sample_weights)
+```
+
+```r
+y_true <- c(1, 3, 9, 10)
+y_pred <- c(2, 2, 8, 14)
+sample_weights <- c(0, 2, 1, 3)
+rustscore::d2_tweedie_score(y_true = y_true, y_pred = y_pred, power = 2, sample_weights = sample_weights)
+```
+
+Expected result is `0.55722238`.
+
+### mean_poisson_deviance
+
+Use Tweedie power one. Targets are nonnegative and estimates are strictly positive. A target of zero contributes twice its estimate.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mi>log</mi><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><mrow><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow></mfrac><mo>&#x0002B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`mean_poisson_deviance(y_true, y_pred, *, sample_weights=None)`
+
+```python
+y_true = [1, 3, 9, 10]
+y_pred = [2, 2, 8, 14]
+sample_weights = [0, 2, 1, 3]
+rustscore.mean_poisson_deviance(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
+```
+
+```r
+y_true <- c(1, 3, 9, 10)
+y_pred <- c(2, 2, 8, 14)
+sample_weights <- c(0, 2, 1, 3)
+rustscore::mean_poisson_deviance(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
+```
+
+Expected result is `0.79955696`.
+
+### mean_gamma_deviance
+
+Use Tweedie power two, with strictly positive targets and predictions.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><mrow><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow></mfrac><mo>&#x02212;</mo><mn>1</mn><mo>&#x02212;</mo><mi>log</mi><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><mrow><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`mean_gamma_deviance(y_true, y_pred, *, sample_weights=None)`
+
+```python
+y_true = [1, 3, 9, 10]
+y_pred = [2, 2, 8, 14]
+sample_weights = [0, 2, 1, 3]
+rustscore.mean_gamma_deviance(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
+```
+
+```r
+y_true <- c(1, 3, 9, 10)
+y_pred <- c(2, 2, 8, 14)
+sample_weights <- c(0, 2, 1, 3)
+rustscore::mean_gamma_deviance(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
+```
+
+Expected result is `0.11618687`.
+
+### mpe
+
+Take the weighted mean of (truth − prediction) divided by truth and multiply by 100. An active zero reference uses ordinary floating-point division. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><mn>100</mn><mspace width="0.167em" /><msub><mo>mean</mo><mi>w</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>y</mi><mo>&#x02212;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover></mrow><mrow><mi>y</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`mpe(y_true, y_pred, *, sample_weights=None, na_rm=True)`
+
+Aliases include `mpe_vec`.
+
+```python
+y_true = [1, 3, 9, 10]
+y_pred = [2, 2, 8, 14]
+sample_weights = [0, 2, 1, 3]
+rustscore.mpe(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
+```
+
+```r
+y_true <- c(1, 3, 9, 10)
+y_pred <- c(2, 2, 8, 14)
+sample_weights <- c(0, 2, 1, 3)
+rustscore::mpe(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
+```
+
+Expected result is `-7.037037`.
+
+### huber_loss_pseudo
+
+Average delta squared times the square root of one plus the squared residual scaled by delta, minus one inside the product. Delta is nonnegative and zero gives NaN, following yardstick. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>&#x003B4;</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><msup><mi>&#x003B4;</mi><mn>2</mn></msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msqrt><mrow><mn>1</mn><mo>&#x0002B;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>y</mi><mo>&#x02212;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover></mrow><mrow><mi>&#x003B4;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup></mrow></msqrt><mo>&#x02212;</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
+
+`huber_loss_pseudo(y_true, y_pred, *, delta=1.0, sample_weights=None, na_rm=True)`
+
+Aliases include `huber_loss_pseudo_vec`.
+
+```python
+y_true = [1, 3, 9, 10]
+y_pred = [2, 2, 8, 14]
+sample_weights = [0, 2, 1, 3]
+rustscore.huber_loss_pseudo(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
+```
+
+```r
+y_true <- c(1, 3, 9, 10)
+y_pred <- c(2, 2, 8, 14)
+sample_weights <- c(0, 2, 1, 3)
+rustscore::huber_loss_pseudo(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
+```
+
+Expected result is `1.7686596`.
+
+### poisson_log_loss
+
+Truncate the reference to a signed 32-bit count and floor the predicted rate at 1e-15, following yardstick. Average log(count!) plus rate minus count times log(rate). Negative counts yield infinity, and counts outside R's integer range yield NaN. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">L</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo>&#x00021;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mi>k</mi><mi>log</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003BB;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mi>k</mi><mo>&#x0003D;</mo><mo>trunc</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>&#x003BB;</mi><mo>&#x0003D;</mo><mo>max</mo><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo>&#x0002C;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>15</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`poisson_log_loss(y_true, y_pred, *, sample_weights=None, na_rm=True)`
+
+Aliases include `poisson_log_loss_vec`.
+
+```python
+y_true = [1, 3, 9, 10]
+y_pred = [2, 2, 8, 14]
+sample_weights = [0, 2, 1, 3]
+rustscore.poisson_log_loss(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
+```
+
+```r
+y_true <- c(1, 3, 9, 10)
+y_pred <- c(2, 2, 8, 14)
+sample_weights <- c(0, 2, 1, 3)
+rustscore::poisson_log_loss(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
+```
+
+Expected result is `2.2755012`.
+
+### ccc
+
+Divide twice the covariance by the sum of both variances and the squared difference of means. Variances and covariance use the sample correction 1 − sum of squared normalized weights. With bias=True, multiply these moments by (n − 1)/n, with n equal to the sum of raw weights or the observation count. Without weights, this gives population moments. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C1;</mi><mi>c</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><msub><mo>Cov</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>Var</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mo>Var</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>w</mi></msub><mo>&#x02212;</mo><msub><mover><mrow><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover></mrow><mo accent="true">&#x02015;</mo></mover><mi>w</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+
+`ccc(y_true, y_pred, *, bias=False, sample_weights=None, na_rm=True)`
+
+Aliases include `ccc_vec`.
+
+```python
+y_true = [1, 3, 9, 10]
+y_pred = [2, 2, 8, 14]
+sample_weights = [0, 2, 1, 3]
+rustscore.ccc(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
+```
+
+```r
+y_true <- c(1, 3, 9, 10)
+y_pred <- c(2, 2, 8, 14)
+sample_weights <- c(0, 2, 1, 3)
+rustscore::ccc(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
+```
+
+Expected result is `0.81230769`.
+
+### iic
+
+Multiply weighted Pearson correlation by the smaller over the larger weighted MAE for negative and nonnegative residuals. Each group normalizes its own weights. An empty group or undefined correlation yields NaN. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><msub><mi>r</mi><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mfrac><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mrow><mi>w</mi><mo>&#x0002C;</mo><mo>&#x02212;</mo></mrow></msub><mo>&#x0002C;</mo><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mrow><mi>w</mi><mo>&#x0002C;</mo><mo>&#x0002B;</mo></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mrow><mi>w</mi><mo>&#x0002C;</mo><mo>&#x02212;</mo></mrow></msub><mo>&#x0002C;</mo><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mrow><mi>w</mi><mo>&#x0002C;</mo><mo>&#x0002B;</mo></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`iic(y_true, y_pred, *, sample_weights=None, na_rm=True)`
+
+Aliases include `iic_vec`.
+
+```python
+y_true = [1, 3, 9, 10]
+y_pred = [2, 2, 8, 14]
+sample_weights = [0, 2, 1, 3]
+rustscore.iic(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
+```
+
+```r
+y_true <- c(1, 3, 9, 10)
+y_pred <- c(2, 2, 8, 14)
+sample_weights <- c(0, 2, 1, 3)
+rustscore::iic(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
+```
+
+Expected result is `0.2392561`.
+
+### rsq
+
+Square the weighted Pearson correlation between references and predictions. This measures association and can equal one for an affine transformation of the reference. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>rsq</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>r</mi><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
+
+`rsq(y_true, y_pred, *, sample_weights=None, na_rm=True)`
+
+Aliases include `rsq_vec`.
+
+```python
+y_true = [1, 3, 9, 10]
+y_pred = [2, 2, 8, 14]
+sample_weights = [0, 2, 1, 3]
+rustscore.rsq(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
+```
+
+```r
+y_true <- c(1, 3, 9, 10)
+y_pred <- c(2, 2, 8, 14)
+sample_weights <- c(0, 2, 1, 3)
+rustscore::rsq(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
+```
+
+Expected result is `0.91589571`.
+
+### gini_coef
+
+Integrate weighted cumulative truth against cumulative weight in descending prediction order and divide the resulting Gini by the Gini in descending truth order. Prediction ties use descending truth. A constant reference or near-zero unweighted reference sum gives NaN. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>G</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn><mo>&#x02212;</mo><mn>2</mn><msub><mi>A</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mn>2</mn><msub><mi>A</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi></mrow></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>A</mi><mi>s</mi></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><mfrac><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>P</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>L</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>L</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+
+`gini_coef(y_true, y_pred, *, sample_weights=None, na_rm=True)`
+
+Aliases include `gini_coef_vec`.
+
+```python
+y_true = [1, 3, 9, 10]
+y_pred = [14, 2, 8, 2]
+sample_weights = [0, 2, 1, 3]
+rustscore.gini_coef(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
+```
+
+```r
+y_true <- c(1, 3, 9, 10)
+y_pred <- c(14, 2, 8, 2)
+sample_weights <- c(0, 2, 1, 3)
+rustscore::gini_coef(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
+```
+
+Expected result is `0.89473684`.
 
 ## Classification
 
@@ -916,6 +1436,336 @@ rustscore::label_ranking_loss(y_true = y_true, y_pred = y_pred, sample_weights =
 
 Expected result is `0.2`.
 
+### detection_prevalence
+
+Share of observations predicted as the event. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow><mrow><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`detection_prevalence(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+Aliases include `detection_prevalence_vec`.
+
+```python
+y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+case_weights = [2, 3, 5, 7, 11, 13]
+labels = ['b', 'a']
+rustscore.detection_prevalence(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
+```
+
+```r
+y_true <- c("b", "b", "a", "b", "a", "a")
+y_pred <- c("b", "a", "a", "b", "b", "a")
+case_weights <- c(2, 3, 5, 7, 11, 13)
+labels <- c("b", "a")
+rustscore::detection_prevalence(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+```
+
+Expected result is `0.51219512`.
+
+### detection_rate
+
+Share of all observations correctly predicted as the event. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`detection_rate(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+Aliases include `detection_rate_vec`.
+
+```python
+y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+case_weights = [2, 3, 5, 7, 11, 13]
+labels = ['b', 'a']
+rustscore.detection_rate(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
+```
+
+```r
+y_true <- c("b", "b", "a", "b", "a", "a")
+y_pred <- c("b", "a", "a", "b", "b", "a")
+case_weights <- c(2, 3, 5, 7, 11, 13)
+labels <- c("b", "a")
+rustscore::detection_rate(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+```
+
+Expected result is `0.43902439`.
+
+### miss_rate
+
+Share of actual events predicted as non-events. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>F</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`miss_rate(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+Aliases include `miss_rate_vec`.
+
+```python
+y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+case_weights = [2, 3, 5, 7, 11, 13]
+labels = ['b', 'a']
+rustscore.miss_rate(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
+```
+
+```r
+y_true <- c("b", "b", "a", "b", "a", "a")
+y_pred <- c("b", "a", "a", "b", "b", "a")
+case_weights <- c(2, 3, 5, 7, 11, 13)
+labels <- c("b", "a")
+rustscore::miss_rate(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+```
+
+Expected result is `0.37931034`.
+
+### fall_out
+
+Share of actual non-events predicted as the event. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>F</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
+
+`fall_out(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+Aliases include `fall_out_vec`.
+
+```python
+y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+case_weights = [2, 3, 5, 7, 11, 13]
+labels = ['b', 'a']
+rustscore.fall_out(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
+```
+
+```r
+y_true <- c("b", "b", "a", "b", "a", "a")
+y_pred <- c("b", "a", "a", "b", "b", "a")
+case_weights <- c(2, 3, 5, 7, 11, 13)
+labels <- c("b", "a")
+rustscore::fall_out(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+```
+
+Expected result is `0.25`.
+
+### npv
+
+Combine sensitivity and specificity with observed or supplied event prevalence. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msub><mi>S</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>S</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>S</mi><mi>e</mi></msub><mo stretchy="false">&#x00029;</mo><mi>p</mi></mrow></mfrac></mrow></math></div>
+
+`npv(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None, prevalence=None)`
+
+Aliases include `npv_vec`.
+
+```python
+y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+case_weights = [2, 3, 5, 7, 11, 13]
+labels = ['b', 'a']
+rustscore.npv(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
+```
+
+```r
+y_true <- c("b", "b", "a", "b", "a", "a")
+y_pred <- c("b", "a", "a", "b", "b", "a")
+case_weights <- c(2, 3, 5, 7, 11, 13)
+labels <- c("b", "a")
+rustscore::npv(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+```
+
+Expected result is `0.45`.
+
+### ppv
+
+Combine sensitivity and specificity with observed or supplied event prevalence. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msub><mi>S</mi><mi>e</mi></msub><mi>p</mi></mrow><mrow><msub><mi>S</mi><mi>e</mi></msub><mi>p</mi><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>S</mi><mi>p</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`ppv(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None, prevalence=None)`
+
+Aliases include `ppv_vec`.
+
+```python
+y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+case_weights = [2, 3, 5, 7, 11, 13]
+labels = ['b', 'a']
+rustscore.ppv(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
+```
+
+```r
+y_true <- c("b", "b", "a", "b", "a", "a")
+y_pred <- c("b", "a", "a", "b", "b", "a")
+case_weights <- c(2, 3, 5, 7, 11, 13)
+labels <- c("b", "a")
+rustscore::ppv(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+```
+
+Expected result is `0.85714286`.
+
+### j_index
+
+Add sensitivity and specificity, then subtract one. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>S</mi><mi>e</mi></msub><mo>&#x0002B;</mo><msub><mi>S</mi><mi>p</mi></msub><mo>&#x02212;</mo><mn>1</mn></mrow></math></div>
+
+`j_index(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+Aliases include `j_index_vec`.
+
+```python
+y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+case_weights = [2, 3, 5, 7, 11, 13]
+labels = ['b', 'a']
+rustscore.j_index(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
+```
+
+```r
+y_true <- c("b", "b", "a", "b", "a", "a")
+y_pred <- c("b", "a", "a", "b", "b", "a")
+case_weights <- c(2, 3, 5, 7, 11, 13)
+labels <- c("b", "a")
+rustscore::j_index(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+```
+
+Expected result is `0.37068966`.
+
+### markedness
+
+Add the precision of the event and non-event predictions, then subtract one. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac><mo>&#x02212;</mo><mn>1</mn></mrow></math></div>
+
+`markedness(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+Aliases include `markedness_vec`.
+
+```python
+y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+case_weights = [2, 3, 5, 7, 11, 13]
+labels = ['b', 'a']
+rustscore.markedness(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
+```
+
+```r
+y_true <- c("b", "b", "a", "b", "a", "a")
+y_pred <- c("b", "a", "a", "b", "b", "a")
+case_weights <- c(2, 3, 5, 7, 11, 13)
+labels <- c("b", "a")
+rustscore::markedness(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+```
+
+Expected result is `0.30714286`.
+
+### sens
+
+Recall of the event label. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`sens(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+Aliases include `sens_vec`.
+
+```python
+y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+case_weights = [2, 3, 5, 7, 11, 13]
+labels = ['b', 'a']
+rustscore.sens(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
+```
+
+```r
+y_true <- c("b", "b", "a", "b", "a", "a")
+y_pred <- c("b", "a", "a", "b", "b", "a")
+case_weights <- c(2, 3, 5, 7, 11, 13)
+labels <- c("b", "a")
+rustscore::sens(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+```
+
+Expected result is `0.62068966`.
+
+### spec
+
+Recall of the non-event label. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
+
+`spec(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+Aliases include `spec_vec`.
+
+```python
+y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+case_weights = [2, 3, 5, 7, 11, 13]
+labels = ['b', 'a']
+rustscore.spec(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
+```
+
+```r
+y_true <- c("b", "b", "a", "b", "a", "a")
+y_pred <- c("b", "a", "a", "b", "b", "a")
+case_weights <- c(2, 3, 5, 7, 11, 13)
+labels <- c("b", "a")
+rustscore::spec(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+```
+
+Expected result is `0.75`.
+
+### sedi
+
+Compare the logarithms of the hit and false-alarm rates, each clamped to [1e−9, 1 − 1e−9]. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>log</mi><mi>F</mi><mo>&#x02212;</mo><mi>log</mi><mi>H</mi><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>F</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>H</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>log</mi><mi>F</mi><mo>&#x0002B;</mo><mi>log</mi><mi>H</mi><mo>&#x0002B;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>F</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>H</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`sedi(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+Aliases include `sedi_vec`.
+
+```python
+y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+case_weights = [2, 3, 5, 7, 11, 13]
+labels = ['b', 'a']
+rustscore.sedi(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
+```
+
+```r
+y_true <- c("b", "b", "a", "b", "a", "a")
+y_pred <- c("b", "a", "a", "b", "b", "a")
+case_weights <- c(2, 3, 5, 7, 11, 13)
+labels <- c("b", "a")
+rustscore::sedi(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+```
+
+Expected result is `0.50991515`.
+
+### class_likelihood_ratios
+
+Return [LR+, LR−] using sensitivity, specificity and the two-by-two confusion matrix. Set labels to [negative, positive] to choose their order, or use ascending observed label order. Sample weights apply to the matrix entries. When false positives or true negatives are zero, use NaN, 1 for both, or a two-value fallback [LR+, LR−].
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0002B;</mo></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x02212;</mo></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`class_likelihood_ratios(y_true, y_pred, *, labels=None, sample_weight=None, replace_undefined_by=None)`
+
+```python
+y_true = [0, 1, 0, 1, 0]
+y_pred = [1, 1, 0, 0, 0]
+rustscore.class_likelihood_ratios(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 1, 0, 1, 0)
+y_pred <- c(1, 1, 0, 0, 0)
+rustscore::class_likelihood_ratios(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `[1.5, 0.75]`.
+
 ## Clustering
 
 ### adjusted_rand_index
@@ -1010,11 +1860,11 @@ Expected result is `1`.
 
 ### mutual_information
 
-Sum of p(i,j) × log(p(i,j)/(p(i) × p(j))).
+Sum of p(i,j) × log(p(i,j)/(p(i) × p(j))). Set contingency to supply a dense matrix of nonnegative integral cell counts. The two label arguments are ignored in this mode and can be None or NULL.
 
 <div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>C</mi><mi>;</mi><mi>K</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><munder><mo>&#x02211;</mo><mi>j</mi></munder><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>ln</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><msub><mi>p</mi><mi>i</mi></msub><msub><mi>p</mi><mi>j</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
-`mutual_information(y_true, y_pred)`
+`mutual_information(y_true, y_pred, *, contingency=None)`
 
 Aliases include `mutual_info_score`.
 
@@ -1078,11 +1928,11 @@ Expected result is `1`.
 
 ### adjusted_mutual_info_score
 
-Mutual information adjusted for chance and normalized.
+Mutual information adjusted for chance and normalized. The legacy default keeps the 0.4 behavior. Set compatibility to sklearn for its signed epsilon floors. With minimum-entropy normalization and exactly one nontrivial all-singleton partition, the sklearn mode returns one as the exact zero-over-zero limit. Floating-point rounding near that limit can vary in scikit-learn.
 
 <div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">I</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>C</mi><mi>;</mi><mi>K</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>&#x1D53C;</mi><mo stretchy="false">[</mo><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>C</mi><mi>;</mi><mi>K</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow><mrow><mi>M</mi><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>K</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo><mo>&#x02212;</mo><mi>&#x1D53C;</mi><mo stretchy="false">[</mo><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>C</mi><mi>;</mi><mi>K</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></mfrac></mrow></math></div>
 
-`adjusted_mutual_info_score(y_true, y_pred, *, average_method='arithmetic')`
+`adjusted_mutual_info_score(y_true, y_pred, *, average_method='arithmetic', compatibility='legacy')`
 
 ```python
 y_true = [0, 0, 1, 1]
@@ -1122,11 +1972,11 @@ Expected result is `1`.
 
 ### contingency_matrix
 
-Counts of samples in each pair of true and predicted clusters.
+Counts of samples in each pair of true and predicted clusters. Set eps to add a nonnegative constant to every cell and return real-valued entries. The default returns integral counts.
 
 <div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>N</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>&#x02113;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>&#x02113;</mi></msub><mo>&#x0003D;</mo><mi>i</mi><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mover><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>&#x02113;</mi></msub><mo>&#x0003D;</mo><mi>j</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-`contingency_matrix(y_true, y_pred)`
+`contingency_matrix(y_true, y_pred, *, eps=None)`
 
 ```python
 y_true = [0, 0, 1, 1]
@@ -1255,6 +2105,48 @@ rustscore::pair_confusion_matrix(y_true = y_true, y_pred = y_pred)
 ```
 
 Expected result is `[[8, 0], [0, 4]]`.
+
+### homogeneity_completeness_v_measure
+
+Calculate the three scores from one contingency table and return them in that order. Beta controls the weight of completeness. Two empty labelings return [1, 1, 1].
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>h</mi><mo>&#x0002C;</mo><mi>c</mi><mo>&#x0002C;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003B2;</mi><mo stretchy="false">&#x00029;</mo><mi>h</mi><mi>c</mi></mrow><mrow><mi>&#x003B2;</mi><mi>h</mi><mo>&#x0002B;</mo><mi>c</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mi>h</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x02223;</mo><mover accent="true"><mi>Y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>c</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>Y</mi><mo>&#x0005E;</mo></mover><mo>&#x02223;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>Y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`homogeneity_completeness_v_measure(y_true, y_pred, *, beta=1.0)`
+
+```python
+y_true = [0, 0, 1, 1]
+y_pred = [0, 0, 1, 2]
+rustscore.homogeneity_completeness_v_measure(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 0, 1, 1)
+y_pred <- c(0, 0, 1, 2)
+rustscore::homogeneity_completeness_v_measure(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `[1, 0.66666667, 0.8]`.
+
+### entropy
+
+Sum the negative product of each label frequency and its natural logarithm. The scikit-learn 1.9.1 convention returns one for empty input and zero for a constant partition.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><msub><mi>p</mi><mi>k</mi></msub><mi>log</mi><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>p</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>n</mi><mi>k</mi></msub></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math></div>
+
+`entropy(labels)`
+
+```python
+labels = [0, 0, 1, 1]
+rustscore.entropy(labels=labels)
+```
+
+```r
+labels <- c(0, 0, 1, 1)
+rustscore::entropy(labels = labels)
+```
+
+Expected result is `0.69314718`.
 
 ## Segmentation
 
@@ -2532,6 +3424,78 @@ rustscore::weighted_interval_score(y_true = y_true, y_pred = y_pred, quantile_le
 
 Expected result is `0.83333333`.
 
+### mean_directional_accuracy
+
+Compare each observation and forecast with the previous observed value. Award reward when their signs agree and penalty otherwise, and average the resulting values. A flat observation matches a flat forecast, following fabletools.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">A</mi></mrow><mo>&#x0003D;</mo><mi>b</mi><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02212;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>2</mn></mrow><mi>n</mi></munderover><mrow><mn mathvariant="double-struck">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><mo>sgn</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>t</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>sgn</mo><mo stretchy="false">&#x00028;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>t</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
+
+`mean_directional_accuracy(y_true, y_pred, *, reward=1, penalty=0)`
+
+Aliases include `mda`.
+
+```python
+y_true = [2, 4, 4, 1]
+y_pred = [0, 3, 3, 2]
+rustscore.mean_directional_accuracy(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(2, 4, 4, 1)
+y_pred <- c(0, 3, 3, 2)
+rustscore::mean_directional_accuracy(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.66666667`.
+
+### mean_directional_value
+
+Average the absolute observed change, with a positive sign when forecast and observation move in the same direction relative to the previous observation and a negative sign otherwise, following fabletools.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">V</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>2</mn></mrow><mi>n</mi></munderover><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>t</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x0007C;</mo><mspace width="0.278em" /><msub><mi>s</mi><mi>t</mi></msub></mrow></math></div>
+
+`mean_directional_value(y_true, y_pred)`
+
+Aliases include `mdv`.
+
+```python
+y_true = [2, 4, 4, 1]
+y_pred = [0, 3, 3, 2]
+rustscore.mean_directional_value(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(2, 4, 4, 1)
+y_pred <- c(0, 3, 3, 2)
+rustscore::mean_directional_value(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `1.6666667`.
+
+### mean_directional_percentage_value
+
+Divide each signed directional value by the absolute current observation. Average the defined values and multiply by 100, following fabletools.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>100</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>2</mn></mrow><mi>n</mi></munderover><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><mfrac><mrow><msub><mi>y</mi><mi>t</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow><mrow><msub><mi>y</mi><mi>t</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow><mspace width="0.278em" /><msub><mi>s</mi><mi>t</mi></msub></mrow></math></div>
+
+`mean_directional_percentage_value(y_true, y_pred)`
+
+Aliases include `mdpv`.
+
+```python
+y_true = [2, 4, 4, 1]
+y_pred = [0, 3, 3, 2]
+rustscore.mean_directional_percentage_value(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(2, 4, 4, 1)
+y_pred <- c(0, 3, 3, 2)
+rustscore::mean_directional_percentage_value(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `116.66667`.
+
 ## Fairness metrics
 
 Every observation belongs to one group. These metrics use the first ordered class as positive by default. Set pos_label to select a different class.
@@ -3471,3 +4435,531 @@ rustscore::lip_vertex_error(reference_vertices = reference_vertices, predicted_v
 ```
 
 Expected result is `2.5`.
+
+## Information retrieval
+
+### retrieval_precision
+
+Divide relevant documents with positive scores in the retrieved prefix by the requested cutoff. Adaptive k caps the denominator at query size. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>k</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></munderover><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>r</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mi>s</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mn>0</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
+
+`retrieval_precision(relevance, scores, *, top_k=None, adaptive_k=False, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean')`
+
+```python
+relevance = [1, 0, 1]
+scores = [0.2, 0.3, 0.5]
+rustscore.retrieval_precision(relevance=relevance, scores=scores, top_k=2)
+```
+
+```r
+relevance <- c(1, 0, 1)
+scores <- c(0.2, 0.3, 0.5)
+rustscore::retrieval_precision(relevance = relevance, scores = scores, top_k = 2)
+```
+
+Expected result is `0.5`.
+
+### retrieval_recall
+
+Divide relevant documents with positive scores in the retrieved prefix by all relevant documents in the query. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></msubsup><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>r</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mi>s</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mn>0</mn><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msub><mi>r</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+
+`retrieval_recall(relevance, scores, *, top_k=None, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean')`
+
+```python
+relevance = [1, 0, 1]
+scores = [0.2, 0.3, 0.5]
+rustscore.retrieval_recall(relevance=relevance, scores=scores, top_k=2)
+```
+
+```r
+relevance <- c(1, 0, 1)
+scores <- c(0.2, 0.3, 0.5)
+rustscore::retrieval_recall(relevance = relevance, scores = scores, top_k = 2)
+```
+
+Expected result is `0.5`.
+
+### retrieval_fall_out
+
+Divide nonrelevant documents in the retrieved prefix by all nonrelevant documents in the query. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>r</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>r</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`retrieval_fall_out(relevance, scores, *, top_k=None, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean')`
+
+```python
+relevance = [1, 0, 1]
+scores = [0.2, 0.3, 0.5]
+rustscore.retrieval_fall_out(relevance=relevance, scores=scores, top_k=2)
+```
+
+```r
+relevance <- c(1, 0, 1)
+scores <- c(0.2, 0.3, 0.5)
+rustscore::retrieval_fall_out(relevance = relevance, scores = scores, top_k = 2)
+```
+
+Expected result is `1`.
+
+### retrieval_hit_rate
+
+Return one for a query if the retrieved prefix contains at least one relevant document and zero otherwise. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mn mathvariant="bold">1</mn></mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></msubsup><msub><mi>r</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mn>0</mn><mo stretchy="true" fence="true" form="postfix">&#x0007D;</mo></mrow></mrow></math></div>
+
+`retrieval_hit_rate(relevance, scores, *, top_k=None, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean')`
+
+```python
+relevance = [1, 0, 1]
+scores = [0.2, 0.3, 0.5]
+rustscore.retrieval_hit_rate(relevance=relevance, scores=scores, top_k=2)
+```
+
+```r
+relevance <- c(1, 0, 1)
+scores <- c(0.2, 0.3, 0.5)
+rustscore::retrieval_hit_rate(relevance = relevance, scores = scores, top_k = 2)
+```
+
+Expected result is `1`.
+
+### retrieval_reciprocal_rank
+
+Take the inverse rank of the first relevant document with a positive score at the cutoff. Return zero without a match. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mo>min</mo><mo stretchy="false">&#x0007B;</mo><mi>i</mi><mi>:</mi><mi>i</mi><mo>&#x02264;</mo><mi>k</mi><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mi>r</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mi>s</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mn>0</mn><mo stretchy="false">&#x0007D;</mo></mrow></mfrac></mrow></math></div>
+
+`retrieval_reciprocal_rank(relevance, scores, *, top_k=None, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean')`
+
+```python
+relevance = [0, 1, 0]
+scores = [0.2, 0.3, 0.5]
+rustscore.retrieval_reciprocal_rank(relevance=relevance, scores=scores)
+```
+
+```r
+relevance <- c(0, 1, 0)
+scores <- c(0.2, 0.3, 0.5)
+rustscore::retrieval_reciprocal_rank(relevance = relevance, scores = scores)
+```
+
+Expected result is `0.5`.
+
+### retrieval_r_precision
+
+Count relevant documents in the first R ranks, where R is the total number of relevant documents for a query. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>R</mi></mrow></msubsup><msub><mi>r</mi><mi>i</mi></msub></mrow><mrow><mi>R</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>R</mi><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>r</mi><mi>i</mi></msub></mrow></math></div>
+
+`retrieval_r_precision(relevance, scores, *, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean')`
+
+```python
+relevance = [1, 0, 1]
+scores = [0.2, 0.3, 0.5]
+rustscore.retrieval_r_precision(relevance=relevance, scores=scores)
+```
+
+```r
+relevance <- c(1, 0, 1)
+scores <- c(0.2, 0.3, 0.5)
+rustscore::retrieval_r_precision(relevance = relevance, scores = scores)
+```
+
+Expected result is `0.5`.
+
+### retrieval_average_precision
+
+Average precision at the ranks of the relevant documents with positive scores that appear inside the retrieved prefix. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mo>&#x0007C;</mo><mi>I</mi><mo>&#x0007C;</mo></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x02208;</mo><mi>I</mi></mrow></munder><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>I</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mi>i</mi><mi>:</mi><mi>i</mi><mo>&#x02264;</mo><mi>k</mi><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mi>r</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mi>s</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mn>0</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
+
+`retrieval_average_precision(relevance, scores, *, top_k=None, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean')`
+
+```python
+relevance = [1, 0, 1]
+scores = [0.2, 0.3, 0.5]
+rustscore.retrieval_average_precision(relevance=relevance, scores=scores)
+```
+
+```r
+relevance <- c(1, 0, 1)
+scores <- c(0.2, 0.3, 0.5)
+rustscore::retrieval_average_precision(relevance = relevance, scores = scores)
+```
+
+Expected result is `0.83333333`.
+
+### retrieval_normalized_dcg
+
+Use linear nonnegative integer gains and logarithmic discounts. Average the gains of documents with tied scores, including across the cutoff boundary. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></msubsup><msub><mi>g</mi><mi>i</mi></msub><mo>&#x0002F;</mo><msub><mi>log</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></msubsup><msubsup><mi>g</mi><mi>i</mi><mrow><mo>&#x022C6;</mo></mrow></msubsup><mo>&#x0002F;</mo><msub><mi>log</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`retrieval_normalized_dcg(relevance, scores, *, top_k=None, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean')`
+
+```python
+relevance = [10, 0, 0, 1, 5]
+scores = [0.1, 0.2, 0.3, 4, 70]
+rustscore.retrieval_normalized_dcg(relevance=relevance, scores=scores)
+```
+
+```r
+relevance <- c(10, 0, 0, 1, 5)
+scores <- c(0.1, 0.2, 0.3, 4, 70)
+rustscore::retrieval_normalized_dcg(relevance = relevance, scores = scores)
+```
+
+Expected result is `0.69569404`.
+
+### retrieval_auroc
+
+Compute binary ROC AUC after selecting top-ranked documents. Return zero when the selected documents contain only one relevance class. Set max_fpr for standardized partial AUC. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></munderover><mfrac><mrow><msub><mo>TPR</mo><mi>j</mi></msub><mo>&#x0002B;</mo><msub><mo>TPR</mo><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="false">&#x00028;</mo><msub><mo>FPR</mo><mi>j</mi></msub><mo>&#x02212;</mo><msub><mo>FPR</mo><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`retrieval_auroc(relevance, scores, *, top_k=None, max_fpr=None, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean')`
+
+```python
+relevance = [1, 0, 1]
+scores = [0.2, 0.3, 0.5]
+rustscore.retrieval_auroc(relevance=relevance, scores=scores)
+```
+
+```r
+relevance <- c(1, 0, 1)
+scores <- c(0.2, 0.3, 0.5)
+rustscore::retrieval_auroc(relevance = relevance, scores = scores)
+```
+
+Expected result is `0.5`.
+
+### retrieval_precision_recall_curve
+
+Return three series in order: precision, recall, and ranks. The curve counts retrieved relevance at each rank. Adaptive k uses the query length as the precision denominator after exhaustion. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>k</mi></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></msubsup><msub><mi>r</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></msubsup><msub><mi>r</mi><mi>i</mi></msub></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msub><mi>r</mi><mi>i</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mi>k</mi><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><msub><mi>k</mi><mrow><mo>max</mo></mrow></msub></mrow></msubsup></mrow></math></div>
+
+`retrieval_precision_recall_curve(relevance, scores, *, max_k=None, adaptive_k=False, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean')`
+
+```python
+relevance = [1, 0, 1]
+scores = [0.2, 0.3, 0.5]
+rustscore.retrieval_precision_recall_curve(relevance=relevance, scores=scores, max_k=2)
+```
+
+```r
+relevance <- c(1, 0, 1)
+scores <- c(0.2, 0.3, 0.5)
+rustscore::retrieval_precision_recall_curve(relevance = relevance, scores = scores, max_k = 2)
+```
+
+Expected result is `[[1, 0.5], [0.5, 0.5], [1, 2]]`.
+
+### retrieval_recall_at_fixed_precision
+
+Return [recall, cutoff] at the largest recall on the aggregate curve meeting min_precision. Prefer the largest cutoff when recall ties. Inputs are rectangular, aligned arrays. Indexes optionally group documents by query. Position-based metrics keep input order for tied scores, while TorchMetrics may rank ties differently.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>k</mi><mi>:</mi><mover><mi>P</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>p</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mover><mi>R</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`retrieval_recall_at_fixed_precision(relevance, scores, *, min_precision, max_k=None, adaptive_k=False, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean')`
+
+```python
+relevance = [1, 0, 0, 1, 1, 0, 1]
+scores = [0.4, 0.01, 0.5, 0.6, 0.2, 0.3, 0.5]
+indexes = [0, 0, 0, 0, 1, 1, 1]
+rustscore.retrieval_recall_at_fixed_precision(relevance=relevance, scores=scores, min_precision=0.8, indexes=indexes)
+```
+
+```r
+relevance <- c(1, 0, 0, 1, 1, 0, 1)
+scores <- c(0.4, 0.01, 0.5, 0.6, 0.2, 0.3, 0.5)
+indexes <- c(0, 0, 0, 0, 1, 1, 1)
+rustscore::retrieval_recall_at_fixed_precision(relevance = relevance, scores = scores, min_precision = 0.8, indexes = indexes)
+```
+
+Expected result is `[0.5, 1]`.
+
+## Benchmark suites
+
+### glue_score
+
+Select the GLUE task. CoLA reports Matthews correlation. STS-B reports Pearson and Spearman correlation. MRPC and QQP report accuracy and binary F1 with event label one. The other supported tasks report accuracy. The output contains two parallel lists for metric names and values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">y</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">]</mo></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`glue_score(y_true, y_pred, *, task)`
+
+```python
+y_true = [0, 1, 1, 0]
+y_pred = [0, 1, 0, 0]
+rustscore.glue_score(y_true=y_true, y_pred=y_pred, task='mrpc')
+```
+
+```r
+y_true <- c(0, 1, 1, 0)
+y_pred <- c(0, 1, 0, 0)
+rustscore::glue_score(y_true = y_true, y_pred = y_pred, task = "mrpc")
+```
+
+Expected result is `[[accuracy, f1], [0.75, 0.66666667]]`.
+
+### super_glue_score
+
+Select the SuperGLUE task. AX-b reports Matthews correlation and CB adds macro F1 to accuracy. MultiRC accepts a question ID per answer or paragraph-question ID pairs, then reports question exact match, mean question macro F1, and global positive-class F1. ReCoRD takes aligned answer alternatives and predictions and reports exact match and F1 in percent. Other tasks report accuracy. Output is two parallel lists for names and values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">M</mi></mrow><mrow><mrow><mi mathvariant="normal">q</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>Q</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>q</mi></munder><munder><mo>&#x0220F;</mo><mrow><mi>i</mi><mo>&#x02208;</mo><mi>q</mi></mrow></munder><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">]</mo></mrow></math></div>
+
+`super_glue_score(y_true, y_pred, *, task, question_ids=None)`
+
+```python
+y_true = [1, 0, 1, 1]
+y_pred = [1, 1, 1, 0]
+question_ids = [10, 10, 12, 12]
+rustscore.super_glue_score(y_true=y_true, y_pred=y_pred, task='multirc', question_ids=question_ids)
+```
+
+```r
+y_true <- c(1, 0, 1, 1)
+y_pred <- c(1, 1, 1, 0)
+question_ids <- c(10, 10, 12, 12)
+rustscore::super_glue_score(y_true = y_true, y_pred = y_pred, task = "multirc", question_ids = question_ids)
+```
+
+Expected result is `[[exact_match, f1_m, f1_a], [0, 0.33333333, 0.66666667]]`.
+
+### indic_glue_score
+
+Select an IndicGLUE label classification task. WikiNER reports accuracy and binary F1 with positive label one. Other supported tasks report accuracy. Scores return as two parallel lists for names and values. Cross-lingual retrieval for CVIT-MKB-CLSR remains open.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">y</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">]</mo></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`indic_glue_score(y_true, y_pred, *, task)`
+
+```python
+y_true = [0, 1, 1]
+y_pred = [0, 1, 0]
+rustscore.indic_glue_score(y_true=y_true, y_pred=y_pred, task='wiki-ner')
+```
+
+```r
+y_true <- c(0, 1, 1)
+y_pred <- c(0, 1, 0)
+rustscore::indic_glue_score(y_true = y_true, y_pred = y_pred, task = "wiki-ner")
+```
+
+Expected result is `[[accuracy, f1], [0.66666667, 0.66666667]]`.
+
+### xtreme_s_score
+
+Select fleurs-lang_id for language classification accuracy, or minds14 for macro F1 and accuracy. This interface accepts reference and prediction labels in the same order. Output contains two parallel lists for names and values. Speech recognition and translation tasks remain open.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">y</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">]</mo></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`xtreme_s_score(y_true, y_pred, *, task)`
+
+```python
+y_true = [0, 1, 2]
+y_pred = [0, 0, 2]
+rustscore.xtreme_s_score(y_true=y_true, y_pred=y_pred, task='minds14')
+```
+
+```r
+y_true <- c(0, 1, 2)
+y_pred <- c(0, 0, 2)
+rustscore::xtreme_s_score(y_true = y_true, y_pred = y_pred, task = "minds14")
+```
+
+Expected result is `[[f1, accuracy], [0.55555556, 0.66666667]]`.
+
+## Nominal association
+
+### cramers_v
+
+Normalize Pearson's chi-square statistic by the sample count and the smaller dimension minus one, then take the square root. Bias correction applies Yates' correction to a 2 by 2 table and adjusts the statistic and its effective dimensions for finite samples. A constant variable yields NaN. One-dimensional labels may be integer codes, Booleans or text. Two-dimensional scores choose the first maximum along each row, and rows containing missing scores are treated as missing. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>&#x003D5;</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>V</mi><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msup><mi>&#x003D5;</mi><mn>2</mn></msup></mrow><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>c</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></msqrt></mrow></math></div>
+
+`cramers_v(x, y, *, bias_correction=True, nan_strategy='replace', nan_replace_value=0)`
+
+```python
+x = [0, 0, 0, 0, 1, 1, 1, 1]
+y = [0, 0, 0, 0, 1, 1, 1, 1]
+rustscore.cramers_v(x=x, y=y)
+```
+
+```r
+x <- c(0, 0, 0, 0, 1, 1, 1, 1)
+y <- c(0, 0, 0, 0, 1, 1, 1, 1)
+rustscore::cramers_v(x = x, y = y)
+```
+
+Expected result is `0.69970232`.
+
+### cramers_v_matrix
+
+Rows are observations and columns are variables, with one on the diagonal. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement. Bias correction applies Yates' correction to a 2 by 2 table and adjusts the statistic and its effective dimensions for finite samples.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>V</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>A</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div>
+
+`cramers_v_matrix(matrix, *, bias_correction=True, nan_strategy='replace', nan_replace_value=0)`
+
+```python
+matrix = [[0, 0], [0, 0], [0, 0], [0, 1], [1, 0], [1, 1], [1, 1], [1, 1]]
+rustscore.cramers_v_matrix(matrix=matrix, bias_correction=False)
+```
+
+```r
+matrix <- matrix(c(0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1), nrow = 8, byrow = TRUE)
+rustscore::cramers_v_matrix(matrix = matrix, bias_correction = FALSE)
+```
+
+Expected result is `[[1, 0.5], [0.5, 1]]`.
+
+### pearsons_contingency_coefficient
+
+Divide chi-square by chi-square plus the sample count and take the square root. A constant observed variable yields zero. One-dimensional labels may be integer codes, Booleans or text. Two-dimensional scores choose the first maximum along each row, and rows containing missing scores are treated as missing. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup></mrow><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>n</mi></mrow></mfrac></mrow></msqrt></mrow></math></div>
+
+`pearsons_contingency_coefficient(x, y, *, nan_strategy='replace', nan_replace_value=0)`
+
+```python
+x = [0, 0, 0, 0, 1, 1, 1, 1]
+y = [0, 0, 0, 1, 0, 1, 1, 1]
+rustscore.pearsons_contingency_coefficient(x=x, y=y)
+```
+
+```r
+x <- c(0, 0, 0, 0, 1, 1, 1, 1)
+y <- c(0, 0, 0, 1, 0, 1, 1, 1)
+rustscore::pearsons_contingency_coefficient(x = x, y = y)
+```
+
+Expected result is `0.4472136`.
+
+### pearsons_contingency_coefficient_matrix
+
+Rows are observations and columns are variables, with one on the diagonal. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>C</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>A</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div>
+
+`pearsons_contingency_coefficient_matrix(matrix, *, nan_strategy='replace', nan_replace_value=0)`
+
+```python
+matrix = [[0, 0], [0, 0], [0, 0], [0, 1], [1, 0], [1, 1], [1, 1], [1, 1]]
+rustscore.pearsons_contingency_coefficient_matrix(matrix=matrix)
+```
+
+```r
+matrix <- matrix(c(0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1), nrow = 8, byrow = TRUE)
+rustscore::pearsons_contingency_coefficient_matrix(matrix = matrix)
+```
+
+Expected result is `[[1, 0.4472136], [0.4472136, 1]]`.
+
+### theils_u
+
+Divide mutual information by the entropy of x. The order of the variables can change the score. Zero entropy in x yields zero. One-dimensional labels may be integer codes, Booleans or text. Two-dimensional scores choose the first maximum along each row, and rows containing missing scores are treated as missing. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>U</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x02223;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mi>;</mi><mi>Y</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`theils_u(x, y, *, nan_strategy='replace', nan_replace_value=0)`
+
+```python
+x = [0, 0, 0, 0, 1, 1, 1, 1]
+y = [0, 0, 1, 1, 2, 2, 2, 2]
+rustscore.theils_u(x=x, y=y)
+```
+
+```r
+x <- c(0, 0, 0, 0, 1, 1, 1, 1)
+y <- c(0, 0, 1, 1, 2, 2, 2, 2)
+rustscore::theils_u(x = x, y = y)
+```
+
+Expected result is `1`.
+
+### theils_u_matrix
+
+Entry (i, j) measures the fraction of the uncertainty in variable i explained by variable j. Rows are observations and columns are variables, with one on the diagonal. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mi>;</mi><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>A</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div>
+
+`theils_u_matrix(matrix, *, nan_strategy='replace', nan_replace_value=0)`
+
+```python
+matrix = [[0, 0], [0, 0], [0, 1], [0, 1], [1, 2], [1, 2], [1, 2], [1, 2]]
+rustscore.theils_u_matrix(matrix=matrix)
+```
+
+```r
+matrix <- matrix(c(0, 0, 0, 0, 0, 1, 0, 1, 1, 2, 1, 2, 1, 2, 1, 2), nrow = 8, byrow = TRUE)
+rustscore::theils_u_matrix(matrix = matrix)
+```
+
+Expected result is `[[1, 1], [0.66666667, 1]]`.
+
+### tschuprows_t
+
+Normalize Pearson's chi-square statistic by the sample count and geometric mean of the table dimensions minus one, then take the square root. Bias correction applies Yates' correction to a 2 by 2 table and adjusts the statistic and its effective dimensions for finite samples. A constant variable yields NaN. One-dimensional labels may be integer codes, Booleans or text. Two-dimensional scores choose the first maximum along each row, and rows containing missing scores are treated as missing. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>&#x003D5;</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>T</mi><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msup><mi>&#x003D5;</mi><mn>2</mn></msup></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></msqrt></mrow></math></div>
+
+`tschuprows_t(x, y, *, bias_correction=True, nan_strategy='replace', nan_replace_value=0)`
+
+```python
+x = [0, 0, 0, 0, 1, 1, 1, 1]
+y = [0, 0, 0, 0, 1, 1, 1, 1]
+rustscore.tschuprows_t(x=x, y=y)
+```
+
+```r
+x <- c(0, 0, 0, 0, 1, 1, 1, 1)
+y <- c(0, 0, 0, 0, 1, 1, 1, 1)
+rustscore::tschuprows_t(x = x, y = y)
+```
+
+Expected result is `0.69970232`.
+
+### tschuprows_t_matrix
+
+Rows are observations and columns are variables, with one on the diagonal. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement. Bias correction applies Yates' correction to a 2 by 2 table and adjusts the statistic and its effective dimensions for finite samples.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>T</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>A</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div>
+
+`tschuprows_t_matrix(matrix, *, bias_correction=True, nan_strategy='replace', nan_replace_value=0)`
+
+```python
+matrix = [[0, 0], [0, 0], [0, 0], [0, 1], [1, 0], [1, 1], [1, 1], [1, 1]]
+rustscore.tschuprows_t_matrix(matrix=matrix, bias_correction=False)
+```
+
+```r
+matrix <- matrix(c(0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1), nrow = 8, byrow = TRUE)
+rustscore::tschuprows_t_matrix(matrix = matrix, bias_correction = FALSE)
+```
+
+Expected result is `[[1, 0.5], [0.5, 1]]`.
+
+### fleiss_kappa
+
+Compare average observed and chance agreement using the maximum row total as the rater count and a 1e-5 stabilizer in the denominator. Counts are a sample-by-category table. In probs mode pass a sample-by-category-by-rater tensor and take the first maximum category for each rater. Fewer than two raters yields NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mi>P</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>N</mi></munderover><mfrac><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><msubsup><mi>n</mi><mrow><mi>i</mi><mi>c</mi></mrow><mn>2</mn></msubsup><mo>&#x02212;</mo><mi>r</mi></mrow><mrow><mi>r</mi><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>P</mi><mi>e</mi></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>c</mi></munder><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>n</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub></mrow><mrow><mi>N</mi><mi>r</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup><mo>&#x0002C;</mo><mspace width="1em" /><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mfrac><mrow><mover><mi>P</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><msub><mi>P</mi><mi>e</mi></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>P</mi><mi>e</mi></msub><mo>&#x0002B;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></mfrac></mrow></math></div>
+
+`fleiss_kappa(ratings, *, mode='counts')`
+
+```python
+ratings = [[3, 0], [0, 3], [2, 1]]
+rustscore.fleiss_kappa(ratings=ratings)
+```
+
+```r
+ratings <- matrix(c(3, 0, 0, 3, 2, 1), nrow = 3, byrow = TRUE)
+rustscore::fleiss_kappa(ratings = ratings)
+```
+
+Expected result is `0.54998886`.

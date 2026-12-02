@@ -1,0 +1,151 @@
+use crate::{LabelEncoding, Options, Value};
+use rustscore_core::classification_rates::{classification_rate, Estimator, Rate, RateOptions};
+use rustscore_core::{MetricError, Result};
+use std::collections::BTreeMap;
+
+fn metric(name: &str) -> Option<Rate> {
+    Some(match name {
+        "detection_prevalence" => Rate::DetectionPrevalence,
+        "detection_rate" => Rate::DetectionRate,
+        "miss_rate" => Rate::MissRate,
+        "fall_out" => Rate::FallOut,
+        "npv" => Rate::Npv,
+        "ppv" => Rate::Ppv,
+        "j_index" => Rate::JIndex,
+        "markedness" => Rate::Markedness,
+        "sens" => Rate::Sensitivity,
+        "spec" => Rate::Specificity,
+        "sedi" => Rate::Sedi,
+        _ => return None,
+    })
+}
+
+pub fn supports_name(name: &str) -> bool {
+    metric(name).is_some()
+}
+
+fn missing(value: &Value) -> bool {
+    matches!(value, Value::Null) || matches!(value, Value::Float(x) if x.is_nan())
+}
+
+fn parse_options(options: &Options<'_>) -> Result<RateOptions> {
+    let estimator = match options.get("estimator") {
+        Value::Null => Estimator::Auto,
+        value => match value.text()? {
+            "binary" => Estimator::Binary,
+            "macro" => Estimator::Macro,
+            "micro" => Estimator::Micro,
+            "macro_weighted" => Estimator::MacroWeighted,
+            _ => {
+                return Err(MetricError::new(
+                    "estimator must be binary, macro, micro, or macro_weighted",
+                ))
+            }
+        },
+    };
+    let event_is_second = match options.text("event_level", "first")? {
+        "first" => false,
+        "second" => true,
+        _ => return Err(MetricError::new("event_level must be first or second")),
+    };
+    let prevalence = match options.get("prevalence") {
+        Value::Null => None,
+        value => {
+            let value = value.number()?;
+            if !(0.0..=1.0).contains(&value) {
+                return Err(MetricError::new("prevalence must be in [0, 1]"));
+            }
+            Some(value)
+        }
+    };
+    Ok(RateOptions {
+        estimator,
+        event_is_second,
+        prevalence,
+    })
+}
+
+pub fn evaluate(
+    name: &str,
+    y_true: &Value,
+    y_pred: &Value,
+    options: &Options<'_>,
+) -> Result<Value> {
+    let metric = metric(name).ok_or_else(|| MetricError::new("unknown classification rate"))?;
+    let truth = y_true.array()?;
+    let prediction = y_pred.array()?;
+    let weights = match options.get("case_weights") {
+        Value::Null => None,
+        Value::Array(values) => Some(values.as_slice()),
+        value => Some(std::slice::from_ref(value)),
+    };
+    if truth.len() != prediction.len()
+        || weights.is_some_and(|weights| weights.len() != truth.len())
+    {
+        return Err(MetricError::new(
+            "labels and case weights must have the same length",
+        ));
+    }
+    let settings = parse_options(options)?;
+    let na_rm = options.boolean("na_rm", true)?;
+    let observed: Vec<_> = truth
+        .iter()
+        .chain(prediction)
+        .filter(|value| !missing(value))
+        .cloned()
+        .collect();
+    let supplied = match options.get("labels") {
+        Value::Null => &[][..],
+        value => value.array()?,
+    };
+    let encoding = LabelEncoding::new(&[&observed, supplied])?;
+    let mut positions = BTreeMap::new();
+    if matches!(options.get("labels"), Value::Null) {
+        for value in &observed {
+            let id = encoding.encode(value)?;
+            positions.insert(id, id as usize);
+        }
+    } else {
+        for (position, value) in supplied.iter().enumerate() {
+            let id = encoding.encode(value)?;
+            if positions.insert(id, position).is_some() {
+                return Err(MetricError::new("labels must have distinct class levels"));
+            }
+        }
+        for value in &observed {
+            if !positions.contains_key(&encoding.encode(value)?) {
+                return Err(MetricError::new("labels must contain all observed classes"));
+            }
+        }
+    }
+    let count = positions.len();
+    if count < 2 || (matches!(settings.estimator, Estimator::Binary) && count != 2) {
+        return Err(MetricError::new(
+            "classification rates require two or more classes and binary rates require exactly two",
+        ));
+    }
+    let (mut actual, mut predicted, mut case_weights) = (Vec::new(), Vec::new(), Vec::new());
+    for (index, (a, b)) in truth.iter().zip(prediction).enumerate() {
+        let weight = weights.map_or(&Value::Integer(1), |weights| &weights[index]);
+        if missing(a) || missing(b) || missing(weight) {
+            if !na_rm {
+                return Ok(f64::NAN.into());
+            }
+            continue;
+        }
+        actual.push(positions[&encoding.encode(a)?]);
+        predicted.push(positions[&encoding.encode(b)?]);
+        if weights.is_some() {
+            case_weights.push(weight.number()?);
+        }
+    }
+    classification_rate(
+        metric,
+        &actual,
+        &predicted,
+        count,
+        weights.map(|_| case_weights.as_slice()),
+        settings,
+    )
+    .map(Value::from)
+}

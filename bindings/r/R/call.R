@@ -43,7 +43,8 @@ as_metric_option <- function(x, name) {
     "sample_weights", "case_weights", "labels", "spacing", "groups", "training",
     "quantile_levels", "estimate_quantile_levels", "times", "iou_thresholds",
     "rec_thresholds", "things", "stuffs", "betas", "reference_weights",
-    "prediction_weights", "mouth_map", "no_answer_probabilities", "rouge_keys"
+    "prediction_weights", "mouth_map", "no_answer_probabilities", "rouge_keys",
+    "indexes", "question_ids", "sample_weight"
   )
   if (name %in% vector_options || !is.null(dim(x)) ||
       (name == "multioutput" && is.numeric(x)) || length(x) != 1L) {
@@ -63,7 +64,10 @@ metric_result <- function(value) {
 }
 
 score_metric <- function(family, metric, y_true, y_pred, options = list(), series = FALSE,
-                         nested = FALSE) {
+                         nested = FALSE, factor_levels = FALSE) {
+  if (factor_levels && is.null(options$labels) && is.factor(y_true)) {
+    options$labels <- levels(y_true)
+  }
   prepared <- Map(as_metric_option, options, names(options))
   names(prepared) <- names(options)
   value <- .Call(

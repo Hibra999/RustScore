@@ -58,12 +58,17 @@ fn native_evaluate(
 ) -> Result<Robj> {
     let nan_distance = family == "pairwise" && name == "nan_euclidean_distances";
     let interval_score = family == "forecasting" && name == "weighted_interval_score";
-    let allow_missing = nan_distance || interval_score;
+    let class_rate =
+        family == "classification" && rustscore_api::classification_rates::supports_name(name);
+    let yardstick = family == "regression" && rustscore_api::yardstick_numeric::supports_name(name);
+    let allow_missing = nan_distance || interval_score || class_rate || yardstick || family == "nominal";
     let options = options
         .iter()
         .map(|(key, value)| {
             let allow_missing_option = (nan_distance && key == "missing_values")
-                || (interval_score && key == "case_weights")
+                || ((interval_score || class_rate) && key == "case_weights")
+                || (yardstick && key == "sample_weights")
+                || (name == "class_likelihood_ratios" && key == "replace_undefined_by")
                 || (family == "survival" && key == "censoring_weights");
             Ok((key.to_owned(), from_r(&value, allow_missing_option)?))
         })

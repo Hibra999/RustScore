@@ -10,7 +10,7 @@
 
 ## What RustScore does
 
-RustScore compares model predictions with observed values. Version 0.4.0 provides 149 definitions for tabular evaluation, forecasting, fairness, survival analysis, vision, video, text, audio, and generation. The [metric reference](https://hibra999.github.io/RustScore/reference/) shows each formula, signature, and expected result.
+RustScore compares model predictions with observed values. Version 0.5.0 provides 211 definitions spanning tabular evaluation, forecasting, fairness, survival, vision, video, text, audio, generation, retrieval, and benchmark task scores. The [metric reference](https://hibra999.github.io/RustScore/reference/) shows each formula, signature, and expected result.
 
 Model evaluation depends on choices such as class averaging, mask spacing, and how to handle an undefined score. RustScore grew from the idea behind AllMetrics and keeps these choices in one documented implementation that both bindings use. [AllMetrics paper](https://arxiv.org/abs/2505.15931)
 
@@ -38,7 +38,7 @@ Use stable Rust, CPython 3.11 or later, and R 4.4 or later. Regenerate the API b
     python -m pip install .
     python tests/check_python.py
     python scripts/package_r.py
-    R CMD check --no-manual dist/rustscore_0.4.0.tar.gz
+    R CMD check --no-manual dist/rustscore_0.5.0.tar.gz
     python -m mkdocs build --strict
 
 ## License
