@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- Added multiclass mean IoU and generalized Dice for index masks.
+- Added box overlap scores, bounding-box mAP, panoptic quality, and modified panoptic quality for object detection.
+- Added spectral, spatial, and perceptual image comparisons, plus Procrustes disparity for paired point clouds.
+- Added FID, KID, and MiFID for precomputed features and Inception Score for classifier outputs.
+- Added PSNR and SSIM for aligned clips and mean pooling of VMAF frame scores.
+- Added a vision guide and latency and numerical error measurements for box IoU and video PSNR.
+
 ## 0.2.0
 
 - Added mean absolute scaled forecasting error and weighted interval score for quantile forecasts.

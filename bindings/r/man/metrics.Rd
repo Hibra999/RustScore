@@ -102,8 +102,55 @@
 \alias{concordance_survival_vec}
 \alias{royston_survival}
 \alias{royston_survival_vec}
+\alias{intersection_over_union}
+\alias{generalized_intersection_over_union}
+\alias{distance_intersection_over_union}
+\alias{complete_intersection_over_union}
+\alias{mean_iou}
+\alias{generalized_dice_score}
+\alias{video_psnr}
+\alias{video_ssim}
+\alias{vmaf_mean}
+\alias{mean_average_precision}
+\alias{error_relative_global_dimensionless_synthesis}
+\alias{ergas}
+\alias{spectral_angle_mapper}
+\alias{sam}
+\alias{universal_image_quality_index}
+\alias{uqi}
+\alias{total_variation}
+\alias{tv}
+\alias{image_gradients}
+\alias{peak_signal_noise_ratio_with_blocked_effect}
+\alias{psnrb}
+\alias{spatial_correlation_coefficient}
+\alias{scc}
+\alias{root_mean_squared_error_using_sliding_window}
+\alias{rmse_sw}
+\alias{relative_average_spectral_error}
+\alias{rase}
+\alias{multiscale_structural_similarity_index_measure}
+\alias{ms_ssim}
+\alias{spectral_distortion_index}
+\alias{d_lambda}
+\alias{spatial_distortion_index}
+\alias{d_s}
+\alias{quality_with_no_reference}
+\alias{qnr}
+\alias{visual_information_fidelity}
+\alias{vif}
+\alias{panoptic_quality}
+\alias{modified_panoptic_quality}
+\alias{procrustes_disparity}
+\alias{kernel_inception_distance}
+\alias{kid}
+\alias{inception_score}
+\alias{frechet_inception_distance}
+\alias{fid}
+\alias{memorization_informed_frechet_inception_distance}
+\alias{mifid}
 \title{Model evaluation metrics}
-\description{Evaluate regression, classification, clustering, segmentation, and paired images using Rust.}
+\description{Evaluate model predictions, masks, images, detections, and video using Rust.}
 \usage{
 mean_absolute_error(y_true, y_pred, sample_weights=NULL, method="mean",
   multioutput="uniform_average")
@@ -255,6 +302,77 @@ concordance_survival(y_true, y_pred, sample_weights=NULL)
 concordance_survival_vec(y_true, y_pred, sample_weights=NULL)
 royston_survival(y_true, y_pred, sample_weights=NULL)
 royston_survival_vec(y_true, y_pred, sample_weights=NULL)
+intersection_over_union(reference_boxes, predicted_boxes, pairwise=FALSE,
+  reduction="mean")
+generalized_intersection_over_union(reference_boxes, predicted_boxes, pairwise=FALSE,
+  reduction="mean")
+distance_intersection_over_union(reference_boxes, predicted_boxes, pairwise=FALSE,
+  reduction="mean")
+complete_intersection_over_union(reference_boxes, predicted_boxes, pairwise=FALSE,
+  reduction="mean")
+mean_iou(y_true, y_pred, n_classes, include_background=TRUE, per_class=FALSE,
+  ignore_index=NULL)
+generalized_dice_score(y_true, y_pred, n_classes, include_background=TRUE,
+  weight_type="square", ignore_index=NULL)
+video_psnr(reference_clip, predicted_clip, data_range=1.0, pooling="global")
+video_ssim(reference_clip, predicted_clip, data_range=1.0, window_size=11)
+vmaf_mean(frame_scores)
+mean_average_precision(reference_detections, predicted_detections,
+  iou_thresholds=NULL, rec_thresholds=NULL, max_detections=100, average="macro")
+error_relative_global_dimensionless_synthesis(y_true, y_pred, ratio=4,
+  reduction="elementwise_mean")
+ergas(y_true, y_pred, ratio=4, reduction="elementwise_mean")
+spectral_angle_mapper(y_true, y_pred, reduction="elementwise_mean")
+sam(y_true, y_pred, reduction="elementwise_mean")
+universal_image_quality_index(y_true, y_pred, kernel_size=list(11, 11),
+  sigma=list(1.5, 1.5), reduction="elementwise_mean")
+uqi(y_true, y_pred, kernel_size=list(11, 11), sigma=list(1.5, 1.5),
+  reduction="elementwise_mean")
+total_variation(image, reduction="sum")
+tv(image, reduction="sum")
+image_gradients(image)
+peak_signal_noise_ratio_with_blocked_effect(y_true, y_pred, data_range, block_size=8)
+psnrb(y_true, y_pred, data_range, block_size=8)
+spatial_correlation_coefficient(y_true, y_pred, hp_filter=NULL, window_size=8,
+  reduction="mean")
+scc(y_true, y_pred, hp_filter=NULL, window_size=8, reduction="mean")
+root_mean_squared_error_using_sliding_window(y_true, y_pred, window_size=8,
+  return_rmse_map=FALSE)
+rmse_sw(y_true, y_pred, window_size=8, return_rmse_map=FALSE)
+relative_average_spectral_error(y_true, y_pred, window_size=8)
+rase(y_true, y_pred, window_size=8)
+multiscale_structural_similarity_index_measure(y_true, y_pred, gaussian_kernel=TRUE,
+  sigma=1.5, kernel_size=11, reduction="elementwise_mean", data_range=NULL, k1=0.01,
+  k2=0.03, betas=list(0.0448, 0.2856, 0.3001, 0.2363, 0.1333), normalize="relu")
+ms_ssim(y_true, y_pred, gaussian_kernel=TRUE, sigma=1.5, kernel_size=11,
+  reduction="elementwise_mean", data_range=NULL, k1=0.01, k2=0.03, betas=list(0.0448,
+  0.2856, 0.3001, 0.2363, 0.1333), normalize="relu")
+spectral_distortion_index(y_true, y_pred, p=1, reduction="mean")
+d_lambda(y_true, y_pred, p=1, reduction="mean")
+spatial_distortion_index(y_true, y_pred, pan, pan_lr=NULL, norm_order=1,
+  window_size=7, reduction="mean")
+d_s(y_true, y_pred, pan, pan_lr=NULL, norm_order=1, window_size=7, reduction="mean")
+quality_with_no_reference(y_true, y_pred, pan, pan_lr=NULL, alpha=1, beta=1,
+  norm_order=1, window_size=7, reduction="mean")
+qnr(y_true, y_pred, pan, pan_lr=NULL, alpha=1, beta=1, norm_order=1, window_size=7,
+  reduction="mean")
+visual_information_fidelity(y_true, y_pred, sigma_n_sq=2.0, reduction="mean")
+vif(y_true, y_pred, sigma_n_sq=2.0, reduction="mean")
+panoptic_quality(reference_segments, predicted_segments, things=NULL, stuffs=NULL,
+  allow_unknown_preds_category=FALSE, return_sq_and_rq=FALSE, return_per_class=FALSE)
+modified_panoptic_quality(reference_segments, predicted_segments, things=NULL,
+  stuffs=NULL, allow_unknown_preds_category=FALSE)
+procrustes_disparity(reference_points, predicted_points)
+kernel_inception_distance(real_features, generated_features, degree=3, gamma=NULL,
+  coef=1.0, subsets=1, subset_size=NULL, seed=0)
+kid(real_features, generated_features, degree=3, gamma=NULL, coef=1.0, subsets=1,
+  subset_size=NULL, seed=0)
+inception_score(scores, from_logits=TRUE, splits=1, seed=NULL)
+frechet_inception_distance(real_features, generated_features)
+fid(real_features, generated_features)
+memorization_informed_frechet_inception_distance(real_features, generated_features,
+  cosine_distance_eps=0.1)
+mifid(real_features, generated_features, cosine_distance_eps=0.1)
 }
 \arguments{
   \item{y_true}{Observed values or reference partition, mask, or image.}
@@ -262,17 +380,28 @@ royston_survival_vec(y_true, y_pred, sample_weights=NULL)
   \item{x}{Numeric matrix with samples in rows.}
   \item{y}{Second numeric matrix. A default of NULL reuses the first matrix.}
   \item{labels}{Cluster labels or the column order for class scores.}
+  \item{reference_clip}{Reference video in frames, height, width, and optional channels order.}
+  \item{predicted_clip}{Predicted video aligned with the reference clip.}
+  \item{frame_scores}{One precomputed quality score per video frame.}
+  \item{reference_boxes}{Reference boxes in x-minimum, y-minimum, x-maximum, y-maximum order.}
+  \item{predicted_boxes}{Predicted boxes in the same coordinate order as reference boxes.}
   \item{adjusted}{Metric-specific option described in the online reference.}
+  \item{allow_unknown_preds_category}{Metric-specific option described in the online reference.}
+  \item{alpha}{Metric-specific option described in the online reference.}
   \item{approximate}{Metric-specific option described in the online reference.}
   \item{average}{Metric-specific option described in the online reference.}
   \item{average_method}{Metric-specific option described in the online reference.}
   \item{baseline}{Metric-specific option described in the online reference.}
   \item{beta}{Metric-specific option described in the online reference.}
+  \item{betas}{Metric-specific option described in the online reference.}
+  \item{block_size}{Metric-specific option described in the online reference.}
   \item{case_weights}{Metric-specific option described in the online reference.}
   \item{censoring_truth}{Metric-specific option described in the online reference.}
   \item{censoring_weights}{Metric-specific option described in the online reference.}
   \item{channel_axis}{Metric-specific option described in the online reference.}
+  \item{coef}{Metric-specific option described in the online reference.}
   \item{coef0}{Metric-specific option described in the online reference.}
+  \item{cosine_distance_eps}{Metric-specific option described in the online reference.}
   \item{data_range}{Metric-specific option described in the online reference.}
   \item{degree}{Metric-specific option described in the online reference.}
   \item{delta}{Metric-specific option described in the online reference.}
@@ -280,14 +409,24 @@ royston_survival_vec(y_true, y_pred, sample_weights=NULL)
   \item{dynamic_range}{Metric-specific option described in the online reference.}
   \item{epsilon}{Metric-specific option described in the online reference.}
   \item{estimate_quantile_levels}{Metric-specific option described in the online reference.}
+  \item{from_logits}{Metric-specific option described in the online reference.}
   \item{gamma}{Metric-specific option described in the online reference.}
+  \item{gaussian_kernel}{Metric-specific option described in the online reference.}
   \item{groups}{Metric-specific option described in the online reference.}
+  \item{hp_filter}{Metric-specific option described in the online reference.}
   \item{ignore_background}{Metric-specific option described in the online reference.}
+  \item{ignore_index}{Metric-specific option described in the online reference.}
+  \item{include_background}{Metric-specific option described in the online reference.}
+  \item{iou_thresholds}{Metric-specific option described in the online reference.}
   \item{is_binary}{Metric-specific option described in the online reference.}
   \item{is_multiclass}{Metric-specific option described in the online reference.}
   \item{is_probabilistic}{Metric-specific option described in the online reference.}
   \item{k}{Metric-specific option described in the online reference.}
+  \item{k1}{Metric-specific option described in the online reference.}
+  \item{k2}{Metric-specific option described in the online reference.}
+  \item{kernel_size}{Metric-specific option described in the online reference.}
   \item{label}{Metric-specific option described in the online reference.}
+  \item{max_detections}{Metric-specific option described in the online reference.}
   \item{method}{Metric-specific option described in the online reference.}
   \item{metric}{Metric-specific option described in the online reference.}
   \item{missing_values}{Metric-specific option described in the online reference.}
@@ -297,29 +436,60 @@ royston_survival_vec(y_true, y_pred, sample_weights=NULL)
   \item{n_classes}{Metric-specific option described in the online reference.}
   \item{n_features}{Metric-specific option described in the online reference.}
   \item{na_rm}{Metric-specific option described in the online reference.}
+  \item{norm_order}{Metric-specific option described in the online reference.}
   \item{normalize}{Metric-specific option described in the online reference.}
   \item{p}{Metric-specific option described in the online reference.}
+  \item{pairwise}{Metric-specific option described in the online reference.}
+  \item{pan}{Metric-specific option described in the online reference.}
+  \item{pan_lr}{Metric-specific option described in the online reference.}
+  \item{per_class}{Metric-specific option described in the online reference.}
   \item{percentile}{Metric-specific option described in the online reference.}
   \item{periodicity}{Metric-specific option described in the online reference.}
+  \item{pooling}{Metric-specific option described in the online reference.}
   \item{pos_label}{Metric-specific option described in the online reference.}
   \item{quantile_estimate_nas}{Metric-specific option described in the online reference.}
   \item{quantile_levels}{Metric-specific option described in the online reference.}
+  \item{ratio}{Metric-specific option described in the online reference.}
+  \item{rec_thresholds}{Metric-specific option described in the online reference.}
+  \item{reduction}{Metric-specific option described in the online reference.}
   \item{relative}{Metric-specific option described in the online reference.}
   \item{return_index}{Metric-specific option described in the online reference.}
+  \item{return_per_class}{Metric-specific option described in the online reference.}
+  \item{return_rmse_map}{Metric-specific option described in the online reference.}
+  \item{return_sq_and_rq}{Metric-specific option described in the online reference.}
   \item{safe_log}{Metric-specific option described in the online reference.}
   \item{sample_weights}{Metric-specific option described in the online reference.}
   \item{scale}{Metric-specific option described in the online reference.}
   \item{scale_by_half}{Metric-specific option described in the online reference.}
+  \item{seed}{Metric-specific option described in the online reference.}
+  \item{sigma}{Metric-specific option described in the online reference.}
+  \item{sigma_n_sq}{Metric-specific option described in the online reference.}
   \item{smooth}{Metric-specific option described in the online reference.}
   \item{spacing}{Metric-specific option described in the online reference.}
+  \item{splits}{Metric-specific option described in the online reference.}
   \item{squared}{Metric-specific option described in the online reference.}
+  \item{stuffs}{Metric-specific option described in the online reference.}
+  \item{subset_size}{Metric-specific option described in the online reference.}
+  \item{subsets}{Metric-specific option described in the online reference.}
   \item{tau}{Metric-specific option described in the online reference.}
+  \item{things}{Metric-specific option described in the online reference.}
   \item{threshold}{Metric-specific option described in the online reference.}
   \item{times}{Metric-specific option described in the online reference.}
   \item{training}{Metric-specific option described in the online reference.}
+  \item{weight_type}{Metric-specific option described in the online reference.}
   \item{weights}{Metric-specific option described in the online reference.}
   \item{window_size}{Metric-specific option described in the online reference.}
   \item{zero_division}{Metric-specific option described in the online reference.}
+  \item{generated_features}{Metric input described in the online reference.}
+  \item{image}{Metric input described in the online reference.}
+  \item{predicted_detections}{Metric input described in the online reference.}
+  \item{predicted_points}{Metric input described in the online reference.}
+  \item{predicted_segments}{Metric input described in the online reference.}
+  \item{real_features}{Metric input described in the online reference.}
+  \item{reference_detections}{Metric input described in the online reference.}
+  \item{reference_points}{Metric input described in the online reference.}
+  \item{reference_segments}{Metric input described in the online reference.}
+  \item{scores}{Metric input described in the online reference.}
 }
 \value{A numeric score, vector, or matrix, depending on the metric and its options.}
 \details{See the \href{https://hibra999.github.io/RustScore/reference/}{online reference} for formulas and conventions.}

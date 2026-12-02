@@ -8,6 +8,8 @@ from ._metrics import (
     hausdorff_distance,
     average_symmetric_surface_distance,
     assd,
+    mean_iou,
+    generalized_dice_score,
 )
 
-__all__ = ['dice_score', 'iou_score', 'sensitivity', 'specificity', 'segmentation_precision', 'hausdorff_distance', 'average_symmetric_surface_distance', 'assd']
+__all__ = ['dice_score', 'iou_score', 'sensitivity', 'specificity', 'segmentation_precision', 'hausdorff_distance', 'average_symmetric_surface_distance', 'assd', 'mean_iou', 'generalized_dice_score']

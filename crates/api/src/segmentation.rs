@@ -8,6 +8,9 @@ pub fn evaluate(
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
+    if matches!(name, "mean_iou" | "generalized_dice_score") {
+        return class_overlap(name, y_true, y_pred, options);
+    }
     let metric = match name {
         "dice_score" => SegmentationMetric::Dice,
         "iou_score" => SegmentationMetric::IoU,
@@ -126,6 +129,51 @@ pub fn evaluate(
         "none" => scores.collect::<Result<Vec<f64>>>().map(Value::from),
         _ => Err(MetricError::new("average must be 'macro' or 'none'")),
     }
+}
+
+fn class_overlap(
+    name: &str,
+    y_true: &Value,
+    y_pred: &Value,
+    options: &Options<'_>,
+) -> Result<Value> {
+    let (shape, truth) = mask(y_true)?;
+    let (prediction_shape, prediction) = mask(y_pred)?;
+    if shape != prediction_shape {
+        return Err(MetricError::new(
+            "reference and predicted masks must have the same shape",
+        ));
+    }
+    let ignore = match options.get("ignore_index") {
+        Value::Null => None,
+        value => Some(value.integer()?),
+    };
+    let overlap = segmentation::ClassOverlap::new(
+        &truth,
+        &prediction,
+        &shape,
+        options.get("n_classes").integer()?,
+        options.boolean("include_background", true)?,
+        ignore,
+    )?;
+    if name == "mean_iou" {
+        return if options.boolean("per_class", false)? {
+            overlap.class_iou().map(Value::from)
+        } else {
+            Ok(overlap.mean_iou().into())
+        };
+    }
+    let power = match options.text("weight_type", "square")? {
+        "linear" => 0,
+        "simple" => 1,
+        "square" => 2,
+        _ => {
+            return Err(MetricError::new(
+                "weight_type must be 'linear', 'simple', or 'square'",
+            ))
+        }
+    };
+    overlap.generalized_dice(power).map(Value::from)
 }
 
 fn mask(value: &Value) -> Result<(Vec<usize>, Vec<i64>)> {

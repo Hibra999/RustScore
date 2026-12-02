@@ -31,7 +31,6 @@ jobs:
         include:
           - runner: ubuntu-latest
             target: x86_64
-            manylinux: '2_17'
           - runner: windows-latest
             target: x86_64
           - runner: macos-15-intel
@@ -53,11 +52,18 @@ jobs:
           [[ "$RUSTSCORE_RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           python scripts/check_version.py "$RUSTSCORE_RELEASE_TAG"
       - uses: PyO3/maturin-action@v1
+        if: runner.os != 'Linux'
         with:
+          maturin-version: '1.16.0'
           command: build
           target: ${{ matrix.target }}
-          manylinux: ${{ matrix.manylinux || 'auto' }}
           args: --release --locked --out dist
+      - name: Build manylinux wheel
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          python -m pip install "maturin[zig]==1.16.0"
+          maturin build --locked --release --zig --compatibility manylinux_2_17 --out dist
       - name: Smoke test installed wheel
         shell: bash
         run: |

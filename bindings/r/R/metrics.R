@@ -375,3 +375,143 @@ royston_survival <- function(y_true, y_pred, sample_weights=NULL) {
   score_metric("survival", "royston_survival", y_true, y_pred, list(sample_weights = sample_weights))
 }
 royston_survival_vec <- royston_survival
+
+intersection_over_union <- function(reference_boxes, predicted_boxes, pairwise=FALSE, reduction="mean") {
+  score_metric("detection", "intersection_over_union", reference_boxes, predicted_boxes, list(pairwise = pairwise, reduction = reduction))
+}
+
+generalized_intersection_over_union <- function(reference_boxes, predicted_boxes, pairwise=FALSE, reduction="mean") {
+  score_metric("detection", "generalized_intersection_over_union", reference_boxes, predicted_boxes, list(pairwise = pairwise, reduction = reduction))
+}
+
+distance_intersection_over_union <- function(reference_boxes, predicted_boxes, pairwise=FALSE, reduction="mean") {
+  score_metric("detection", "distance_intersection_over_union", reference_boxes, predicted_boxes, list(pairwise = pairwise, reduction = reduction))
+}
+
+complete_intersection_over_union <- function(reference_boxes, predicted_boxes, pairwise=FALSE, reduction="mean") {
+  score_metric("detection", "complete_intersection_over_union", reference_boxes, predicted_boxes, list(pairwise = pairwise, reduction = reduction))
+}
+
+mean_iou <- function(y_true, y_pred, n_classes, include_background=TRUE, per_class=FALSE, ignore_index=NULL) {
+  score_metric("segmentation", "mean_iou", y_true, y_pred, list(n_classes = n_classes, include_background = include_background, per_class = per_class, ignore_index = ignore_index))
+}
+
+generalized_dice_score <- function(y_true, y_pred, n_classes, include_background=TRUE, weight_type="square", ignore_index=NULL) {
+  score_metric("segmentation", "generalized_dice_score", y_true, y_pred, list(n_classes = n_classes, include_background = include_background, weight_type = weight_type, ignore_index = ignore_index))
+}
+
+video_psnr <- function(reference_clip, predicted_clip, data_range=1.0, pooling="global") {
+  score_metric("video", "video_psnr", reference_clip, predicted_clip, list(data_range = data_range, pooling = pooling))
+}
+
+video_ssim <- function(reference_clip, predicted_clip, data_range=1.0, window_size=11) {
+  score_metric("video", "video_ssim", reference_clip, predicted_clip, list(data_range = data_range, window_size = window_size))
+}
+
+vmaf_mean <- function(frame_scores) {
+  score_metric("video", "vmaf_mean", frame_scores, NULL, list())
+}
+
+mean_average_precision <- function(reference_detections, predicted_detections, iou_thresholds=NULL, rec_thresholds=NULL, max_detections=100, average="macro") {
+  score_metric("detection", "mean_average_precision", reference_detections, predicted_detections, list(iou_thresholds = iou_thresholds, rec_thresholds = rec_thresholds, max_detections = max_detections, average = average))
+}
+
+error_relative_global_dimensionless_synthesis <- function(y_true, y_pred, ratio=4, reduction="elementwise_mean") {
+  score_metric("image", "error_relative_global_dimensionless_synthesis", y_true, y_pred, list(ratio = ratio, reduction = reduction))
+}
+ergas <- error_relative_global_dimensionless_synthesis
+
+spectral_angle_mapper <- function(y_true, y_pred, reduction="elementwise_mean") {
+  score_metric("image", "spectral_angle_mapper", y_true, y_pred, list(reduction = reduction), nested = TRUE)
+}
+sam <- spectral_angle_mapper
+
+universal_image_quality_index <- function(y_true, y_pred, kernel_size=list(11, 11), sigma=list(1.5, 1.5), reduction="elementwise_mean") {
+  score_metric("image", "universal_image_quality_index", y_true, y_pred, list(kernel_size = kernel_size, sigma = sigma, reduction = reduction), nested = TRUE)
+}
+uqi <- universal_image_quality_index
+
+total_variation <- function(image, reduction="sum") {
+  score_metric("image", "total_variation", image, NULL, list(reduction = reduction))
+}
+tv <- total_variation
+
+image_gradients <- function(image) {
+  score_metric("image", "image_gradients", image, NULL, list(), nested = TRUE)
+}
+
+peak_signal_noise_ratio_with_blocked_effect <- function(y_true, y_pred, data_range, block_size=8) {
+  score_metric("image", "peak_signal_noise_ratio_with_blocked_effect", y_true, y_pred, list(data_range = data_range, block_size = block_size))
+}
+psnrb <- peak_signal_noise_ratio_with_blocked_effect
+
+spatial_correlation_coefficient <- function(y_true, y_pred, hp_filter=NULL, window_size=8, reduction="mean") {
+  score_metric("image", "spatial_correlation_coefficient", y_true, y_pred, list(hp_filter = hp_filter, window_size = window_size, reduction = reduction))
+}
+scc <- spatial_correlation_coefficient
+
+root_mean_squared_error_using_sliding_window <- function(y_true, y_pred, window_size=8, return_rmse_map=FALSE) {
+  score_metric("image", "root_mean_squared_error_using_sliding_window", y_true, y_pred, list(window_size = window_size, return_rmse_map = return_rmse_map), nested = TRUE)
+}
+rmse_sw <- root_mean_squared_error_using_sliding_window
+
+relative_average_spectral_error <- function(y_true, y_pred, window_size=8) {
+  score_metric("image", "relative_average_spectral_error", y_true, y_pred, list(window_size = window_size))
+}
+rase <- relative_average_spectral_error
+
+multiscale_structural_similarity_index_measure <- function(y_true, y_pred, gaussian_kernel=TRUE, sigma=1.5, kernel_size=11, reduction="elementwise_mean", data_range=NULL, k1=0.01, k2=0.03, betas=list(0.0448, 0.2856, 0.3001, 0.2363, 0.1333), normalize="relu") {
+  score_metric("image", "multiscale_structural_similarity_index_measure", y_true, y_pred, list(gaussian_kernel = gaussian_kernel, sigma = sigma, kernel_size = kernel_size, reduction = reduction, data_range = data_range, k1 = k1, k2 = k2, betas = betas, normalize = normalize))
+}
+ms_ssim <- multiscale_structural_similarity_index_measure
+
+spectral_distortion_index <- function(y_true, y_pred, p=1, reduction="mean") {
+  score_metric("image", "spectral_distortion_index", y_true, y_pred, list(p = p, reduction = reduction))
+}
+d_lambda <- spectral_distortion_index
+
+spatial_distortion_index <- function(y_true, y_pred, pan, pan_lr=NULL, norm_order=1, window_size=7, reduction="mean") {
+  score_metric("image", "spatial_distortion_index", y_true, y_pred, list(pan = pan, pan_lr = pan_lr, norm_order = norm_order, window_size = window_size, reduction = reduction))
+}
+d_s <- spatial_distortion_index
+
+quality_with_no_reference <- function(y_true, y_pred, pan, pan_lr=NULL, alpha=1, beta=1, norm_order=1, window_size=7, reduction="mean") {
+  score_metric("image", "quality_with_no_reference", y_true, y_pred, list(pan = pan, pan_lr = pan_lr, alpha = alpha, beta = beta, norm_order = norm_order, window_size = window_size, reduction = reduction))
+}
+qnr <- quality_with_no_reference
+
+visual_information_fidelity <- function(y_true, y_pred, sigma_n_sq=2.0, reduction="mean") {
+  score_metric("image", "visual_information_fidelity", y_true, y_pred, list(sigma_n_sq = sigma_n_sq, reduction = reduction))
+}
+vif <- visual_information_fidelity
+
+panoptic_quality <- function(reference_segments, predicted_segments, things=NULL, stuffs=NULL, allow_unknown_preds_category=FALSE, return_sq_and_rq=FALSE, return_per_class=FALSE) {
+  score_metric("detection", "panoptic_quality", reference_segments, predicted_segments, list(things = things, stuffs = stuffs, allow_unknown_preds_category = allow_unknown_preds_category, return_sq_and_rq = return_sq_and_rq, return_per_class = return_per_class))
+}
+
+modified_panoptic_quality <- function(reference_segments, predicted_segments, things=NULL, stuffs=NULL, allow_unknown_preds_category=FALSE) {
+  score_metric("detection", "modified_panoptic_quality", reference_segments, predicted_segments, list(things = things, stuffs = stuffs, allow_unknown_preds_category = allow_unknown_preds_category))
+}
+
+procrustes_disparity <- function(reference_points, predicted_points) {
+  score_metric("shape", "procrustes_disparity", reference_points, predicted_points, list())
+}
+
+kernel_inception_distance <- function(real_features, generated_features, degree=3, gamma=NULL, coef=1.0, subsets=1, subset_size=NULL, seed=0) {
+  score_metric("image", "kernel_inception_distance", real_features, generated_features, list(degree = degree, gamma = gamma, coef = coef, subsets = subsets, subset_size = subset_size, seed = seed))
+}
+kid <- kernel_inception_distance
+
+inception_score <- function(scores, from_logits=TRUE, splits=1, seed=NULL) {
+  score_metric("image", "inception_score", scores, NULL, list(from_logits = from_logits, splits = splits, seed = seed))
+}
+
+frechet_inception_distance <- function(real_features, generated_features) {
+  score_metric("image", "frechet_inception_distance", real_features, generated_features, list())
+}
+fid <- frechet_inception_distance
+
+memorization_informed_frechet_inception_distance <- function(real_features, generated_features, cosine_distance_eps=0.1) {
+  score_metric("image", "memorization_informed_frechet_inception_distance", real_features, generated_features, list(cosine_distance_eps = cosine_distance_eps))
+}
+mifid <- memorization_informed_frechet_inception_distance

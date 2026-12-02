@@ -64,6 +64,17 @@ Baseline definitions include the published source, README, and paper.
 | Image comparison | `psnr` | 0.0.0 |
 | Image comparison | `ssim` | 0.0.0 |
 
+## Upstream progress
+
+Partial entries remain open for the 1.0.0 coverage gate.
+
+| Source | Catalog entries | Implemented | Partial | Pending |
+| --- | ---: | ---: | ---: | ---: |
+| sklearn | 86 | 26 | 0 | 60 |
+| yardstick | 63 | 10 | 0 | 53 |
+| torchmetrics | 234 | 14 | 14 | 206 |
+| evaluate | 127 | 2 | 1 | 124 |
+
 ## sklearn 1.9.1
 
 [sklearn source archive](https://codeload.github.com/scikit-learn/scikit-learn/tar.gz/refs/tags/1.9.1)
@@ -239,11 +250,11 @@ Public family exports and documented metric entry points, including optional dep
 
 | Upstream entry | Family | Target | Coverage |
 | --- | --- | --- | --- |
-| `FrechetInceptionDistance` | image | 0.3.0 | Pending verification |
+| `FrechetInceptionDistance` | image | 0.3.0 | Partial · `frechet_inception_distance` |
 | `GeneratorType` | image | 0.3.0 | Pending verification |
-| `InceptionScore` | image | 0.3.0 | Pending verification |
-| `KernelInceptionDistance` | image | 0.3.0 | Pending verification |
-| `MemorizationInformedFrechetInceptionDistance` | image | 0.3.0 | Pending verification |
+| `InceptionScore` | image | 0.3.0 | Partial · `inception_score` |
+| `KernelInceptionDistance` | image | 0.3.0 | Partial · `kernel_inception_distance` |
+| `MemorizationInformedFrechetInceptionDistance` | image | 0.3.0 | Partial · `memorization_informed_frechet_inception_distance` |
 | `RetrievalRecallAtFixedPrecision` | retrieval | 0.1.0 | Pending verification |
 | `accuracy` | classification | 0.1.0 | Pending verification |
 | `adjusted_mutual_info_score` | clustering | 0.1.0 | Pending verification |
@@ -288,7 +299,7 @@ Public family exports and documented metric entry points, including optional dep
 | `clip_score` | multimodal | 0.4.0 | Pending verification |
 | `cluster_accuracy` | clustering | 0.1.0 | Pending verification |
 | `cohen_kappa` | classification | 0.1.0 | Pending verification |
-| `complete_intersection_over_union` | detection | 0.3.0 | Pending verification |
+| `complete_intersection_over_union` | detection | 0.3.0 | Partial · `complete_intersection_over_union` |
 | `completeness_score` | clustering | 0.1.0 | Pending verification |
 | `complex_scale_invariant_signal_noise_ratio` | audio | 0.4.0 | Pending verification |
 | `concordance_corrcoef` | regression | 0.1.0 | Pending verification |
@@ -303,12 +314,12 @@ Public family exports and documented metric entry points, including optional dep
 | `deep_noise_suppression_mean_opinion_score` | audio | 0.4.0 | Pending verification |
 | `demographic_parity` | classification | 0.1.0 | Pending verification |
 | `dice_score` | segmentation | 0.3.0 | Pending verification |
-| `distance_intersection_over_union` | detection | 0.3.0 | Pending verification |
+| `distance_intersection_over_union` | detection | 0.3.0 | Partial · `distance_intersection_over_union` |
 | `dunn_index` | clustering | 0.1.0 | Pending verification |
 | `edit_distance` | text | 0.4.0 | Pending verification |
 | `eer` | classification | 0.1.0 | Pending verification |
 | `equal_opportunity` | classification | 0.1.0 | Pending verification |
-| `error_relative_global_dimensionless_synthesis` | image | 0.3.0 | Pending verification |
+| `error_relative_global_dimensionless_synthesis` | image | 0.3.0 | Implemented |
 | `exact_match` | classification | 0.1.0 | Pending verification |
 | `explained_variance` | regression | 0.1.0 | Pending verification |
 | `extended_edit_distance` | text | 0.4.0 | Pending verification |
@@ -316,14 +327,14 @@ Public family exports and documented metric entry points, including optional dep
 | `fbeta_score` | classification | 0.1.0 | Pending verification |
 | `fleiss_kappa` | nominal | 0.1.0 | Pending verification |
 | `fowlkes_mallows_index` | clustering | 0.1.0 | Pending verification |
-| `generalized_dice_score` | segmentation | 0.3.0 | Pending verification |
-| `generalized_intersection_over_union` | detection | 0.3.0 | Pending verification |
+| `generalized_dice_score` | segmentation | 0.3.0 | Partial · `generalized_dice_score` |
+| `generalized_intersection_over_union` | detection | 0.3.0 | Partial · `generalized_intersection_over_union` |
 | `hamming_distance` | classification | 0.1.0 | Pending verification |
 | `hausdorff_distance` | segmentation | 0.3.0 | Pending verification |
 | `hinge_loss` | classification | 0.1.0 | Pending verification |
 | `homogeneity_score` | clustering | 0.1.0 | Pending verification |
 | `infolm` | text | 0.4.0 | Pending verification |
-| `intersection_over_union` | detection | 0.3.0 | Pending verification |
+| `intersection_over_union` | detection | 0.3.0 | Partial · `intersection_over_union` |
 | `jaccard_index` | classification | 0.1.0 | Pending verification |
 | `jensen_shannon_divergence` | regression | 0.1.0 | Pending verification |
 | `kendall_rank_corrcoef` | regression | 0.1.0 | Pending verification |
@@ -336,12 +347,12 @@ Public family exports and documented metric entry points, including optional dep
 | `matthews_corrcoef` | classification | 0.1.0 | Pending verification |
 | `mean_absolute_error` | regression | 0.1.0 | Pending verification |
 | `mean_absolute_percentage_error` | regression | 0.1.0 | Pending verification |
-| `mean_average_precision` | detection | 0.3.0 | Pending verification |
-| `mean_iou` | segmentation | 0.3.0 | Pending verification |
+| `mean_average_precision` | detection | 0.3.0 | Partial · `mean_average_precision` |
+| `mean_iou` | segmentation | 0.3.0 | Partial · `mean_iou` |
 | `mean_squared_error` | regression | 0.1.0 | Pending verification |
 | `mean_squared_log_error` | regression | 0.1.0 | Pending verification |
 | `minkowski_distance` | regression | 0.1.0 | Pending verification |
-| `modified_panoptic_quality` | detection | 0.3.0 | Pending verification |
+| `modified_panoptic_quality` | detection | 0.3.0 | Implemented |
 | `multiclass_accuracy` | classification | 0.1.0 | Pending verification |
 | `multiclass_auroc` | classification | 0.1.0 | Pending verification |
 | `multiclass_average_precision` | classification | 0.1.0 | Pending verification |
@@ -394,7 +405,7 @@ Public family exports and documented metric entry points, including optional dep
 | `multilabel_specificity` | classification | 0.1.0 | Pending verification |
 | `multilabel_specificity_at_sensitivity` | classification | 0.1.0 | Pending verification |
 | `multilabel_stat_scores` | classification | 0.1.0 | Pending verification |
-| `multiscale_structural_similarity_index_measure` | image | 0.3.0 | Pending verification |
+| `multiscale_structural_similarity_index_measure` | image | 0.3.0 | Partial · `multiscale_structural_similarity_index_measure` |
 | `mutual_info_score` | clustering | 0.1.0 | Pending verification |
 | `negative_predictive_value` | classification | 0.1.0 | Pending verification |
 | `non_intrusive_speech_quality_assessment` | audio | 0.4.0 | Pending verification |
@@ -405,9 +416,9 @@ Public family exports and documented metric entry points, including optional dep
 | `pairwise_linear_similarity` | pairwise | 0.1.0 | Pending verification |
 | `pairwise_manhattan_distance` | pairwise | 0.1.0 | Pending verification |
 | `pairwise_minkowski_distance` | pairwise | 0.1.0 | Pending verification |
-| `panoptic_quality` | detection | 0.3.0 | Pending verification |
+| `panoptic_quality` | detection | 0.3.0 | Implemented |
 | `peak_signal_noise_ratio` | image | 0.3.0 | Pending verification |
-| `peak_signal_noise_ratio_with_blocked_effect` | image | 0.3.0 | Pending verification |
+| `peak_signal_noise_ratio_with_blocked_effect` | image | 0.3.0 | Implemented |
 | `pearson_corrcoef` | regression | 0.1.0 | Pending verification |
 | `pearsons_contingency_coefficient` | nominal | 0.1.0 | Pending verification |
 | `pearsons_contingency_coefficient_matrix` | nominal | 0.1.0 | Pending verification |
@@ -417,13 +428,13 @@ Public family exports and documented metric entry points, including optional dep
 | `precision` | classification | 0.1.0 | Pending verification |
 | `precision_at_fixed_recall` | classification | 0.1.0 | Pending verification |
 | `precision_recall_curve` | classification | 0.1.0 | Pending verification |
-| `procrustes_disparity` | shape | 0.3.0 | Pending verification |
-| `quality_with_no_reference` | image | 0.3.0 | Pending verification |
+| `procrustes_disparity` | shape | 0.3.0 | Partial · `procrustes_disparity` |
+| `quality_with_no_reference` | image | 0.3.0 | Implemented |
 | `r2_score` | regression | 0.1.0 | Pending verification |
 | `rand_score` | clustering | 0.1.0 | Pending verification |
 | `recall` | classification | 0.1.0 | Pending verification |
 | `recall_at_fixed_precision` | classification | 0.1.0 | Pending verification |
-| `relative_average_spectral_error` | image | 0.3.0 | Pending verification |
+| `relative_average_spectral_error` | image | 0.3.0 | Implemented |
 | `relative_squared_error` | regression | 0.1.0 | Pending verification |
 | `retrieval_auroc` | retrieval | 0.1.0 | Pending verification |
 | `retrieval_average_precision` | retrieval | 0.1.0 | Pending verification |
@@ -436,7 +447,7 @@ Public family exports and documented metric entry points, including optional dep
 | `retrieval_recall` | retrieval | 0.1.0 | Pending verification |
 | `retrieval_reciprocal_rank` | retrieval | 0.1.0 | Pending verification |
 | `roc` | classification | 0.1.0 | Pending verification |
-| `root_mean_squared_error_using_sliding_window` | image | 0.3.0 | Pending verification |
+| `root_mean_squared_error_using_sliding_window` | image | 0.3.0 | Implemented |
 | `rouge_score` | text | 0.4.0 | Pending verification |
 | `sacre_bleu_score` | text | 0.4.0 | Pending verification |
 | `scale_invariant_signal_distortion_ratio` | audio | 0.4.0 | Pending verification |
@@ -446,13 +457,13 @@ Public family exports and documented metric entry points, including optional dep
 | `signal_distortion_ratio` | audio | 0.4.0 | Pending verification |
 | `signal_noise_ratio` | audio | 0.4.0 | Pending verification |
 | `source_aggregated_signal_distortion_ratio` | audio | 0.4.0 | Pending verification |
-| `spatial_correlation_coefficient` | image | 0.3.0 | Pending verification |
-| `spatial_distortion_index` | image | 0.3.0 | Pending verification |
+| `spatial_correlation_coefficient` | image | 0.3.0 | Implemented |
+| `spatial_distortion_index` | image | 0.3.0 | Implemented |
 | `spearman_corrcoef` | regression | 0.1.0 | Pending verification |
 | `specificity` | classification | 0.1.0 | Pending verification |
 | `specificity_at_sensitivity` | classification | 0.1.0 | Pending verification |
-| `spectral_angle_mapper` | image | 0.3.0 | Pending verification |
-| `spectral_distortion_index` | image | 0.3.0 | Pending verification |
+| `spectral_angle_mapper` | image | 0.3.0 | Implemented |
+| `spectral_distortion_index` | image | 0.3.0 | Implemented |
 | `speech_reverberation_modulation_energy_ratio` | audio | 0.4.0 | Pending verification |
 | `squad` | text | 0.4.0 | Pending verification |
 | `stat_scores` | classification | 0.1.0 | Pending verification |
@@ -460,15 +471,15 @@ Public family exports and documented metric entry points, including optional dep
 | `symmetric_mean_absolute_percentage_error` | regression | 0.1.0 | Pending verification |
 | `theils_u` | nominal | 0.1.0 | Pending verification |
 | `theils_u_matrix` | nominal | 0.1.0 | Pending verification |
-| `total_variation` | image | 0.3.0 | Pending verification |
+| `total_variation` | image | 0.3.0 | Implemented |
 | `translation_edit_rate` | text | 0.4.0 | Pending verification |
 | `tschuprows_t` | nominal | 0.1.0 | Pending verification |
 | `tschuprows_t_matrix` | nominal | 0.1.0 | Pending verification |
 | `tweedie_deviance_score` | regression | 0.1.0 | Pending verification |
-| `universal_image_quality_index` | image | 0.3.0 | Pending verification |
+| `universal_image_quality_index` | image | 0.3.0 | Implemented |
 | `v_measure_score` | clustering | 0.1.0 | Pending verification |
-| `video_multi_method_assessment_fusion` | video | 0.3.0 | Pending verification |
-| `visual_information_fidelity` | image | 0.3.0 | Pending verification |
+| `video_multi_method_assessment_fusion` | video | 0.3.0 | Partial · `vmaf_mean` |
+| `visual_information_fidelity` | image | 0.3.0 | Implemented |
 | `weighted_mean_absolute_percentage_error` | regression | 0.1.0 | Pending verification |
 | `word_error_rate` | text | 0.4.0 | Pending verification |
 | `word_information_lost` | text | 0.4.0 | Pending verification |
@@ -555,7 +566,7 @@ Metrics and comparisons bundled in the tagged repository, plus configurations ex
 | `metrics/matthews_correlation` | classification | 0.1.0 | Pending verification |
 | `metrics/matthews_correlation/multilabel` | classification | 0.1.0 | Pending verification |
 | `metrics/mauve` | text | 0.4.0 | Pending verification |
-| `metrics/mean_iou` | segmentation | 0.3.0 | Pending verification |
+| `metrics/mean_iou` | segmentation | 0.3.0 | Partial · `mean_iou` |
 | `metrics/meteor` | text | 0.4.0 | Pending verification |
 | `metrics/mse` | regression | 0.1.0 | Pending verification |
 | `metrics/mse/multilist` | regression | 0.1.0 | Pending verification |

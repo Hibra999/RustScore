@@ -1,0 +1,25 @@
+# Vision, detection, and video
+
+RustScore 0.3.0 adds multiclass mask scores, overlap and ranking scores for object detection, image quality scores, and comparisons of aligned video frames. The [metric reference](reference.md) gives the shape, options, formula, and expected result for each calculation.
+
+## Semantic segmentation
+
+Pass one 2D or 3D integer label mask per input. The masks must share an axis order and shape. Background uses label `0`. Use `ignore_index` for unlabeled reference pixels. A class absent from both masks has IoU `-1` in the per-class result and is omitted from the mean. [Mean IoU](reference.md#mean_iou) · [Generalized Dice](reference.md#generalized_dice_score)
+
+## Object detection
+
+Pass boxes as `[x_min, y_min, x_max, y_max]` on the same coordinate scale. IoU and its generalized, distance, and complete variants compare aligned boxes by default. Set `pairwise=True` in Python or `pairwise=TRUE` in R for a matrix whose rows are reference boxes and columns are predicted boxes.
+
+For COCO-style mAP, include the image ID, class ID, and prediction confidence. This release reports overall bounding-box mAP for non-crowd references. Each threshold uses greedy matching by descending confidence within an image and class. [Bounding-box IoU](reference.md#intersection_over_union) · [Mean average precision](reference.md#mean_average_precision)
+
+For panoptic quality, each pixel carries a category ID and an instance ID. Supply a batch of masks and identify the categories that use instance IDs (`things`) and those that use a single segment per category (`stuffs`). [Panoptic quality](reference.md#panoptic_quality)
+
+## Image distributions
+
+FID, KID, and MiFID take one feature vector per image. Inception Score uses the classifier's output per image. Keep the checkpoint, preprocessing, extraction layer, and numerical settings fixed when comparing runs. The input pipeline supplies the model outputs. [FID](reference.md#frechet_inception_distance) · [KID](reference.md#kernel_inception_distance) · [Inception Score](reference.md#inception_score)
+
+## Aligned video
+
+Supply clips in time, height, width order, with a final channel axis for color. Synchronize the clips and decode them to the same frame grid and intensity range before scoring. Global PSNR uses the squared errors of every pixel and frame. Frame-mean PSNR averages individual decibel scores. Video SSIM averages individual frame SSIM scores.
+
+`vmaf_mean` pools frame scores produced by a separate VMAF run. Keep the libvmaf version and model fixed across comparisons. This interface accepts the frame scores directly. [Video PSNR](reference.md#video_psnr) · [Video SSIM](reference.md#video_ssim) · [VMAF pooling](reference.md#vmaf_mean) · [libvmaf model guide](https://github.com/Netflix/vmaf/blob/v3.0.0/resource/doc/models.md)

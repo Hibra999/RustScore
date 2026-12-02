@@ -1,6 +1,6 @@
 # Metric reference
 
-RustScore exposes 91 definitions in Python and R.
+RustScore exposes 122 definitions in Python and R.
 
 Run `import rustscore` before using the Python examples.
 
@@ -1414,6 +1414,50 @@ rustscore::average_symmetric_surface_distance(y_true = y_true, y_pred = y_pred)
 
 Expected result is `0.5`.
 
+### mean_iou
+
+Averages the overlap-to-union ratios of classes present in a 2D or 3D index-mask pair. Per-class output is in class order with -1 for absent classes. The scalar is -1 when every class is absent. Background has label zero. The optional ignore index drops pixels by reference label. Batched one-hot inputs and dataset aggregation are tracked separately upstream.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">U</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mi>S</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>c</mi><mo>&#x02208;</mo><mi>S</mi></mrow></munder><mfrac><mrow><msub><mi>I</mi><mi>c</mi></msub></mrow><mrow><msub><mi>T</mi><mi>c</mi></msub><mo>&#x0002B;</mo><msub><mi>P</mi><mi>c</mi></msub><mo>&#x02212;</mo><msub><mi>I</mi><mi>c</mi></msub></mrow></mfrac></mrow></math></div>
+
+`mean_iou(y_true, y_pred, *, n_classes, include_background=True, per_class=False, ignore_index=None)`
+
+```python
+y_true = [[0, 1], [1, 1]]
+y_pred = [[0, 1], [0, 1]]
+rustscore.mean_iou(y_true=y_true, y_pred=y_pred, n_classes=2)
+```
+
+```r
+y_true <- matrix(c(0, 1, 1, 1), nrow = 2, byrow = TRUE)
+y_pred <- matrix(c(0, 1, 0, 1), nrow = 2, byrow = TRUE)
+rustscore::mean_iou(y_true = y_true, y_pred = y_pred, n_classes = 2)
+```
+
+Expected result is `0.58333333`.
+
+### generalized_dice_score
+
+Weights the intersection and total support of each class in a 2D or 3D index-mask pair. Linear weighting uses one, simple uses inverse reference support, and square uses inverse squared reference support. For inverse weighting, classes with no reference support receive zero weight. The score is zero when the weighted denominator is zero.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">S</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><mn>2</mn><msub><mi>w</mi><mi>c</mi></msub><msub><mi>I</mi><mi>c</mi></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><msub><mi>w</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>T</mi><mi>c</mi></msub><mo>&#x0002B;</mo><msub><mi>P</mi><mi>c</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>w</mi><mi>c</mi></msub><mo>&#x0003D;</mo><msubsup><mi>T</mi><mi>c</mi><mrow><mo>&#x02212;</mo><mi>p</mi></mrow></msubsup></mrow></math></div>
+
+`generalized_dice_score(y_true, y_pred, *, n_classes, include_background=True, weight_type='square', ignore_index=None)`
+
+```python
+y_true = [[0, 1], [1, 1]]
+y_pred = [[0, 1], [0, 1]]
+rustscore.generalized_dice_score(y_true=y_true, y_pred=y_pred, n_classes=2)
+```
+
+```r
+y_true <- matrix(c(0, 1, 1, 1), nrow = 2, byrow = TRUE)
+y_pred <- matrix(c(0, 1, 0, 1), nrow = 2, byrow = TRUE)
+rustscore::generalized_dice_score(y_true = y_true, y_pred = y_pred, n_classes = 2)
+```
+
+Expected result is `0.6875`.
+
 ## Image comparison
 
 ### psnr
@@ -1459,6 +1503,626 @@ rustscore::ssim(y_true = y_true, y_pred = y_pred, data_range = 1, window_size = 
 ```
 
 Expected result is `1`.
+
+### error_relative_global_dimensionless_synthesis
+
+Scale each band's RMSE by its reference mean, take the quadratic mean over bands, and multiply by 100 divided by the resolution ratio.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">G</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">S</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>100</mn></mrow><mrow><mi>r</mi></mrow></mfrac><msqrt><mrow><mfrac><mn>1</mn><mi>C</mi></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>c</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>C</mi></mrow></msubsup><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>c</mi></msub></mrow><mrow><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>c</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
+
+`error_relative_global_dimensionless_synthesis(y_true, y_pred, *, ratio=4, reduction='elementwise_mean')`
+
+Aliases include `ergas`.
+
+```python
+y_true = [[[2, 2]], [[4, 4]]]
+y_pred = [[[3, 3]], [[6, 6]]]
+rustscore.error_relative_global_dimensionless_synthesis(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- list(list(list(2, 2)), list(list(4, 4)))
+y_pred <- list(list(list(3, 3)), list(list(6, 6)))
+rustscore::error_relative_global_dimensionless_synthesis(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `12.5`.
+
+### spectral_angle_mapper
+
+Compute the angle of the reference and estimated channel vectors at every pixel. A zero vector yields NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">M</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>p</mi></msub><mi>arccos</mi><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mo>clip</mo><mrow><mo stretchy="false">[</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></msub><mfrac><mrow><mi>&#x027E8;</mi><msub><mi>y</mi><mi>p</mi></msub><mo>&#x0002C;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>p</mi></msub><mi>&#x027E9;</mi></mrow><mrow><mo>&#x02016;</mo><msub><mi>y</mi><mi>p</mi></msub><msub><mo>&#x02016;</mo><mn>2</mn></msub><mo>&#x02016;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>p</mi></msub><msub><mo>&#x02016;</mo><mn>2</mn></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`spectral_angle_mapper(y_true, y_pred, *, reduction='elementwise_mean')`
+
+Aliases include `sam`.
+
+```python
+y_true = [[[1, 0]], [[0, 1]]]
+y_pred = [[[0, 1]], [[1, 0]]]
+rustscore.spectral_angle_mapper(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- list(list(list(1, 0)), list(list(0, 1)))
+y_pred <- list(list(list(0, 1)), list(list(1, 0)))
+rustscore::spectral_angle_mapper(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `1.5707963`.
+
+### universal_image_quality_index
+
+Multiply Gaussian local luminance, contrast, and correlation terms and average after cropping the padded border.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">U</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">I</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mrow><mi>p</mi><mo>&#x0002C;</mo><mi>c</mi></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mfrac><mrow><mn>4</mn><msub><mi>&#x003BC;</mi><mi>y</mi></msub><msub><mi>&#x003BC;</mi><mrow><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover></mrow></msub><msub><mi>&#x003C3;</mi><mrow><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover></mrow></msub></mrow><mrow><mo stretchy="false">&#x00028;</mo><msubsup><mi>&#x003BC;</mi><mi>y</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>&#x003BC;</mi><mrow><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover></mrow><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msubsup><mi>&#x003C3;</mi><mi>y</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>&#x003C3;</mi><mrow><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover></mrow><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>&#x003B5;</mi><mrow><mn>64</mn></mrow></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
+
+`universal_image_quality_index(y_true, y_pred, *, kernel_size=[11, 11], sigma=[1.5, 1.5], reduction='elementwise_mean')`
+
+Aliases include `uqi`.
+
+```python
+y_true = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+y_pred = [[2, 4, 6], [8, 10, 12], [14, 16, 18]]
+kernel_size = [3, 3]
+rustscore.universal_image_quality_index(y_true=y_true, y_pred=y_pred, kernel_size=kernel_size)
+```
+
+```r
+y_true <- matrix(c(1, 2, 3, 4, 5, 6, 7, 8, 9), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(2, 4, 6, 8, 10, 12, 14, 16, 18), nrow = 3, byrow = TRUE)
+kernel_size <- c(3, 3)
+rustscore::universal_image_quality_index(y_true = y_true, y_pred = y_pred, kernel_size = kernel_size)
+```
+
+Expected result is `0.64`.
+
+### total_variation
+
+Sum absolute horizontal and vertical differences over pixels and channels. The default sums over the image batch.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">V</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>n</mi><mo>&#x0002C;</mo><mi>c</mi><mo>&#x0002C;</mo><mi>p</mi></mrow></munder><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>&#x00394;</mi><mi>x</mi></msub><msub><mi>I</mi><mrow><mi>n</mi><mo>&#x0002C;</mo><mi>c</mi><mo>&#x0002C;</mo><mi>p</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>&#x00394;</mi><mi>y</mi></msub><msub><mi>I</mi><mrow><mi>n</mi><mo>&#x0002C;</mo><mi>c</mi><mo>&#x0002C;</mo><mi>p</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></div>
+
+`total_variation(image, *, reduction='sum')`
+
+Aliases include `tv`.
+
+```python
+image = [[1, 3], [2, 8]]
+rustscore.total_variation(image=image)
+```
+
+```r
+image <- matrix(c(1, 3, 2, 8), nrow = 2, byrow = TRUE)
+rustscore::total_variation(image = image)
+```
+
+Expected result is `14`.
+
+### image_gradients
+
+Compute differences towards the next row and column, with zeros on the final row and column. The two output arrays preserve the input shape.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00394;</mi><mi>y</mi></msub><msub><mi>I</mi><mrow><mi>h</mi><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>I</mi><mrow><mi>h</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>I</mi><mrow><mi>h</mi><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x00394;</mi><mi>x</mi></msub><msub><mi>I</mi><mrow><mi>h</mi><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>I</mi><mrow><mi>h</mi><mo>&#x0002C;</mo><mi>w</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x02212;</mo><msub><mi>I</mi><mrow><mi>h</mi><mo>&#x0002C;</mo><mi>w</mi></mrow></msub></mrow></math></div>
+
+`image_gradients(image)`
+
+```python
+image = [[1, 3], [2, 8]]
+rustscore.image_gradients(image=image)
+```
+
+```r
+image <- matrix(c(1, 3, 2, 8), nrow = 2, byrow = TRUE)
+rustscore::image_gradients(image = image)
+```
+
+Expected result is `[[[1, 5], [0, 0]], [[2, 0], [6, 0]]]`.
+
+### peak_signal_noise_ratio_with_blocked_effect
+
+Add the excess mean squared block-boundary difference to the ordinary mean squared error after weighting by the relative block size. A two-value data range clamps both inputs.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi><mspace width="negativethinmathspace" /><mo>&#x02212;</mo><mspace width="negativethinmathspace" /><mi mathvariant="normal">B</mi></mrow><mi>&</mi><mo>&#x0003D;</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mfrac><mrow><msup><mi>L</mi><mn>2</mn></msup></mrow><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">F</mi></mrow></mrow></mfrac><mo>&#x0002C;</mo><mspace linebreak="newline" /><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">F</mi></mrow><mi>&</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>log</mi><mn>2</mn></msub><mi>b</mi></mrow><mrow><msub><mi>log</mi><mn>2</mn></msub><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo>&#x0002C;</mo><mi>W</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><msub><mi>D</mi><mi>B</mi></msub><mo>&#x02212;</mo><msub><mi>D</mi><mrow><mover><mi>B</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></mrow></math></div>
+
+`peak_signal_noise_ratio_with_blocked_effect(y_true, y_pred, *, data_range, block_size=8)`
+
+Aliases include `psnrb`.
+
+```python
+y_true = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+y_pred = [[0, 0, 1], [0, 0, 1], [0, 0, 1]]
+rustscore.peak_signal_noise_ratio_with_blocked_effect(y_true=y_true, y_pred=y_pred, data_range=1, block_size=2)
+```
+
+```r
+y_true <- matrix(c(0, 0, 0, 0, 0, 0, 0, 0, 0), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(0, 0, 1, 0, 0, 1, 0, 0, 1), nrow = 3, byrow = TRUE)
+rustscore::peak_signal_noise_ratio_with_blocked_effect(y_true = y_true, y_pred = y_pred, data_range = 1, block_size = 2)
+```
+
+Expected result is `2.1915595`.
+
+### spatial_correlation_coefficient
+
+High-pass filter both images, then average their local Pearson correlations. Zero-variance windows contribute zero. Three-dimensional input uses BHW.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mrow><mi>n</mi><mo>&#x0002C;</mo><mi>c</mi><mo>&#x0002C;</mo><mi>p</mi></mrow></msub><mfrac><mrow><msub><mo>Cov</mo><mrow><mi>W</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo>&#x0002A;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>L</mi><mo>&#x0002A;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>&#x003C3;</mi><mrow><mi>W</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo>&#x0002A;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><msub><mi>&#x003C3;</mi><mrow><mi>W</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo>&#x0002A;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`spatial_correlation_coefficient(y_true, y_pred, *, hp_filter=None, window_size=8, reduction='mean')`
+
+Aliases include `scc`.
+
+```python
+y_true = [[1, 2], [3, 4]]
+y_pred = [[-1, -2], [-3, -4]]
+rustscore.spatial_correlation_coefficient(y_true=y_true, y_pred=y_pred, window_size=2)
+```
+
+```r
+y_true <- matrix(c(1, 2, 3, 4), nrow = 2, byrow = TRUE)
+y_pred <- matrix(c(-1, -2, -3, -4), nrow = 2, byrow = TRUE)
+rustscore::spatial_correlation_coefficient(y_true = y_true, y_pred = y_pred, window_size = 2)
+```
+
+Expected result is `-1`.
+
+### root_mean_squared_error_using_sliding_window
+
+Compute local RMSE, average maps over the batch, and average the valid cropped region. Set return_rmse_map to return the scalar and uncropped CHW map.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">W</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mrow><mi>n</mi><mo>&#x0002C;</mo><mi>c</mi><mo>&#x0002C;</mo><mi>p</mi><mtext>&#x000A0;</mtext><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><msqrt><mrow><msub><mo>mean</mo><mrow><mi>q</mi><mo>&#x02208;</mo><mi>W</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>n</mi><mo>&#x0002C;</mo><mi>c</mi><mo>&#x0002C;</mo><mi>q</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>n</mi><mo>&#x0002C;</mo><mi>c</mi><mo>&#x0002C;</mo><mi>q</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
+
+`root_mean_squared_error_using_sliding_window(y_true, y_pred, *, window_size=8, return_rmse_map=False)`
+
+Aliases include `rmse_sw`.
+
+```python
+y_true = [[2, 2, 2], [2, 2, 2], [2, 2, 2]]
+y_pred = [[3, 3, 3], [3, 3, 3], [3, 3, 3]]
+rustscore.root_mean_squared_error_using_sliding_window(y_true=y_true, y_pred=y_pred, window_size=2)
+```
+
+```r
+y_true <- matrix(c(2, 2, 2, 2, 2, 2, 2, 2, 2), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(3, 3, 3, 3, 3, 3, 3, 3, 3), nrow = 3, byrow = TRUE)
+rustscore::root_mean_squared_error_using_sliding_window(y_true = y_true, y_pred = y_pred, window_size = 2)
+```
+
+Expected result is `1`.
+
+### relative_average_spectral_error
+
+Compute a quadratic mean across bands of the batch-mean local RMSEs. Divide by the mean local reference scaled by window area, multiply by 100, and average the cropped score map.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mrow><mi>p</mi><mtext>&#x000A0;</mtext><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mfrac><mrow><mn>100</mn><msqrt><mrow><msup><mi>C</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msub><mo>&#x02211;</mo><mi>c</mi></msub><msup><mover><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mrow><mi>c</mi><mo>&#x0002C;</mo><mi>p</mi></mrow></msub></mrow><mo accent="true">&#x02015;</mo></mover><mrow><mspace width="0.167em" /><mn>2</mn></mrow></msup></mrow></msqrt></mrow><mrow><msub><mo>mean</mo><mrow><mi>n</mi><mo>&#x0002C;</mo><mi>c</mi><mo>&#x0002C;</mo><mi>q</mi><mo>&#x02208;</mo><mi>W</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>n</mi><mo>&#x0002C;</mo><mi>c</mi><mo>&#x0002C;</mo><mi>q</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x0007C;</mo><mi>W</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></mfrac></mrow></math></div>
+
+`relative_average_spectral_error(y_true, y_pred, *, window_size=8)`
+
+Aliases include `rase`.
+
+```python
+y_true = [[2, 2, 2], [2, 2, 2], [2, 2, 2]]
+y_pred = [[3, 3, 3], [3, 3, 3], [3, 3, 3]]
+rustscore.relative_average_spectral_error(y_true=y_true, y_pred=y_pred, window_size=2)
+```
+
+```r
+y_true <- matrix(c(2, 2, 2, 2, 2, 2, 2, 2, 2), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(3, 3, 3, 3, 3, 3, 3, 3, 3), nrow = 3, byrow = TRUE)
+rustscore::relative_average_spectral_error(y_true = y_true, y_pred = y_pred, window_size = 2)
+```
+
+Expected result is `200`.
+
+### multiscale_structural_similarity_index_measure
+
+Combine cropped contrast-structure factors and final-scale SSIM after repeated 2-by-2 average pooling. Set normalize to none to disable the default ReLU.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mspace width="negativethinmathspace" /><mo>&#x02212;</mo><mspace width="negativethinmathspace" /><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">M</mi></mrow><mo>&#x0003D;</mo><msubsup><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">M</mi></mrow><mi>M</mi><mrow><msub><mi>&#x003B2;</mi><mi>M</mi></msub></mrow></msubsup><munderover><mo>&#x0220F;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>M</mi><mo>&#x02212;</mo><mn>1</mn></mrow></munderover><msubsup><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">S</mi></mrow><mi>j</mi><mrow><msub><mi>&#x003B2;</mi><mi>j</mi></msub></mrow></msubsup></mrow></math></div>
+
+`multiscale_structural_similarity_index_measure(y_true, y_pred, *, gaussian_kernel=True, sigma=1.5, kernel_size=11, reduction='elementwise_mean', data_range=None, k1=0.01, k2=0.03, betas=[0.0448, 0.2856, 0.3001, 0.2363, 0.1333], normalize='relu')`
+
+Aliases include `ms_ssim`.
+
+```python
+y_true = [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]
+y_pred = [[2, 2, 2, 2], [2, 2, 2, 2], [2, 2, 2, 2], [2, 2, 2, 2]]
+betas = [0.5, 0.5]
+rustscore.multiscale_structural_similarity_index_measure(y_true=y_true, y_pred=y_pred, gaussian_kernel=False, kernel_size=3, data_range=2, betas=betas)
+```
+
+```r
+y_true <- matrix(c(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), nrow = 4, byrow = TRUE)
+y_pred <- matrix(c(2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2), nrow = 4, byrow = TRUE)
+betas <- c(0.5, 0.5)
+rustscore::multiscale_structural_similarity_index_measure(y_true = y_true, y_pred = y_pred, gaussian_kernel = FALSE, kernel_size = 3, data_range = 2, betas = betas)
+```
+
+Expected result is `0.89443613`.
+
+### spectral_distortion_index
+
+Compare the mean Gaussian local UQI of each pair of bands in the reference multispectral and fused images. Take the power mean of the absolute differences. Image resolutions may differ, but batch and channel counts must match.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mi>&#x003BB;</mi></msub><mo>&#x0003D;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac><msub><mo>&#x02211;</mo><mrow><mi>c</mi><mo>&#x0003C;</mo><mi>k</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo><mi>Q</mi><mo stretchy="false">&#x00028;</mo><msub><mi>M</mi><mi>c</mi></msub><mo>&#x0002C;</mo><msub><mi>M</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>Q</mi><mo stretchy="false">&#x00028;</mo><msub><mi>F</mi><mi>c</mi></msub><mo>&#x0002C;</mo><msub><mi>F</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">&#x0007C;</mo><mi>p</mi></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>p</mi></mrow></msup></mrow></math></div>
+
+`spectral_distortion_index(y_true, y_pred, *, p=1, reduction='mean')`
+
+Aliases include `d_lambda`.
+
+```python
+y_true = [[[1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21], [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23], [4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24], [5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25], [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26], [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27], [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28], [9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29], [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30], [11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31]], [[2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42], [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44], [6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46], [8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48], [10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50], [12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52], [14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54], [16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56], [18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58], [20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60], [22, 26, 30, 34, 38, 42, 46, 50, 54, 58, 62]]]
+y_pred = [[[1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21], [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23], [4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24], [5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25], [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26], [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27], [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28], [9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29], [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30], [11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31]], [[3, 9, 15, 21, 27, 33, 39, 45, 51, 57, 63], [6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66], [9, 15, 21, 27, 33, 39, 45, 51, 57, 63, 69], [12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72], [15, 21, 27, 33, 39, 45, 51, 57, 63, 69, 75], [18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78], [21, 27, 33, 39, 45, 51, 57, 63, 69, 75, 81], [24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84], [27, 33, 39, 45, 51, 57, 63, 69, 75, 81, 87], [30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90], [33, 39, 45, 51, 57, 63, 69, 75, 81, 87, 93]]]
+rustscore.spectral_distortion_index(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- list(list(list(1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21), list(2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22), list(3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23), list(4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24), list(5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25), list(6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26), list(7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27), list(8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28), list(9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29), list(10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30), list(11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31)), list(list(2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42), list(4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44), list(6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46), list(8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48), list(10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50), list(12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52), list(14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54), list(16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56), list(18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58), list(20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60), list(22, 26, 30, 34, 38, 42, 46, 50, 54, 58, 62)))
+y_pred <- list(list(list(1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21), list(2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22), list(3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23), list(4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24), list(5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25), list(6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26), list(7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27), list(8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28), list(9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29), list(10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30), list(11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31)), list(list(3, 9, 15, 21, 27, 33, 39, 45, 51, 57, 63), list(6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66), list(9, 15, 21, 27, 33, 39, 45, 51, 57, 63, 69), list(12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72), list(15, 21, 27, 33, 39, 45, 51, 57, 63, 69, 75), list(18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78), list(21, 27, 33, 39, 45, 51, 57, 63, 69, 75, 81), list(24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84), list(27, 33, 39, 45, 51, 57, 63, 69, 75, 81, 87), list(30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90), list(33, 39, 45, 51, 57, 63, 69, 75, 81, 87, 93)))
+rustscore::spectral_distortion_index(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.28`.
+
+### spatial_distortion_index
+
+For each band, compare its mean UQI against the corresponding panchromatic band at low and high resolutions. The default is a power mean across bands. Without pan_lr, the high-resolution panchromatic image is symmetrically box-filtered then bilinearly resized.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mi>s</mi></msub><mo>&#x0003D;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mn>1</mn><mi>C</mi></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>c</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>C</mi></msubsup><mo stretchy="false">&#x0007C;</mo><mi>Q</mi><mo stretchy="false">&#x00028;</mo><msub><mi>M</mi><mi>c</mi></msub><mo>&#x0002C;</mo><msubsup><mi>P</mi><mi>c</mi><mo>&#x02193;</mo></msubsup><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>Q</mi><mo stretchy="false">&#x00028;</mo><msub><mi>F</mi><mi>c</mi></msub><mo>&#x0002C;</mo><msub><mi>P</mi><mi>c</mi></msub><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">&#x0007C;</mo><mi>p</mi></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>p</mi></mrow></msup></mrow></math></div>
+
+`spatial_distortion_index(y_true, y_pred, *, pan, pan_lr=None, norm_order=1, window_size=7, reduction='mean')`
+
+Aliases include `d_s`.
+
+```python
+y_true = [[[1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21], [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23], [4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24], [5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25], [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26], [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27], [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28], [9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29], [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30], [11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31]], [[2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42], [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44], [6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46], [8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48], [10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50], [12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52], [14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54], [16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56], [18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58], [20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60], [22, 26, 30, 34, 38, 42, 46, 50, 54, 58, 62]]]
+y_pred = [[[1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21], [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23], [4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24], [5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25], [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26], [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27], [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28], [9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29], [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30], [11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31]], [[3, 9, 15, 21, 27, 33, 39, 45, 51, 57, 63], [6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66], [9, 15, 21, 27, 33, 39, 45, 51, 57, 63, 69], [12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72], [15, 21, 27, 33, 39, 45, 51, 57, 63, 69, 75], [18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78], [21, 27, 33, 39, 45, 51, 57, 63, 69, 75, 81], [24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84], [27, 33, 39, 45, 51, 57, 63, 69, 75, 81, 87], [30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90], [33, 39, 45, 51, 57, 63, 69, 75, 81, 87, 93]]]
+pan = [[[1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21], [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23], [4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24], [5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25], [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26], [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27], [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28], [9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29], [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30], [11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31]], [[1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21], [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23], [4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24], [5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25], [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26], [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27], [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28], [9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29], [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30], [11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31]]]
+rustscore.spatial_distortion_index(y_true=y_true, y_pred=y_pred, pan=pan, window_size=1)
+```
+
+```r
+y_true <- list(list(list(1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21), list(2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22), list(3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23), list(4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24), list(5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25), list(6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26), list(7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27), list(8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28), list(9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29), list(10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30), list(11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31)), list(list(2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42), list(4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44), list(6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46), list(8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48), list(10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50), list(12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52), list(14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54), list(16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56), list(18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58), list(20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60), list(22, 26, 30, 34, 38, 42, 46, 50, 54, 58, 62)))
+y_pred <- list(list(list(1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21), list(2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22), list(3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23), list(4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24), list(5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25), list(6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26), list(7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27), list(8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28), list(9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29), list(10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30), list(11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31)), list(list(3, 9, 15, 21, 27, 33, 39, 45, 51, 57, 63), list(6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66), list(9, 15, 21, 27, 33, 39, 45, 51, 57, 63, 69), list(12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72), list(15, 21, 27, 33, 39, 45, 51, 57, 63, 69, 75), list(18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78), list(21, 27, 33, 39, 45, 51, 57, 63, 69, 75, 81), list(24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84), list(27, 33, 39, 45, 51, 57, 63, 69, 75, 81, 87), list(30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90), list(33, 39, 45, 51, 57, 63, 69, 75, 81, 87, 93)))
+pan <- list(list(list(1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21), list(2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22), list(3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23), list(4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24), list(5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25), list(6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26), list(7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27), list(8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28), list(9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29), list(10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30), list(11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31)), list(list(1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21), list(2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22), list(3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23), list(4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24), list(5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25), list(6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26), list(7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27), list(8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28), list(9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29), list(10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30), list(11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31)))
+rustscore::spatial_distortion_index(y_true = y_true, y_pred = y_pred, pan = pan, window_size = 1)
+```
+
+Expected result is `0.14`.
+
+### quality_with_no_reference
+
+Multiply one minus spectral distortion to the alpha power by one minus spatial distortion to the beta power. The input pair is the low-resolution multispectral image and the fused high-resolution image.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">Q</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>D</mi><mi>&#x003BB;</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mi>&#x003B1;</mi></msup><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>D</mi><mi>s</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mi>&#x003B2;</mi></msup></mrow></math></div>
+
+`quality_with_no_reference(y_true, y_pred, *, pan, pan_lr=None, alpha=1, beta=1, norm_order=1, window_size=7, reduction='mean')`
+
+Aliases include `qnr`.
+
+```python
+y_true = [[[1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21], [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23], [4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24], [5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25], [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26], [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27], [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28], [9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29], [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30], [11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31]], [[2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42], [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44], [6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46], [8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48], [10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50], [12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52], [14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54], [16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56], [18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58], [20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60], [22, 26, 30, 34, 38, 42, 46, 50, 54, 58, 62]]]
+y_pred = [[[1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21], [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23], [4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24], [5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25], [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26], [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27], [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28], [9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29], [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30], [11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31]], [[3, 9, 15, 21, 27, 33, 39, 45, 51, 57, 63], [6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66], [9, 15, 21, 27, 33, 39, 45, 51, 57, 63, 69], [12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72], [15, 21, 27, 33, 39, 45, 51, 57, 63, 69, 75], [18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78], [21, 27, 33, 39, 45, 51, 57, 63, 69, 75, 81], [24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84], [27, 33, 39, 45, 51, 57, 63, 69, 75, 81, 87], [30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90], [33, 39, 45, 51, 57, 63, 69, 75, 81, 87, 93]]]
+pan = [[[1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21], [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23], [4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24], [5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25], [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26], [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27], [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28], [9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29], [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30], [11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31]], [[1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21], [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23], [4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24], [5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25], [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26], [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27], [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28], [9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29], [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30], [11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31]]]
+rustscore.quality_with_no_reference(y_true=y_true, y_pred=y_pred, pan=pan, window_size=1)
+```
+
+```r
+y_true <- list(list(list(1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21), list(2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22), list(3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23), list(4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24), list(5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25), list(6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26), list(7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27), list(8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28), list(9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29), list(10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30), list(11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31)), list(list(2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42), list(4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44), list(6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46), list(8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48), list(10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50), list(12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52), list(14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54), list(16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56), list(18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58), list(20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60), list(22, 26, 30, 34, 38, 42, 46, 50, 54, 58, 62)))
+y_pred <- list(list(list(1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21), list(2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22), list(3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23), list(4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24), list(5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25), list(6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26), list(7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27), list(8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28), list(9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29), list(10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30), list(11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31)), list(list(3, 9, 15, 21, 27, 33, 39, 45, 51, 57, 63), list(6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66), list(9, 15, 21, 27, 33, 39, 45, 51, 57, 63, 69), list(12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72), list(15, 21, 27, 33, 39, 45, 51, 57, 63, 69, 75), list(18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78), list(21, 27, 33, 39, 45, 51, 57, 63, 69, 75, 81), list(24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84), list(27, 33, 39, 45, 51, 57, 63, 69, 75, 81, 87), list(30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90), list(33, 39, 45, 51, 57, 63, 69, 75, 81, 87, 93)))
+pan <- list(list(list(1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21), list(2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22), list(3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23), list(4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24), list(5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25), list(6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26), list(7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27), list(8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28), list(9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29), list(10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30), list(11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31)), list(list(1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21), list(2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22), list(3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23), list(4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24), list(5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25), list(6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26), list(7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27), list(8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28), list(9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29), list(10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30), list(11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31)))
+rustscore::quality_with_no_reference(y_true = y_true, y_pred = y_pred, pan = pan, window_size = 1)
+```
+
+Expected result is `0.6192`.
+
+### visual_information_fidelity
+
+Across four Gaussian scales, divide the information retained in the prediction by the information available in the reference, per channel. Average the channel scores for each image. Accepts HW, CHW or NCHW with spatial dimensions of at least 41. A reference without measurable variance produces NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">F</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>C</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>c</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>C</mi></mrow></munderover><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>s</mi><mo>&#x0002C;</mo><mi>p</mi></mrow></msub><mi>log</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><msubsup><mi>g</mi><mrow><mi>s</mi><mi>c</mi><mi>p</mi></mrow><mn>2</mn></msubsup><msubsup><mi>&#x003C3;</mi><mrow><mi>x</mi><mo>&#x0002C;</mo><mi>s</mi><mi>c</mi><mi>p</mi></mrow><mn>2</mn></msubsup></mrow><mrow><msubsup><mi>&#x003C3;</mi><mrow><mi>v</mi><mo>&#x0002C;</mo><mi>s</mi><mi>c</mi><mi>p</mi></mrow><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>&#x003C3;</mi><mi>n</mi><mn>2</mn></msubsup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mi>s</mi><mo>&#x0002C;</mo><mi>p</mi></mrow></msub><mi>log</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><msubsup><mi>&#x003C3;</mi><mrow><mi>x</mi><mo>&#x0002C;</mo><mi>s</mi><mi>c</mi><mi>p</mi></mrow><mn>2</mn></msubsup></mrow><mrow><msubsup><mi>&#x003C3;</mi><mi>n</mi><mn>2</mn></msubsup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></mfrac></mrow></math></div>
+
+`visual_information_fidelity(y_true, y_pred, *, sigma_n_sq=2.0, reduction='mean')`
+
+Aliases include `vif`.
+
+```python
+y_true = [[(3 * r + 5 * c) % 17 for c in range(41)] for r in range(41)]
+y_pred = [[0.75 * y_true[r][c] + ((r + c) % 5) / 8
+           for c in range(41)] for r in range(41)]
+rustscore.visual_information_fidelity(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+axis <- 0:40
+y_true <- outer(axis, axis, function(r, c) (3 * r + 5 * c) %% 17)
+y_pred <- 0.75 * y_true + outer(axis, axis, function(r, c) ((r + c) %% 5) / 8)
+rustscore::visual_information_fidelity(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.79309527`.
+
+### kernel_inception_distance
+
+Unbiased polynomial MMD squared on real and generated feature rows. Returns [mean, population standard deviation]. The default uses all rows once; subset_size enables independent draws without replacement within each subset, using the supplied seed. Rows have equal weight within each subset. Estimates can be negative. Both sets need features from the same checkpoint, extraction layer and preprocessing. TorchMetrics uses its own random subset protocol and image extractor.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x02260;</mo><mi>j</mi></mrow></msub><mi>k</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>n</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x02260;</mo><mi>j</mi></mrow></msub><mi>k</mi><mo stretchy="false">&#x00028;</mo><msub><mi>z</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>z</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>m</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><mn>2</mn><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub><mi>k</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>z</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>n</mi><mi>m</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>k</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003B3;</mi><msup><mi>x</mi><mi>&#x1D5B3;</mi></msup><mi>z</mi><mo>&#x0002B;</mo><mi>c</mi><msup><mo stretchy="false">&#x00029;</mo><mi>d</mi></msup></mrow></math></div>
+
+`kernel_inception_distance(real_features, generated_features, *, degree=3, gamma=None, coef=1.0, subsets=1, subset_size=None, seed=0)`
+
+Aliases include `kid`.
+
+```python
+real_features = [[0], [1]]
+generated_features = [[1], [2]]
+rustscore.kernel_inception_distance(real_features=real_features, generated_features=generated_features)
+```
+
+```r
+real_features <- matrix(c(0, 1), nrow = 2, byrow = TRUE)
+generated_features <- matrix(c(1, 2), nrow = 2, byrow = TRUE)
+rustscore::kernel_inception_distance(real_features = real_features, generated_features = generated_features)
+```
+
+Expected result is `[9.5, 0]`.
+
+### inception_score
+
+Exponentiate the mean KL divergence between each class distribution and the split marginal. Returns [mean, sample standard deviation] across balanced splits, with deviation zero for one split. Each split and its rows receive equal weights at their respective aggregation steps. Inputs are logits by default. Splits follow input order unless a seed is supplied. Pin the classifier weights, output layer, preprocessing and split protocol when comparing runs. TorchMetrics uses its own image extractor and randomly permutes samples.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>IS</mo><mo>&#x0003D;</mo><mi>exp</mi><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>P</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mi>log</mi><mfrac><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub></mrow><mrow><msub><mover><mi>P</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>k</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><msub><mover><mi>P</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>k</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>P</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub></mrow></math></div>
+
+`inception_score(scores, *, from_logits=True, splits=1, seed=None)`
+
+```python
+scores = [[1, 0], [0, 1]]
+rustscore.inception_score(scores=scores, from_logits=False)
+```
+
+```r
+scores <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+rustscore::inception_score(scores = scores, from_logits = FALSE)
+```
+
+Expected result is `[2, 0]`.
+
+### frechet_inception_distance
+
+Squared Frechet distance between Gaussian fits using unweighted sample covariance. Each matrix needs at least two rows. Pull both feature sets from the same extractor checkpoint, layer and preprocessing. Changing any of these or the sample count can change the score. Images and model weights are supplied by the caller's feature pipeline.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02016;</mo><msub><mi>&#x003BC;</mi><mi>r</mi></msub><mo>&#x02212;</mo><msub><mi>&#x003BC;</mi><mi>g</mi></msub><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup><mo>&#x0002B;</mo><mo>tr</mo><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><msub><mi>&#x003A3;</mi><mi>r</mi></msub><mo>&#x0002B;</mo><msub><mi>&#x003A3;</mi><mi>g</mi></msub><mo>&#x02212;</mo><mn>2</mn><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msubsup><mi>&#x003A3;</mi><mi>r</mi><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></msubsup><msub><mi>&#x003A3;</mi><mi>g</mi></msub><msubsup><mi>&#x003A3;</mi><mi>r</mi><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></msubsup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></msup><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
+
+`frechet_inception_distance(real_features, generated_features)`
+
+Aliases include `fid`.
+
+```python
+real_features = [[0], [2]]
+generated_features = [[1], [5]]
+rustscore.frechet_inception_distance(real_features=real_features, generated_features=generated_features)
+```
+
+```r
+real_features <- matrix(c(0, 2), nrow = 2, byrow = TRUE)
+generated_features <- matrix(c(1, 5), nrow = 2, byrow = TRUE)
+rustscore::frechet_inception_distance(real_features = real_features, generated_features = generated_features)
+```
+
+Expected result is `6`.
+
+### memorization_informed_frechet_inception_distance
+
+Divide FID by the average nearest absolute cosine distance from real to generated features when that distance is below cosine_distance_eps. Otherwise the penalty is one. Add 1e-14 to the denominator. The TorchMetrics 1.9.0 protocol omits zero-sum rows from the cosine step and includes all rows in FID. FID up to 1e-8 gives zero. Each set needs a nonzero-sum row. Pin the feature checkpoint, layer and preprocessing.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>MiFID</mo><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><mn>0</mn></mtd><mtd columnalign="left"><mo>FID</mo><mo>&#x02264;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>8</mn></mrow></msup></mtd></mtr><mtr><mtd columnalign="left"><mo>FID</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>M</mi><mo>&#x0002B;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>14</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mtd><mtd columnalign="left"><mo>FID</mo><mo>&#x0003E;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>8</mn></mrow></msup></mtd></mtr></mtable></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mi>M</mi><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><mi>d</mi></mtd><mtd columnalign="left"><mi>d</mi><mo>&#x0003C;</mo><mi>&#x003F5;</mi></mtd></mtr><mtr><mtd columnalign="left"><mn>1</mn></mtd><mtd columnalign="left"><mi>d</mi><mo>&#x02265;</mo><mi>&#x003F5;</mi></mtd></mtr></mtable></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mi>d</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>n</mi><mi>r</mi></msub></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mo>min</mo><mi>j</mi></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mn>1</mn><mo>&#x02212;</mo><mo>&#x0007C;</mo><mi>cos</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>z</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0007C;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
+
+`memorization_informed_frechet_inception_distance(real_features, generated_features, *, cosine_distance_eps=0.1)`
+
+Aliases include `mifid`.
+
+```python
+real_features = [[1, 0], [2, 0]]
+generated_features = [[0, 1], [0, 2]]
+rustscore.memorization_informed_frechet_inception_distance(real_features=real_features, generated_features=generated_features)
+```
+
+```r
+real_features <- matrix(c(1, 0, 2, 0), nrow = 2, byrow = TRUE)
+generated_features <- matrix(c(0, 1, 0, 2), nrow = 2, byrow = TRUE)
+rustscore::memorization_informed_frechet_inception_distance(real_features = real_features, generated_features = generated_features)
+```
+
+Expected result is `5.5`.
+
+## Object detection
+
+### intersection_over_union
+
+Divides intersection area by union area. Supply one box or a table of xyxy boxes. Aligned comparisons default to the mean. Use pairwise=True for all reference and prediction pairs, or reduction='none' for aligned scores. The TorchMetrics label and threshold filters remain open.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">U</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mi>A</mi><mo>&#x02229;</mo><mi>B</mi><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mi>A</mi><mo>&#x0222A;</mo><mi>B</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac></mrow></math></div>
+
+`intersection_over_union(reference_boxes, predicted_boxes, *, pairwise=False, reduction='mean')`
+
+```python
+reference_boxes = [0, 0, 2, 2]
+predicted_boxes = [1, 1, 3, 3]
+rustscore.intersection_over_union(reference_boxes=reference_boxes, predicted_boxes=predicted_boxes)
+```
+
+```r
+reference_boxes <- c(0, 0, 2, 2)
+predicted_boxes <- c(1, 1, 3, 3)
+rustscore::intersection_over_union(reference_boxes = reference_boxes, predicted_boxes = predicted_boxes)
+```
+
+Expected result is `0.14285714`.
+
+### generalized_intersection_over_union
+
+Subtracts the fraction of the enclosing rectangle outside the union. Supply one box or a table of xyxy boxes. Aligned comparisons default to the mean. Use pairwise=True for all reference and prediction pairs, or reduction='none' for aligned scores. The TorchMetrics label and threshold filters remain open.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">U</mi></mrow><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">U</mi></mrow><mo>&#x02212;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mi>C</mi><mi>&#x029F5;</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x0222A;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mi>C</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac></mrow></math></div>
+
+`generalized_intersection_over_union(reference_boxes, predicted_boxes, *, pairwise=False, reduction='mean')`
+
+```python
+reference_boxes = [0, 0, 2, 2]
+predicted_boxes = [1, 1, 3, 3]
+rustscore.generalized_intersection_over_union(reference_boxes=reference_boxes, predicted_boxes=predicted_boxes)
+```
+
+```r
+reference_boxes <- c(0, 0, 2, 2)
+predicted_boxes <- c(1, 1, 3, 3)
+rustscore::generalized_intersection_over_union(reference_boxes = reference_boxes, predicted_boxes = predicted_boxes)
+```
+
+Expected result is `-0.079365079`.
+
+### distance_intersection_over_union
+
+Subtracts the squared center distance divided by the squared diagonal of the enclosing rectangle. Supply one box or a table of xyxy boxes. Aligned comparisons default to the mean. Use pairwise=True for all reference and prediction pairs, or reduction='none' for aligned scores. The TorchMetrics label and threshold filters remain open.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">U</mi></mrow><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">U</mi></mrow><mo>&#x02212;</mo><mfrac><mrow><mo>&#x02016;</mo><msub><mi>c</mi><mi>A</mi></msub><mo>&#x02212;</mo><msub><mi>c</mi><mi>B</mi></msub><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup></mrow><mrow><msubsup><mi>d</mi><mi>C</mi><mn>2</mn></msubsup></mrow></mfrac></mrow></math></div>
+
+`distance_intersection_over_union(reference_boxes, predicted_boxes, *, pairwise=False, reduction='mean')`
+
+```python
+reference_boxes = [0, 0, 2, 2]
+predicted_boxes = [1, 1, 3, 3]
+rustscore.distance_intersection_over_union(reference_boxes=reference_boxes, predicted_boxes=predicted_boxes)
+```
+
+```r
+reference_boxes <- c(0, 0, 2, 2)
+predicted_boxes <- c(1, 1, 3, 3)
+rustscore::distance_intersection_over_union(reference_boxes = reference_boxes, predicted_boxes = predicted_boxes)
+```
+
+Expected result is `0.031746032`.
+
+### complete_intersection_over_union
+
+Adjusts distance IoU by the difference in width-to-height angles. Equal boxes return one. Supply one box or a table of xyxy boxes. Aligned comparisons default to the mean. Use pairwise=True for all reference and prediction pairs, or reduction='none' for aligned scores. The TorchMetrics label and threshold filters remain open.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">U</mi></mrow><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">U</mi></mrow><mo>&#x02212;</mo><mfrac><mrow><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">U</mi></mrow><mo>&#x0002B;</mo><mi>v</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>v</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>4</mn></mrow><mrow><msup><mi>&#x003C0;</mi><mn>2</mn></msup></mrow></mfrac><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>arctan</mi><mfrac><mrow><msub><mi>w</mi><mi>A</mi></msub></mrow><mrow><msub><mi>h</mi><mi>A</mi></msub></mrow></mfrac><mo>&#x02212;</mo><mi>arctan</mi><mfrac><mrow><msub><mi>w</mi><mi>B</mi></msub></mrow><mrow><msub><mi>h</mi><mi>B</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup></mrow></math></div>
+
+`complete_intersection_over_union(reference_boxes, predicted_boxes, *, pairwise=False, reduction='mean')`
+
+```python
+reference_boxes = [0, 0, 2, 2]
+predicted_boxes = [1, 1, 3, 3]
+rustscore.complete_intersection_over_union(reference_boxes=reference_boxes, predicted_boxes=predicted_boxes)
+```
+
+```r
+reference_boxes <- c(0, 0, 2, 2)
+predicted_boxes <- c(1, 1, 3, 3)
+rustscore::complete_intersection_over_union(reference_boxes = reference_boxes, predicted_boxes = predicted_boxes)
+```
+
+Expected result is `0.031746032`.
+
+### mean_average_precision
+
+Order boxes by confidence and match at most one detection to each reference in its image and class. Average the interpolated precision envelope over 101 recall points, ten IoU thresholds from 0.50 to 0.95, and classes with references. Input rows are [image_id, class_id, x_min, y_min, x_max, y_max] for references and [image_id, class_id, score, x_min, y_min, x_max, y_max] for predictions. Micro averaging pools labels as a single class. The score is -1 when no references exist. This release supports the overall bbox mAP scalar. Masks, crowd or ignore annotations, area summaries and mAR remain pending.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mi>C</mi><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x0007C;</mo><mi>I</mi><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x0007C;</mo><mi>R</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>c</mi><mo>&#x02208;</mo><mi>C</mi></mrow></munder><munder><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x02208;</mo><mi>I</mi></mrow></munder><munder><mo>&#x02211;</mo><mrow><mi>r</mi><mo>&#x02208;</mo><mi>R</mi></mrow></munder><msub><mo>max</mo><mrow><mi>s</mi><mo>&#x02265;</mo><mi>r</mi></mrow></msub><msub><mi>p</mi><mrow><mi>c</mi><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`mean_average_precision(reference_detections, predicted_detections, *, iou_thresholds=None, rec_thresholds=None, max_detections=100, average='macro')`
+
+```python
+reference_detections = [[0, 0, 0, 0, 2, 2], [1, 0, 0, 0, 2, 2]]
+predicted_detections = [[0, 0, 0.96, 3, 0, 5, 2], [1, 0, 0.95, 0, 0, 2, 2], [0, 0, 0.94, 0, 0, 2, 2]]
+rustscore.mean_average_precision(reference_detections=reference_detections, predicted_detections=predicted_detections)
+```
+
+```r
+reference_detections <- matrix(c(0, 0, 0, 0, 2, 2, 1, 0, 0, 0, 2, 2), nrow = 2, byrow = TRUE)
+predicted_detections <- matrix(c(0, 0, 0.96, 3, 0, 5, 2, 1, 0, 0.95, 0, 0, 2, 2, 0, 0, 0.94, 0, 0, 2, 2), nrow = 3, byrow = TRUE)
+rustscore::mean_average_precision(reference_detections = reference_detections, predicted_detections = predicted_detections)
+```
+
+Expected result is `0.66666667`.
+
+### panoptic_quality
+
+Each batch element contains [class_id, instance_id] pairs on one or more spatial axes. Merge stuff instances within each image. Match same-class segments at void-adjusted IoU above 0.5. Per-class PQ is the sum of matched IoU values divided by true positives plus half the false positives and false negatives. Average over classes with nonzero denominators, or return NaN if there are none. With return_sq_and_rq, return the three values PQ, SQ and RQ. Per-class output orders sorted thing classes before sorted stuff classes.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">Q</mi></mrow><mi>c</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x0002C;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02208;</mo><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub></mrow></msub><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">U</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x0002C;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo stretchy="false">&#x0007C;</mo><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">&#x0007C;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">&#x0007C;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mi>c</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></mfrac></mrow></math></div>
+
+`panoptic_quality(reference_segments, predicted_segments, *, things=None, stuffs=None, allow_unknown_preds_category=False, return_sq_and_rq=False, return_per_class=False)`
+
+```python
+reference_segments = [[[0, 1], [0, 0], [6, 2], [7, 8], [6, 7], [255, 0]]]
+predicted_segments = [[[0, 0], [0, 1], [6, 8], [7, 3], [0, 2], [1, 0]]]
+things = [0, 1]
+stuffs = [6, 7]
+rustscore.panoptic_quality(reference_segments=reference_segments, predicted_segments=predicted_segments, things=things, stuffs=stuffs)
+```
+
+```r
+reference_segments <- list(list(list(0, 1), list(0, 0), list(6, 2), list(7, 8), list(6, 7), list(255, 0)))
+predicted_segments <- list(list(list(0, 0), list(0, 1), list(6, 8), list(7, 3), list(0, 2), list(1, 0)))
+things <- c(0, 1)
+stuffs <- c(6, 7)
+rustscore::panoptic_quality(reference_segments = reference_segments, predicted_segments = predicted_segments, things = things, stuffs = stuffs)
+```
+
+Expected result is `0.6`.
+
+### modified_panoptic_quality
+
+Use standard panoptic quality for thing classes. For each stuff class, sum void-adjusted IoUs across the batch and divide by the number of reference images containing that class. The per-class mean uses the same eligibility rules as PQ. Inputs are matching batches of [class_id, instance_id] pairs.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">Q</mi></mrow><mi>c</mi><mrow><mi>&#x02020;</mi></mrow></msubsup><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mspace width="0.167em" /><mi>:</mi><mtext>&#x000A0;</mtext><mi>c</mi><mo>&#x02208;</mo><msub><mi>G</mi><mi>i</mi></msub></mrow></msub><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">U</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mo>&#x0002C;</mo><msub><mi>G</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x0007B;</mo><mi>i</mi><mi>:</mi><mi>c</mi><mo>&#x02208;</mo><msub><mi>G</mi><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo><mo stretchy="false">&#x0007C;</mo></mrow></mfrac><mspace width="1em" /><mtext>for&#x000A0;stuff&#x000A0;classes</mtext></mrow></math></div>
+
+`modified_panoptic_quality(reference_segments, predicted_segments, *, things=None, stuffs=None, allow_unknown_preds_category=False)`
+
+```python
+reference_segments = [[[0, 1], [0, 0], [6, 2], [7, 8], [6, 7], [255, 0]]]
+predicted_segments = [[[0, 0], [0, 1], [6, 8], [7, 3], [0, 2], [1, 0]]]
+things = [0, 1]
+stuffs = [6, 7]
+rustscore.modified_panoptic_quality(reference_segments=reference_segments, predicted_segments=predicted_segments, things=things, stuffs=stuffs)
+```
+
+```r
+reference_segments <- list(list(list(0, 1), list(0, 0), list(6, 2), list(7, 8), list(6, 7), list(255, 0)))
+predicted_segments <- list(list(list(0, 0), list(0, 1), list(6, 8), list(7, 3), list(0, 2), list(1, 0)))
+things <- c(0, 1)
+stuffs <- c(6, 7)
+rustscore::modified_panoptic_quality(reference_segments = reference_segments, predicted_segments = predicted_segments, things = things, stuffs = stuffs)
+```
+
+Expected result is `0.76666667`.
+
+## Shape comparison
+
+### procrustes_disparity
+
+Center and normalize equally shaped point clouds, then fit an orthogonal transformation and a scale. Pass a points-by-coordinates matrix or a batch of matrices. Each point cloud must contain two distinct points. This interface returns only the disparity.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>min</mo><mrow><mi>s</mi><mo>&#x0002C;</mo><mi>Q</mi><mi>:</mi><msup><mi>Q</mi><mo>&#x022A4;</mo></msup><mi>Q</mi><mo>&#x0003D;</mo><mi>I</mi></mrow></msub><mo>&#x02016;</mo><mover><mi>A</mi><mo>&#x0005E;</mo></mover><mo>&#x02212;</mo><mi>s</mi><mover><mi>B</mi><mo>&#x0005E;</mo></mover><mi>Q</mi><msubsup><mo>&#x02016;</mo><mi>F</mi><mn>2</mn></msubsup></mrow></math></div>
+
+`procrustes_disparity(reference_points, predicted_points)`
+
+```python
+reference_points = [[0, 0], [2, 0], [1, 1]]
+predicted_points = [[0, 0], [2, 0], [1, 2]]
+rustscore.procrustes_disparity(reference_points=reference_points, predicted_points=predicted_points)
+```
+
+```r
+reference_points <- matrix(c(0, 0, 2, 0, 1, 1), nrow = 3, byrow = TRUE)
+predicted_points <- matrix(c(0, 0, 2, 0, 1, 2), nrow = 3, byrow = TRUE)
+rustscore::procrustes_disparity(reference_points = reference_points, predicted_points = predicted_points)
+```
+
+Expected result is `0.10714286`.
 
 ## Pairwise distances and kernels
 
@@ -2111,3 +2775,69 @@ rustscore::royston_survival(y_true = y_true, y_pred = y_pred, sample_weights = s
 Expected result is `0.018332774`.
 
 The absolute tolerance for this example is `1e-10`.
+
+## Video comparison
+
+### video_psnr
+
+Uses all samples across time for global pooling. With pooling='mean', averages individual frame PSNRs in decibels. An identical frame contributes positive infinity with mean pooling. Supply grayscale or channels-last clips in time order.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mrow><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mfrac><mrow><msup><mi>L</mi><mn>2</mn></msup></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+
+`video_psnr(reference_clip, predicted_clip, *, data_range=1.0, pooling='global')`
+
+```python
+reference_clip = [[[0.0]], [[0.0]]]
+predicted_clip = [[[0.1]], [[0.2]]]
+rustscore.video_psnr(reference_clip=reference_clip, predicted_clip=predicted_clip)
+```
+
+```r
+reference_clip <- list(list(list(0.0)), list(list(0.0)))
+predicted_clip <- list(list(list(0.1)), list(list(0.2)))
+rustscore::video_psnr(reference_clip = reference_clip, predicted_clip = predicted_clip)
+```
+
+Expected result is `16.0206`.
+
+### video_ssim
+
+Computes spatial SSIM for each corresponding frame, then averages across time. Colors use the final axis and share a single intensity range. Frame SSIM uses the RustScore Gaussian window with zero padding.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">M</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>T</mi></mrow></munderover><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">M</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0002C;</mo><msub><mi>Y</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`video_ssim(reference_clip, predicted_clip, *, data_range=1.0, window_size=11)`
+
+```python
+reference_clip = [[[0.5]]]
+predicted_clip = [[[0.4]]]
+rustscore.video_ssim(reference_clip=reference_clip, predicted_clip=predicted_clip, window_size=1)
+```
+
+```r
+reference_clip <- list(list(list(0.5)))
+predicted_clip <- list(list(list(0.4)))
+rustscore::video_ssim(reference_clip = reference_clip, predicted_clip = predicted_clip, window_size = 1)
+```
+
+Expected result is `0.9756157`.
+
+### vmaf_mean
+
+Accepts finite per-frame scores from a single libvmaf run. Use the same VMAF model and version for each comparison. Decoding, feature extraction, model inference, and alternate pooling are upstream steps. For reference use libvmaf v3.0.0 and the default vmaf_v0.6.1 model.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">F</mi></mrow></mrow><mo accent="true">&#x02015;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>T</mi></mrow></munderover><msub><mi>s</mi><mi>t</mi></msub></mrow></math></div>
+
+`vmaf_mean(frame_scores)`
+
+```python
+frame_scores = [90.0, 92.0, 94.0]
+rustscore.vmaf_mean(frame_scores=frame_scores)
+```
+
+```r
+frame_scores <- c(90.0, 92.0, 94.0)
+rustscore::vmaf_mean(frame_scores = frame_scores)
+```
+
+Expected result is `92`.
