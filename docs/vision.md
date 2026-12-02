@@ -22,6 +22,8 @@ FID, KID, and MiFID take one feature vector per image. Inception Score uses the 
 
 LPIPS and DISTS use paired layer maps in channel, height, width order and the checkpoint's learned channel weights. ARNIQA uses the encoder features at full and half scale and the corresponding linear regressor. Perceptual path length pools distances computed along latent paths by the generator pipeline. Keep all model and preprocessing settings fixed between comparisons. [LPIPS](reference.md#lpips_from_features) · [DISTS](reference.md#dists_from_features) · [ARNIQA](reference.md#arniqa_from_features) · [Perceptual path length](reference.md#perceptual_path_length_from_distances)
 
+The image PSNR variant can reduce selected tensor axes or pool the full tensor. Planar SSIM uses reflection padding and can return the full local score map, which helps locate regions that change between inputs. Supply clipping bounds or an explicit intensity range when comparing different frames or image sets. [Tensor PSNR](reference.md#peak_signal_noise_ratio) · [Planar SSIM](reference.md#structural_similarity_index_measure)
+
 ## Aligned video
 
 Supply clips in time, height, width order, with a final channel axis for color. Synchronize the clips and decode them to the same frame grid and intensity range before scoring. Global PSNR uses the squared errors of every pixel and frame. Frame-mean PSNR averages individual decibel scores. Video SSIM averages individual frame SSIM scores.

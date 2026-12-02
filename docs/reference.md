@@ -1,6 +1,6 @@
 # Metric reference
 
-RustScore exposes 302 definitions in Python and R.
+RustScore exposes 338 definitions in Python and R.
 
 Run `import rustscore` before using the Python examples.
 
@@ -1319,6 +1319,52 @@ rustscore::tweedie_deviance_score(y_true = y_true, y_pred = y_pred, power = 1.5)
 ```
 
 Expected result is `1.7346199`.
+
+### evaluate_mae
+
+Use the float32 storage convention of Evaluate's float feature, then compute the sample-weighted mean absolute error for each output. Return raw values, a uniform mean, or a weighted mean across outputs.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo>&#x0007C;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0007C;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+
+`evaluate_mae(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
+
+```python
+y_true = [[0, 0], [0, 0]]
+y_pred = [[1, 3], [1, 3]]
+multioutput = [3, 1]
+rustscore.evaluate_mae(y_true=y_true, y_pred=y_pred, multioutput=multioutput)
+```
+
+```r
+y_true <- matrix(c(0, 0, 0, 0), nrow = 2, byrow = TRUE)
+y_pred <- matrix(c(1, 3, 1, 3), nrow = 2, byrow = TRUE)
+multioutput <- c(3, 1)
+rustscore::evaluate_mae(y_true = y_true, y_pred = y_pred, multioutput = multioutput)
+```
+
+Expected result is `1.5`.
+
+### evaluate_mse
+
+Use the float32 storage convention of Evaluate's float feature. Calculate a sample-weighted squared error for each output. With squared=False, take each output's square root before applying the requested output aggregation.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><msub><mi>L</mi><mi>j</mi></msub></mrow></msqrt></mrow></math></div>
+
+`evaluate_mse(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average', squared=True)`
+
+```python
+y_true = [[0, 0], [0, 0]]
+y_pred = [[1, 3], [1, 3]]
+rustscore.evaluate_mse(y_true=y_true, y_pred=y_pred, squared=False)
+```
+
+```r
+y_true <- matrix(c(0, 0, 0, 0), nrow = 2, byrow = TRUE)
+y_pred <- matrix(c(1, 3, 1, 3), nrow = 2, byrow = TRUE)
+rustscore::evaluate_mse(y_true = y_true, y_pred = y_pred, squared = FALSE)
+```
+
+Expected result is `2`.
 
 ## Classification
 
@@ -3210,6 +3256,764 @@ rustscore::multilabel_precision_recall_curve(y_true = y_true, y_pred = y_pred, n
 
 Expected result is `[[[0.66666667, 0.5, 1, 1], [0.66666667, 0.5, 1, 1]], [[1, 0.5, 0.5, 0], [1, 0.5, 0.5, 0]], [[0.35, 0.4, 0.8], [0.2, 0.3, 0.9]]]`.
 
+### binary_eer
+
+Choose the first ROC point minimizing the absolute gap between the false positive and false negative rates, then average those two rates. Supply paired score and label arrays (N, ...). Fixed threshold grids use TorchMetrics default float32 precision.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo></mrow><mn>2</mn></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo>&#x02208;</mo><mi>\arg</mi><msub><mo>min</mo><mi>t</mi></msub><mo stretchy="false">&#x0007C;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
+
+`binary_eer(y_true, y_pred, *, thresholds=None, ignore_index=None)`
+
+```python
+y_true = [0, 0, 1, 1]
+y_pred = [0.1, 0.4, 0.35, 0.8]
+rustscore.binary_eer(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 0, 1, 1)
+y_pred <- c(0.1, 0.4, 0.35, 0.8)
+rustscore::binary_eer(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.5`.
+
+### binary_logauc
+
+Integrate true-positive rate over log10 false-positive rate within fpr_range, then divide by the log width. Exact curves need negative targets for interior FPR bounds. Repeated FPR values in a fixed grid can yield Inf or NaN. Supply paired score and label arrays (N, ...). Fixed threshold grids use TorchMetrics default float32 precision.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x0222B;</mo><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>a</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>b</mi></mrow></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mn>10</mn><mi>u</mi></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`binary_logauc(y_true, y_pred, *, fpr_range=[0.001, 0.1], thresholds=None, ignore_index=None)`
+
+```python
+y_true = [0, 0, 1, 1]
+y_pred = [0.1, 0.4, 0.35, 0.8]
+fpr_range = [0.01, 0.1]
+rustscore.binary_logauc(y_true=y_true, y_pred=y_pred, fpr_range=fpr_range)
+```
+
+```r
+y_true <- c(0, 0, 1, 1)
+y_pred <- c(0.1, 0.4, 0.35, 0.8)
+fpr_range <- c(0.01, 0.1)
+rustscore::binary_logauc(y_true = y_true, y_pred = y_pred, fpr_range = fpr_range)
+```
+
+Expected result is `0.5`.
+
+### binary_precision_at_fixed_recall
+
+Find the highest precision among thresholds whose recall reaches min_recall. Supply paired score and label arrays (N, ...). Return [score, threshold]. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision. The reference curve uses float32 rate accumulation.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>r</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`binary_precision_at_fixed_recall(y_true, y_pred, *, min_recall, thresholds=None, ignore_index=None)`
+
+```python
+y_true = [0, 0, 1, 1]
+y_pred = [0.1, 0.4, 0.35, 0.8]
+rustscore.binary_precision_at_fixed_recall(y_true=y_true, y_pred=y_pred, min_recall=0.75)
+```
+
+```r
+y_true <- c(0, 0, 1, 1)
+y_pred <- c(0.1, 0.4, 0.35, 0.8)
+rustscore::binary_precision_at_fixed_recall(y_true = y_true, y_pred = y_pred, min_recall = 0.75)
+```
+
+Expected result is `[0.66666667, 0.35]`.
+
+The absolute tolerance for this example is `5e-08`.
+
+### binary_recall_at_fixed_precision
+
+Find the highest recall among thresholds whose precision reaches min_precision. Supply paired score and label arrays (N, ...). Return [score, threshold]. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>p</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`binary_recall_at_fixed_precision(y_true, y_pred, *, min_precision, thresholds=None, ignore_index=None)`
+
+```python
+y_true = [0, 0, 1, 1]
+y_pred = [0.1, 0.4, 0.35, 0.8]
+rustscore.binary_recall_at_fixed_precision(y_true=y_true, y_pred=y_pred, min_precision=0.9)
+```
+
+```r
+y_true <- c(0, 0, 1, 1)
+y_pred <- c(0.1, 0.4, 0.35, 0.8)
+rustscore::binary_recall_at_fixed_precision(y_true = y_true, y_pred = y_pred, min_precision = 0.9)
+```
+
+Expected result is `[0.5, 0.8]`.
+
+### binary_sensitivity_at_specificity
+
+Find the highest sensitivity among ROC thresholds whose specificity reaches min_specificity. Supply paired score and label arrays (N, ...). Return [score, threshold]. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`binary_sensitivity_at_specificity(y_true, y_pred, *, min_specificity, thresholds=None, ignore_index=None)`
+
+```python
+y_true = [0, 0, 1, 1]
+y_pred = [0.1, 0.4, 0.35, 0.8]
+rustscore.binary_sensitivity_at_specificity(y_true=y_true, y_pred=y_pred, min_specificity=0.75)
+```
+
+```r
+y_true <- c(0, 0, 1, 1)
+y_pred <- c(0.1, 0.4, 0.35, 0.8)
+rustscore::binary_sensitivity_at_specificity(y_true = y_true, y_pred = y_pred, min_specificity = 0.75)
+```
+
+Expected result is `[0.5, 0.8]`.
+
+### binary_specificity_at_sensitivity
+
+Find the highest specificity among ROC thresholds whose sensitivity reaches min_sensitivity. Supply paired score and label arrays (N, ...). Return [score, threshold]. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`binary_specificity_at_sensitivity(y_true, y_pred, *, min_sensitivity, thresholds=None, ignore_index=None)`
+
+```python
+y_true = [0, 0, 1, 1]
+y_pred = [0.1, 0.4, 0.35, 0.8]
+rustscore.binary_specificity_at_sensitivity(y_true=y_true, y_pred=y_pred, min_sensitivity=0.75)
+```
+
+```r
+y_true <- c(0, 0, 1, 1)
+y_pred <- c(0.1, 0.4, 0.35, 0.8)
+rustscore::binary_specificity_at_sensitivity(y_true = y_true, y_pred = y_pred, min_sensitivity = 0.75)
+```
+
+Expected result is `[0.5, 0.35]`.
+
+### multiclass_eer
+
+Choose the first ROC point minimizing the absolute gap between the false positive and false negative rates, then average those two rates. Supply scores (N, C, ...) and zero-based class labels (N, ...). Supports either one score per class or micro and macro ROC reduction. Fixed threshold grids use TorchMetrics default float32 precision. The reference curve uses float32 rate accumulation.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo></mrow><mn>2</mn></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo>&#x02208;</mo><mi>\arg</mi><msub><mo>min</mo><mi>t</mi></msub><mo stretchy="false">&#x0007C;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
+
+`multiclass_eer(y_true, y_pred, *, num_classes, thresholds=None, average=None, ignore_index=None)`
+
+```python
+y_true = [0, 1, 2, 1]
+y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+rustscore.multiclass_eer(y_true=y_true, y_pred=y_pred, num_classes=3)
+```
+
+```r
+y_true <- c(0, 1, 2, 1)
+y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+rustscore::multiclass_eer(y_true = y_true, y_pred = y_pred, num_classes = 3)
+```
+
+Expected result is `[0, 0.5, 0.66666667]`.
+
+The absolute tolerance for this example is `5e-08`.
+
+### multiclass_logauc
+
+Integrate true-positive rate over log10 false-positive rate within fpr_range, then divide by the log width. Exact curves need negative targets for interior FPR bounds. Repeated FPR values in a fixed grid can yield Inf or NaN. Supply scores (N, C, ...) and zero-based class labels (N, ...). Use macro to average the one-vs-rest areas or none to return each area. Fixed threshold grids use TorchMetrics default float32 precision.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x0222B;</mo><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>a</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>b</mi></mrow></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mn>10</mn><mi>u</mi></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`multiclass_logauc(y_true, y_pred, *, num_classes, fpr_range=[0.001, 0.1], average='macro', thresholds=None, ignore_index=None)`
+
+```python
+y_true = [0, 1, 2, 1]
+y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+rustscore.multiclass_logauc(y_true=y_true, y_pred=y_pred, num_classes=3)
+```
+
+```r
+y_true <- c(0, 1, 2, 1)
+y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+rustscore::multiclass_logauc(y_true = y_true, y_pred = y_pred, num_classes = 3)
+```
+
+Expected result is `0.33333333`.
+
+### multiclass_precision_at_fixed_recall
+
+Find the highest precision among thresholds whose recall reaches min_recall. Supply scores (N, C, ...) and zero-based class labels (N, ...). Return two vectors [scores, thresholds] in class order. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision. The reference curve uses float32 rate accumulation.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>r</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`multiclass_precision_at_fixed_recall(y_true, y_pred, *, num_classes, min_recall, thresholds=None, ignore_index=None)`
+
+```python
+y_true = [0, 1, 2, 1]
+y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+rustscore.multiclass_precision_at_fixed_recall(y_true=y_true, y_pred=y_pred, num_classes=3, min_recall=0.75)
+```
+
+```r
+y_true <- c(0, 1, 2, 1)
+y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+rustscore::multiclass_precision_at_fixed_recall(y_true = y_true, y_pred = y_pred, num_classes = 3, min_recall = 0.75)
+```
+
+Expected result is `[[1, 0.66666667, 0.33333333], [0.6, 0.4, 0.2]]`.
+
+The absolute tolerance for this example is `5e-08`.
+
+### multiclass_recall_at_fixed_precision
+
+Find the highest recall among thresholds whose precision reaches min_precision. Supply scores (N, C, ...) and zero-based class labels (N, ...). Return two vectors [scores, thresholds] in class order. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>p</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`multiclass_recall_at_fixed_precision(y_true, y_pred, *, num_classes, min_precision, thresholds=None, ignore_index=None)`
+
+```python
+y_true = [0, 1, 2, 1]
+y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+rustscore.multiclass_recall_at_fixed_precision(y_true=y_true, y_pred=y_pred, num_classes=3, min_precision=0.9)
+```
+
+```r
+y_true <- c(0, 1, 2, 1)
+y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+rustscore::multiclass_recall_at_fixed_precision(y_true = y_true, y_pred = y_pred, num_classes = 3, min_precision = 0.9)
+```
+
+Expected result is `[[1, 0, 0], [0.6, NaN, NaN]]`.
+
+### multiclass_sensitivity_at_specificity
+
+Find the highest sensitivity among ROC thresholds whose specificity reaches min_specificity. Supply scores (N, C, ...) and zero-based class labels (N, ...). Return two vectors [scores, thresholds] in class order. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`multiclass_sensitivity_at_specificity(y_true, y_pred, *, num_classes, min_specificity, thresholds=None, ignore_index=None)`
+
+```python
+y_true = [0, 1, 2, 1]
+y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+rustscore.multiclass_sensitivity_at_specificity(y_true=y_true, y_pred=y_pred, num_classes=3, min_specificity=0.75)
+```
+
+```r
+y_true <- c(0, 1, 2, 1)
+y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+rustscore::multiclass_sensitivity_at_specificity(y_true = y_true, y_pred = y_pred, num_classes = 3, min_specificity = 0.75)
+```
+
+Expected result is `[[1, 0, 0], [0.6, 1, 1]]`.
+
+### multiclass_specificity_at_sensitivity
+
+Find the highest specificity among ROC thresholds whose sensitivity reaches min_sensitivity. Supply scores (N, C, ...) and zero-based class labels (N, ...). Return two vectors [scores, thresholds] in class order. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision. The reference curve uses float32 rate accumulation.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`multiclass_specificity_at_sensitivity(y_true, y_pred, *, num_classes, min_sensitivity, thresholds=None, ignore_index=None)`
+
+```python
+y_true = [0, 1, 2, 1]
+y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+rustscore.multiclass_specificity_at_sensitivity(y_true=y_true, y_pred=y_pred, num_classes=3, min_sensitivity=0.75)
+```
+
+```r
+y_true <- c(0, 1, 2, 1)
+y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+rustscore::multiclass_specificity_at_sensitivity(y_true = y_true, y_pred = y_pred, num_classes = 3, min_sensitivity = 0.75)
+```
+
+Expected result is `[[1, 0.5, 0.33333333], [0.6, 0.4, 0.2]]`.
+
+The absolute tolerance for this example is `5e-08`.
+
+### multilabel_eer
+
+Choose the first ROC point minimizing the absolute gap between the false positive and false negative rates, then average those two rates. Supply matching score and label tensors (N, C, ...). Fixed threshold grids use TorchMetrics default float32 precision.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo></mrow><mn>2</mn></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo>&#x02208;</mo><mi>\arg</mi><msub><mo>min</mo><mi>t</mi></msub><mo stretchy="false">&#x0007C;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
+
+`multilabel_eer(y_true, y_pred, *, num_labels, thresholds=None, ignore_index=None)`
+
+```python
+y_true = [[1, 0], [0, 1], [1, 1]]
+y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+rustscore.multilabel_eer(y_true=y_true, y_pred=y_pred, num_labels=2)
+```
+
+```r
+y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+rustscore::multilabel_eer(y_true = y_true, y_pred = y_pred, num_labels = 2)
+```
+
+Expected result is `[0.25, 0.25]`.
+
+### multilabel_logauc
+
+Integrate true-positive rate over log10 false-positive rate within fpr_range, then divide by the log width. Exact curves need negative targets for interior FPR bounds. Repeated FPR values in a fixed grid can yield Inf or NaN. Supply matching score and label tensors (N, C, ...). Use macro to average the one-vs-rest areas or none to return each area. Fixed threshold grids use TorchMetrics default float32 precision.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x0222B;</mo><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>a</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>b</mi></mrow></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mn>10</mn><mi>u</mi></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`multilabel_logauc(y_true, y_pred, *, num_labels, fpr_range=[0.001, 0.1], average='macro', thresholds=None, ignore_index=None)`
+
+```python
+y_true = [[1, 0], [0, 1], [1, 1]]
+y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+rustscore.multilabel_logauc(y_true=y_true, y_pred=y_pred, num_labels=2)
+```
+
+```r
+y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+rustscore::multilabel_logauc(y_true = y_true, y_pred = y_pred, num_labels = 2)
+```
+
+Expected result is `0.5`.
+
+### multilabel_precision_at_fixed_recall
+
+Find the highest precision among thresholds whose recall reaches min_recall. Supply matching score and label tensors (N, C, ...). Return two vectors [scores, thresholds] in class order. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision. The reference curve uses float32 rate accumulation.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>r</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`multilabel_precision_at_fixed_recall(y_true, y_pred, *, num_labels, min_recall, thresholds=None, ignore_index=None)`
+
+```python
+y_true = [[1, 0], [0, 1], [1, 1]]
+y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+rustscore.multilabel_precision_at_fixed_recall(y_true=y_true, y_pred=y_pred, num_labels=2, min_recall=0.75)
+```
+
+```r
+y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+rustscore::multilabel_precision_at_fixed_recall(y_true = y_true, y_pred = y_pred, num_labels = 2, min_recall = 0.75)
+```
+
+Expected result is `[[0.66666667, 0.66666667], [0.35, 0.2]]`.
+
+The absolute tolerance for this example is `5e-08`.
+
+### multilabel_recall_at_fixed_precision
+
+Find the highest recall among thresholds whose precision reaches min_precision. Supply matching score and label tensors (N, C, ...). Return two vectors [scores, thresholds] in class order. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>p</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`multilabel_recall_at_fixed_precision(y_true, y_pred, *, num_labels, min_precision, thresholds=None, ignore_index=None)`
+
+```python
+y_true = [[1, 0], [0, 1], [1, 1]]
+y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+rustscore.multilabel_recall_at_fixed_precision(y_true=y_true, y_pred=y_pred, num_labels=2, min_precision=0.9)
+```
+
+```r
+y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+rustscore::multilabel_recall_at_fixed_precision(y_true = y_true, y_pred = y_pred, num_labels = 2, min_precision = 0.9)
+```
+
+Expected result is `[[0.5, 0.5], [0.8, 0.9]]`.
+
+### multilabel_sensitivity_at_specificity
+
+Find the highest sensitivity among ROC thresholds whose specificity reaches min_specificity. Supply matching score and label tensors (N, C, ...). Return two vectors [scores, thresholds] in class order. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`multilabel_sensitivity_at_specificity(y_true, y_pred, *, num_labels, min_specificity, thresholds=None, ignore_index=None)`
+
+```python
+y_true = [[1, 0], [0, 1], [1, 1]]
+y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+rustscore.multilabel_sensitivity_at_specificity(y_true=y_true, y_pred=y_pred, num_labels=2, min_specificity=0.75)
+```
+
+```r
+y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+rustscore::multilabel_sensitivity_at_specificity(y_true = y_true, y_pred = y_pred, num_labels = 2, min_specificity = 0.75)
+```
+
+Expected result is `[[0.5, 0.5], [0.8, 0.9]]`.
+
+### multilabel_specificity_at_sensitivity
+
+Find the highest specificity among ROC thresholds whose sensitivity reaches min_sensitivity. Supply matching score and label tensors (N, C, ...). Return two vectors [scores, thresholds] in class order. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`multilabel_specificity_at_sensitivity(y_true, y_pred, *, num_labels, min_sensitivity, thresholds=None, ignore_index=None)`
+
+```python
+y_true = [[1, 0], [0, 1], [1, 1]]
+y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+rustscore.multilabel_specificity_at_sensitivity(y_true=y_true, y_pred=y_pred, num_labels=2, min_sensitivity=0.75)
+```
+
+```r
+y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+rustscore::multilabel_specificity_at_sensitivity(y_true = y_true, y_pred = y_pred, num_labels = 2, min_sensitivity = 0.75)
+```
+
+Expected result is `[[0, 0], [0.35, 0.2]]`.
+
+### classification_cost
+
+For each observation, multiply every predicted probability by its cost for the observed class and sum. Average with case weights when supplied. The default cost is zero for a correct class and one otherwise. Supply a truth-by-prediction cost matrix in class order for custom costs. A binary score vector contains probabilities for event_level, with the complementary probability inferred.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><munder><mo>&#x02211;</mo><mi>k</mi></munder><msub><mi>p</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>C</mi><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mi>k</mi></mrow></msub></mrow></math></div>
+
+`classification_cost(y_true, y_pred, *, costs=None, event_level='first', labels=None, case_weights=None, na_rm=True)`
+
+Aliases include `classification_cost_vec`.
+
+```python
+y_true = ['z', 'm', 'a', 'z', 'm']
+y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
+labels = ['z', 'a', 'm']
+case_weights = [2, 1, 3, 0, 4]
+costs = [[0, 2, 7], [5, 0, 1], [6, 4, 3]]
+rustscore.classification_cost(y_true=y_true, y_pred=y_pred, labels=labels, case_weights=case_weights, costs=costs)
+```
+
+```r
+y_true <- c("z", "m", "a", "z", "m")
+y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
+labels <- c("z", "a", "m")
+case_weights <- c(2, 1, 3, 0, 4)
+costs <- matrix(c(0, 2, 7, 5, 0, 1, 6, 4, 3), nrow = 3, byrow = TRUE)
+rustscore::classification_cost(y_true = y_true, y_pred = y_pred, labels = labels, case_weights = case_weights, costs = costs)
+```
+
+Expected result is `2.63`.
+
+### ranked_prob_score
+
+For each row, compare cumulative class probabilities with cumulative one-hot truth. Sum squared differences, divide by the number of classes minus one, and average with optional case weights. Pass labels in ordinal order or use an ordered factor in R. With omitted labels, use ascending class order.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mfrac><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x02264;</mo><mi>k</mi></mrow></msub><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02264;</mo><mi>k</mi><mo stretchy="false">]</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup></mrow><mrow><mi>K</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac></mrow></math></div>
+
+`ranked_prob_score(y_true, y_pred, *, labels=None, case_weights=None, na_rm=True)`
+
+Aliases include `ranked_prob_score_vec`.
+
+```python
+y_true = ['z', 'm', 'a', 'z', 'm']
+y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
+labels = ['z', 'a', 'm']
+case_weights = [2, 1, 3, 0, 4]
+rustscore.ranked_prob_score(y_true=y_true, y_pred=y_pred, labels=labels, case_weights=case_weights)
+```
+
+```r
+y_true <- c("z", "m", "a", "z", "m")
+y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
+labels <- c("z", "a", "m")
+case_weights <- c(2, 1, 3, 0, 4)
+rustscore::ranked_prob_score(y_true = y_true, y_pred = y_pred, labels = labels, case_weights = case_weights)
+```
+
+Expected result is `0.168`.
+
+### brier_class
+
+Average one-half of the squared Euclidean distance between each probability row and its one-hot reference. Binary score vectors use the probability of event_level and its complement. The one-half scaling also applies to multiclass inputs. Set labels to the class order of matrix columns.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow><mo>&#x0003D;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mo>mean</mo><mi>w</mi></msub><munder><mo>&#x02211;</mo><mi>k</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">]</mo><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
+
+`brier_class(y_true, y_pred, *, event_level='first', labels=None, case_weights=None, na_rm=True)`
+
+Aliases include `brier_class_vec`.
+
+```python
+y_true = ['z', 'm', 'a', 'z', 'm']
+y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
+labels = ['z', 'a', 'm']
+case_weights = [2, 1, 3, 0, 4]
+rustscore.brier_class(y_true=y_true, y_pred=y_pred, labels=labels, case_weights=case_weights)
+```
+
+```r
+y_true <- c("z", "m", "a", "z", "m")
+y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
+labels <- c("z", "a", "m")
+case_weights <- c(2, 1, 3, 0, 4)
+rustscore::brier_class(y_true = y_true, y_pred = y_pred, labels = labels, case_weights = case_weights)
+```
+
+Expected result is `0.282`.
+
+### mn_log_loss
+
+Clip the probability assigned to the observed class between float64 epsilon and one minus epsilon. Take its negative natural logarithm. Report the weighted mean by default or the weighted sum with sum=True. Binary score vectors use the probability for event_level and its complement.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mo>&#x02212;</mo><mi>log</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>clip</mo><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><mo>&#x0002C;</mo><mi>&#x003F5;</mi><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003F5;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
+
+`mn_log_loss(y_true, y_pred, *, sum=False, event_level='first', labels=None, case_weights=None, na_rm=True)`
+
+Aliases include `mn_log_loss_vec`.
+
+```python
+y_true = ['z', 'm', 'a', 'z', 'm']
+y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
+labels = ['z', 'a', 'm']
+case_weights = [2, 1, 3, 0, 4]
+rustscore.mn_log_loss(y_true=y_true, y_pred=y_pred, sum=True, labels=labels, case_weights=case_weights)
+```
+
+```r
+y_true <- c("z", "m", "a", "z", "m")
+y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
+labels <- c("z", "a", "m")
+case_weights <- c(2, 1, 3, 0, 4)
+rustscore::mn_log_loss(y_true = y_true, y_pred = y_pred, sum = TRUE, labels = labels, case_weights = case_weights)
+```
+
+Expected result is `9.4536866`.
+
+### gain_curve
+
+Group tied scores after sorting in descending order. Return four series with an origin row, in the order tested weight, event weight, tested percentage, and found percentage. Binary score vectors use event_level. A score matrix returns one group of four series per class in labels order, or ascending class order when labels are omitted.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>G</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>100</mn><mspace width="0.167em" /><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x02265;</mo><mi>s</mi><mo stretchy="false">]</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow><mo stretchy="false">]</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow><mo stretchy="false">]</mo></mrow></mfrac></mrow></math></div>
+
+`gain_curve(y_true, y_pred, *, event_level='first', labels=None, case_weights=None, na_rm=True)`
+
+```python
+y_true = ['z', 'a', 'z', 'a', 'a', 'z']
+y_pred = [1, 0, 0.9, 0.2, 0.6, 0.6]
+labels = ['z', 'a']
+case_weights = [2, 1, 1, 3, 2, 0]
+rustscore.gain_curve(y_true=y_true, y_pred=y_pred, labels=labels, case_weights=case_weights)
+```
+
+```r
+y_true <- c("z", "a", "z", "a", "a", "z")
+y_pred <- c(1, 0, 0.9, 0.2, 0.6, 0.6)
+labels <- c("z", "a")
+case_weights <- c(2, 1, 1, 3, 2, 0)
+rustscore::gain_curve(y_true = y_true, y_pred = y_pred, labels = labels, case_weights = case_weights)
+```
+
+Expected result is `[[0, 2, 3, 5, 8, 9], [0, 2, 3, 3, 3, 3], [0, 22.222222, 33.333333, 55.555556, 88.888889, 100], [0, 66.666667, 100, 100, 100, 100]]`.
+
+### lift_curve
+
+Build the gain curve and replace its fourth series with found percentage divided by tested percentage. Lift is NaN at the origin. A score matrix produces one group of four series per class in class order.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>G</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>100</mn><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x02265;</mo><mi>s</mi><mo stretchy="false">]</mo><mo>&#x0002F;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+
+`lift_curve(y_true, y_pred, *, event_level='first', labels=None, case_weights=None, na_rm=True)`
+
+```python
+y_true = ['z', 'a', 'z', 'a', 'a', 'z']
+y_pred = [1, 0, 0.9, 0.2, 0.6, 0.6]
+labels = ['z', 'a']
+case_weights = [2, 1, 1, 3, 2, 0]
+rustscore.lift_curve(y_true=y_true, y_pred=y_pred, event_level='second', labels=labels, case_weights=case_weights)
+```
+
+```r
+y_true <- c("z", "a", "z", "a", "a", "z")
+y_pred <- c(1, 0, 0.9, 0.2, 0.6, 0.6)
+labels <- c("z", "a")
+case_weights <- c(2, 1, 1, 3, 2, 0)
+rustscore::lift_curve(y_true = y_true, y_pred = y_pred, event_level = "second", labels = labels, case_weights = case_weights)
+```
+
+Expected result is `[[0, 2, 3, 5, 8, 9], [0, 0, 0, 2, 5, 6], [0, 22.222222, 33.333333, 55.555556, 88.888889, 100], [NaN, 0, 0, 0.6, 0.9375, 1]]`.
+
+### roc_dist
+
+Take the Euclidean norm of (one minus sensitivity, one minus specificity). For macro and macro-weighted estimators, compute the distance for each class and then average. Micro combines one-vs-rest counts before computing the distance.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>d</mi><mo>&#x0003D;</mo><msqrt><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
+
+`roc_dist(y_true, y_pred, *, estimator=None, event_level='first', labels=None, case_weights=None, na_rm=True)`
+
+Aliases include `roc_dist_vec`.
+
+```python
+y_true = ['z', 'm', 'a', 'z', 'm']
+y_pred = ['a', 'm', 'm', 'z', 'z']
+labels = ['z', 'a', 'm']
+case_weights = [2, 1, 3, 0, 4]
+rustscore.roc_dist(y_true=y_true, y_pred=y_pred, estimator='macro_weighted', labels=labels, case_weights=case_weights)
+```
+
+```r
+y_true <- c("z", "m", "a", "z", "m")
+y_pred <- c("a", "m", "m", "z", "z")
+labels <- c("z", "a", "m")
+case_weights <- c(2, 1, 3, 0, 4)
+rustscore::roc_dist(y_true = y_true, y_pred = y_pred, estimator = "macro_weighted", labels = labels, case_weights = case_weights)
+```
+
+Expected result is `1.0356115`.
+
+### evaluate_accuracy
+
+Compare one class label or one complete indicator row per sample. With normalize=False return the sum of weights of matching samples. Otherwise divide by total sample weight.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">]</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+
+`evaluate_accuracy(y_true, y_pred, *, normalize=True, sample_weight=None)`
+
+```python
+y_true = [[0, 1], [1, 0]]
+y_pred = [[0, 1], [1, 1]]
+sample_weight = [2, 1]
+rustscore.evaluate_accuracy(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight)
+```
+
+```r
+y_true <- matrix(c(0, 1, 1, 0), nrow = 2, byrow = TRUE)
+y_pred <- matrix(c(0, 1, 1, 1), nrow = 2, byrow = TRUE)
+sample_weight <- c(2, 1)
+rustscore::evaluate_accuracy(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight)
+```
+
+Expected result is `0.66666667`.
+
+### evaluate_precision
+
+Divide true positives by predicted positives. For multilabel indicators select micro, macro, weighted, samples, or None. Select labels in the requested order. A one-label result is scalar. The warn fallback returns zero. Evaluate 0.4.6 returns a scalar for one selected label with NumPy 2.3.5. RustScore preserves that scalar when Evaluate raises a conversion error under NumPy 2.5.5.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></mfrac></mrow></math></div>
+
+`evaluate_precision(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn')`
+
+```python
+y_true = [0, 0, 1, 1]
+y_pred = [0, 1, 1, 1]
+rustscore.evaluate_precision(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 0, 1, 1)
+y_pred <- c(0, 1, 1, 1)
+rustscore::evaluate_precision(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.66666667`.
+
+### evaluate_recall
+
+Divide true positives by actual positives. For multilabel indicators select micro, macro, weighted, samples, or None. Select labels in the requested order. A one-label result is scalar. The warn fallback returns zero. Evaluate 0.4.6 returns a scalar for one selected label with NumPy 2.3.5. RustScore preserves that scalar when Evaluate raises a conversion error under NumPy 2.5.5.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
+
+`evaluate_recall(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn')`
+
+```python
+y_true = [0, 0, 1, 1]
+y_pred = [0, 1, 1, 1]
+rustscore.evaluate_recall(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 0, 1, 1)
+y_pred <- c(0, 1, 1, 1)
+rustscore::evaluate_recall(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `1`.
+
+### evaluate_f1
+
+Calculate the harmonic mean of precision and recall for the selected labels. For multilabel indicators select micro, macro, weighted, samples, or None. A one-label result is scalar. Undefined F1 is zero. Evaluate 0.4.6 returns a scalar for one selected label with NumPy 2.3.5. RustScore preserves that scalar when Evaluate raises a conversion error under NumPy 2.5.5.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mn>2</mn><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
+
+`evaluate_f1(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None)`
+
+```python
+y_true = [[1, 0], [0, 1]]
+y_pred = [[1, 1], [0, 1]]
+rustscore.evaluate_f1(y_true=y_true, y_pred=y_pred, average='micro')
+```
+
+```r
+y_true <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+y_pred <- matrix(c(1, 1, 0, 1), nrow = 2, byrow = TRUE)
+rustscore::evaluate_f1(y_true = y_true, y_pred = y_pred, average = "micro")
+```
+
+Expected result is `0.8`.
+
+### evaluate_matthews_correlation
+
+Use multiclass Matthews correlation for a label vector. For a label matrix calculate Matthews correlation independently for each column. Return the scores in column order unless average is macro.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mi>s</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>p</mi><mi>k</mi></msub><msub><mi>t</mi><mi>k</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>k</mi></msub><msubsup><mi>p</mi><mi>k</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>k</mi></msub><msubsup><mi>t</mi><mi>k</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
+
+`evaluate_matthews_correlation(y_true, y_pred, *, sample_weight=None, average=None)`
+
+```python
+y_true = [[0, 0], [1, 1], [1, 0]]
+y_pred = [[0, 1], [1, 1], [1, 0]]
+rustscore.evaluate_matthews_correlation(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- matrix(c(0, 0, 1, 1, 1, 0), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(0, 1, 1, 1, 1, 0), nrow = 3, byrow = TRUE)
+rustscore::evaluate_matthews_correlation(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `[1, 0.5]`.
+
+### evaluate_brier_score
+
+Use the float32 probability storage convention. For a probability vector, score squared distance to the selected positive-class indicator. For a score matrix, compare with the target indicator matrix or sorted one-hot classes. Halve the sum of squared errors if there are two columns.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>B</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><msub><mo>&#x02211;</mo><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><mi>s</mi><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+
+`evaluate_brier_score(y_true, y_pred, *, sample_weight=None, pos_label=1)`
+
+```python
+y_true = [[1, 1], [0, 0]]
+y_pred = [[0.25, 0.75], [0.25, 0.75]]
+rustscore.evaluate_brier_score(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- matrix(c(1, 1, 0, 0), nrow = 2, byrow = TRUE)
+y_pred <- matrix(c(0.25, 0.75, 0.25, 0.75), nrow = 2, byrow = TRUE)
+rustscore::evaluate_brier_score(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.3125`.
+
+### xnli_score
+
+Return the proportion of equal labels. The default task compares integer labels. The sts-b configuration compares values after float32 storage conversion.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">]</mo></mrow></math></div>
+
+`xnli_score(y_true, y_pred, *, task='default')`
+
+```python
+y_true = [0, 1, 2]
+y_pred = [0, 2, 2]
+rustscore.xnli_score(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 1, 2)
+y_pred <- c(0, 2, 2)
+rustscore::xnli_score(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.66666667`.
+
 ## Clustering
 
 ### adjusted_rand_index
@@ -4453,6 +5257,52 @@ rustscore::perceptual_path_length_from_distances(lpips_distances = lpips_distanc
 ```
 
 Expected result is `[6.5, 3.5355339, [9, 4]]`.
+
+### peak_signal_noise_ratio
+
+Compute mean squared error along dim and compare it with the squared intensity range. Pass a positive data_range or a pair of bounds that also clips the input. Negative axis indices count from the end. Omit dim to pool the complete tensor. Retain the remaining dimensions with reduction='none'. Identical inputs return positive infinity for base ten.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mn>10</mn><msub><mi>log</mi><mi>b</mi></msub><mfrac><mrow><msup><mi>L</mi><mn>2</mn></msup></mrow><mrow><mo>MSE</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`peak_signal_noise_ratio(y_true, y_pred, *, data_range, base=10, reduction='elementwise_mean', dim=None)`
+
+```python
+y_true = [[0, 0], [1, 1]]
+y_pred = [[0.2, 0.2], [1.1, 1.1]]
+data_range = [0, 1]
+rustscore.peak_signal_noise_ratio(y_true=y_true, y_pred=y_pred, data_range=data_range, dim=1, reduction='none')
+```
+
+```r
+y_true <- matrix(c(0, 0, 1, 1), nrow = 2, byrow = TRUE)
+y_pred <- matrix(c(0.2, 0.2, 1.1, 1.1), nrow = 2, byrow = TRUE)
+data_range <- c(0, 1)
+rustscore::peak_signal_noise_ratio(y_true = y_true, y_pred = y_pred, data_range = data_range, dim = 1, reduction = "none")
+```
+
+Expected result is `[13.9794, Infinity]`.
+
+### structural_similarity_index_measure
+
+Compute SSIM on aligned HW, CHW, or NCHW images with reflected boundaries. Gaussian window sizes follow sigma; set gaussian_kernel=False for the uniform kernel sizes. Use a scalar or height-width pair for each window parameter. Pass data_range to set the intensity difference or give clipping bounds. By default the largest observed image range is used. Optionally return the full SSIM map or mean contrast over its valid interior. Volumetric SSIM remains open.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">M</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><msub><mi>&#x003BC;</mi><mi>x</mi></msub><msub><mi>&#x003BC;</mi><mi>y</mi></msub><mo>&#x0002B;</mo><msub><mi>C</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><msub><mi>&#x003C3;</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>C</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo stretchy="false">&#x00028;</mo><msubsup><mi>&#x003BC;</mi><mi>x</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>&#x003BC;</mi><mi>y</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msub><mi>C</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msubsup><mi>&#x003C3;</mi><mi>x</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>&#x003C3;</mi><mi>y</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msub><mi>C</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`structural_similarity_index_measure(y_true, y_pred, *, gaussian_kernel=True, sigma=1.5, kernel_size=11, data_range=None, k1=0.01, k2=0.03, reduction='elementwise_mean', return_full_image=False, return_contrast_sensitivity=False)`
+
+```python
+y_true = [[0.5]]
+y_pred = [[0.4]]
+rustscore.structural_similarity_index_measure(y_true=y_true, y_pred=y_pred, gaussian_kernel=False, kernel_size=1, data_range=1, return_full_image=True)
+```
+
+```r
+y_true <- matrix(c(0.5), nrow = 1, byrow = TRUE)
+y_pred <- matrix(c(0.4), nrow = 1, byrow = TRUE)
+rustscore::structural_similarity_index_measure(y_true = y_true, y_pred = y_pred, gaussian_kernel = FALSE, kernel_size = 1, data_range = 1, return_full_image = TRUE)
+```
+
+Expected result is `[0.9756157, [[0.9756157]]]`.
 
 ## Object detection
 

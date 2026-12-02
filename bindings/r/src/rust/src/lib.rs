@@ -58,8 +58,9 @@ fn native_evaluate(
 ) -> Result<Robj> {
     let nan_distance = family == "pairwise" && name == "nan_euclidean_distances";
     let interval_score = family == "forecasting" && name == "weighted_interval_score";
-    let class_rate =
-        family == "classification" && rustscore_api::classification_rates::supports_name(name);
+    let class_rate = family == "classification"
+        && (rustscore_api::classification_rates::supports_name(name)
+            || rustscore_api::yardstick_probability::supports_name(name));
     let yardstick = family == "regression" && rustscore_api::yardstick_numeric::supports_name(name);
     let allow_missing = nan_distance || interval_score || class_rate || yardstick || family == "nominal";
     let options = options

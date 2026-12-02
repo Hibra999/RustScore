@@ -17942,5 +17942,2368 @@
         ]
       ]
     }
+  },
+  {
+    "family": "classification",
+    "id": "binary_eer",
+    "since": "0.9.0",
+    "summary": "Binary equal error rate.",
+    "formula": "Choose the first ROC point minimizing the absolute gap between the false positive and false negative rates, then average those two rates. Supply paired score and label arrays (N, ...). Fixed threshold grids use TorchMetrics default float32 precision.",
+    "params": [
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "binary_eer"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.4,
+        0.35,
+        0.8
+      ],
+      "options": {},
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_logauc",
+    "since": "0.9.0",
+    "summary": "Binary logarithmic area under the ROC curve.",
+    "formula": "Integrate true-positive rate over log10 false-positive rate within fpr_range, then divide by the log width. Exact curves need negative targets for interior FPR bounds. Repeated FPR values in a fixed grid can yield Inf or NaN. Supply paired score and label arrays (N, ...). Fixed threshold grids use TorchMetrics default float32 precision.",
+    "params": [
+      [
+        "fpr_range",
+        [
+          0.001,
+          0.1
+        ]
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "binary_logauc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.4,
+        0.35,
+        0.8
+      ],
+      "options": {
+        "fpr_range": [
+          0.01,
+          0.1
+        ]
+      },
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_precision_at_fixed_recall",
+    "since": "0.9.0",
+    "summary": "Binary precision at a minimum recall.",
+    "formula": "Find the highest precision among thresholds whose recall reaches min_recall. Supply paired score and label arrays (N, ...). Return [score, threshold]. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision. The reference curve uses float32 rate accumulation.",
+    "params": [
+      [
+        "min_recall"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "binary_precision_at_fixed_recall"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.4,
+        0.35,
+        0.8
+      ],
+      "options": {
+        "min_recall": 0.75
+      },
+      "expected": [
+        0.6666666666666666,
+        0.35
+      ],
+      "abs_tol": 5e-08
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_recall_at_fixed_precision",
+    "since": "0.9.0",
+    "summary": "Binary recall at a minimum precision.",
+    "formula": "Find the highest recall among thresholds whose precision reaches min_precision. Supply paired score and label arrays (N, ...). Return [score, threshold]. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision.",
+    "params": [
+      [
+        "min_precision"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "binary_recall_at_fixed_precision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.4,
+        0.35,
+        0.8
+      ],
+      "options": {
+        "min_precision": 0.9
+      },
+      "expected": [
+        0.5,
+        0.8
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_sensitivity_at_specificity",
+    "since": "0.9.0",
+    "summary": "Binary sensitivity at a minimum specificity.",
+    "formula": "Find the highest sensitivity among ROC thresholds whose specificity reaches min_specificity. Supply paired score and label arrays (N, ...). Return [score, threshold]. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision.",
+    "params": [
+      [
+        "min_specificity"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "binary_sensitivity_at_specificity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.4,
+        0.35,
+        0.8
+      ],
+      "options": {
+        "min_specificity": 0.75
+      },
+      "expected": [
+        0.5,
+        0.8
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_specificity_at_sensitivity",
+    "since": "0.9.0",
+    "summary": "Binary specificity at a minimum sensitivity.",
+    "formula": "Find the highest specificity among ROC thresholds whose sensitivity reaches min_sensitivity. Supply paired score and label arrays (N, ...). Return [score, threshold]. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision.",
+    "params": [
+      [
+        "min_sensitivity"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "binary_specificity_at_sensitivity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.4,
+        0.35,
+        0.8
+      ],
+      "options": {
+        "min_sensitivity": 0.75
+      },
+      "expected": [
+        0.5,
+        0.35
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_eer",
+    "since": "0.9.0",
+    "summary": "Multiclass equal error rate.",
+    "formula": "Choose the first ROC point minimizing the absolute gap between the false positive and false negative rates, then average those two rates. Supply scores (N, C, ...) and zero-based class labels (N, ...). Supports either one score per class or micro and macro ROC reduction. Fixed threshold grids use TorchMetrics default float32 precision. The reference curve uses float32 rate accumulation.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "average",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "multiclass_eer"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "y_pred": [
+        [
+          0.6,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.4,
+          0.3
+        ],
+        [
+          0.1,
+          0.7,
+          0.2
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_classes": 3
+      },
+      "expected": [
+        0,
+        0.5,
+        0.6666666666666666
+      ],
+      "abs_tol": 5e-08
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_logauc",
+    "since": "0.9.0",
+    "summary": "Multiclass logarithmic area under the ROC curve.",
+    "formula": "Integrate true-positive rate over log10 false-positive rate within fpr_range, then divide by the log width. Exact curves need negative targets for interior FPR bounds. Repeated FPR values in a fixed grid can yield Inf or NaN. Supply scores (N, C, ...) and zero-based class labels (N, ...). Use macro to average the one-vs-rest areas or none to return each area. Fixed threshold grids use TorchMetrics default float32 precision.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "fpr_range",
+        [
+          0.001,
+          0.1
+        ]
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "multiclass_logauc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "y_pred": [
+        [
+          0.6,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.4,
+          0.3
+        ],
+        [
+          0.1,
+          0.7,
+          0.2
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_classes": 3
+      },
+      "expected": 0.3333333333333333
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_precision_at_fixed_recall",
+    "since": "0.9.0",
+    "summary": "Multiclass precision at a minimum recall.",
+    "formula": "Find the highest precision among thresholds whose recall reaches min_recall. Supply scores (N, C, ...) and zero-based class labels (N, ...). Return two vectors [scores, thresholds] in class order. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision. The reference curve uses float32 rate accumulation.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "min_recall"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "multiclass_precision_at_fixed_recall"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "y_pred": [
+        [
+          0.6,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.4,
+          0.3
+        ],
+        [
+          0.1,
+          0.7,
+          0.2
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_classes": 3,
+        "min_recall": 0.75
+      },
+      "expected": [
+        [
+          1,
+          0.6666666666666666,
+          0.3333333333333333
+        ],
+        [
+          0.6,
+          0.4,
+          0.2
+        ]
+      ],
+      "abs_tol": 5e-08
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_recall_at_fixed_precision",
+    "since": "0.9.0",
+    "summary": "Multiclass recall at a minimum precision.",
+    "formula": "Find the highest recall among thresholds whose precision reaches min_precision. Supply scores (N, C, ...) and zero-based class labels (N, ...). Return two vectors [scores, thresholds] in class order. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "min_precision"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "multiclass_recall_at_fixed_precision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "y_pred": [
+        [
+          0.6,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.4,
+          0.3
+        ],
+        [
+          0.1,
+          0.7,
+          0.2
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_classes": 3,
+        "min_precision": 0.9
+      },
+      "expected": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0.6,
+          "NaN",
+          "NaN"
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_sensitivity_at_specificity",
+    "since": "0.9.0",
+    "summary": "Multiclass sensitivity at a minimum specificity.",
+    "formula": "Find the highest sensitivity among ROC thresholds whose specificity reaches min_specificity. Supply scores (N, C, ...) and zero-based class labels (N, ...). Return two vectors [scores, thresholds] in class order. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "min_specificity"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "multiclass_sensitivity_at_specificity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "y_pred": [
+        [
+          0.6,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.4,
+          0.3
+        ],
+        [
+          0.1,
+          0.7,
+          0.2
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_classes": 3,
+        "min_specificity": 0.75
+      },
+      "expected": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0.6,
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_specificity_at_sensitivity",
+    "since": "0.9.0",
+    "summary": "Multiclass specificity at a minimum sensitivity.",
+    "formula": "Find the highest specificity among ROC thresholds whose sensitivity reaches min_sensitivity. Supply scores (N, C, ...) and zero-based class labels (N, ...). Return two vectors [scores, thresholds] in class order. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision. The reference curve uses float32 rate accumulation.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "min_sensitivity"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "multiclass_specificity_at_sensitivity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "y_pred": [
+        [
+          0.6,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.4,
+          0.3
+        ],
+        [
+          0.1,
+          0.7,
+          0.2
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_classes": 3,
+        "min_sensitivity": 0.75
+      },
+      "expected": [
+        [
+          1,
+          0.5,
+          0.3333333333333333
+        ],
+        [
+          0.6,
+          0.4,
+          0.2
+        ]
+      ],
+      "abs_tol": 5e-08
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_eer",
+    "since": "0.9.0",
+    "summary": "Multilabel equal error rate.",
+    "formula": "Choose the first ROC point minimizing the absolute gap between the false positive and false negative rates, then average those two rates. Supply matching score and label tensors (N, C, ...). Fixed threshold grids use TorchMetrics default float32 precision.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "multilabel_eer"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          0.8,
+          0.3
+        ],
+        [
+          0.4,
+          0.9
+        ],
+        [
+          0.35,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_labels": 2
+      },
+      "expected": [
+        0.25,
+        0.25
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_logauc",
+    "since": "0.9.0",
+    "summary": "Multilabel logarithmic area under the ROC curve.",
+    "formula": "Integrate true-positive rate over log10 false-positive rate within fpr_range, then divide by the log width. Exact curves need negative targets for interior FPR bounds. Repeated FPR values in a fixed grid can yield Inf or NaN. Supply matching score and label tensors (N, C, ...). Use macro to average the one-vs-rest areas or none to return each area. Fixed threshold grids use TorchMetrics default float32 precision.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "fpr_range",
+        [
+          0.001,
+          0.1
+        ]
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "multilabel_logauc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          0.8,
+          0.3
+        ],
+        [
+          0.4,
+          0.9
+        ],
+        [
+          0.35,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_labels": 2
+      },
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_precision_at_fixed_recall",
+    "since": "0.9.0",
+    "summary": "Multilabel precision at a minimum recall.",
+    "formula": "Find the highest precision among thresholds whose recall reaches min_recall. Supply matching score and label tensors (N, C, ...). Return two vectors [scores, thresholds] in class order. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision. The reference curve uses float32 rate accumulation.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "min_recall"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "multilabel_precision_at_fixed_recall"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          0.8,
+          0.3
+        ],
+        [
+          0.4,
+          0.9
+        ],
+        [
+          0.35,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_labels": 2,
+        "min_recall": 0.75
+      },
+      "expected": [
+        [
+          0.6666666666666666,
+          0.6666666666666666
+        ],
+        [
+          0.35,
+          0.2
+        ]
+      ],
+      "abs_tol": 5e-08
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_recall_at_fixed_precision",
+    "since": "0.9.0",
+    "summary": "Multilabel recall at a minimum precision.",
+    "formula": "Find the highest recall among thresholds whose precision reaches min_precision. Supply matching score and label tensors (N, C, ...). Return two vectors [scores, thresholds] in class order. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "min_precision"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "multilabel_recall_at_fixed_precision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          0.8,
+          0.3
+        ],
+        [
+          0.4,
+          0.9
+        ],
+        [
+          0.35,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_labels": 2,
+        "min_precision": 0.9
+      },
+      "expected": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.8,
+          0.9
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_sensitivity_at_specificity",
+    "since": "0.9.0",
+    "summary": "Multilabel sensitivity at a minimum specificity.",
+    "formula": "Find the highest sensitivity among ROC thresholds whose specificity reaches min_specificity. Supply matching score and label tensors (N, C, ...). Return two vectors [scores, thresholds] in class order. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "min_specificity"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "multilabel_sensitivity_at_specificity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          0.8,
+          0.3
+        ],
+        [
+          0.4,
+          0.9
+        ],
+        [
+          0.35,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_labels": 2,
+        "min_specificity": 0.75
+      },
+      "expected": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.8,
+          0.9
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_specificity_at_sensitivity",
+    "since": "0.9.0",
+    "summary": "Multilabel specificity at a minimum sensitivity.",
+    "formula": "Find the highest specificity among ROC thresholds whose sensitivity reaches min_sensitivity. Supply matching score and label tensors (N, C, ...). Return two vectors [scores, thresholds] in class order. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "min_sensitivity"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "multilabel_specificity_at_sensitivity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          0.8,
+          0.3
+        ],
+        [
+          0.4,
+          0.9
+        ],
+        [
+          0.35,
+          0.2
+        ]
+      ],
+      "options": {
+        "num_labels": 2,
+        "min_sensitivity": 0.75
+      },
+      "expected": [
+        [
+          0,
+          0
+        ],
+        [
+          0.35,
+          0.2
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "classification_cost",
+    "since": "0.9.0",
+    "summary": "Expected classification cost under predicted class probabilities.",
+    "formula": "For each observation, multiply every predicted probability by its cost for the observed class and sum. Average with case weights when supplied. The default cost is zero for a correct class and one otherwise. Supply a truth-by-prediction cost matrix in class order for custom costs. A binary score vector contains probabilities for event_level, with the complementary probability inferred.",
+    "params": [
+      [
+        "costs",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "labels",
+        null
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "classification_cost_vec"
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "classification_cost"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "z",
+        "m",
+        "a",
+        "z",
+        "m"
+      ],
+      "y_pred": [
+        [
+          0.7,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.8
+        ],
+        [
+          0.2,
+          0.5,
+          0.3
+        ],
+        [
+          0.4,
+          0.3,
+          0.3
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "labels": [
+          "z",
+          "a",
+          "m"
+        ],
+        "case_weights": [
+          2,
+          1,
+          3,
+          0,
+          4
+        ],
+        "costs": [
+          [
+            0,
+            2,
+            7
+          ],
+          [
+            5,
+            0,
+            1
+          ],
+          [
+            6,
+            4,
+            3
+          ]
+        ]
+      },
+      "expected": 2.63
+    }
+  },
+  {
+    "family": "classification",
+    "id": "ranked_prob_score",
+    "since": "0.9.0",
+    "summary": "Squared probability error across ordered outcome thresholds.",
+    "formula": "For each row, compare cumulative class probabilities with cumulative one-hot truth. Sum squared differences, divide by the number of classes minus one, and average with optional case weights. Pass labels in ordinal order or use an ordered factor in R. With omitted labels, use ascending class order.",
+    "params": [
+      [
+        "labels",
+        null
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "ranked_prob_score_vec"
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "ranked_prob_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "z",
+        "m",
+        "a",
+        "z",
+        "m"
+      ],
+      "y_pred": [
+        [
+          0.7,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.8
+        ],
+        [
+          0.2,
+          0.5,
+          0.3
+        ],
+        [
+          0.4,
+          0.3,
+          0.3
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "labels": [
+          "z",
+          "a",
+          "m"
+        ],
+        "case_weights": [
+          2,
+          1,
+          3,
+          0,
+          4
+        ]
+      },
+      "expected": 0.168
+    }
+  },
+  {
+    "family": "classification",
+    "id": "brier_class",
+    "since": "0.9.0",
+    "summary": "Yardstick Brier loss with a one-half scaling factor.",
+    "formula": "Average one-half of the squared Euclidean distance between each probability row and its one-hot reference. Binary score vectors use the probability of event_level and its complement. The one-half scaling also applies to multiclass inputs. Set labels to the class order of matrix columns.",
+    "params": [
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "labels",
+        null
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "brier_class_vec"
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "brier_class"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "z",
+        "m",
+        "a",
+        "z",
+        "m"
+      ],
+      "y_pred": [
+        [
+          0.7,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.8
+        ],
+        [
+          0.2,
+          0.5,
+          0.3
+        ],
+        [
+          0.4,
+          0.3,
+          0.3
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "labels": [
+          "z",
+          "a",
+          "m"
+        ],
+        "case_weights": [
+          2,
+          1,
+          3,
+          0,
+          4
+        ]
+      },
+      "expected": 0.282
+    }
+  },
+  {
+    "family": "classification",
+    "id": "mn_log_loss",
+    "since": "0.9.0",
+    "summary": "Multinomial negative log likelihood with yardstick clipping.",
+    "formula": "Clip the probability assigned to the observed class between float64 epsilon and one minus epsilon. Take its negative natural logarithm. Report the weighted mean by default or the weighted sum with sum=True. Binary score vectors use the probability for event_level and its complement.",
+    "params": [
+      [
+        "sum",
+        false
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "labels",
+        null
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "mn_log_loss_vec"
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "mn_log_loss"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "z",
+        "m",
+        "a",
+        "z",
+        "m"
+      ],
+      "y_pred": [
+        [
+          0.7,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.8
+        ],
+        [
+          0.2,
+          0.5,
+          0.3
+        ],
+        [
+          0.4,
+          0.3,
+          0.3
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "sum": true,
+        "labels": [
+          "z",
+          "a",
+          "m"
+        ],
+        "case_weights": [
+          2,
+          1,
+          3,
+          0,
+          4
+        ]
+      },
+      "expected": 9.45368663060791
+    }
+  },
+  {
+    "family": "classification",
+    "id": "gain_curve",
+    "since": "0.9.0",
+    "summary": "Cumulative tested and found event rates by descending score.",
+    "formula": "Group tied scores after sorting in descending order. Return four series with an origin row, in the order tested weight, event weight, tested percentage, and found percentage. Binary score vectors use event_level. A score matrix returns one group of four series per class in labels order, or ascending class order when labels are omitted.",
+    "params": [
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "labels",
+        null
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "factor_levels": true,
+    "nested": true,
+    "upstream": {
+      "yardstick": [
+        "gain_curve"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "z",
+        "a",
+        "z",
+        "a",
+        "a",
+        "z"
+      ],
+      "y_pred": [
+        1,
+        0,
+        0.9,
+        0.2,
+        0.6,
+        0.6
+      ],
+      "options": {
+        "labels": [
+          "z",
+          "a"
+        ],
+        "case_weights": [
+          2,
+          1,
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      "expected": [
+        [
+          0,
+          2,
+          3,
+          5,
+          8,
+          9
+        ],
+        [
+          0,
+          2,
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          0,
+          22.2222222222222,
+          33.3333333333333,
+          55.5555555555556,
+          88.8888888888889,
+          100
+        ],
+        [
+          0,
+          66.6666666666667,
+          100,
+          100,
+          100,
+          100
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "lift_curve",
+    "since": "0.9.0",
+    "summary": "Cumulative event gain relative to the fraction tested.",
+    "formula": "Build the gain curve and replace its fourth series with found percentage divided by tested percentage. Lift is NaN at the origin. A score matrix produces one group of four series per class in class order.",
+    "params": [
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "labels",
+        null
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "factor_levels": true,
+    "nested": true,
+    "upstream": {
+      "yardstick": [
+        "lift_curve"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "z",
+        "a",
+        "z",
+        "a",
+        "a",
+        "z"
+      ],
+      "y_pred": [
+        1,
+        0,
+        0.9,
+        0.2,
+        0.6,
+        0.6
+      ],
+      "options": {
+        "event_level": "second",
+        "labels": [
+          "z",
+          "a"
+        ],
+        "case_weights": [
+          2,
+          1,
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      "expected": [
+        [
+          0,
+          2,
+          3,
+          5,
+          8,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          5,
+          6
+        ],
+        [
+          0,
+          22.2222222222222,
+          33.3333333333333,
+          55.5555555555556,
+          88.8888888888889,
+          100
+        ],
+        [
+          "NaN",
+          0,
+          0,
+          0.6,
+          0.9375,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "roc_dist",
+    "since": "0.9.0",
+    "summary": "Distance from a hard-label ROC point to perfect sensitivity and specificity.",
+    "formula": "Take the Euclidean norm of (one minus sensitivity, one minus specificity). For macro and macro-weighted estimators, compute the distance for each class and then average. Micro combines one-vs-rest counts before computing the distance.",
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "labels",
+        null
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "roc_dist_vec"
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "roc_dist"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "z",
+        "m",
+        "a",
+        "z",
+        "m"
+      ],
+      "y_pred": [
+        "a",
+        "m",
+        "m",
+        "z",
+        "z"
+      ],
+      "options": {
+        "estimator": "macro_weighted",
+        "labels": [
+          "z",
+          "a",
+          "m"
+        ],
+        "case_weights": [
+          2,
+          1,
+          3,
+          0,
+          4
+        ]
+      },
+      "expected": 1.03561150729057
+    }
+  },
+  {
+    "family": "image",
+    "id": "peak_signal_noise_ratio",
+    "since": "0.9.0",
+    "summary": "Compute peak signal-to-noise ratio over selected tensor axes.",
+    "formula": "Compute mean squared error along dim and compare it with the squared intensity range. Pass a positive data_range or a pair of bounds that also clips the input. Negative axis indices count from the end. Omit dim to pool the complete tensor. Retain the remaining dimensions with reduction='none'. Identical inputs return positive infinity for base ten.",
+    "params": [
+      [
+        "data_range"
+      ],
+      [
+        "base",
+        10
+      ],
+      [
+        "reduction",
+        "elementwise_mean"
+      ],
+      [
+        "dim",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "peak_signal_noise_ratio"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          0.2,
+          0.2
+        ],
+        [
+          1.1,
+          1.1
+        ]
+      ],
+      "options": {
+        "data_range": [
+          0,
+          1
+        ],
+        "dim": 1,
+        "reduction": "none"
+      },
+      "expected": [
+        13.979400086720377,
+        "Infinity"
+      ]
+    }
+  },
+  {
+    "family": "image",
+    "id": "structural_similarity_index_measure",
+    "since": "0.9.0",
+    "summary": "Compute structural similarity for planar images with reflection padding.",
+    "formula": "Compute SSIM on aligned HW, CHW, or NCHW images with reflected boundaries. Gaussian window sizes follow sigma; set gaussian_kernel=False for the uniform kernel sizes. Use a scalar or height-width pair for each window parameter. Pass data_range to set the intensity difference or give clipping bounds. By default the largest observed image range is used. Optionally return the full SSIM map or mean contrast over its valid interior. Volumetric SSIM remains open.",
+    "params": [
+      [
+        "gaussian_kernel",
+        true
+      ],
+      [
+        "sigma",
+        1.5
+      ],
+      [
+        "kernel_size",
+        11
+      ],
+      [
+        "data_range",
+        null
+      ],
+      [
+        "k1",
+        0.01
+      ],
+      [
+        "k2",
+        0.03
+      ],
+      [
+        "reduction",
+        "elementwise_mean"
+      ],
+      [
+        "return_full_image",
+        false
+      ],
+      [
+        "return_contrast_sensitivity",
+        false
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "structural_similarity_index_measure"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0.5
+        ]
+      ],
+      "y_pred": [
+        [
+          0.4
+        ]
+      ],
+      "options": {
+        "gaussian_kernel": false,
+        "kernel_size": 1,
+        "data_range": 1,
+        "return_full_image": true
+      },
+      "expected": [
+        0.9756157034869544,
+        [
+          [
+            0.9756157034869544
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "evaluate_accuracy",
+    "since": "0.9.0",
+    "summary": "Evaluate-compatible accuracy with weighted counts and multilabel exact match.",
+    "formula": "Compare one class label or one complete indicator row per sample. With normalize=False return the sum of weights of matching samples. Otherwise divide by total sample weight.",
+    "params": [
+      [
+        "normalize",
+        true
+      ],
+      [
+        "sample_weight",
+        null
+      ]
+    ],
+    "upstream": {
+      "evaluate": [
+        "metrics/accuracy",
+        "metrics/accuracy/multilabel"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "options": {
+        "sample_weight": [
+          2,
+          1
+        ]
+      },
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "classification",
+    "id": "evaluate_precision",
+    "since": "0.9.0",
+    "summary": "Evaluate-compatible precision with positive label 1 by default.",
+    "formula": "Divide true positives by predicted positives. For multilabel indicators select micro, macro, weighted, samples, or None. Select labels in the requested order. A one-label result is scalar. The warn fallback returns zero. Evaluate 0.4.6 returns a scalar for one selected label with NumPy 2.3.5. RustScore preserves that scalar when Evaluate raises a conversion error under NumPy 2.5.5.",
+    "params": [
+      [
+        "labels",
+        null
+      ],
+      [
+        "pos_label",
+        1
+      ],
+      [
+        "average",
+        "binary"
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "zero_division",
+        "warn"
+      ]
+    ],
+    "upstream": {
+      "evaluate": [
+        "metrics/precision",
+        "metrics/precision/multilabel"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "options": {},
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "classification",
+    "id": "evaluate_recall",
+    "since": "0.9.0",
+    "summary": "Evaluate-compatible recall with positive label 1 by default.",
+    "formula": "Divide true positives by actual positives. For multilabel indicators select micro, macro, weighted, samples, or None. Select labels in the requested order. A one-label result is scalar. The warn fallback returns zero. Evaluate 0.4.6 returns a scalar for one selected label with NumPy 2.3.5. RustScore preserves that scalar when Evaluate raises a conversion error under NumPy 2.5.5.",
+    "params": [
+      [
+        "labels",
+        null
+      ],
+      [
+        "pos_label",
+        1
+      ],
+      [
+        "average",
+        "binary"
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "zero_division",
+        "warn"
+      ]
+    ],
+    "upstream": {
+      "evaluate": [
+        "metrics/recall",
+        "metrics/recall/multilabel"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "options": {},
+      "expected": 1
+    }
+  },
+  {
+    "family": "classification",
+    "id": "evaluate_f1",
+    "since": "0.9.0",
+    "summary": "Evaluate-compatible F1 with positive label 1 by default.",
+    "formula": "Calculate the harmonic mean of precision and recall for the selected labels. For multilabel indicators select micro, macro, weighted, samples, or None. A one-label result is scalar. Undefined F1 is zero. Evaluate 0.4.6 returns a scalar for one selected label with NumPy 2.3.5. RustScore preserves that scalar when Evaluate raises a conversion error under NumPy 2.5.5.",
+    "params": [
+      [
+        "labels",
+        null
+      ],
+      [
+        "pos_label",
+        1
+      ],
+      [
+        "average",
+        "binary"
+      ],
+      [
+        "sample_weight",
+        null
+      ]
+    ],
+    "upstream": {
+      "evaluate": [
+        "metrics/f1",
+        "metrics/f1/multilabel"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "average": "micro"
+      },
+      "expected": 0.8
+    }
+  },
+  {
+    "family": "classification",
+    "id": "evaluate_matthews_correlation",
+    "since": "0.9.0",
+    "summary": "Evaluate-compatible Matthews correlation for class labels or multilabel columns.",
+    "formula": "Use multiclass Matthews correlation for a label vector. For a label matrix calculate Matthews correlation independently for each column. Return the scores in column order unless average is macro.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "average",
+        null
+      ]
+    ],
+    "upstream": {
+      "evaluate": [
+        "metrics/matthews_correlation",
+        "metrics/matthews_correlation/multilabel"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "options": {},
+      "expected": [
+        1,
+        0.5
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "evaluate_mae",
+    "since": "0.9.0",
+    "summary": "Evaluate-compatible mean absolute error with optional output weights.",
+    "formula": "Use the float32 storage convention of Evaluate's float feature, then compute the sample-weighted mean absolute error for each output. Return raw values, a uniform mean, or a weighted mean across outputs.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "multioutput",
+        "uniform_average"
+      ]
+    ],
+    "upstream": {
+      "evaluate": [
+        "metrics/mae",
+        "metrics/mae/multilist"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "options": {
+        "multioutput": [
+          3,
+          1
+        ]
+      },
+      "expected": 1.5
+    }
+  },
+  {
+    "family": "regression",
+    "id": "evaluate_mse",
+    "since": "0.9.0",
+    "summary": "Evaluate-compatible mean squared error and root mean squared error.",
+    "formula": "Use the float32 storage convention of Evaluate's float feature. Calculate a sample-weighted squared error for each output. With squared=False, take each output's square root before applying the requested output aggregation.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "multioutput",
+        "uniform_average"
+      ],
+      [
+        "squared",
+        true
+      ]
+    ],
+    "upstream": {
+      "evaluate": [
+        "metrics/mse",
+        "metrics/mse/multilist"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "options": {
+        "squared": false
+      },
+      "expected": 2
+    }
+  },
+  {
+    "family": "classification",
+    "id": "evaluate_brier_score",
+    "since": "0.9.0",
+    "summary": "Evaluate-compatible Brier loss with positive label 1 by default.",
+    "formula": "Use the float32 probability storage convention. For a probability vector, score squared distance to the selected positive-class indicator. For a score matrix, compare with the target indicator matrix or sorted one-hot classes. Halve the sum of squared errors if there are two columns.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "pos_label",
+        1
+      ]
+    ],
+    "upstream": {
+      "evaluate": [
+        "metrics/brier_score",
+        "metrics/brier_score/multilist"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          0.25,
+          0.75
+        ],
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "options": {},
+      "expected": 0.3125
+    }
+  },
+  {
+    "family": "classification",
+    "id": "xnli_score",
+    "since": "0.9.0",
+    "summary": "Evaluate XNLI label accuracy.",
+    "formula": "Return the proportion of equal labels. The default task compares integer labels. The sts-b configuration compares values after float32 storage conversion.",
+    "params": [
+      [
+        "task",
+        "default"
+      ]
+    ],
+    "upstream": {
+      "evaluate": [
+        "metrics/xnli",
+        "metrics/xnli/sts-b"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2
+      ],
+      "y_pred": [
+        0,
+        2,
+        2
+      ],
+      "options": {},
+      "expected": 0.6666666666666666
+    }
   }
 ]

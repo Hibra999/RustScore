@@ -1355,6 +1355,160 @@ def perceptual_path_length_from_distances(lpips_distances, *, epsilon=0.0001, lo
     """Estimate perceptual path length from precomputed LPIPS distances."""
     return _score('image', 'perceptual_path_length_from_distances', lpips_distances, None, epsilon=epsilon, lower_discard=lower_discard, upper_discard=upper_discard)
 
+def binary_eer(y_true, y_pred, *, thresholds=None, ignore_index=None):
+    """Binary equal error rate."""
+    return _score('classification', 'binary_eer', y_true, y_pred, thresholds=thresholds, ignore_index=ignore_index)
+
+def binary_logauc(y_true, y_pred, *, fpr_range=[0.001, 0.1], thresholds=None, ignore_index=None):
+    """Binary logarithmic area under the ROC curve."""
+    return _score('classification', 'binary_logauc', y_true, y_pred, fpr_range=fpr_range, thresholds=thresholds, ignore_index=ignore_index)
+
+def binary_precision_at_fixed_recall(y_true, y_pred, *, min_recall, thresholds=None, ignore_index=None):
+    """Binary precision at a minimum recall."""
+    return _score('classification', 'binary_precision_at_fixed_recall', y_true, y_pred, min_recall=min_recall, thresholds=thresholds, ignore_index=ignore_index)
+
+def binary_recall_at_fixed_precision(y_true, y_pred, *, min_precision, thresholds=None, ignore_index=None):
+    """Binary recall at a minimum precision."""
+    return _score('classification', 'binary_recall_at_fixed_precision', y_true, y_pred, min_precision=min_precision, thresholds=thresholds, ignore_index=ignore_index)
+
+def binary_sensitivity_at_specificity(y_true, y_pred, *, min_specificity, thresholds=None, ignore_index=None):
+    """Binary sensitivity at a minimum specificity."""
+    return _score('classification', 'binary_sensitivity_at_specificity', y_true, y_pred, min_specificity=min_specificity, thresholds=thresholds, ignore_index=ignore_index)
+
+def binary_specificity_at_sensitivity(y_true, y_pred, *, min_sensitivity, thresholds=None, ignore_index=None):
+    """Binary specificity at a minimum sensitivity."""
+    return _score('classification', 'binary_specificity_at_sensitivity', y_true, y_pred, min_sensitivity=min_sensitivity, thresholds=thresholds, ignore_index=ignore_index)
+
+def multiclass_eer(y_true, y_pred, *, num_classes, thresholds=None, average=None, ignore_index=None):
+    """Multiclass equal error rate."""
+    return _score('classification', 'multiclass_eer', y_true, y_pred, num_classes=num_classes, thresholds=thresholds, average=average, ignore_index=ignore_index)
+
+def multiclass_logauc(y_true, y_pred, *, num_classes, fpr_range=[0.001, 0.1], average='macro', thresholds=None, ignore_index=None):
+    """Multiclass logarithmic area under the ROC curve."""
+    return _score('classification', 'multiclass_logauc', y_true, y_pred, num_classes=num_classes, fpr_range=fpr_range, average=average, thresholds=thresholds, ignore_index=ignore_index)
+
+def multiclass_precision_at_fixed_recall(y_true, y_pred, *, num_classes, min_recall, thresholds=None, ignore_index=None):
+    """Multiclass precision at a minimum recall."""
+    return _score('classification', 'multiclass_precision_at_fixed_recall', y_true, y_pred, num_classes=num_classes, min_recall=min_recall, thresholds=thresholds, ignore_index=ignore_index)
+
+def multiclass_recall_at_fixed_precision(y_true, y_pred, *, num_classes, min_precision, thresholds=None, ignore_index=None):
+    """Multiclass recall at a minimum precision."""
+    return _score('classification', 'multiclass_recall_at_fixed_precision', y_true, y_pred, num_classes=num_classes, min_precision=min_precision, thresholds=thresholds, ignore_index=ignore_index)
+
+def multiclass_sensitivity_at_specificity(y_true, y_pred, *, num_classes, min_specificity, thresholds=None, ignore_index=None):
+    """Multiclass sensitivity at a minimum specificity."""
+    return _score('classification', 'multiclass_sensitivity_at_specificity', y_true, y_pred, num_classes=num_classes, min_specificity=min_specificity, thresholds=thresholds, ignore_index=ignore_index)
+
+def multiclass_specificity_at_sensitivity(y_true, y_pred, *, num_classes, min_sensitivity, thresholds=None, ignore_index=None):
+    """Multiclass specificity at a minimum sensitivity."""
+    return _score('classification', 'multiclass_specificity_at_sensitivity', y_true, y_pred, num_classes=num_classes, min_sensitivity=min_sensitivity, thresholds=thresholds, ignore_index=ignore_index)
+
+def multilabel_eer(y_true, y_pred, *, num_labels, thresholds=None, ignore_index=None):
+    """Multilabel equal error rate."""
+    return _score('classification', 'multilabel_eer', y_true, y_pred, num_labels=num_labels, thresholds=thresholds, ignore_index=ignore_index)
+
+def multilabel_logauc(y_true, y_pred, *, num_labels, fpr_range=[0.001, 0.1], average='macro', thresholds=None, ignore_index=None):
+    """Multilabel logarithmic area under the ROC curve."""
+    return _score('classification', 'multilabel_logauc', y_true, y_pred, num_labels=num_labels, fpr_range=fpr_range, average=average, thresholds=thresholds, ignore_index=ignore_index)
+
+def multilabel_precision_at_fixed_recall(y_true, y_pred, *, num_labels, min_recall, thresholds=None, ignore_index=None):
+    """Multilabel precision at a minimum recall."""
+    return _score('classification', 'multilabel_precision_at_fixed_recall', y_true, y_pred, num_labels=num_labels, min_recall=min_recall, thresholds=thresholds, ignore_index=ignore_index)
+
+def multilabel_recall_at_fixed_precision(y_true, y_pred, *, num_labels, min_precision, thresholds=None, ignore_index=None):
+    """Multilabel recall at a minimum precision."""
+    return _score('classification', 'multilabel_recall_at_fixed_precision', y_true, y_pred, num_labels=num_labels, min_precision=min_precision, thresholds=thresholds, ignore_index=ignore_index)
+
+def multilabel_sensitivity_at_specificity(y_true, y_pred, *, num_labels, min_specificity, thresholds=None, ignore_index=None):
+    """Multilabel sensitivity at a minimum specificity."""
+    return _score('classification', 'multilabel_sensitivity_at_specificity', y_true, y_pred, num_labels=num_labels, min_specificity=min_specificity, thresholds=thresholds, ignore_index=ignore_index)
+
+def multilabel_specificity_at_sensitivity(y_true, y_pred, *, num_labels, min_sensitivity, thresholds=None, ignore_index=None):
+    """Multilabel specificity at a minimum sensitivity."""
+    return _score('classification', 'multilabel_specificity_at_sensitivity', y_true, y_pred, num_labels=num_labels, min_sensitivity=min_sensitivity, thresholds=thresholds, ignore_index=ignore_index)
+
+def classification_cost(y_true, y_pred, *, costs=None, event_level='first', labels=None, case_weights=None, na_rm=True):
+    """Expected classification cost under predicted class probabilities."""
+    return _score('classification', 'classification_cost', y_true, y_pred, costs=costs, event_level=event_level, labels=labels, case_weights=case_weights, na_rm=na_rm)
+
+classification_cost_vec = classification_cost
+
+def ranked_prob_score(y_true, y_pred, *, labels=None, case_weights=None, na_rm=True):
+    """Squared probability error across ordered outcome thresholds."""
+    return _score('classification', 'ranked_prob_score', y_true, y_pred, labels=labels, case_weights=case_weights, na_rm=na_rm)
+
+ranked_prob_score_vec = ranked_prob_score
+
+def brier_class(y_true, y_pred, *, event_level='first', labels=None, case_weights=None, na_rm=True):
+    """Yardstick Brier loss with a one-half scaling factor."""
+    return _score('classification', 'brier_class', y_true, y_pred, event_level=event_level, labels=labels, case_weights=case_weights, na_rm=na_rm)
+
+brier_class_vec = brier_class
+
+def mn_log_loss(y_true, y_pred, *, sum=False, event_level='first', labels=None, case_weights=None, na_rm=True):
+    """Multinomial negative log likelihood with yardstick clipping."""
+    return _score('classification', 'mn_log_loss', y_true, y_pred, sum=sum, event_level=event_level, labels=labels, case_weights=case_weights, na_rm=na_rm)
+
+mn_log_loss_vec = mn_log_loss
+
+def gain_curve(y_true, y_pred, *, event_level='first', labels=None, case_weights=None, na_rm=True):
+    """Cumulative tested and found event rates by descending score."""
+    return _score('classification', 'gain_curve', y_true, y_pred, event_level=event_level, labels=labels, case_weights=case_weights, na_rm=na_rm)
+
+def lift_curve(y_true, y_pred, *, event_level='first', labels=None, case_weights=None, na_rm=True):
+    """Cumulative event gain relative to the fraction tested."""
+    return _score('classification', 'lift_curve', y_true, y_pred, event_level=event_level, labels=labels, case_weights=case_weights, na_rm=na_rm)
+
+def roc_dist(y_true, y_pred, *, estimator=None, event_level='first', labels=None, case_weights=None, na_rm=True):
+    """Distance from a hard-label ROC point to perfect sensitivity and specificity."""
+    return _score('classification', 'roc_dist', y_true, y_pred, estimator=estimator, event_level=event_level, labels=labels, case_weights=case_weights, na_rm=na_rm)
+
+roc_dist_vec = roc_dist
+
+def peak_signal_noise_ratio(y_true, y_pred, *, data_range, base=10, reduction='elementwise_mean', dim=None):
+    """Compute peak signal-to-noise ratio over selected tensor axes."""
+    return _score('image', 'peak_signal_noise_ratio', y_true, y_pred, data_range=data_range, base=base, reduction=reduction, dim=dim)
+
+def structural_similarity_index_measure(y_true, y_pred, *, gaussian_kernel=True, sigma=1.5, kernel_size=11, data_range=None, k1=0.01, k2=0.03, reduction='elementwise_mean', return_full_image=False, return_contrast_sensitivity=False):
+    """Compute structural similarity for planar images with reflection padding."""
+    return _score('image', 'structural_similarity_index_measure', y_true, y_pred, gaussian_kernel=gaussian_kernel, sigma=sigma, kernel_size=kernel_size, data_range=data_range, k1=k1, k2=k2, reduction=reduction, return_full_image=return_full_image, return_contrast_sensitivity=return_contrast_sensitivity)
+
+def evaluate_accuracy(y_true, y_pred, *, normalize=True, sample_weight=None):
+    """Evaluate-compatible accuracy with weighted counts and multilabel exact match."""
+    return _score('classification', 'evaluate_accuracy', y_true, y_pred, normalize=normalize, sample_weight=sample_weight)
+
+def evaluate_precision(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn'):
+    """Evaluate-compatible precision with positive label 1 by default."""
+    return _score('classification', 'evaluate_precision', y_true, y_pred, labels=labels, pos_label=pos_label, average=average, sample_weight=sample_weight, zero_division=zero_division)
+
+def evaluate_recall(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn'):
+    """Evaluate-compatible recall with positive label 1 by default."""
+    return _score('classification', 'evaluate_recall', y_true, y_pred, labels=labels, pos_label=pos_label, average=average, sample_weight=sample_weight, zero_division=zero_division)
+
+def evaluate_f1(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None):
+    """Evaluate-compatible F1 with positive label 1 by default."""
+    return _score('classification', 'evaluate_f1', y_true, y_pred, labels=labels, pos_label=pos_label, average=average, sample_weight=sample_weight)
+
+def evaluate_matthews_correlation(y_true, y_pred, *, sample_weight=None, average=None):
+    """Evaluate-compatible Matthews correlation for class labels or multilabel columns."""
+    return _score('classification', 'evaluate_matthews_correlation', y_true, y_pred, sample_weight=sample_weight, average=average)
+
+def evaluate_mae(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average'):
+    """Evaluate-compatible mean absolute error with optional output weights."""
+    return _score('regression', 'evaluate_mae', y_true, y_pred, sample_weight=sample_weight, multioutput=multioutput)
+
+def evaluate_mse(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average', squared=True):
+    """Evaluate-compatible mean squared error and root mean squared error."""
+    return _score('regression', 'evaluate_mse', y_true, y_pred, sample_weight=sample_weight, multioutput=multioutput, squared=squared)
+
+def evaluate_brier_score(y_true, y_pred, *, sample_weight=None, pos_label=1):
+    """Evaluate-compatible Brier loss with positive label 1 by default."""
+    return _score('classification', 'evaluate_brier_score', y_true, y_pred, sample_weight=sample_weight, pos_label=pos_label)
+
+def xnli_score(y_true, y_pred, *, task='default'):
+    """Evaluate XNLI label accuracy."""
+    return _score('classification', 'xnli_score', y_true, y_pred, task=task)
+
 __all__ = [
     'mean_absolute_error',
     'mean_squared_error',
@@ -1731,4 +1885,45 @@ __all__ = [
     'dists_from_features',
     'arniqa_from_features',
     'perceptual_path_length_from_distances',
+    'binary_eer',
+    'binary_logauc',
+    'binary_precision_at_fixed_recall',
+    'binary_recall_at_fixed_precision',
+    'binary_sensitivity_at_specificity',
+    'binary_specificity_at_sensitivity',
+    'multiclass_eer',
+    'multiclass_logauc',
+    'multiclass_precision_at_fixed_recall',
+    'multiclass_recall_at_fixed_precision',
+    'multiclass_sensitivity_at_specificity',
+    'multiclass_specificity_at_sensitivity',
+    'multilabel_eer',
+    'multilabel_logauc',
+    'multilabel_precision_at_fixed_recall',
+    'multilabel_recall_at_fixed_precision',
+    'multilabel_sensitivity_at_specificity',
+    'multilabel_specificity_at_sensitivity',
+    'classification_cost',
+    'classification_cost_vec',
+    'ranked_prob_score',
+    'ranked_prob_score_vec',
+    'brier_class',
+    'brier_class_vec',
+    'mn_log_loss',
+    'mn_log_loss_vec',
+    'gain_curve',
+    'lift_curve',
+    'roc_dist',
+    'roc_dist_vec',
+    'peak_signal_noise_ratio',
+    'structural_similarity_index_measure',
+    'evaluate_accuracy',
+    'evaluate_precision',
+    'evaluate_recall',
+    'evaluate_f1',
+    'evaluate_matthews_correlation',
+    'evaluate_mae',
+    'evaluate_mse',
+    'evaluate_brier_score',
+    'xnli_score',
 ]

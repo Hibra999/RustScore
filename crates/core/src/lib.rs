@@ -13,16 +13,19 @@ pub mod comparison;
 pub mod correlation;
 pub mod detection;
 pub mod directional;
+pub mod evaluate_compat;
 pub mod fairness;
 pub mod forecasting;
 pub mod generation;
 pub mod image;
 pub mod image_distribution;
 pub mod image_perceptual;
+pub mod image_psnr;
 pub mod nominal;
 pub mod pairwise;
 pub mod panoptic;
 pub mod probability;
+pub mod probability_operating;
 pub mod probability_torch;
 pub mod ranking_extra;
 pub mod regression;
@@ -42,6 +45,7 @@ pub mod torch_regression_compat;
 pub mod video;
 pub mod vision;
 pub mod yardstick_numeric;
+pub mod yardstick_probability;
 
 use std::fmt;
 
