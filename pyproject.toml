@@ -4,12 +4,12 @@ build-backend = "maturin"
 
 [project]
 name = "RustScore"
-version = "0.15.0"
+version = "0.0.0"
 description = "Model evaluation metrics implemented in Rust"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "crates/core/LICENSE-UNICODE"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Programming Language :: Python :: 3",

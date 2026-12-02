@@ -1,19 +1,10 @@
-# Releases
+# Roadmap
 
-| Version | Coverage |
-| --- | --- |
-| 0.0.0 | AllMetrics baseline across regression, classification, clustering, segmentation, and image comparison. |
-| 0.1.0 | Regression, classification, calibration, and ranking expansion. |
-| 0.2.0 | Forecasting, survival, and fairness. |
-| 0.3.0 | Vision, object detection, and video. |
-| 0.4.0 | Text, audio, and generation. |
-| 0.5.0 | Tabular metrics, nominal association, retrieval, and benchmark task scores. |
-| 0.6.0 | Classification reports, ranking curves, clustering scores, and regression distributions. |
-| 0.7.0 | TorchMetrics classification, regression, and pairwise variants, plus paired model comparisons. |
-| 0.8.0 | Probability curves and calibration, translation, perceptual image metrics, and reinforcement learning reliability. |
-| 0.9.0 | Operating points, classification costs, Evaluate variants, and expanded image PSNR and SSIM. |
-| 0.10.0 | Classification counts, yardstick curves, sequence tagging, and VMAF inference from features. |
-| 1.0.0 | Verified coverage of the five frozen references and a stable Python and R API. |
+The consolidated `0.0.0` baseline combines the work through `0.15.0` with new text, shape, correlation, and classification definitions. Python and R use package version `0.0.0`. The GitHub tag `v0.0.0-baseline.1` identifies the consolidated build. [Release history](changelog.md)
+
+Release checks install and exercise the two language packages against the same Rust catalog. Changes to a metric update its named inputs, formula, and example in the reference. [Metric reference](reference.md)
+
+Version `1.0.0` targets a stable API and verified coverage of the five frozen references. The coverage table shows the open entries. [Coverage](coverage.md)
 
 ## Coverage rules
 

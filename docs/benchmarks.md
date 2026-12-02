@@ -1,82 +1,76 @@
 # Benchmarks
 
-## Vision and video in 0.3.0
+RustScore's consolidated `0.0.0` baseline was measured across 10 metrics, six families, and 96 combinations of implementation, input shape, and dtype. Each combination uses 21 timed rounds. The suite includes the optimized Rust core, both installed bindings, and matched scikit-learn, NumPy, TorchMetrics, and base R references. [Measurements](assets/benchmarks/current.csv) · [All 2,016 rounds](assets/benchmarks/current-rounds.csv) · [Environment and artifact fingerprints](assets/benchmarks/current-environment.json)
 
-The Python benchmark compares one public RustScore call with an equivalent vectorized NumPy formula. Box IoU uses 512 aligned boxes. Video PSNR uses four 64 × 64 grayscale frames, with the squared errors pooled across the clip. Latency includes conversion of NumPy arrays in the RustScore binding.
+## Results at a glance
 
-![Grouped bars compare median latency in milliseconds for box IoU and video PSNR, split by float32 and float64 input. Horizontal marks show p95.](assets/benchmarks/vision-runtime.png)
+Python RustScore had a lower median in 10 of 36 same-language comparisons. At 1,000 observations, its float64 ROC AUC median was **0.109 ms** versus **1.207 ms** in scikit-learn. For the largest float32 video workload, NumPy took **0.0164 ms** and RustScore took **3.349 ms**. Base R had a lower median in all eight R comparisons on this host.
 
-| Metric | Input type | RustScore median / p95 ms | NumPy median / p95 ms | RustScore absolute error | NumPy absolute error |
-|---|---|---:|---:|---:|---:|
-| Box IoU | `float32` | 0.584 / 0.604 | 0.0713 / 0.0745 | `5.55e-16` | `3.56e-8` |
-| Box IoU | `float64` | 0.348 / 0.358 | 0.0417 / 0.0425 | `2.33e-15` | `0` |
-| Video PSNR | `float32` | 1.692 / 1.703 | 0.0120 / 0.0120 | `1.99e-13` | `4.96e-7` |
-| Video PSNR | `float64` | 1.688 / 1.711 | 0.0120 / 0.0122 | `8.53e-14` | `0` |
+Selected measurements from the full dataset appear below. Each latency cell shows median and p95 milliseconds per call.
 
-All eight measurements met the tolerances against direct formulas computed in `float64` from the same quantized inputs. NumPy had lower latency in all four comparisons. The run used an Intel Core i9-14900KF on Windows 10, Python 3.13.13, and NumPy 2.5.5. Each median and p95 uses 15 calibrated rounds. Reproduce it with `python benchmarks/bench_vision.py` after installing RustScore 0.3.0 and the Python benchmark dependencies. [Vision and video data](assets/benchmarks/vision.csv)
+| Workload | Input | Binding | RustScore median / p95 ms | Reference | Reference median / p95 ms |
+| --- | --- | --- | ---: | --- | ---: |
+| MAE, 1,000 observations | `float64` | Python | 0.160 / 0.170 | scikit-learn | 0.308 / 0.334 |
+| MAE, 100,000 observations | `float64` | Python | 12.510 / 12.804 | scikit-learn | 0.336 / 0.340 |
+| Box IoU, 128 boxes | `float32` | Python | 0.154 / 0.155 | NumPy | 0.0409 / 0.0411 |
+| Video PSNR, 8 × 64 × 64 | `float32` | Python | 3.349 / 3.390 | NumPy | 0.0164 / 0.0165 |
+| Binary hinge loss, 1,000 observations | `float64` | Python | 0.0925 / 0.0936 | TorchMetrics | 0.0878 / 0.0991 |
+| MAE, 100,000 observations | `float64` | R | 76.743 / 82.889 | Base R | 0.451 / 0.667 |
 
-## Tabular baseline in 0.0.0
+## Relative latency
 
-This run compares the RustScore 0.0.0 core, its public Python and R bindings, and equivalent scikit-learn and base R calculations. The benchmarks use four metrics on dense inputs of 1,000 and 100,000 observations.
+The bars show the RustScore binding's median divided by the matched reference median. A ratio below `1×` means the binding took less time on that workload. Each pair uses the same language, input shape, and dtype.
 
-## Latency
+![Horizontal bars show binding-to-reference median latency ratios, grouped by input dtype, with parity at 1×.](assets/benchmarks/current-runtime-ratios.png)
 
-![Eight logarithmic panels compare median and p95 latency for MAE, RMSE, R² and accuracy at both sizes. Each panel shows the Rust core, both Python implementations and both R implementations.](assets/benchmarks/runtime.png)
+## Absolute latency
 
-Each table cell shows median and p95 milliseconds per call. Regression uses `float64`. Accuracy uses identical 0 and 1 labels stored as `int64` in Rust and Python and `int32` in R.
+Each panel shows milliseconds per call on a logarithmic scale. The center marker is the median, the thick band spans p25 to p75, and the right tick is p95. Rust core timings start with native slices. The Python and R timings include input and result conversion through the installed public interfaces.
 
-| Observations | Metric | Rust core | Python RustScore | scikit-learn | R RustScore | Base R |
-|---:|---|---:|---:|---:|---:|---:|
-| 1,000 | MAE | 0.005753 / 0.005799 | 0.1621 / 0.1637 | 0.3176 / 0.3289 | 1.149 / 1.287 | 0.01254 / 0.01446 |
-| 1,000 | RMSE | 0.02064 / 0.02085 | 0.1770 / 0.1781 | 0.3383 / 0.4683 | 1.248 / 1.342 | 0.008206 / 0.01046 |
-| 1,000 | R² | 0.03550 / 0.03574 | 0.1161 / 0.1966 | 0.2263 / 0.3829 | 0.8042 / 0.8588 | 0.01274 / 0.01445 |
-| 1,000 | Accuracy | 0.0002879 / 0.0002908 | 0.1150 / 0.1157 | 0.3332 / 0.3395 | 0.7665 / 0.8275 | 0.006262 / 0.006593 |
-| 100,000 | MAE | 0.3338 / 0.3374 | 12.01 / 19.77 | 0.3325 / 0.5636 | 80.57 / 92.94 | 0.4436 / 0.6891 |
-| 100,000 | RMSE | 1.222 / 1.228 | 21.26 / 21.33 | 0.5857 / 0.6030 | 126.5 / 163.7 | 0.7385 / 0.8011 |
-| 100,000 | R² | 2.099 / 2.133 | 22.80 / 23.18 | 0.8398 / 0.8483 | 125.2 / 134.5 | 0.9136 / 1.069 |
-| 100,000 | Accuracy | 0.02448 / 0.02484 | 29.46 / 29.87 | 2.772 / 2.811 | 92.14 / 131.5 | 0.2606 / 0.2971 |
+### Float64 inputs
 
-On this machine, Python RustScore had lower medians than scikit-learn at 1,000 observations. At 100,000, scikit-learn had lower medians for all four metrics. Base R had lower medians than the R binding at both sizes. The comparison applies to the measured functions, inputs, versions, and entry points.
+![Median, interquartile range, and p95 latency in milliseconds per workload and implementation for float64 inputs.](assets/benchmarks/current-runtime-float64.png)
 
-## Precision
+### Float32 inputs
 
-![Two panels compare Python float32 and float64 latency ratios for MAE, RMSE and R². A third panel plots maximum absolute error by implementation and input dtype, with exact matches at zero.](assets/benchmarks/precision.png)
+![Median, interquartile range, and p95 latency in milliseconds per workload and implementation for float32 inputs.](assets/benchmarks/current-runtime-float32.png)
 
-All 52 results met their tolerances. Of those, 25 matched their reference exactly, including every accuracy case. The maximum absolute error across the `float64` inputs was `9.09e-15`. Across `float32` inputs it was `2.08e-8` for scikit-learn R² at 1,000 observations.
+### Integer inputs
 
-| Implementation | Max float32 error | Max float64 error | Max integer error |
-|---|---:|---:|---:|
-| Rust core | Unmeasured | `9.09e-15` | `0` |
-| Python RustScore | `2.94e-15` | `4.32e-15` | `0` |
-| scikit-learn | `2.08e-8` | `1.74e-18` | `0` |
-| R RustScore | Unmeasured | `4.32e-15` | `0` |
-| Base R | Unmeasured | `0` | `0` |
+![Median, interquartile range, and p95 latency in milliseconds for integer labels, split by workload and implementation.](assets/benchmarks/current-runtime-integer.png)
 
-Python measures `float32` error against a direct formula computed from the same quantized inputs. The dtype labels describe input storage. RustScore's numeric kernels operate on `float64` values. Base R supplies the direct-formula reference for the R cases, so its measured values reproduce that reference exactly. The plot places exact matches at zero using a linear region around zero and logarithmic spacing above it.
+## Timing variation
 
-Absolute and relative tolerances are `1e-6` and `1e-5` for `float32`, and `1e-11` and `1e-10` for all other inputs. Python uses `math.isclose`. Rust and R compare absolute error with the sum of the absolute tolerance and the relative tolerance times the absolute reference value.
+Each point is a timed round divided by its own workload median. This scale shows performance variation across rounds for both fast and slow calls. The CSV records the original timings and the median absolute deviation in milliseconds. [Round data](assets/benchmarks/current-rounds.csv)
 
-## Method
+![Actual round timings divided by their case median, grouped by implementation and dtype.](assets/benchmarks/current-variability.png)
 
-The three runners ran sequentially on an Intel Core i9-14900KF with Windows 10. The run used rustc 1.100.1, Python 3.13.13, NumPy 2.5.5, scikit-learn 1.9.1, and R 4.6.2. The environment file records the measured revision. [Environment and versions](assets/benchmarks/environment.json)
+## Numerical agreement
 
-Each runner prepares the deterministic input arrays and direct-formula references before timing. It warms up each implementation, calibrates the number of calls toward 25 ms per round, then records 15 rounds. It divides each round's elapsed time by its call count. The p95 uses the nearest rank, which is the largest of the 15 per-call round timings.
+All 96 cases passed their recorded tolerances. Forty matched their reference exactly. The largest absolute error was `1.10e-6` for NumPy video PSNR on float32 input, `3.27e-13` for RustScore video PSNR on float64 input, and `5.55e-16` for normalized mutual information on int64 labels.
 
-The Rust runner uses the optimized Release profile. Python and R call their installed public interfaces, so their timings include each call's argument and result conversions. The core timings start with Rust slices. The CSV contains values, reference values, errors, tolerances, and timing summaries for every case. [Benchmark data](assets/benchmarks/benchmarks.csv)
+![Maximum absolute and relative errors by implementation and dtype, with exact matches shown at zero.](assets/benchmarks/current-precision.png)
 
-## Reproduce
+The dtype labels describe input storage. RustScore evaluates numeric kernels in float64. For float32 workloads, the reference uses float64 formulas on the values stored in the float32 inputs. For array results such as pairwise distances and box IoU, every element must satisfy its tolerance. Relative error uses entries with a nonzero reference.
 
-Download the 0.0.0 Python and R packages used for these measurements. Install NumPy, scikit-learn, and Matplotlib for Python, and make `cargo` and `Rscript` available. Run the three benchmark commands in order from the repository root. [RustScore 0.0.0 artifacts](https://github.com/Hibra999/RustScore/releases/tag/v0.0.0) · [Python installation](python.md) · [R installation](r.md)
+## Method and reproduction
+
+The run used an Intel Core i9-14900KF on Windows 10 with Python 3.13.13, R 4.6.2, and Rust 1.100.1. The environment file records reference library versions, the measured RustScore source revision, and the SHA-256 fingerprints of the measured binaries. [Environment](assets/benchmarks/current-environment.json)
+
+The suite prepares deterministic inputs before timing. Each implementation gets three warmup calls and a calibration targeting 25 ms per batch. It records 21 rounds and divides batch time by calls per batch. The Python and R runners alternate which implementation goes first. Supported libraries run with a single thread. The p95 uses nearest rank and the quartiles use inclusive linear interpolation.
+
+Install the consolidated Python and R packages, NumPy, scikit-learn, Matplotlib, and TorchMetrics with CPU PyTorch. Check out the matching tag to run the included scripts. [Release packages](https://github.com/Hibra999/RustScore/releases/tag/v0.0.0-baseline.1) · [Python installation](python.md) · [R installation](r.md)
 
 ```sh
-python -c "from pathlib import Path; Path('.work').mkdir(exist_ok=True)"
-cargo run --locked --release -p rustscore-core --example benchmark > .work/bench-rust.csv
-python benchmarks/bench_python.py --output .work/bench-python.csv
-Rscript benchmarks/bench_r.R .work/bench-r.csv
+git checkout v0.0.0-baseline.1
+cargo build --locked --release -p rustscore-core --example benchmark
+python benchmarks/bench_suite.py --expect-version 0.0.0 --rounds 21 --rust-core target/release/examples/benchmark --rscript Rscript --torchmetrics
+python benchmarks/render_current.py
 ```
 
-Record the measurement machine and software versions in `.work/bench-environment.json`, using the published environment file as a template. Render the data and figures with the same script used for this page.
+On Windows, pass `target/release/examples/benchmark.exe` as the native executable. To generate just the figures, run the render command against the committed CSV files.
 
-```sh
-python benchmarks/render.py
-```
+## Historical runs
+
+- [Original 0.0.0 tabular results](assets/benchmarks/benchmarks.csv) · [Original environment](assets/benchmarks/environment.json) · [Original release](https://github.com/Hibra999/RustScore/releases/tag/v0.0.0)
+- [0.3.0 vision and video results](assets/benchmarks/vision.csv) · [Vision and video latency chart](assets/benchmarks/vision-runtime.png) · [0.3.0 release](https://github.com/Hibra999/RustScore/releases/tag/v0.3.0)

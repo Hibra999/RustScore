@@ -6,6 +6,9 @@ use rustscore_core::{
     MetricError, Result,
 };
 
+#[path = "classification_torch_dispatch.rs"]
+mod dispatch;
+
 fn split_name(name: &str) -> Option<(&str, Metric)> {
     if name == "torch_multilabel_confusion_matrix" {
         return Some((
@@ -53,7 +56,7 @@ fn generic_metric(name: &str) -> Option<&str> {
 }
 
 pub fn supports_name(name: &str) -> bool {
-    split_name(name).is_some() || generic_metric(name).is_some()
+    split_name(name).is_some() || generic_metric(name).is_some() || dispatch::supports_name(name)
 }
 
 fn leaves(value: &Value) -> Result<(Vec<usize>, Vec<&Value>)> {
@@ -95,6 +98,9 @@ pub fn evaluate(
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
+    if dispatch::supports_name(name) {
+        return dispatch::evaluate(name, y_true, y_pred, options);
+    }
     let generic = generic_metric(name);
     let (kind, metric) = if let Some(name) = generic {
         let kind = options.get("task").text()?;

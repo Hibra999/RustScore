@@ -1,6 +1,6 @@
 # Metric reference
 
-RustScore exposes 453 definitions in Python and R.
+RustScore exposes 484 definitions in Python and R.
 
 Run `import rustscore` before using the Python examples.
 
@@ -1919,6 +1919,72 @@ rustscore::evaluate_spearmanr(y_true = y_true, y_pred = y_pred, return_pvalue = 
 ```
 
 Expected result is `[0.5, 0.66666667]`.
+
+### torchmetrics_pearson_corrcoef
+
+Compute centered sample moments per output. Normalize each variance by the squared maximum absolute centered deviation and divide the covariance by the product of those deviations. Return NaN when a normalized variance is below the square root of float64 machine epsilon or when a normalized moment is nonfinite. Otherwise divide the normalized covariance by the geometric mean of the normalized variances and clamp to [-1, 1]. Single-output inputs return a scalar, including one-column matrices.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>r</mi><mo>&#x0003D;</mo><mfrac><mrow><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>&#x003C3;</mi><mi>x</mi></msub><msub><mi>&#x003C3;</mi><mi>y</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mfrac><mrow><msubsup><mi>&#x003C3;</mi><mi>x</mi><mn>2</mn></msubsup></mrow><mrow><msub><mo>max</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x0007C;</mo><mn>2</mn></msup></mrow></mfrac><mo>&#x0002C;</mo><mfrac><mrow><msubsup><mi>&#x003C3;</mi><mi>y</mi><mn>2</mn></msubsup></mrow><mrow><msub><mo>max</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x0007C;</mo><mn>2</mn></msup></mrow></mfrac><mo>&#x02265;</mo><msqrt><mrow><msub><mi>&#x003F5;</mi><mrow><mn>64</mn></mrow></msub></mrow></msqrt></mrow></math></div>
+
+`torchmetrics_pearson_corrcoef(y_true, y_pred)`
+
+```python
+y_true = [1, 2, 2, 4]
+y_pred = [3, 4, 1, 2]
+rustscore.torchmetrics_pearson_corrcoef(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(1, 2, 2, 4)
+y_pred <- c(3, 4, 1, 2)
+rustscore::torchmetrics_pearson_corrcoef(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `-0.30779351`.
+
+### torchmetrics_spearman_corrcoef
+
+Replace observations by their ranks, averaging ties, and calculate the population covariance and standard deviations of the ranks in float64. Divide the covariance by the product of standard deviations plus 10^-6 and clamp to [-1, 1]. A constant input produces zero. A vector returns a scalar. A matrix returns one coefficient per column, including a length-one vector for a one-column matrix.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>r</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>Cov</mo><mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>x</mi></msub><mo>&#x0002C;</mo><msub><mi>R</mi><mi>y</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>&#x003C3;</mi><mrow><msub><mi>R</mi><mi>x</mi></msub></mrow></msub><msub><mi>&#x003C3;</mi><mrow><msub><mi>R</mi><mi>y</mi></msub></mrow></msub><mo>&#x0002B;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_spearman_corrcoef(y_true, y_pred)`
+
+```python
+y_true = [[1], [2], [2], [4]]
+y_pred = [[3], [4], [1], [2]]
+rustscore.torchmetrics_spearman_corrcoef(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- matrix(c(1, 2, 2, 4), nrow = 4, byrow = TRUE)
+y_pred <- matrix(c(3, 4, 1, 2), nrow = 4, byrow = TRUE)
+rustscore::torchmetrics_spearman_corrcoef(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `[-0.3162275]`.
+
+### torchmetrics_concordance_corrcoef
+
+Multiply the TorchMetrics-style Pearson coefficient by twice the product of the sample standard deviations. Divide by the sum of the two sample variances and the squared difference of the sample means. Return one coefficient per output as a vector, including for a single input vector. Undefined Pearson coefficients propagate as NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C1;</mi><mi>c</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>r</mi><mspace width="0.167em" /><msub><mi>&#x003C3;</mi><mi>x</mi></msub><msub><mi>&#x003C3;</mi><mi>y</mi></msub></mrow><mrow><msubsup><mi>&#x003C3;</mi><mi>x</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>&#x003C3;</mi><mi>y</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_concordance_corrcoef(y_true, y_pred)`
+
+```python
+y_true = [1, 2, 2, 4]
+y_pred = [3, 4, 1, 2]
+rustscore.torchmetrics_concordance_corrcoef(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(1, 2, 2, 4)
+y_pred <- c(3, 4, 1, 2)
+rustscore::torchmetrics_concordance_corrcoef(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `[-0.30188679]`.
 
 ## Classification
 
@@ -6062,6 +6128,270 @@ rustscore::evaluate_roc_auc(references = references, prediction_scores = predict
 
 Expected result is `0.66666667`.
 
+### torch_accuracy
+
+Compute the fraction of correct classifications. Select binary, multiclass, or multilabel task. Provide num_classes or num_labels as required. The count-based reductions default to micro. Input shapes and numeric domains are always checked.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">y</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
+
+`torch_accuracy(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True)`
+
+```python
+y_true = [0, 0, 0, 1]
+y_pred = [0, 0, 0, 0]
+rustscore.torch_accuracy(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=2)
+```
+
+```r
+y_true <- c(0, 0, 0, 1)
+y_pred <- c(0, 0, 0, 0)
+rustscore::torch_accuracy(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 2)
+```
+
+Expected result is `0.75`.
+
+### torch_f1_score
+
+Compute the harmonic mean of precision and recall. Select binary, multiclass, or multilabel task. Provide num_classes or num_labels as required. The count-based reductions default to micro. Input shapes and numeric domains are always checked.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mn>2</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
+
+`torch_f1_score(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True, zero_division=0)`
+
+```python
+y_true = [0, 0, 1, 1]
+y_pred = [0.3, 0.8, 0.4, 0.9]
+rustscore.torch_f1_score(y_true=y_true, y_pred=y_pred, task='binary')
+```
+
+```r
+y_true <- c(0, 0, 1, 1)
+y_pred <- c(0.3, 0.8, 0.4, 0.9)
+rustscore::torch_f1_score(y_true = y_true, y_pred = y_pred, task = "binary")
+```
+
+Expected result is `0.5`.
+
+### torch_fbeta_score
+
+Combine precision and recall using beta, default one. Select binary, multiclass, or multilabel task. Provide num_classes or num_labels as required. The count-based reductions default to micro. Input shapes and numeric domains are always checked.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mrow><mi>&#x003B2;</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
+
+`torch_fbeta_score(y_true, y_pred, *, task, beta=1, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True, zero_division=0)`
+
+```python
+y_true = [0, 0, 1, 1]
+y_pred = [0.3, 0.8, 0.4, 0.9]
+rustscore.torch_fbeta_score(y_true=y_true, y_pred=y_pred, task='binary')
+```
+
+```r
+y_true <- c(0, 0, 1, 1)
+y_pred <- c(0.3, 0.8, 0.4, 0.9)
+rustscore::torch_fbeta_score(y_true = y_true, y_pred = y_pred, task = "binary")
+```
+
+Expected result is `0.5`.
+
+### torch_precision
+
+Divide true positives by predicted positives. Select binary, multiclass, or multilabel task. Provide num_classes or num_labels as required. The count-based reductions default to micro. Input shapes and numeric domains are always checked.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></mfrac></mrow></math></div>
+
+`torch_precision(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True, zero_division=0)`
+
+```python
+y_true = [0, 0, 1, 1]
+y_pred = [0.3, 0.8, 0.4, 0.9]
+rustscore.torch_precision(y_true=y_true, y_pred=y_pred, task='binary')
+```
+
+```r
+y_true <- c(0, 0, 1, 1)
+y_pred <- c(0.3, 0.8, 0.4, 0.9)
+rustscore::torch_precision(y_true = y_true, y_pred = y_pred, task = "binary")
+```
+
+Expected result is `0.5`.
+
+### torch_recall
+
+Divide true positives by actual positives. Select binary, multiclass, or multilabel task. Provide num_classes or num_labels as required. The count-based reductions default to micro. Input shapes and numeric domains are always checked.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
+
+`torch_recall(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True, zero_division=0)`
+
+```python
+y_true = [0, 0, 0, 1]
+y_pred = [0, 0, 0, 0]
+rustscore.torch_recall(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=2)
+```
+
+```r
+y_true <- c(0, 0, 0, 1)
+y_pred <- c(0, 0, 0, 0)
+rustscore::torch_recall(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 2)
+```
+
+Expected result is `0.75`.
+
+### torch_specificity
+
+Divide true negatives by actual negatives. Select binary, multiclass, or multilabel task. Provide num_classes or num_labels as required. The count-based reductions default to micro. Input shapes and numeric domains are always checked.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></mfrac></mrow></math></div>
+
+`torch_specificity(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True)`
+
+```python
+y_true = [0, 0, 1, 1]
+y_pred = [0.3, 0.8, 0.4, 0.9]
+rustscore.torch_specificity(y_true=y_true, y_pred=y_pred, task='binary')
+```
+
+```r
+y_true <- c(0, 0, 1, 1)
+y_pred <- c(0.3, 0.8, 0.4, 0.9)
+rustscore::torch_specificity(y_true = y_true, y_pred = y_pred, task = "binary")
+```
+
+Expected result is `0.5`.
+
+### torch_hamming_distance
+
+Return the fraction of incorrect positions. Select binary, multiclass, or multilabel task. Provide num_classes or num_labels as required. The count-based reductions default to micro. Input shapes and numeric domains are always checked.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>H</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="double-struck">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02260;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
+
+`torch_hamming_distance(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True)`
+
+```python
+y_true = [0, 0, 0, 1]
+y_pred = [0, 0, 0, 0]
+rustscore.torch_hamming_distance(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=2)
+```
+
+```r
+y_true <- c(0, 0, 0, 1)
+y_pred <- c(0, 0, 0, 0)
+rustscore::torch_hamming_distance(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 2)
+```
+
+Expected result is `0.25`.
+
+### torch_jaccard_index
+
+Divide true positives by the union of true and predicted positives. Select binary, multiclass, or multilabel task. The default averaging is macro. Provide num_classes for multiclass or num_labels for multilabel. Input shapes and numeric domains are always checked.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
+
+`torch_jaccard_index(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='macro', ignore_index=None, validate_args=True, zero_division=0)`
+
+```python
+y_true = [0, 0, 0, 1]
+y_pred = [0, 0, 0, 0]
+rustscore.torch_jaccard_index(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=2)
+```
+
+```r
+y_true <- c(0, 0, 0, 1)
+y_pred <- c(0, 0, 0, 0)
+rustscore::torch_jaccard_index(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 2)
+```
+
+Expected result is `0.375`.
+
+### torch_exact_match
+
+A sample matches when every nonignored position agrees. Select multiclass or multilabel task and provide num_classes or num_labels. Input shapes and numeric domains are always checked.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">M</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="double-struck">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
+
+`torch_exact_match(y_true, y_pred, *, task, num_classes=None, num_labels=None, threshold=0.5, multidim_average='global', ignore_index=None, validate_args=True)`
+
+```python
+y_true = [[1, 0], [0, 1], [1, 1]]
+y_pred = [[1, 0], [1, 1], [1, 1]]
+rustscore.torch_exact_match(y_true=y_true, y_pred=y_pred, task='multilabel', num_labels=2)
+```
+
+```r
+y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(1, 0, 1, 1, 1, 1), nrow = 3, byrow = TRUE)
+rustscore::torch_exact_match(y_true = y_true, y_pred = y_pred, task = "multilabel", num_labels = 2)
+```
+
+Expected result is `0.66666667`.
+
+### binary_hinge_loss
+
+Average the positive part of one minus the signed margin. Use dense targets and floating scores of equal shape. If any retained score lies outside [0, 1], apply sigmoid. Set squared for squared hinge. Matching ignore_index targets are removed before logits are detected.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><msub><mi>p</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mi>q</mi></msup><mo>&#x0002C;</mo><mspace width="1em" /><mi>q</mi><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
+
+`binary_hinge_loss(y_true, y_pred, *, squared=False, ignore_index=None, validate_args=False)`
+
+```python
+y_true = [0, 0, 1, 1, 1]
+y_pred = [0.25, 0.25, 0.55, 0.75, 0.75]
+rustscore.binary_hinge_loss(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 0, 1, 1, 1)
+y_pred <- c(0.25, 0.25, 0.55, 0.75, 0.75)
+rustscore::binary_hinge_loss(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.69`.
+
+### multiclass_hinge_loss
+
+Use scores of shape (N, C, ...) and targets (N, ...). If any retained score lies outside [0, 1], apply softmax across classes. Crammer–Singer returns a scalar; one-vs-all returns one loss per class. Set squared for squared hinge. Matching ignore_index targets are removed before logits are detected.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">S</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><mo>&#x0002B;</mo><msub><mo>max</mo><mrow><mi>c</mi><mo>&#x02260;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>c</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mi>q</mi></msup></mrow></math></div>
+
+`multiclass_hinge_loss(y_true, y_pred, *, num_classes, squared=False, multiclass_mode='crammer-singer', ignore_index=None, validate_args=False)`
+
+```python
+y_true = [0, 1, 2, 0]
+y_pred = [[0.25, 0.2, 0.55], [0.55, 0.05, 0.4], [0.1, 0.3, 0.6], [0.9, 0.05, 0.05]]
+rustscore.multiclass_hinge_loss(y_true=y_true, y_pred=y_pred, num_classes=3, multiclass_mode='one-vs-all')
+```
+
+```r
+y_true <- c(0, 1, 2, 0)
+y_pred <- matrix(c(0.25, 0.2, 0.55, 0.55, 0.05, 0.4, 0.1, 0.3, 0.6, 0.9, 0.05, 0.05), nrow = 4, byrow = TRUE)
+rustscore::multiclass_hinge_loss(y_true = y_true, y_pred = y_pred, num_classes = 3, multiclass_mode = "one-vs-all")
+```
+
+Expected result is `[0.875, 1.125, 1.1]`.
+
+### torch_hinge_loss
+
+Select binary or multiclass task and supply num_classes for multiclass. Scores outside [0, 1] are normalized with sigmoid or softmax. The multiclass mode controls scalar or per-class output. Set squared for squared hinge. Matching ignore_index targets are removed before logits are detected.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>m</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mi>q</mi></msup><mo>&#x0002C;</mo><mspace width="1em" /><mi>q</mi><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
+
+`torch_hinge_loss(y_true, y_pred, *, task, num_classes=None, squared=False, multiclass_mode='crammer-singer', ignore_index=None, validate_args=True)`
+
+```python
+y_true = [0, 1, 2, 0]
+y_pred = [[0.25, 0.2, 0.55], [0.55, 0.05, 0.4], [0.1, 0.3, 0.6], [0.9, 0.05, 0.05]]
+rustscore.torch_hinge_loss(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=3)
+```
+
+```r
+y_true <- c(0, 1, 2, 0)
+y_pred <- matrix(c(0.25, 0.2, 0.55, 0.55, 0.05, 0.4, 0.1, 0.3, 0.6, 0.9, 0.05, 0.05), nrow = 4, byrow = TRUE)
+rustscore::torch_hinge_loss(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 3)
+```
+
+Expected result is `0.9125`.
+
 ## Clustering
 
 ### adjusted_rand_index
@@ -6619,6 +6949,248 @@ rustscore::sklearn_davies_bouldin_score(x = x, labels = labels)
 ```
 
 Expected result is `0.41666667`.
+
+### torchmetrics_adjusted_rand_score
+
+Adjust pair agreements for chance. Empty input or matching partitions returns one.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>ARI</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mspace width="0.167em" /><mi>T</mi><mi>N</mi><mo>&#x02212;</mo><mi>F</mi><mi>P</mi><mspace width="0.167em" /><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_adjusted_rand_score(y_true, y_pred)`
+
+```python
+y_true = [0, 0, 0, 1, 1, 1]
+y_pred = [0, 0, 1, 1, 1, 1]
+rustscore.torchmetrics_adjusted_rand_score(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 0, 0, 1, 1, 1)
+y_pred <- c(0, 0, 1, 1, 1, 1)
+rustscore::torchmetrics_adjusted_rand_score(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.32432432`.
+
+### torchmetrics_rand_score
+
+Compute the fraction of pairs assigned consistently. Empty inputs and single observations return one.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>RI</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_rand_score(y_true, y_pred)`
+
+```python
+y_true = [0, 0, 0, 1, 1, 1]
+y_pred = [0, 0, 1, 1, 1, 1]
+rustscore.torchmetrics_rand_score(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 0, 0, 1, 1, 1)
+y_pred <- c(0, 0, 1, 1, 1, 1)
+rustscore::torchmetrics_rand_score(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.66666667`.
+
+### torchmetrics_fowlkes_mallows_index
+
+Return the geometric mean of recall and precision over same-cluster pairs. Return zero if no pair joins both partitions.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>FM</mo><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></msqrt></mrow></math></div>
+
+`torchmetrics_fowlkes_mallows_index(y_true, y_pred)`
+
+```python
+y_true = [0, 0, 0, 1, 1, 1]
+y_pred = [0, 0, 1, 1, 1, 1]
+rustscore.torchmetrics_fowlkes_mallows_index(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 0, 0, 1, 1, 1)
+y_pred <- c(0, 0, 1, 1, 1, 1)
+rustscore::torchmetrics_fowlkes_mallows_index(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.6172134`.
+
+### torchmetrics_mutual_info_score
+
+Report shared information in nats. Constant or empty partitions have zero mutual information.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mi>;</mi><mover accent="true"><mi>Y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></munder><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>log</mi><mfrac><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><msub><mi>p</mi><mi>i</mi></msub><msub><mi>p</mi><mi>j</mi></msub></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_mutual_info_score(y_true, y_pred)`
+
+```python
+y_true = [0, 0, 0, 1, 1, 1]
+y_pred = [0, 0, 1, 1, 1, 1]
+rustscore.torchmetrics_mutual_info_score(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 0, 0, 1, 1, 1)
+y_pred <- c(0, 0, 1, 1, 1, 1)
+rustscore::torchmetrics_mutual_info_score(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.31825708`.
+
+### torchmetrics_adjusted_mutual_info_score
+
+Subtract the expectation under fixed marginals. The denominator uses a sign-preserving float64 epsilon floor. TorchMetrics' float32 accumulation can differ for highly degenerate partitions.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>AMI</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>I</mi><mo>&#x02212;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>I</mi><mo stretchy="false">]</mo></mrow><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>Y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>E</mi><mo stretchy="false">[</mo><mi>I</mi><mo stretchy="false">]</mo></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_adjusted_mutual_info_score(y_true, y_pred, *, average_method='arithmetic')`
+
+```python
+y_true = [0, 0, 0, 1, 1, 1]
+y_pred = [0, 0, 1, 1, 1, 1]
+rustscore.torchmetrics_adjusted_mutual_info_score(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 0, 0, 1, 1, 1)
+y_pred <- c(0, 0, 1, 1, 1, 1)
+rustscore::torchmetrics_adjusted_mutual_info_score(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.35524532`.
+
+### torchmetrics_normalized_mutual_info_score
+
+Choose arithmetic, geometric, min, or max for the entropy average. Return zero when both partitions have zero entropy.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>NMI</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mi>;</mi><mover accent="true"><mi>Y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>Y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_normalized_mutual_info_score(y_true, y_pred, *, average_method='arithmetic')`
+
+```python
+y_true = [0, 0, 0, 1, 1, 1]
+y_pred = [0, 0, 1, 1, 1, 1]
+rustscore.torchmetrics_normalized_mutual_info_score(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 0, 0, 1, 1, 1)
+y_pred <- c(0, 0, 1, 1, 1, 1)
+rustscore::torchmetrics_normalized_mutual_info_score(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.47870397`.
+
+### torchmetrics_homogeneity_score
+
+Divide mutual information by reference entropy. An empty reference returns zero. A nonempty constant reference returns one.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>h</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mi>;</mi><mover accent="true"><mi>Y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_homogeneity_score(y_true, y_pred)`
+
+```python
+y_true = [0, 0, 0, 1, 1, 1]
+y_pred = [0, 0, 1, 1, 1, 1]
+rustscore.torchmetrics_homogeneity_score(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 0, 0, 1, 1, 1)
+y_pred <- c(0, 0, 1, 1, 1, 1)
+rustscore::torchmetrics_homogeneity_score(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.45914792`.
+
+### torchmetrics_completeness_score
+
+Divide mutual information by predicted entropy. Empty inputs and zero predicted entropy return one.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>c</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mi>;</mi><mover accent="true"><mi>Y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>Y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_completeness_score(y_true, y_pred)`
+
+```python
+y_true = [0, 0, 0, 1, 1, 1]
+y_pred = [0, 0, 1, 1, 1, 1]
+rustscore.torchmetrics_completeness_score(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 0, 0, 1, 1, 1)
+y_pred <- c(0, 0, 1, 1, 1, 1)
+rustscore::torchmetrics_completeness_score(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.5`.
+
+### torchmetrics_v_measure_score
+
+Combine homogeneity and completeness with beta. When both components are exactly zero, return one. Empty inputs return zero.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>V</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003B2;</mi><mo stretchy="false">&#x00029;</mo><mi>h</mi><mi>c</mi></mrow><mrow><mi>&#x003B2;</mi><mi>h</mi><mo>&#x0002B;</mo><mi>c</mi></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_v_measure_score(y_true, y_pred, *, beta=1.0)`
+
+```python
+y_true = [0, 0, 0, 1, 1, 1]
+y_pred = [0, 0, 1, 1, 1, 1]
+rustscore.torchmetrics_v_measure_score(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 0, 0, 1, 1, 1)
+y_pred <- c(0, 0, 1, 1, 1, 1)
+rustscore::torchmetrics_v_measure_score(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.47870397`.
+
+### torchmetrics_calinski_harabasz_score
+
+Compare dispersion between and within clusters. Supply one feature vector per row and a cluster label per row.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>CH</mo><mo>&#x0003D;</mo><mfrac><mrow><mo>tr</mo><mo stretchy="false">&#x00028;</mo><msub><mi>B</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo>tr</mo><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_calinski_harabasz_score(features, labels)`
+
+```python
+features = [[0], [1], [8], [9]]
+labels = [0, 0, 1, 1]
+rustscore.torchmetrics_calinski_harabasz_score(features=features, labels=labels)
+```
+
+```r
+features <- matrix(c(0, 1, 8, 9), nrow = 4, byrow = TRUE)
+labels <- c(0, 0, 1, 1)
+rustscore::torchmetrics_calinski_harabasz_score(features = features, labels = labels)
+```
+
+Expected result is `128`.
+
+### torchmetrics_davies_bouldin_score
+
+Average each cluster's largest ratio of common scatter to Euclidean centroid distance. Coincident centroids are excluded and values all within 1e-8 of zero return zero.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>DB</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>k</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mo>max</mo><mrow><mi>j</mi><mo>&#x02260;</mo><mi>i</mi></mrow></msub><mfrac><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>s</mi><mi>j</mi></msub></mrow><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>c</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>c</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_davies_bouldin_score(features, labels)`
+
+```python
+features = [[0], [1], [8], [9]]
+labels = [0, 0, 1, 1]
+rustscore.torchmetrics_davies_bouldin_score(features=features, labels=labels)
+```
+
+```r
+features <- matrix(c(0, 1, 8, 9), nrow = 4, byrow = TRUE)
+labels <- c(0, 0, 1, 1)
+rustscore::torchmetrics_davies_bouldin_score(features = features, labels = labels)
+```
+
+Expected result is `0.125`.
 
 ## Segmentation
 
@@ -7827,6 +8399,28 @@ rustscore::procrustes_disparity(reference_points = reference_points, predicted_p
 ```
 
 Expected result is `0.10714286`.
+
+### torchmetrics_procrustes_disparity
+
+Accepts equally shaped batch × points × coordinates arrays. Center each cloud and divide by its Frobenius norm. Form the cross-product of the standardized reference and prediction and take its singular value decomposition. Sum the singular values to obtain the scale, and multiply the left and transposed right singular vectors to obtain the rotation. Transform the standardized prediction by multiplying it by the transposed rotation and by the scale. Return the squared residual for each sample. Set return_all=True to obtain disparities, a batch-by-one scale matrix and a batch of rotation matrices. Reflections are allowed. Rank-deficient inputs can have multiple valid rotations. Following TorchMetrics 1.9.0, even with return_all=False a zero-spread cloud or failed decomposition returns a triple with scalar zero disparity, a vector of ones and a single identity matrix.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>X</mi><mrow><mi mathvariant="sans-serif">T</mi></mrow></msup><mi>Y</mi><mo>&#x0003D;</mo><mi>U</mi><mi>&#x003A3;</mi><msup><mi>V</mi><mrow><mi mathvariant="sans-serif">T</mi></mrow></msup><mo>&#x0002C;</mo><mspace width="2em" /><mi>R</mi><mo>&#x0003D;</mo><mi>U</mi><msup><mi>V</mi><mrow><mi mathvariant="sans-serif">T</mi></mrow></msup><mo>&#x0002C;</mo><mspace width="2em" /><mi>s</mi><mo>&#x0003D;</mo><mo>tr</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003A3;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mi>D</mi><mo>&#x0003D;</mo><mo>&#x02016;</mo><mi>X</mi><mo>&#x02212;</mo><mi>s</mi><mi>Y</mi><msup><mi>R</mi><mrow><mi mathvariant="sans-serif">T</mi></mrow></msup><msubsup><mo>&#x02016;</mo><mi>F</mi><mn>2</mn></msubsup></mrow></math></div>
+
+`torchmetrics_procrustes_disparity(reference_points, predicted_points, *, return_all=False)`
+
+```python
+reference_points = [[[0, 0], [2, 0], [1, 1], [-1, 2]]]
+predicted_points = [[[-1, 3], [0, 5], [-0.2, 4], [-5, 3]]]
+rustscore.torchmetrics_procrustes_disparity(reference_points=reference_points, predicted_points=predicted_points, return_all=True)
+```
+
+```r
+reference_points <- list(list(list(0, 0), list(2, 0), list(1, 1), list(-1, 2)))
+predicted_points <- list(list(list(-1, 3), list(0, 5), list(-0.2, 4), list(-5, 3)))
+rustscore::torchmetrics_procrustes_disparity(reference_points = reference_points, predicted_points = predicted_points, return_all = TRUE)
+```
+
+Expected result is `[[0.1515019], [[0.92113957]], [[[0.59213544, 0.80583846], [-0.80583846, 0.59213544]]]]`.
 
 ## Pairwise distances and kernels
 
@@ -9369,6 +9963,94 @@ rustscore::evaluate_squad(references = references, predictions = predictions, re
 ```
 
 Expected result is `[[exact_match, f1], [66.666667, 33.333333]]`.
+
+### evaluate_wer
+
+Collapse whitespace runs of at least two code points, trim edges, split words on ASCII spaces, and divide total segment edits by total reference words. A single internal tab stays inside a word. concatenate_texts=True follows JiWER corpus mode and retains segment boundaries. In this mode an all-silent reference corpus returns the number of inserted words.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msub><mi>d</mi><mrow><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>r</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>h</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mo stretchy="false">&#x0007C;</mo><msub><mi>r</mi><mi>i</mi></msub><msub><mo stretchy="false">&#x0007C;</mo><mrow><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub></mrow></mfrac></mrow></math></div>
+
+`evaluate_wer(references, predictions, *, concatenate_texts=False)`
+
+```python
+references = ['\t a\tb  c ', '']
+predictions = ['a b c', 'extra words']
+rustscore.evaluate_wer(references=references, predictions=predictions)
+```
+
+```r
+references <- c("\t a\tb  c ", "")
+predictions <- c("a b c", "extra words")
+rustscore::evaluate_wer(references = references, predictions = predictions)
+```
+
+Expected result is `2`.
+
+### evaluate_cer
+
+Trim surrounding whitespace, count edits over Unicode code points, and divide by the total number of reference characters. Internal whitespace counts. concatenate_texts=True follows JiWER corpus mode and retains segment boundaries. In this mode an all-silent reference corpus returns the number of inserted characters.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msub><mi>d</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>r</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>h</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mo stretchy="false">&#x0007C;</mo><msub><mi>r</mi><mi>i</mi></msub><msub><mo stretchy="false">&#x0007C;</mo><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow></mrow></msub></mrow></mfrac></mrow></math></div>
+
+`evaluate_cer(references, predictions, *, concatenate_texts=False)`
+
+```python
+references = [' café ', '']
+predictions = ['cafe', 'é']
+rustscore.evaluate_cer(references=references, predictions=predictions)
+```
+
+```r
+references <- c(" café ", "")
+predictions <- c("cafe", "é")
+rustscore::evaluate_cer(references = references, predictions = predictions)
+```
+
+Expected result is `0.5`.
+
+### evaluate_chrf
+
+Choose the highest-scoring reference per segment, keeping the first on ties. Aggregate per-order matches and counts across the selected pairs. By default average precision and recall over orders present on both sides before applying F-beta. With eps_smoothing=True average per-order F-beta with epsilon smoothing. Set word_order to zero for chrF or a positive number to add punctuation-aware word n-grams. Lowercasing uses Unicode 15.1, matching the Python 3.13 oracle. Returns the score on the 0–100 scale.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">F</mi></mrow><mrow><mi>&#x003B2;</mi></mrow></msub><mo>&#x0003D;</mo><mn>100</mn><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mover><mrow><mi>P</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mover><mrow><mi>R</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover></mrow><mrow><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mover><mrow><mi>P</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0002B;</mo><mover><mrow><mi>R</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover></mrow></mfrac></mrow></math></div>
+
+`evaluate_chrf(references, predictions, *, char_order=6, word_order=0, beta=2, lowercase=False, whitespace=False, eps_smoothing=False)`
+
+```python
+references = [['abd']]
+predictions = ['abc']
+rustscore.evaluate_chrf(references=references, predictions=predictions)
+```
+
+```r
+references <- matrix(c("abd"), nrow = 1, byrow = TRUE)
+predictions <- c("abc")
+rustscore::evaluate_chrf(references = references, predictions = predictions)
+```
+
+Expected result is `38.888889`.
+
+### evaluate_exact_agreement
+
+Average the indicator of equality for each pair of predictions. Empty paired vectors return NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
+
+`evaluate_exact_agreement(predictions1, predictions2)`
+
+```python
+predictions1 = [1, 4, 2]
+predictions2 = [1, 2, 2]
+rustscore.evaluate_exact_agreement(predictions1=predictions1, predictions2=predictions2)
+```
+
+```r
+predictions1 <- c(1, 4, 2)
+predictions2 <- c(1, 2, 2)
+rustscore::evaluate_exact_agreement(predictions1 = predictions1, predictions2 = predictions2)
+```
+
+Expected result is `0.66666667`.
 
 ## Audio comparison
 

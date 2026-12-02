@@ -1,11 +1,11 @@
 # R binding
 
-Download a matching binary from [GitHub Releases](https://github.com/Hibra999/RustScore/releases) on Windows or macOS. Linux users can build the source tarball with stable Rust, R development headers, and a C compiler.
+Download the matching binary of the consolidated release for Windows or macOS. Linux users can build the source tarball with stable Rust, R development headers, and a C compiler. [R packages for 0.0.0](https://github.com/Hibra999/RustScore/releases/tag/v0.0.0-baseline.1)
 
 Download the artifact to your working directory, then pass its filename to `install.packages()`.
 
 ```r
-artifact <- "rustscore_0.15.0.zip"
+artifact <- "rustscore_0.0.0.zip"
 install.packages(artifact, repos = NULL)
 ```
 

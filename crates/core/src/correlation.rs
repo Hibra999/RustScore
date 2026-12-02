@@ -3,6 +3,7 @@
 use crate::{MetricError, Result};
 
 pub mod scipy;
+pub mod torch;
 
 fn validate(a: &[f64], b: &[f64]) -> Result<()> {
     if a.len() != b.len() || a.len() < 2 || a.iter().chain(b).any(|v| !v.is_finite()) {

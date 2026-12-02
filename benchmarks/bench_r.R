@@ -1,11 +1,16 @@
 # Time the public RustScore wrappers and equivalent base R expressions.
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) > 1L) {
-  stop("Usage: Rscript benchmarks/bench_r.R [output.csv]", call. = FALSE)
+if (!length(args) %in% c(0L, 1L, 3L)) {
+  stop("Usage: Rscript benchmarks/bench_r.R [output.csv [rounds.csv rounds]]", call. = FALSE)
 }
 output_path <- if (length(args)) args[[1L]] else ".work/bench-r.csv"
-rounds <- 15L
+write_rounds <- length(args) == 3L
+rounds <- if (write_rounds) suppressWarnings(as.integer(args[[3L]])) else 15L
+if (is.na(rounds) || rounds < 5L) {
+  stop("At least five rounds are required", call. = FALSE)
+}
+warmup <- 3L
 abs_tol <- 1e-11
 rel_tol <- 1e-10
 
@@ -71,6 +76,7 @@ calibrate_calls <- function(run) {
 }
 
 results <- list()
+round_data <- list()
 for (n in c(1000L, 100000L)) {
   datasets <- inputs_for_size(n)
   for (metric in names(methods)) {
@@ -79,14 +85,35 @@ for (n in c(1000L, 100000L)) {
     prediction <- datasets[[dtype]][[2L]]
     implementations <- methods[[metric]]
     reference <- implementations[["base R"]](truth, prediction)
+    invoke <- lapply(implementations, function(score) {
+      force(score)
+      function() score(truth, prediction)
+    })
+    values <- vapply(invoke, function(run) {
+      for (j in seq_len(warmup)) run()
+      run()
+    }, numeric(1L))
+    calls_by_implementation <- vapply(invoke, calibrate_calls, numeric(1L))
+    timings <- lapply(invoke, function(run) numeric(rounds))
+    for (round_index in seq_len(rounds)) {
+      order <- names(invoke)
+      if (round_index %% 2L == 0L) order <- rev(order)
+      for (implementation in order) {
+        calls <- calls_by_implementation[[implementation]]
+        timings[[implementation]][[round_index]] <-
+          1000 * elapsed_seconds(invoke[[implementation]], calls) / calls
+      }
+    }
     for (implementation in names(implementations)) {
-      score <- implementations[[implementation]]
-      run <- function() score(truth, prediction)
-      value <- run()
-      run()
-      run()
-      calls <- calibrate_calls(run)
-      per_call_ms <- replicate(rounds, 1000 * elapsed_seconds(run, calls) / calls)
+      per_call_ms <- timings[[implementation]]
+      calls <- calls_by_implementation[[implementation]]
+      value <- values[[implementation]]
+      if (write_rounds) {
+        round_data[[length(round_data) + 1L]] <- data.frame(
+          language = "R", implementation = implementation, metric = metric, n = n,
+          dtype = dtype, round = seq_len(rounds), ms_per_call = per_call_ms
+        )
+      }
       abs_error <- abs(value - reference)
       results[[length(results) + 1L]] <- data.frame(
         language = "R",
@@ -112,3 +139,8 @@ for (n in c(1000L, 100000L)) {
 dir.create(dirname(output_path), recursive = TRUE, showWarnings = FALSE)
 utils::write.csv(do.call(rbind, results), output_path, row.names = FALSE)
 message(sprintf("Wrote %d measurements to %s", length(results), output_path))
+if (write_rounds) {
+  rounds_path <- args[[2L]]
+  dir.create(dirname(rounds_path), recursive = TRUE, showWarnings = FALSE)
+  utils::write.csv(do.call(rbind, round_data), rounds_path, row.names = FALSE)
+}

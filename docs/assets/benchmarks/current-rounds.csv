@@ -1,0 +1,2017 @@
+language,implementation,metric,n,dtype,family,input_shape,round,ms_per_call
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,1,0.00338115234375
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,2,0.0033746826171875
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,3,0.00337763671875
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,4,0.00337080078125
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,5,0.00337161865234375
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,6,0.003373974609375
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,7,0.00337286376953125
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,8,0.00336981201171875
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,9,0.00337274169921875
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,10,0.003372509765625
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,11,0.00336878662109375
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,12,0.00337088623046875
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,13,0.0033639404296875
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,14,0.00336802978515625
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,15,0.003402783203125
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,16,0.00336513671875
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,17,0.0033728759765625
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,18,0.0033734130859375
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,19,0.0033636962890625
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,20,0.003371923828125
+Rust,RustScore core,mean_absolute_error,1000,float64,regression,1000,21,0.003372314453125
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,1,0.012286279296875
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,2,0.01224580078125
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,3,0.0152841796875
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,4,0.020513037109375
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,5,0.020522314453125
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,6,0.020523876953125
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,7,0.020521533203125
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,8,0.0205138671875
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,9,0.020512353515625
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,10,0.020502880859375
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,11,0.020510888671875
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,12,0.02051181640625
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,13,0.02050576171875
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,14,0.02050419921875
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,15,0.020505419921875
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,16,0.020498388671875
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,17,0.02050205078125
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,18,0.020526806640625
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,19,0.0205779296875
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,20,0.02058564453125
+Rust,RustScore core,root_mean_squared_error,1000,float64,regression,1000,21,0.02049189453125
+Rust,RustScore core,r_squared,1000,float64,regression,1000,1,0.03529550781249999
+Rust,RustScore core,r_squared,1000,float64,regression,1000,2,0.035279296875
+Rust,RustScore core,r_squared,1000,float64,regression,1000,3,0.03527998046875
+Rust,RustScore core,r_squared,1000,float64,regression,1000,4,0.0352421875
+Rust,RustScore core,r_squared,1000,float64,regression,1000,5,0.03523154296875
+Rust,RustScore core,r_squared,1000,float64,regression,1000,6,0.03527285156250001
+Rust,RustScore core,r_squared,1000,float64,regression,1000,7,0.03527666015625
+Rust,RustScore core,r_squared,1000,float64,regression,1000,8,0.0352412109375
+Rust,RustScore core,r_squared,1000,float64,regression,1000,9,0.0352521484375
+Rust,RustScore core,r_squared,1000,float64,regression,1000,10,0.0352263671875
+Rust,RustScore core,r_squared,1000,float64,regression,1000,11,0.03519091796875
+Rust,RustScore core,r_squared,1000,float64,regression,1000,12,0.0353451171875
+Rust,RustScore core,r_squared,1000,float64,regression,1000,13,0.03528759765625
+Rust,RustScore core,r_squared,1000,float64,regression,1000,14,0.03526562499999999
+Rust,RustScore core,r_squared,1000,float64,regression,1000,15,0.03528984374999999
+Rust,RustScore core,r_squared,1000,float64,regression,1000,16,0.03529462890625
+Rust,RustScore core,r_squared,1000,float64,regression,1000,17,0.0352984375
+Rust,RustScore core,r_squared,1000,float64,regression,1000,18,0.0352734375
+Rust,RustScore core,r_squared,1000,float64,regression,1000,19,0.03531142578125
+Rust,RustScore core,r_squared,1000,float64,regression,1000,20,0.03531904296875001
+Rust,RustScore core,r_squared,1000,float64,regression,1000,21,0.03529599609375
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,1,0.00028722305297852
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,2,0.0002871467590332
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,3,0.00028673706054687
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,4,0.0002872688293457
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,5,0.00028681030273438
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,6,0.00028935394287109
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,7,0.00028651733398438
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,8,0.00028649291992188
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,9,0.00028650512695312
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,10,0.00028656463623047
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,11,0.00028666076660156
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,12,0.00028688354492188
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,13,0.00028660125732422
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,14,0.00028655395507813
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,15,0.0002857666015625
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,16,0.0002860969543457
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,17,0.0002857795715332
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,18,0.00028601684570313
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,19,0.00028710327148437
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,20,0.0002861946105957
+Rust,RustScore core,accuracy_score,1000,int64,classification,1000,21,0.0002859245300293
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,1,0.5468859375
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,2,0.5486468750000001
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,3,0.5421484375
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,4,0.54436875
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,5,0.5507421875
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,6,0.5470078125
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,7,0.5447890625
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,8,0.54564375
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,9,0.5475765625
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,10,0.546496875
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,11,0.5458875
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,12,0.5459859375
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,13,0.5457640625
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,14,0.5463234375
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,15,0.5479390625
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,16,0.54640625
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,17,0.5458171875
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,18,0.54676875
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,19,0.5468484375
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,20,0.547125
+Rust,RustScore core,mean_absolute_error,100000,float64,regression,100000,21,0.5469875000000001
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,1,2.04653125
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,2,2.0428125
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,3,2.0470625
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,4,2.0428249999999997
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,5,2.048425
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,6,2.045825
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,7,2.04190625
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,8,2.04488125
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,9,2.0418
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,10,2.04309375
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,11,2.0428375
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,12,2.0494624999999997
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,13,2.0412125
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,14,2.04200625
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,15,2.0431375000000003
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,16,2.041375
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,17,2.04291875
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,18,2.03930625
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,19,2.0417187500000002
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,20,2.04236875
+Rust,RustScore core,root_mean_squared_error,100000,float64,regression,100000,21,2.0414375
+Rust,RustScore core,r_squared,100000,float64,regression,100000,1,3.5112875
+Rust,RustScore core,r_squared,100000,float64,regression,100000,2,3.513275
+Rust,RustScore core,r_squared,100000,float64,regression,100000,3,3.51585
+Rust,RustScore core,r_squared,100000,float64,regression,100000,4,3.5168500000000003
+Rust,RustScore core,r_squared,100000,float64,regression,100000,5,3.5097125
+Rust,RustScore core,r_squared,100000,float64,regression,100000,6,3.5257
+Rust,RustScore core,r_squared,100000,float64,regression,100000,7,3.5182124999999997
+Rust,RustScore core,r_squared,100000,float64,regression,100000,8,3.5182875
+Rust,RustScore core,r_squared,100000,float64,regression,100000,9,3.52955
+Rust,RustScore core,r_squared,100000,float64,regression,100000,10,3.513875
+Rust,RustScore core,r_squared,100000,float64,regression,100000,11,3.5170624999999998
+Rust,RustScore core,r_squared,100000,float64,regression,100000,12,3.51395
+Rust,RustScore core,r_squared,100000,float64,regression,100000,13,3.51565
+Rust,RustScore core,r_squared,100000,float64,regression,100000,14,3.514825
+Rust,RustScore core,r_squared,100000,float64,regression,100000,15,3.5172375000000002
+Rust,RustScore core,r_squared,100000,float64,regression,100000,16,3.5177
+Rust,RustScore core,r_squared,100000,float64,regression,100000,17,3.513975
+Rust,RustScore core,r_squared,100000,float64,regression,100000,18,3.5192375
+Rust,RustScore core,r_squared,100000,float64,regression,100000,19,3.5199
+Rust,RustScore core,r_squared,100000,float64,regression,100000,20,3.514725
+Rust,RustScore core,r_squared,100000,float64,regression,100000,21,3.5106375
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,1,0.024175390625
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,2,0.024135107421875
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,3,0.02443349609375
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,4,0.02416650390625
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,5,0.024115625
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,6,0.0241533203125
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,7,0.0245203125
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,8,0.0242609375
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,9,0.02437451171875
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,10,0.024544384765625
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,11,0.024535400390625
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,12,0.02418515625
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,13,0.02426845703125
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,14,0.024301416015625
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,15,0.02442998046875
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,16,0.02416943359375
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,17,0.02439873046875
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,18,0.024376953125
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,19,0.0243666015625
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,20,0.024307421875
+Rust,RustScore core,accuracy_score,100000,int64,classification,100000,21,0.024472021484375
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,1,0.09590076628352491
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,2,0.09639961685823756
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,3,0.09556590038314176
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,4,0.09671647509578545
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,5,0.09542413793103448
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,6,0.0958735632183908
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,7,0.09570191570881226
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,8,0.09634942528735632
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,9,0.096644061302682
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,10,0.09627624521072797
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,11,0.09599923371647509
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,12,0.09578812260536398
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,13,0.09577471264367815
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,14,0.09619846743295019
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,15,0.09646819923371647
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,16,0.09664674329501916
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,17,0.0960080459770115
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,18,0.09614865900383142
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,19,0.09609157088122605
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,20,0.09633256704980842
+Python,RustScore,mean_absolute_error,1000,float32,regression,1000,21,0.09607011494252873
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,1,0.19182539682539684
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,2,0.18871587301587303
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,3,0.19492698412698412
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,4,0.1929857142857143
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,5,0.1913642857142857
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,6,0.18810873015873014
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,7,0.19008492063492063
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,8,0.1888730158730159
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,9,0.1919769841269841
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,10,0.18886349206349207
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,11,0.18995238095238096
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,12,0.18878333333333333
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,13,0.1904126984126984
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,14,0.18934047619047617
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,15,0.1931579365079365
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,16,0.19058888888888886
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,17,0.19222539682539683
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,18,0.18929761904761905
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,19,0.19127222222222223
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,20,0.18903015873015871
+Python,scikit-learn,mean_absolute_error,1000,float32,regression,1000,21,0.19116111111111111
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,1,0.10461008403361344
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,2,0.10464243697478992
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,3,0.10441764705882352
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,4,0.10532815126050421
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,5,0.1052235294117647
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,6,0.10522983193277312
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,7,0.10507100840336134
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,8,0.10514327731092438
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,9,0.10496848739495798
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,10,0.10516974789915966
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,11,0.10485462184873949
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,12,0.10479159663865546
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,13,0.10463823529411766
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,14,0.10476470588235294
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,15,0.10516344537815125
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,16,0.10481008403361344
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,17,0.1045689075630252
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,18,0.1045609243697479
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,19,0.10455378151260504
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,20,0.10439411764705883
+Python,RustScore,root_mean_squared_error,1000,float32,regression,1000,21,0.10432226890756302
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,1,0.20356016260162602
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,2,0.20267723577235772
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,3,0.20398292682926827
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,4,0.20245447154471546
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,5,0.20304227642276423
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,6,0.20232113821138212
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,7,0.20373821138211384
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,8,0.20211138211382113
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,9,0.20341626016260161
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,10,0.20217154471544715
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,11,0.20452764227642276
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,12,0.20264878048780488
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,13,0.20340975609756098
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,14,0.20238536585365852
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,15,0.20476422764227642
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,16,0.2023479674796748
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,17,0.2034959349593496
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,18,0.20234146341463413
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,19,0.20320650406504065
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,20,0.20231219512195123
+Python,scikit-learn,root_mean_squared_error,1000,float32,regression,1000,21,0.20464796747967479
+Python,RustScore,r_squared,1000,float32,regression,1000,1,0.11496146788990826
+Python,RustScore,r_squared,1000,float32,regression,1000,2,0.11473302752293578
+Python,RustScore,r_squared,1000,float32,regression,1000,3,0.11471009174311926
+Python,RustScore,r_squared,1000,float32,regression,1000,4,0.11482385321100917
+Python,RustScore,r_squared,1000,float32,regression,1000,5,0.11459495412844037
+Python,RustScore,r_squared,1000,float32,regression,1000,6,0.11476284403669725
+Python,RustScore,r_squared,1000,float32,regression,1000,7,0.1148454128440367
+Python,RustScore,r_squared,1000,float32,regression,1000,8,0.11494036697247706
+Python,RustScore,r_squared,1000,float32,regression,1000,9,0.11488853211009176
+Python,RustScore,r_squared,1000,float32,regression,1000,10,0.11481009174311926
+Python,RustScore,r_squared,1000,float32,regression,1000,11,0.11458623853211009
+Python,RustScore,r_squared,1000,float32,regression,1000,12,0.11517201834862385
+Python,RustScore,r_squared,1000,float32,regression,1000,13,0.11436743119266055
+Python,RustScore,r_squared,1000,float32,regression,1000,14,0.11534587155963302
+Python,RustScore,r_squared,1000,float32,regression,1000,15,0.11563669724770642
+Python,RustScore,r_squared,1000,float32,regression,1000,16,0.11522477064220184
+Python,RustScore,r_squared,1000,float32,regression,1000,17,0.1317756880733945
+Python,RustScore,r_squared,1000,float32,regression,1000,18,0.19228623853211008
+Python,RustScore,r_squared,1000,float32,regression,1000,19,0.19468944954128442
+Python,RustScore,r_squared,1000,float32,regression,1000,20,0.19209908256880737
+Python,RustScore,r_squared,1000,float32,regression,1000,21,0.1914637614678899
+Python,scikit-learn,r_squared,1000,float32,regression,1000,1,0.22382857142857143
+Python,scikit-learn,r_squared,1000,float32,regression,1000,2,0.2222705357142857
+Python,scikit-learn,r_squared,1000,float32,regression,1000,3,0.2232205357142857
+Python,scikit-learn,r_squared,1000,float32,regression,1000,4,0.22284464285714287
+Python,scikit-learn,r_squared,1000,float32,regression,1000,5,0.22419375
+Python,scikit-learn,r_squared,1000,float32,regression,1000,6,0.22295446428571428
+Python,scikit-learn,r_squared,1000,float32,regression,1000,7,0.2248982142857143
+Python,scikit-learn,r_squared,1000,float32,regression,1000,8,0.22433660714285714
+Python,scikit-learn,r_squared,1000,float32,regression,1000,9,0.22405
+Python,scikit-learn,r_squared,1000,float32,regression,1000,10,0.22257232142857142
+Python,scikit-learn,r_squared,1000,float32,regression,1000,11,0.22355535714285713
+Python,scikit-learn,r_squared,1000,float32,regression,1000,12,0.22202678571428572
+Python,scikit-learn,r_squared,1000,float32,regression,1000,13,0.22520535714285714
+Python,scikit-learn,r_squared,1000,float32,regression,1000,14,0.222075
+Python,scikit-learn,r_squared,1000,float32,regression,1000,15,0.22450714285714288
+Python,scikit-learn,r_squared,1000,float32,regression,1000,16,0.2229107142857143
+Python,scikit-learn,r_squared,1000,float32,regression,1000,17,0.37499464285714285
+Python,scikit-learn,r_squared,1000,float32,regression,1000,18,0.37234464285714286
+Python,scikit-learn,r_squared,1000,float32,regression,1000,19,0.37660625
+Python,scikit-learn,r_squared,1000,float32,regression,1000,20,0.37246696428571424
+Python,scikit-learn,r_squared,1000,float32,regression,1000,21,0.37363839285714284
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,1,0.15967628205128206
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,2,0.15979166666666667
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,3,0.15947435897435897
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,4,0.16019679487179486
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,5,0.15928910256410256
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,6,0.16028589743589744
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,7,0.15947628205128206
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,8,0.1598929487179487
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,9,0.15992884615384614
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,10,0.1600525641025641
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,11,0.15950192307692307
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,12,0.1607455128205128
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,13,0.1795179487179487
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,14,0.16972115384615385
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,15,0.1683551282051282
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,16,0.16039935897435897
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,17,0.15939807692307695
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,18,0.15972692307692307
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,19,0.1594705128205128
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,20,0.15955128205128205
+Python,RustScore,mean_absolute_error,1000,float64,regression,1000,21,0.1592602564102564
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,1,0.3075395061728395
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,2,0.3062938271604938
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,3,0.3094469135802469
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,4,0.3074975308641975
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,5,0.30984567901234567
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,6,0.30778518518518516
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,7,0.31017654320987653
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,8,0.30682716049382713
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,9,0.31269753086419755
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,10,0.3063246913580247
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,11,0.308920987654321
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,12,0.3070320987654321
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,13,0.3365814814814815
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,14,0.3323086419753086
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,15,0.3339172839506173
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,16,0.32681851851851856
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,17,0.30823703703703703
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,18,0.30446172839506175
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,19,0.30666172839506173
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,20,0.3031888888888889
+Python,scikit-learn,mean_absolute_error,1000,float64,regression,1000,21,0.304379012345679
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,1,0.1744909722222222
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,2,0.1748340277777778
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,3,0.17432291666666666
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,4,0.17493611111111113
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,5,0.17462847222222222
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,6,0.17474236111111113
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,7,0.1750611111111111
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,8,0.17639236111111112
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,9,0.17630208333333333
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,10,0.17444722222222223
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,11,0.17460486111111112
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,12,0.17486944444444444
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,13,0.17442083333333333
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,14,0.17475
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,15,0.1746625
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,16,0.17475416666666665
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,17,0.17468263888888888
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,18,0.17468611111111113
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,19,0.17462569444444445
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,20,0.17488611111111113
+Python,RustScore,root_mean_squared_error,1000,float64,regression,1000,21,0.17449375
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,1,0.3262090909090909
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,2,0.3244662337662338
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,3,0.32632467532467535
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,4,0.32791948051948056
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,5,0.32754545454545453
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,6,0.3250987012987013
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,7,0.3320181818181818
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,8,0.32509610389610394
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,9,0.32854285714285714
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,10,0.32418051948051946
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,11,0.3263831168831169
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,12,0.32443116883116885
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,13,0.3270064935064935
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,14,0.325212987012987
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,15,0.3275558441558442
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,16,0.32526233766233764
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,17,0.3275597402597403
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,18,0.3281974025974026
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,19,0.3283103896103896
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,20,0.32611428571428575
+Python,scikit-learn,root_mean_squared_error,1000,float64,regression,1000,21,0.32857662337662336
+Python,RustScore,r_squared,1000,float64,regression,1000,1,0.19274108527131784
+Python,RustScore,r_squared,1000,float64,regression,1000,2,0.19285968992248062
+Python,RustScore,r_squared,1000,float64,regression,1000,3,0.19139844961240313
+Python,RustScore,r_squared,1000,float64,regression,1000,4,0.19309457364341084
+Python,RustScore,r_squared,1000,float64,regression,1000,5,0.19311627906976744
+Python,RustScore,r_squared,1000,float64,regression,1000,6,0.1921906976744186
+Python,RustScore,r_squared,1000,float64,regression,1000,7,0.19165813953488373
+Python,RustScore,r_squared,1000,float64,regression,1000,8,0.19188992248062015
+Python,RustScore,r_squared,1000,float64,regression,1000,9,0.1916968992248062
+Python,RustScore,r_squared,1000,float64,regression,1000,10,0.19184108527131782
+Python,RustScore,r_squared,1000,float64,regression,1000,11,0.19143798449612404
+Python,RustScore,r_squared,1000,float64,regression,1000,12,0.1919953488372093
+Python,RustScore,r_squared,1000,float64,regression,1000,13,0.19153798449612403
+Python,RustScore,r_squared,1000,float64,regression,1000,14,0.19213720930232558
+Python,RustScore,r_squared,1000,float64,regression,1000,15,0.19117441860465118
+Python,RustScore,r_squared,1000,float64,regression,1000,16,0.19143410852713177
+Python,RustScore,r_squared,1000,float64,regression,1000,17,0.19136511627906977
+Python,RustScore,r_squared,1000,float64,regression,1000,18,0.19201550387596897
+Python,RustScore,r_squared,1000,float64,regression,1000,19,0.19401317829457365
+Python,RustScore,r_squared,1000,float64,regression,1000,20,0.1932937984496124
+Python,RustScore,r_squared,1000,float64,regression,1000,21,0.19201705426356588
+Python,scikit-learn,r_squared,1000,float64,regression,1000,1,0.36658030303030303
+Python,scikit-learn,r_squared,1000,float64,regression,1000,2,0.3655712121212121
+Python,scikit-learn,r_squared,1000,float64,regression,1000,3,0.37856515151515147
+Python,scikit-learn,r_squared,1000,float64,regression,1000,4,0.36717424242424246
+Python,scikit-learn,r_squared,1000,float64,regression,1000,5,0.3758621212121212
+Python,scikit-learn,r_squared,1000,float64,regression,1000,6,0.3636121212121212
+Python,scikit-learn,r_squared,1000,float64,regression,1000,7,0.36326060606060606
+Python,scikit-learn,r_squared,1000,float64,regression,1000,8,0.3577439393939394
+Python,scikit-learn,r_squared,1000,float64,regression,1000,9,0.3649030303030303
+Python,scikit-learn,r_squared,1000,float64,regression,1000,10,0.3602787878787879
+Python,scikit-learn,r_squared,1000,float64,regression,1000,11,0.36301363636363637
+Python,scikit-learn,r_squared,1000,float64,regression,1000,12,0.3591515151515151
+Python,scikit-learn,r_squared,1000,float64,regression,1000,13,0.3618909090909091
+Python,scikit-learn,r_squared,1000,float64,regression,1000,14,0.35870151515151516
+Python,scikit-learn,r_squared,1000,float64,regression,1000,15,0.36210454545454546
+Python,scikit-learn,r_squared,1000,float64,regression,1000,16,0.3585984848484849
+Python,scikit-learn,r_squared,1000,float64,regression,1000,17,0.36220909090909087
+Python,scikit-learn,r_squared,1000,float64,regression,1000,18,0.3589651515151515
+Python,scikit-learn,r_squared,1000,float64,regression,1000,19,0.41632575757575757
+Python,scikit-learn,r_squared,1000,float64,regression,1000,20,0.3889
+Python,scikit-learn,r_squared,1000,float64,regression,1000,21,0.36890151515151515
+Python,RustScore,accuracy_score,1000,int64,classification,1000,1,0.21015
+Python,RustScore,accuracy_score,1000,int64,classification,1000,2,0.21085084745762714
+Python,RustScore,accuracy_score,1000,int64,classification,1000,3,0.2105135593220339
+Python,RustScore,accuracy_score,1000,int64,classification,1000,4,0.21233728813559324
+Python,RustScore,accuracy_score,1000,int64,classification,1000,5,0.24052542372881355
+Python,RustScore,accuracy_score,1000,int64,classification,1000,6,0.22678728813559323
+Python,RustScore,accuracy_score,1000,int64,classification,1000,7,0.21611864406779663
+Python,RustScore,accuracy_score,1000,int64,classification,1000,8,0.21036101694915255
+Python,RustScore,accuracy_score,1000,int64,classification,1000,9,0.20969491525423728
+Python,RustScore,accuracy_score,1000,int64,classification,1000,10,0.21051949152542374
+Python,RustScore,accuracy_score,1000,int64,classification,1000,11,0.20949237288135591
+Python,RustScore,accuracy_score,1000,int64,classification,1000,12,0.20979491525423727
+Python,RustScore,accuracy_score,1000,int64,classification,1000,13,0.20978305084745763
+Python,RustScore,accuracy_score,1000,int64,classification,1000,14,0.21031016949152542
+Python,RustScore,accuracy_score,1000,int64,classification,1000,15,0.20964322033898306
+Python,RustScore,accuracy_score,1000,int64,classification,1000,16,0.2100822033898305
+Python,RustScore,accuracy_score,1000,int64,classification,1000,17,0.2095042372881356
+Python,RustScore,accuracy_score,1000,int64,classification,1000,18,0.21030677966101693
+Python,RustScore,accuracy_score,1000,int64,classification,1000,19,0.20931271186440675
+Python,RustScore,accuracy_score,1000,int64,classification,1000,20,0.2105813559322034
+Python,RustScore,accuracy_score,1000,int64,classification,1000,21,0.21051440677966102
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,1,0.5610488888888889
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,2,0.5521466666666667
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,3,0.5598955555555555
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,4,0.5627044444444445
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,5,0.6574177777777778
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,6,0.6101666666666666
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,7,0.5642822222222222
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,8,0.5483577777777777
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,9,0.5598311111111112
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,10,0.5516622222222223
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,11,0.5595733333333334
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,12,0.5477444444444445
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,13,0.5571177777777777
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,14,0.5487888888888889
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,15,0.5557866666666667
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,16,0.5467066666666667
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,17,0.5643111111111111
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,18,0.5524666666666667
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,19,0.5593888888888888
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,20,0.5469311111111111
+Python,scikit-learn,accuracy_score,1000,int64,classification,1000,21,0.5633311111111111
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,1,20.322
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,2,12.4515
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,3,12.2548
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,4,12.178
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,5,14.9599
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,6,12.1687
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,7,12.2019
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,8,12.5948
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,9,12.5009
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,10,12.2875
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,11,12.1753
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,12,12.206
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,13,12.1634
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,14,12.439
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,15,12.2506
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,16,12.2321
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,17,12.2113
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,18,12.2977
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,19,12.1349
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,20,12.2429
+Python,RustScore,mean_absolute_error,100000,float32,regression,100000,21,12.229
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,1,0.40755471698113205
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,2,0.27241132075471697
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,3,0.28128490566037734
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,4,0.271677358490566
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,5,0.28131509433962265
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,6,0.2725754716981132
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,7,0.28128679245283017
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,8,0.2714679245283019
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,9,0.2830415094339623
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,10,0.27311320754716983
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,11,0.28026226415094335
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,12,0.27232830188679247
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,13,0.2818622641509434
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,14,0.2718867924528302
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,15,0.28148867924528304
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,16,0.2737075471698113
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,17,0.28247735849056604
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,18,0.2752566037735849
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,19,0.28471886792452833
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,20,0.2748849056603774
+Python,scikit-learn,mean_absolute_error,100000,float32,regression,100000,21,0.28395471698113206
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,1,12.93155
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,2,12.9646
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,3,12.84515
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,4,13.0304
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,5,12.7467
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,6,13.38105
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,7,12.9305
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,8,13.72735
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,9,13.25295
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,10,13.1577
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,11,13.06865
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,12,13.11665
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,13,13.1618
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,14,13.13805
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,15,13.22955
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,16,13.1301
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,17,13.27395
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,18,13.20285
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,19,12.9668
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,20,13.01625
+Python,RustScore,root_mean_squared_error,100000,float32,regression,100000,21,12.8821
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,1,0.29417906976744185
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,2,0.2899744186046512
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,3,0.29445116279069766
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,4,0.2900360465116279
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,5,0.2939674418604651
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,6,0.2929604651162791
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,7,0.29695232558139534
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,8,0.28931976744186044
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,9,0.2966476744186046
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,10,0.2890860465116279
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,11,0.2958
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,12,0.2890953488372093
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,13,0.2956674418604651
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,14,0.28933837209302327
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,15,0.2964116279069767
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,16,0.2904069767441861
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,17,0.29776511627906976
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,18,0.28981511627906975
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,19,0.29501627906976746
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,20,0.2908139534883721
+Python,scikit-learn,root_mean_squared_error,100000,float32,regression,100000,21,0.2952744186046512
+Python,RustScore,r_squared,100000,float32,regression,100000,1,13.85195
+Python,RustScore,r_squared,100000,float32,regression,100000,2,13.8392
+Python,RustScore,r_squared,100000,float32,regression,100000,3,14.0497
+Python,RustScore,r_squared,100000,float32,regression,100000,4,13.95545
+Python,RustScore,r_squared,100000,float32,regression,100000,5,14.0473
+Python,RustScore,r_squared,100000,float32,regression,100000,6,14.22325
+Python,RustScore,r_squared,100000,float32,regression,100000,7,14.08985
+Python,RustScore,r_squared,100000,float32,regression,100000,8,14.1685
+Python,RustScore,r_squared,100000,float32,regression,100000,9,14.28725
+Python,RustScore,r_squared,100000,float32,regression,100000,10,14.27295
+Python,RustScore,r_squared,100000,float32,regression,100000,11,14.03875
+Python,RustScore,r_squared,100000,float32,regression,100000,12,14.1168
+Python,RustScore,r_squared,100000,float32,regression,100000,13,13.9564
+Python,RustScore,r_squared,100000,float32,regression,100000,14,14.20085
+Python,RustScore,r_squared,100000,float32,regression,100000,15,14.01605
+Python,RustScore,r_squared,100000,float32,regression,100000,16,14.4995
+Python,RustScore,r_squared,100000,float32,regression,100000,17,14.99265
+Python,RustScore,r_squared,100000,float32,regression,100000,18,14.87185
+Python,RustScore,r_squared,100000,float32,regression,100000,19,16.42825
+Python,RustScore,r_squared,100000,float32,regression,100000,20,14.5638
+Python,RustScore,r_squared,100000,float32,regression,100000,21,20.9701
+Python,scikit-learn,r_squared,100000,float32,regression,100000,1,0.39696875
+Python,scikit-learn,r_squared,100000,float32,regression,100000,2,0.3916078125
+Python,scikit-learn,r_squared,100000,float32,regression,100000,3,0.401746875
+Python,scikit-learn,r_squared,100000,float32,regression,100000,4,0.3915015625
+Python,scikit-learn,r_squared,100000,float32,regression,100000,5,0.400540625
+Python,scikit-learn,r_squared,100000,float32,regression,100000,6,0.3954125
+Python,scikit-learn,r_squared,100000,float32,regression,100000,7,0.400015625
+Python,scikit-learn,r_squared,100000,float32,regression,100000,8,0.389275
+Python,scikit-learn,r_squared,100000,float32,regression,100000,9,0.4009
+Python,scikit-learn,r_squared,100000,float32,regression,100000,10,0.39055625
+Python,scikit-learn,r_squared,100000,float32,regression,100000,11,0.401534375
+Python,scikit-learn,r_squared,100000,float32,regression,100000,12,0.39149375
+Python,scikit-learn,r_squared,100000,float32,regression,100000,13,0.40136875
+Python,scikit-learn,r_squared,100000,float32,regression,100000,14,0.391096875
+Python,scikit-learn,r_squared,100000,float32,regression,100000,15,0.3995390625
+Python,scikit-learn,r_squared,100000,float32,regression,100000,16,0.39086875
+Python,scikit-learn,r_squared,100000,float32,regression,100000,17,0.40390625
+Python,scikit-learn,r_squared,100000,float32,regression,100000,18,0.390928125
+Python,scikit-learn,r_squared,100000,float32,regression,100000,19,0.40444375
+Python,scikit-learn,r_squared,100000,float32,regression,100000,20,0.3924421875
+Python,scikit-learn,r_squared,100000,float32,regression,100000,21,0.4087640625
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,1,12.47765
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,2,12.35715
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,3,12.2172
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,4,12.51005
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,5,12.43875
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,6,12.6119
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,7,12.82945
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,8,12.64875
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,9,12.63715
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,10,12.71845
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,11,12.38485
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,12,12.66245
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,13,12.2341
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,14,12.80365
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,15,12.618
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,16,12.53915
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,17,12.31985
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,18,12.27155
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,19,12.3208
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,20,12.5219
+Python,RustScore,mean_absolute_error,100000,float64,regression,100000,21,12.4074
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,1,0.33721842105263156
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,2,0.33403684210526313
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,3,0.3379355263157895
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,4,0.33053421052631576
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,5,0.33980657894736843
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,6,0.33044605263157895
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,7,0.33826842105263155
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,8,0.3307131578947369
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,9,0.3430894736842105
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,10,0.3298894736842105
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,11,0.3375486842105263
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,12,0.3292552631578947
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,13,0.33618026315789473
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,14,0.32880394736842106
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,15,0.33815526315789474
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,16,0.3286539473684211
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,17,0.340475
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,18,0.3292552631578947
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,19,0.3365421052631579
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,20,0.3288105263157895
+Python,scikit-learn,mean_absolute_error,100000,float64,regression,100000,21,0.33605
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,1,13.2997
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,2,13.63775
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,3,13.18845
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,4,13.1186
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,5,13.0344
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,6,13.336
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,7,17.24775
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,8,21.6396
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,9,21.05815
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,10,21.6949
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,11,21.58865
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,12,20.9051
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,13,21.1891
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,14,21.4791
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,15,21.2522
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,16,21.02635
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,17,21.05615
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,18,21.33985
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,19,21.10405
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,20,21.56475
+Python,RustScore,root_mean_squared_error,100000,float64,regression,100000,21,21.33335
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,1,0.34976805555555557
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,2,0.34263055555555555
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,3,0.3491
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,4,0.34167777777777775
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,5,0.34973472222222224
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,6,0.3429527777777778
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,7,0.5842125
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,8,0.5756569444444445
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,9,0.5847069444444445
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,10,0.5782611111111111
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,11,0.5944819444444445
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,12,0.5765222222222223
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,13,0.5848819444444445
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,14,0.5755513888888889
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,15,0.5904222222222223
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,16,0.5769652777777777
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,17,0.5856097222222223
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,18,0.5755444444444445
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,19,0.5875541666666666
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,20,0.5766069444444445
+Python,scikit-learn,root_mean_squared_error,100000,float64,regression,100000,21,0.5863402777777778
+Python,RustScore,r_squared,100000,float64,regression,100000,1,23.3299
+Python,RustScore,r_squared,100000,float64,regression,100000,2,22.6363
+Python,RustScore,r_squared,100000,float64,regression,100000,3,22.6553
+Python,RustScore,r_squared,100000,float64,regression,100000,4,22.5476
+Python,RustScore,r_squared,100000,float64,regression,100000,5,22.9464
+Python,RustScore,r_squared,100000,float64,regression,100000,6,22.6158
+Python,RustScore,r_squared,100000,float64,regression,100000,7,22.7786
+Python,RustScore,r_squared,100000,float64,regression,100000,8,22.9223
+Python,RustScore,r_squared,100000,float64,regression,100000,9,23.0213
+Python,RustScore,r_squared,100000,float64,regression,100000,10,22.7228
+Python,RustScore,r_squared,100000,float64,regression,100000,11,23.171
+Python,RustScore,r_squared,100000,float64,regression,100000,12,23.1993
+Python,RustScore,r_squared,100000,float64,regression,100000,13,23.3752
+Python,RustScore,r_squared,100000,float64,regression,100000,14,23.1588
+Python,RustScore,r_squared,100000,float64,regression,100000,15,23.1252
+Python,RustScore,r_squared,100000,float64,regression,100000,16,23.5668
+Python,RustScore,r_squared,100000,float64,regression,100000,17,23.6121
+Python,RustScore,r_squared,100000,float64,regression,100000,18,23.7381
+Python,RustScore,r_squared,100000,float64,regression,100000,19,23.3069
+Python,RustScore,r_squared,100000,float64,regression,100000,20,23.2869
+Python,RustScore,r_squared,100000,float64,regression,100000,21,23.3231
+Python,scikit-learn,r_squared,100000,float64,regression,100000,1,0.8473709677419355
+Python,scikit-learn,r_squared,100000,float64,regression,100000,2,0.8285935483870968
+Python,scikit-learn,r_squared,100000,float64,regression,100000,3,0.8431806451612903
+Python,scikit-learn,r_squared,100000,float64,regression,100000,4,0.8237
+Python,scikit-learn,r_squared,100000,float64,regression,100000,5,0.8404838709677419
+Python,scikit-learn,r_squared,100000,float64,regression,100000,6,0.8220354838709678
+Python,scikit-learn,r_squared,100000,float64,regression,100000,7,0.8494612903225806
+Python,scikit-learn,r_squared,100000,float64,regression,100000,8,0.8229
+Python,scikit-learn,r_squared,100000,float64,regression,100000,9,0.8477645161290323
+Python,scikit-learn,r_squared,100000,float64,regression,100000,10,0.8221161290322581
+Python,scikit-learn,r_squared,100000,float64,regression,100000,11,0.8521193548387097
+Python,scikit-learn,r_squared,100000,float64,regression,100000,12,0.8224193548387096
+Python,scikit-learn,r_squared,100000,float64,regression,100000,13,0.8550645161290322
+Python,scikit-learn,r_squared,100000,float64,regression,100000,14,0.822583870967742
+Python,scikit-learn,r_squared,100000,float64,regression,100000,15,0.8452677419354839
+Python,scikit-learn,r_squared,100000,float64,regression,100000,16,0.8214096774193548
+Python,scikit-learn,r_squared,100000,float64,regression,100000,17,0.8501741935483872
+Python,scikit-learn,r_squared,100000,float64,regression,100000,18,0.8245870967741936
+Python,scikit-learn,r_squared,100000,float64,regression,100000,19,0.8527774193548386
+Python,scikit-learn,r_squared,100000,float64,regression,100000,20,0.8201709677419355
+Python,scikit-learn,r_squared,100000,float64,regression,100000,21,0.8693645161290322
+Python,RustScore,accuracy_score,100000,int64,classification,100000,1,30.0147
+Python,RustScore,accuracy_score,100000,int64,classification,100000,2,30.5794
+Python,RustScore,accuracy_score,100000,int64,classification,100000,3,30.4225
+Python,RustScore,accuracy_score,100000,int64,classification,100000,4,30.3387
+Python,RustScore,accuracy_score,100000,int64,classification,100000,5,30.9447
+Python,RustScore,accuracy_score,100000,int64,classification,100000,6,31.5499
+Python,RustScore,accuracy_score,100000,int64,classification,100000,7,30.7342
+Python,RustScore,accuracy_score,100000,int64,classification,100000,8,31.2324
+Python,RustScore,accuracy_score,100000,int64,classification,100000,9,30.5555
+Python,RustScore,accuracy_score,100000,int64,classification,100000,10,31.1366
+Python,RustScore,accuracy_score,100000,int64,classification,100000,11,30.4576
+Python,RustScore,accuracy_score,100000,int64,classification,100000,12,31.1036
+Python,RustScore,accuracy_score,100000,int64,classification,100000,13,30.5391
+Python,RustScore,accuracy_score,100000,int64,classification,100000,14,30.4514
+Python,RustScore,accuracy_score,100000,int64,classification,100000,15,30.1305
+Python,RustScore,accuracy_score,100000,int64,classification,100000,16,30.6245
+Python,RustScore,accuracy_score,100000,int64,classification,100000,17,28.9237
+Python,RustScore,accuracy_score,100000,int64,classification,100000,18,29.7917
+Python,RustScore,accuracy_score,100000,int64,classification,100000,19,29.7141
+Python,RustScore,accuracy_score,100000,int64,classification,100000,20,29.7694
+Python,RustScore,accuracy_score,100000,int64,classification,100000,21,29.5368
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,1,2.775
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,2,2.6986666666666665
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,3,2.7479444444444443
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,4,2.694077777777778
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,5,2.8280444444444446
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,6,2.6824333333333334
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,7,2.7741
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,8,2.695311111111111
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,9,2.754188888888889
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,10,2.6805
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,11,2.7445666666666666
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,12,2.684222222222222
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,13,2.7684444444444445
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,14,2.6915333333333336
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,15,2.788788888888889
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,16,2.6440444444444444
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,17,2.729077777777778
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,18,2.6682333333333337
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,19,2.750022222222222
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,20,2.657888888888889
+Python,scikit-learn,accuracy_score,100000,int64,classification,100000,21,2.7273555555555555
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,1,0.2530090909090909
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,2,0.253440404040404
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,3,0.2517030303030303
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,4,0.2525414141414141
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,5,0.25105858585858587
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,6,0.2524292929292929
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,7,0.25225454545454545
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,8,0.2530030303030303
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,9,0.2514979797979798
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,10,0.25296565656565656
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,11,0.2515636363636364
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,12,0.2523969696969697
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,13,0.25135555555555555
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,14,0.25182727272727273
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,15,0.25102525252525254
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,16,0.2525181818181818
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,17,0.2512111111111111
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,18,0.17451616161616162
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,19,0.14817373737373737
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,20,0.149979797979798
+Python,RustScore,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,21,0.14931616161616162
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,1,1.754142857142857
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,2,1.73575
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,3,1.763592857142857
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,4,1.7530428571428571
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,5,1.767807142857143
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,6,1.7351142857142856
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,7,1.763857142857143
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,8,1.7443
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,9,1.7613785714285715
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,10,1.7394285714285713
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,11,1.75705
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,12,1.7260142857142857
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,13,1.7834785714285715
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,14,1.72315
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,15,1.7478357142857144
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,16,1.7237071428571429
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,17,1.752692857142857
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,18,1.7437857142857143
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,19,1.02975
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,20,1.0163
+Python,scikit-learn,sklearn_normalized_mutual_info_score,1000,int64,clustering,1000,21,1.0293285714285714
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,1,0.10971929824561404
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,2,0.10980087719298245
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,3,0.10945263157894737
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,4,0.11013859649122808
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,5,0.10990438596491227
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,6,0.11073728070175438
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,7,0.10998815789473684
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,8,0.11158421052631579
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,9,0.11008947368421051
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,10,0.11090087719298246
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,11,0.10968333333333333
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,12,0.11096491228070175
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,13,0.10972982456140351
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,14,0.11018640350877193
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,15,0.1100969298245614
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,16,0.11030526315789474
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,17,0.10987105263157895
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,18,0.11026315789473684
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,19,0.10987938596491227
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,20,0.11042324561403509
+Python,RustScore,roc_auc_score,1000,float32,classification,1000,21,0.10986184210526316
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,1,1.205247619047619
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,2,1.1983190476190475
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,3,1.1966238095238095
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,4,1.199709523809524
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,5,1.1952809523809524
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,6,1.1945857142857144
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,7,1.2103809523809523
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,8,1.1971761904761906
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,9,1.2147809523809525
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,10,1.2025285714285714
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,11,1.2151761904761906
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,12,1.2033238095238095
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,13,1.2335285714285713
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,14,1.2103095238095238
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,15,1.2235476190476189
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,16,1.2045333333333332
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,17,1.2241
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,18,1.2059761904761905
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,19,1.2241809523809524
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,20,1.2061761904761905
+Python,scikit-learn,roc_auc_score,1000,float32,classification,1000,21,1.222695238095238
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,1,0.0975170542635659
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,2,0.0978217054263566
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,3,0.09727713178294574
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,4,0.09764961240310077
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,5,0.09702829457364341
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,6,0.09767209302325582
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,7,0.0969984496124031
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,8,0.09778178294573643
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,9,0.09711976744186046
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,10,0.09766201550387597
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,11,0.09711627906976744
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,12,0.0976515503875969
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,13,0.09716782945736434
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,14,0.09791162790697674
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,15,0.09707906976744186
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,16,0.09772868217054265
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,17,0.09717131782945736
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,18,0.09769147286821706
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,19,0.09729186046511627
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,20,0.09777325581395348
+Python,RustScore,binary_hinge_loss,1000,float32,classification,1000,21,0.09763100775193799
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,1,0.08774006968641115
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,2,0.08764564459930314
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,3,0.08806620209059232
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,4,0.08769303135888501
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,5,0.0879836236933798
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,6,0.0880006968641115
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,7,0.08774111498257839
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,8,0.08764216027874565
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,9,0.08818815331010453
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,10,0.08740801393728223
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,11,0.08816097560975611
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,12,0.08742787456445993
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,13,0.08787247386759582
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,14,0.08753484320557492
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,15,0.08793797909407665
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,16,0.08745156794425087
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,17,0.08820836236933798
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,18,0.08742752613240418
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,19,0.0878362369337979
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,20,0.08765017421602789
+Python,TorchMetrics,binary_hinge_loss,1000,float32,classification,1000,21,0.08786794425087108
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,1,0.10892663755458515
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,2,0.1093414847161572
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,3,0.10838733624454149
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,4,0.10897729257641922
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,5,0.10844192139737992
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,6,0.10890480349344979
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,7,0.10848515283842795
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,8,0.10941222707423581
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,9,0.1098004366812227
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,10,0.10950960698689957
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,11,0.10930873362445415
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,12,0.10930087336244541
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,13,0.1091
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,14,0.10934541484716158
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,15,0.10919606986899563
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,16,0.10980349344978166
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,17,0.10923187772925765
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,18,0.10937903930131004
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,19,0.10918951965065503
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,20,0.10973493449781659
+Python,RustScore,roc_auc_score,1000,float64,classification,1000,21,0.10937292576419215
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,1,1.2143190476190475
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,2,1.2077285714285713
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,3,1.2151333333333332
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,4,1.204795238095238
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,5,1.2067095238095238
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,6,1.1992809523809524
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,7,1.209442857142857
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,8,1.2038285714285715
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,9,1.2135952380952382
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,10,1.1999238095238094
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,11,1.2088142857142856
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,12,1.2056857142857142
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,13,1.2085761904761905
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,14,1.2072380952380952
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,15,1.214452380952381
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,16,1.2040619047619048
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,17,1.2128809523809525
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,18,1.2033761904761906
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,19,1.2066571428571429
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,20,1.201490476190476
+Python,scikit-learn,roc_auc_score,1000,float64,classification,1000,21,1.2085857142857144
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,1,0.09217765567765568
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,2,0.09251941391941391
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,3,0.09191648351648352
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,4,0.09251465201465202
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,5,0.09213626373626373
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,6,0.09256227106227106
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,7,0.09202820512820513
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,8,0.09281098901098901
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,9,0.09273956043956044
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,10,0.09282930402930402
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,11,0.092407326007326
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,12,0.09282234432234432
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,13,0.0923062271062271
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,14,0.09268021978021977
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,15,0.09225787545787546
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,16,0.0928054945054945
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,17,0.09243113553113554
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,18,0.09362673992673994
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,19,0.09269633699633699
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,20,0.0940051282051282
+Python,RustScore,binary_hinge_loss,1000,float64,classification,1000,21,0.09252124542124542
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,1,0.08944245614035087
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,2,0.08783578947368421
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,3,0.08783578947368421
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,4,0.08768561403508772
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,5,0.08816596491228071
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,6,0.08764421052631578
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,7,0.08895929824561404
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,8,0.0875880701754386
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,9,0.08786736842105262
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,10,0.08772175438596491
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,11,0.08859333333333333
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,12,0.08889964912280703
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,13,0.08776491228070175
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,14,0.08769228070175439
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,15,0.08772491228070176
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,16,0.08947052631578949
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,17,0.0878280701754386
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,18,0.08749438596491227
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,19,0.09905719298245613
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,20,0.1042178947368421
+Python,TorchMetrics,binary_hinge_loss,1000,float64,classification,1000,21,0.09065368421052632
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,1,20.0534
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,2,20.1166
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,3,19.9741
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,4,19.848
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,5,18.1274
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,6,26.4928
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,7,19.1265
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,8,31.09
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,9,30.7981
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,10,30.8189
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,11,30.5902
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,12,30.762
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,13,30.7457
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,14,30.7443
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,15,30.5894
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,16,31.2427
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,17,31.1881
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,18,31.0607
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,19,30.805
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,20,30.3112
+Python,RustScore,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,21,30.7844
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,1,6.6304
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,2,6.7553
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,3,6.685475
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,4,6.6295
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,5,6.47395
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,6,6.357825
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,7,6.460175
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,8,9.2015
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,9,10.597025
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,10,10.438925
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,11,10.587575
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,12,10.446775
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,13,10.597175
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,14,10.382025
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,15,10.573575
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,16,10.36855
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,17,10.7661
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,18,10.5749
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,19,10.6513
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,20,10.350975
+Python,scikit-learn,sklearn_normalized_mutual_info_score,100000,int64,clustering,100000,21,10.593525
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,1,22.9433
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,2,23.0699
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,3,23.1181
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,4,23.1358
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,5,23.0947
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,6,23.0902
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,7,22.9171
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,8,23.4186
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,9,23.5647
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,10,23.2181
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,11,22.9524
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,12,23.6677
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,13,23.4413
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,14,23.4048
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,15,23.6847
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,16,22.7865
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,17,22.9243
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,18,22.8767
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,19,22.9551
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,20,22.9848
+Python,RustScore,roc_auc_score,100000,float32,classification,100000,21,23.071
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,1,18.5176
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,2,18.0735
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,3,18.6736
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,4,17.9839
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,5,18.528
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,6,17.9152
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,7,18.5684
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,8,18.1448
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,9,19.0029
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,10,18.1387
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,11,18.4372
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,12,18.1397
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,13,18.622
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,14,18.3385
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,15,18.6996
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,16,18.1268
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,17,18.599
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,18,17.9405
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,19,18.5501
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,20,18.1219
+Python,scikit-learn,roc_auc_score,100000,float32,classification,100000,21,18.6927
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,1,19.1303
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,2,19.0264
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,3,18.9052
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,4,19.1121
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,5,19.1226
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,6,19.0338
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,7,19.0013
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,8,19.0995
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,9,19.0202
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,10,19.0349
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,11,19.05
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,12,19.7961
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,13,19.3686
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,14,19.1698
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,15,18.9172
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,16,19.2258
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,17,19.0742
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,18,19.2052
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,19,19.1033
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,20,19.1118
+Python,RustScore,binary_hinge_loss,100000,float32,classification,100000,21,19.389
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,1,2.923188888888889
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,2,2.9013444444444443
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,3,2.933388888888889
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,4,2.908111111111111
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,5,2.9371333333333336
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,6,2.9085666666666663
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,7,2.9402444444444447
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,8,2.9038555555555554
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,9,2.939611111111111
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,10,2.9058666666666664
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,11,2.938511111111111
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,12,2.9191666666666665
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,13,2.943322222222222
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,14,2.9046444444444446
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,15,2.938188888888889
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,16,2.9225444444444446
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,17,2.9213444444444443
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,18,2.9049333333333336
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,19,2.9383444444444446
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,20,2.905288888888889
+Python,TorchMetrics,binary_hinge_loss,100000,float32,classification,100000,21,2.9427555555555553
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,1,23.5795
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,2,23.5851
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,3,23.8743
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,4,23.8821
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,5,23.446
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,6,23.813
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,7,23.7272
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,8,23.6929
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,9,23.5428
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,10,24.2682
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,11,25.1791
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,12,23.0672
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,13,22.9921
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,14,23.1214
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,15,23.0094
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,16,25.2398
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,17,23.4178
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,18,23.5585
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,19,23.3387
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,20,23.3618
+Python,RustScore,roc_auc_score,100000,float64,classification,100000,21,23.1778
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,1,19.1398
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,2,18.8439
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,3,19.3558
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,4,18.3507
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,5,18.7855
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,6,18.3458
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,7,18.9363
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,8,18.3083
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,9,18.9174
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,10,18.5041
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,11,19.9613
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,12,18.651
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,13,18.6086
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,14,18.4189
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,15,18.7105
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,16,18.3947
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,17,18.9853
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,18,18.237
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,19,19.1202
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,20,18.473
+Python,scikit-learn,roc_auc_score,100000,float64,classification,100000,21,18.8238
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,1,19.0771
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,2,19.2425
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,3,19.2572
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,4,12.2322
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,5,22.6648
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,6,12.4706
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,7,12.2239
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,8,12.6604
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,9,12.3824
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,10,12.7728
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,11,12.1745
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,12,12.8685
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,13,11.8744
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,14,12.7484
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,15,11.8323
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,16,12.485
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,17,12.5483
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,18,12.1743
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,19,11.8894
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,20,12.3538
+Python,RustScore,binary_hinge_loss,100000,float64,classification,100000,21,12.0722
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,1,3.049275
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,2,3.0096
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,3,2.2339875
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,4,1.7819
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,5,1.8283375
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,6,1.7786375
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,7,1.8226125
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,8,1.7698625
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,9,1.8397
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,10,1.7739625
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,11,1.824375
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,12,1.785
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,13,1.8504
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,14,1.7847125
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,15,1.8331875
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,16,1.7969625
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,17,1.8548375
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,18,1.7978
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,19,1.8429625
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,20,1.8777125
+Python,TorchMetrics,binary_hinge_loss,100000,float64,classification,100000,21,1.8494875
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,1,1.3706277777777778
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,2,1.3777666666666668
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,3,1.3664222222222222
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,4,1.3773944444444446
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,5,1.3647055555555554
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,6,1.3719166666666667
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,7,1.374261111111111
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,8,1.382
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,9,1.363938888888889
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,10,1.384138888888889
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,11,1.3674222222222223
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,12,1.3759055555555555
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,13,1.3639166666666667
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,14,1.3798222222222223
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,15,1.3623055555555554
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,16,1.3736222222222223
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,17,1.3645
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,18,1.377411111111111
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,19,1.3627166666666668
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,20,1.3736
+Python,RustScore,euclidean_distances,128,float32,pairwise,128x8,21,1.363561111111111
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,1,0.19537022900763357
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,2,0.19178702290076335
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,3,0.19790458015267176
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,4,0.1912526717557252
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,5,0.19406106870229006
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,6,0.1906053435114504
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,7,0.19481679389312978
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,8,0.19152977099236643
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,9,0.19474580152671755
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,10,0.1905916030534351
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,11,0.19443053435114505
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,12,0.19056259541984732
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,13,0.19426335877862597
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,14,0.19141908396946566
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,15,0.19757557251908398
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,16,0.19046946564885497
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,17,0.19376641221374047
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,18,0.19208473282442748
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,19,0.19376564885496184
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,20,0.19055648854961832
+Python,scikit-learn,euclidean_distances,128,float32,pairwise,128x8,21,0.1925145038167939
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,1,1.374
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,2,1.371888888888889
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,3,1.3658944444444445
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,4,1.3718333333333332
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,5,1.3668444444444445
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,6,1.3738
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,7,1.3655
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,8,1.3703055555555554
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,9,1.3662055555555555
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,10,1.369938888888889
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,11,1.364861111111111
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,12,1.3764222222222222
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,13,1.3779944444444445
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,14,1.383788888888889
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,15,1.372888888888889
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,16,1.3726944444444444
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,17,1.3701722222222223
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,18,1.377061111111111
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,19,1.3702666666666667
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,20,1.3760722222222221
+Python,RustScore,euclidean_distances,128,float64,pairwise,128x8,21,1.370761111111111
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,1,0.1797605633802817
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,2,0.17710774647887326
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,3,0.1789485915492958
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,4,0.176506338028169
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,5,0.1786950704225352
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,6,0.17653028169014084
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,7,0.17893521126760562
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,8,0.17658450704225354
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,9,0.1780880281690141
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,10,0.17675
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,11,0.1784316901408451
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,12,0.17787112676056338
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,13,0.1808387323943662
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,14,0.17915352112676058
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,15,0.17972323943661972
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,16,0.17632535211267605
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,17,0.18064507042253522
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,18,0.17678239436619717
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,19,0.17937676056338028
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,20,0.1768380281690141
+Python,scikit-learn,euclidean_distances,128,float64,pairwise,128x8,21,0.17948169014084508
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,1,22.1969
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,2,22.1263
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,3,21.7679
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,4,22.0992
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,5,23.8307
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,6,22.1274
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,7,21.6315
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,8,21.931
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,9,22.0382
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,10,21.8364
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,11,23.9879
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,12,22.3762
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,13,22.4102
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,14,22.2296
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,15,22.3393
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,16,22.1141
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,17,21.7696
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,18,21.9439
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,19,21.3179
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,20,21.9998
+Python,RustScore,euclidean_distances,512,float32,pairwise,512x8,21,21.9228
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,1,2.3333333333333335
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,2,2.2806333333333333
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,3,2.1912
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,4,2.049008333333333
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,5,2.018125
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,6,1.9099333333333333
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,7,1.9767
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,8,1.929025
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,9,2.2934666666666663
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,10,2.0715
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,11,3.0044416666666667
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,12,2.81035
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,13,2.5829083333333336
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,14,2.4738416666666665
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,15,2.122825
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,16,2.091241666666667
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,17,2.039
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,18,1.9209333333333332
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,19,2.0342
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,20,2.014425
+Python,scikit-learn,euclidean_distances,512,float32,pairwise,512x8,21,2.0782083333333334
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,1,21.5245
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,2,21.9696
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,3,21.7997
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,4,32.4231
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,5,21.6581
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,6,21.7583
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,7,21.847
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,8,21.7419
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,9,21.5676
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,10,21.8508
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,11,21.5301
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,12,22.2128
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,13,21.9787
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,14,21.7931
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,15,24.8379
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,16,36.2468
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,17,36.2947
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,18,36.3694
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,19,36.1635
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,20,36.4332
+Python,RustScore,euclidean_distances,512,float64,pairwise,512x8,21,36.4758
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,1,1.7686142857142857
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,2,1.7536142857142858
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,3,1.798892857142857
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,4,1.7394714285714286
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,5,1.8171785714285713
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,6,1.77345
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,7,1.9233
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,8,1.8914285714285715
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,9,1.936
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,10,1.8912857142857142
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,11,1.8716785714285713
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,12,1.7801357142857144
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,13,1.8091285714285714
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,14,1.750157142857143
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,15,2.872064285714286
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,16,2.819042857142857
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,17,2.891692857142857
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,18,2.856785714285714
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,19,3.0111285714285714
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,20,2.9889
+Python,scikit-learn,euclidean_distances,512,float64,pairwise,512x8,21,3.15835
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,1,0.15477361963190184
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,2,0.15414294478527607
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,3,0.154119018404908
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,4,0.15431104294478526
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,5,0.15375276073619634
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,6,0.15388159509202454
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,7,0.15380674846625766
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,8,0.1539552147239264
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,9,0.15406503067484664
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,10,0.15384049079754603
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,11,0.15388527607361963
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,12,0.15389447852760738
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,13,0.15398711656441716
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,14,0.15401717791411043
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,15,0.15388895705521474
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,16,0.15514907975460124
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,17,0.15366625766871164
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,18,0.15424110429447851
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,19,0.15415705521472392
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,20,0.1541073619631902
+Python,RustScore,intersection_over_union,128,float32,detection,128x4,21,0.15524662576687118
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,1,0.04097819672131148
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,2,0.040847868852459016
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,3,0.04091737704918033
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,4,0.040853114754098356
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,5,0.04091491803278688
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,6,0.04086573770491803
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,7,0.04112016393442623
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,8,0.04130524590163935
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,9,0.04092311475409836
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,10,0.040872295081967214
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,11,0.0408939344262295
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,12,0.04089967213114754
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,13,0.040968032786885246
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,14,0.04114344262295082
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,15,0.04093245901639344
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,16,0.04089475409836065
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,17,0.04104672131147541
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,18,0.0410172131147541
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,19,0.04096491803278688
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,20,0.0409788524590164
+Python,NumPy,intersection_over_union,128,float32,detection,128x4,21,0.040950491803278685
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,1,0.15399753086419754
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,2,0.15413641975308642
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,3,0.15372345679012345
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,4,0.15387283950617284
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,5,0.1537067901234568
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,6,0.15417592592592594
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,7,0.15411913580246914
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,8,0.1540783950617284
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,9,0.1538345679012346
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,10,0.1540506172839506
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,11,0.1538746913580247
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,12,0.15365123456790122
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,13,0.1537851851851852
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,14,0.1538425925925926
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,15,0.1537858024691358
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,16,0.15410740740740742
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,17,0.15375740740740743
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,18,0.1539179012345679
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,19,0.1541685185185185
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,20,0.15387407407407408
+Python,RustScore,intersection_over_union,128,float64,detection,128x4,21,0.15387962962962964
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,1,0.03830643185298621
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,2,0.03821577335375192
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,3,0.038345941807044405
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,4,0.03821485451761103
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,5,0.038250842266462484
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,6,0.03820581929555896
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,7,0.03846018376722818
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,8,0.03816278713629403
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,9,0.03842695252679939
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,10,0.03814869831546707
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,11,0.03837243491577335
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,12,0.038243797856049
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,13,0.03835068912710567
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,14,0.03814456355283308
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,15,0.038496630934150074
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,16,0.03816539050535988
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,17,0.03840490045941807
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,18,0.038203369065849924
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,19,0.03841990811638591
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,20,0.03836814701378254
+Python,NumPy,intersection_over_union,128,float64,detection,128x4,21,0.03824471669218989
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,1,2.5344
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,2,2.572
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,3,2.4854
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,4,2.5676
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,5,2.4885
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,6,2.568
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,7,2.4933
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,8,2.5366
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,9,2.5062
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,10,2.5583
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,11,2.5145
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,12,2.5402
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,13,2.4735
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,14,2.5342
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,15,2.4739
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,16,2.5492
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,17,2.4961
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,18,2.5693
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,19,2.5014
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,20,2.5718
+Python,RustScore,intersection_over_union,2048,float32,detection,2048x4,21,2.5184
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,1,0.18286350364963502
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,2,0.18203503649635036
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,3,0.18214160583941608
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,4,0.18193722627737227
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,5,0.18244598540145984
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,6,0.18166569343065694
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,7,0.18265620437956206
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,8,0.18212335766423357
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,9,0.1834138686131387
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,10,0.1822080291970803
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,11,0.18234890510948903
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,12,0.18206131386861313
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,13,0.18255766423357664
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,14,0.1822116788321168
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,15,0.1826080291970803
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,16,0.18188613138686133
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,17,0.1828080291970803
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,18,0.18244817518248177
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,19,0.1825883211678832
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,20,0.18234744525547444
+Python,NumPy,intersection_over_union,2048,float32,detection,2048x4,21,0.18294014598540148
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,1,2.48918
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,2,2.48813
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,3,2.48339
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,4,2.49713
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,5,2.48608
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,6,2.48934
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,7,2.48384
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,8,2.48634
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,9,2.47607
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,10,2.48911
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,11,2.48695
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,12,2.49293
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,13,2.49234
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,14,2.52048
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,15,2.48878
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,16,2.49994
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,17,2.48712
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,18,2.5016
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,19,2.4836
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,20,2.49634
+Python,RustScore,intersection_over_union,2048,float64,detection,2048x4,21,2.48606
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,1,0.18888345864661654
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,2,0.18800751879699248
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,3,0.18915187969924813
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,4,0.18871428571428572
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,5,0.19007443609022556
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,6,0.1885218045112782
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,7,0.18904962406015038
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,8,0.18809022556390978
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,9,0.18942706766917294
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,10,0.18879548872180452
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,11,0.18889924812030076
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,12,0.18758195488721804
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,13,0.18982481203007517
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,14,0.1885503759398496
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,15,0.1890533834586466
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,16,0.18817518796992483
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,17,0.18901954887218045
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,18,0.18807142857142858
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,19,0.18916842105263157
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,20,0.18819172932330827
+Python,NumPy,intersection_over_union,2048,float64,detection,2048x4,21,0.18931503759398496
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,1,0.7524909090909091
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,2,0.7547818181818182
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,3,0.7703212121212122
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,4,0.44869090909090914
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,5,0.4459060606060606
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,6,0.447369696969697
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,7,0.4454121212121212
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,8,0.4466030303030303
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,9,0.4459939393939394
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,10,0.4467878787878788
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,11,0.44588181818181816
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,12,0.44665151515151513
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,13,0.44696060606060606
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,14,0.4486242424242424
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,15,0.4480606060606061
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,16,0.4495909090909091
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,17,0.4459181818181818
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,18,0.4476727272727273
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,19,0.4472090909090909
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,20,0.4479666666666667
+Python,RustScore,video_psnr,4096,float32,video,4x32x32,21,0.4473272727272727
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,1,0.013271489361702127
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,2,0.013230425531914895
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,3,0.013725585106382979
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,4,0.008016648936170212
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,5,0.007848723404255319
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,6,0.007807712765957447
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,7,0.007922340425531915
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,8,0.007855531914893616
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,9,0.00788904255319149
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,10,0.007891329787234043
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,11,0.007808191489361702
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,12,0.00778654255319149
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,13,0.007935478723404256
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,14,0.007803351063829788
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,15,0.007878351063829787
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,16,0.007794202127659574
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,17,0.007892393617021277
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,18,0.007876063829787235
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,19,0.007927925531914893
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,20,0.007880212765957448
+Python,NumPy,video_psnr,4096,float32,video,4x32x32,21,0.00795904255319149
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,1,0.4492981818181818
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,2,0.4508072727272727
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,3,0.4570581818181818
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,4,0.45386727272727273
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,5,0.4479945454545455
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,6,0.4504072727272727
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,7,0.4464345454545455
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,8,0.45225454545454546
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,9,0.4495618181818182
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,10,0.45578
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,11,0.4540127272727273
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,12,0.45426545454545453
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,13,0.45487636363636363
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,14,0.45007090909090913
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,15,0.4525272727272727
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,16,0.44912909090909087
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,17,0.44972
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,18,0.45115636363636363
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,19,0.44962545454545455
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,20,0.45093818181818185
+Python,RustScore,video_psnr,4096,float64,video,4x32x32,21,0.4509981818181818
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,1,0.006734602917341978
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,2,0.006726769313884387
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,3,0.0067806861156131815
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,4,0.006813965424095084
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,5,0.006752079956780119
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,6,0.006709535386277688
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,7,0.006750918422474338
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,8,0.006735143165856294
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,9,0.0067568071312803886
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,10,0.006752998379254457
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,11,0.00674805510534846
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,12,0.00670977849810913
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,13,0.006740086439762291
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,14,0.00671042679632631
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,15,0.006731874662344679
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,16,0.006713776337115073
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,17,0.006743571042679632
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,18,0.00672817396002161
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,19,0.006747271745002701
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,20,0.006722852512155591
+Python,NumPy,video_psnr,4096,float64,video,4x32x32,21,0.0067797406807131285
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,1,3.351175
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,2,3.3492125
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,3,3.35955
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,4,3.3897375
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,5,3.3302875
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,6,3.412825
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,7,3.343825
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,8,3.349225
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,9,3.3433625
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,10,3.3482625
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,11,3.345525
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,12,3.36355
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,13,3.3428875
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,14,3.35875
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,15,3.3478375
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,16,3.3484375
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,17,3.3492875
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,18,3.355725
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,19,3.3472
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,20,3.3666125
+Python,RustScore,video_psnr,32768,float32,video,8x64x64,21,3.3544
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,1,0.01644023746701847
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,2,0.01642697889182058
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,3,0.016584234828496042
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,4,0.016498548812664906
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,5,0.016454155672823222
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,6,0.016403562005277046
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,7,0.016504089709762533
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,8,0.016377242744063325
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,9,0.016403957783641163
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,10,0.016351846965699208
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,11,0.016384696569920844
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,12,0.016394920844327178
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,13,0.0164594327176781
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,14,0.01637381266490765
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,15,0.016444261213720317
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,16,0.016355211081794194
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,17,0.016435158311345646
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,18,0.016380079155672824
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,19,0.0164688654353562
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,20,0.01644135883905013
+Python,NumPy,video_psnr,32768,float32,video,8x64x64,21,0.01647513192612137
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,1,3.377614285714286
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,2,3.3542571428571426
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,3,3.3495285714285714
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,4,3.3575714285714287
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,5,3.336814285714286
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,6,3.3356285714285714
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,7,3.3246714285714285
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,8,3.347
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,9,3.325685714285714
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,10,3.3443285714285715
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,11,3.332057142857143
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,12,3.338414285714286
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,13,3.342357142857143
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,14,3.3465428571428575
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,15,3.3401428571428573
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,16,3.342285714285714
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,17,3.3376571428571427
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,18,3.339057142857143
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,19,3.3308285714285715
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,20,3.3847428571428573
+Python,RustScore,video_psnr,32768,float64,video,8x64x64,21,3.339785714285714
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,1,0.020046362909672263
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,2,0.01998936850519584
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,3,0.020019584332533973
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,4,0.020045803357314148
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,5,0.02006474820143885
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,6,0.01998545163868905
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,7,0.020055235811350918
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,8,0.020091926458832936
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,9,0.020073621103117504
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,10,0.019999600319744203
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,11,0.020045723421262988
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,12,0.019985851318944845
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,13,0.020064108713029574
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,14,0.019992406075139888
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,15,0.02005251798561151
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,16,0.019959312549960032
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,17,0.020094724220623503
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,18,0.01995763389288569
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,19,0.020155315747402078
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,20,0.019997681854516388
+Python,NumPy,video_psnr,32768,float64,video,8x64x64,21,0.020051878497202236
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,1,0.706357775994067
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,2,0.744000920709574
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,3,0.650639803904407
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,4,0.806772483969634
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,5,0.656676742265809
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,6,0.719943136539099
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,7,0.681076409681788
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,8,1.08946944182774
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,9,1.13395924838084
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,10,1.2790931845611
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,11,1.11551104851489
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,12,1.18633936036308
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,13,1.14503446614967
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,14,1.13311353719459
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,15,1.12435502826043
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,16,1.21713134477723
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,17,1.16288437033599
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,18,1.27222403040472
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,19,1.17045078637465
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,20,1.22522857953917
+R,RustScore,mean_absolute_error,1000,float64,regression,1000,21,1.13845321367372
+R,base R,mean_absolute_error,1000,float64,regression,1000,1,0.00710965032575144
+R,base R,mean_absolute_error,1000,float64,regression,1000,2,0.00790906076907756
+R,base R,mean_absolute_error,1000,float64,regression,1000,3,0.00741960040497122
+R,base R,mean_absolute_error,1000,float64,regression,1000,4,0.00752473452362053
+R,base R,mean_absolute_error,1000,float64,regression,1000,5,0.00692640641658365
+R,base R,mean_absolute_error,1000,float64,regression,1000,6,0.00806012439277378
+R,base R,mean_absolute_error,1000,float64,regression,1000,7,0.00668259482463142
+R,base R,mean_absolute_error,1000,float64,regression,1000,8,0.00826298464538741
+R,base R,mean_absolute_error,1000,float64,regression,1000,9,0.0115670050787683
+R,base R,mean_absolute_error,1000,float64,regression,1000,10,0.0111551211302831
+R,base R,mean_absolute_error,1000,float64,regression,1000,11,0.0100196252377686
+R,base R,mean_absolute_error,1000,float64,regression,1000,12,0.0127372888673635
+R,base R,mean_absolute_error,1000,float64,regression,1000,13,0.0103251305261774
+R,base R,mean_absolute_error,1000,float64,regression,1000,14,0.011830018167024
+R,base R,mean_absolute_error,1000,float64,regression,1000,15,0.010370408128572
+R,base R,mean_absolute_error,1000,float64,regression,1000,16,0.0152545220633214
+R,base R,mean_absolute_error,1000,float64,regression,1000,17,0.0104817056904792
+R,base R,mean_absolute_error,1000,float64,regression,1000,18,0.0114680344033769
+R,base R,mean_absolute_error,1000,float64,regression,1000,19,0.0096969926887681
+R,base R,mean_absolute_error,1000,float64,regression,1000,20,0.0134993630678773
+R,base R,mean_absolute_error,1000,float64,regression,1000,21,0.0108533494661555
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,1,1.19384129842122
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,2,1.17496649424235
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,3,1.2915829817454
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,4,1.42970681190491
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,5,1.24545892079671
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,6,1.23478968938192
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,7,1.18638078371684
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,8,1.17445985476176
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,9,1.13441546758016
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,10,1.17087364196777
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,11,1.24541918436686
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,12,1.38125816980998
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,13,1.18899345397949
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,14,1.24520063400269
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,15,1.23150149981181
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,16,1.16667151451111
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,17,1.09008948008219
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,18,1.14216407140096
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,19,1.23970707257589
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,20,1.31770968437195
+R,RustScore,root_mean_squared_error,1000,float64,regression,1000,21,1.12999478975932
+R,base R,root_mean_squared_error,1000,float64,regression,1000,1,0.0122584421048981
+R,base R,root_mean_squared_error,1000,float64,regression,1000,2,0.0106671114811925
+R,base R,root_mean_squared_error,1000,float64,regression,1000,3,0.00915387329530677
+R,base R,root_mean_squared_error,1000,float64,regression,1000,4,0.0121657566357684
+R,base R,root_mean_squared_error,1000,float64,regression,1000,5,0.0091343501858518
+R,base R,root_mean_squared_error,1000,float64,regression,1000,6,0.0127484918725303
+R,base R,root_mean_squared_error,1000,float64,regression,1000,7,0.0101513267056423
+R,base R,root_mean_squared_error,1000,float64,regression,1000,8,0.0108709209117148
+R,base R,root_mean_squared_error,1000,float64,regression,1000,9,0.0119739765959204
+R,base R,root_mean_squared_error,1000,float64,regression,1000,10,0.0104405250896394
+R,base R,root_mean_squared_error,1000,float64,regression,1000,11,0.00904462276360928
+R,base R,root_mean_squared_error,1000,float64,regression,1000,12,0.012420543074312
+R,base R,root_mean_squared_error,1000,float64,regression,1000,13,0.00909757180288865
+R,base R,root_mean_squared_error,1000,float64,regression,1000,14,0.0127386317162399
+R,base R,root_mean_squared_error,1000,float64,regression,1000,15,0.00997137885334277
+R,base R,root_mean_squared_error,1000,float64,regression,1000,16,0.0104980098008123
+R,base R,root_mean_squared_error,1000,float64,regression,1000,17,0.0112200690459574
+R,base R,root_mean_squared_error,1000,float64,regression,1000,18,0.0102692541748754
+R,base R,root_mean_squared_error,1000,float64,regression,1000,19,0.00900616815407677
+R,base R,root_mean_squared_error,1000,float64,regression,1000,20,0.0116948355713395
+R,base R,root_mean_squared_error,1000,float64,regression,1000,21,0.00898053174772176
+R,RustScore,r_squared,1000,float64,regression,1000,1,1.23377199526186
+R,RustScore,r_squared,1000,float64,regression,1000,2,1.12355196917499
+R,RustScore,r_squared,1000,float64,regression,1000,3,1.58203089678729
+R,RustScore,r_squared,1000,float64,regression,1000,4,1.08092802542227
+R,RustScore,r_squared,1000,float64,regression,1000,5,1.103851530287
+R,RustScore,r_squared,1000,float64,regression,1000,6,1.17941255922671
+R,RustScore,r_squared,1000,float64,regression,1000,7,1.23607670819318
+R,RustScore,r_squared,1000,float64,regression,1000,8,1.20962990654839
+R,RustScore,r_squared,1000,float64,regression,1000,9,1.17074118720161
+R,RustScore,r_squared,1000,float64,regression,1000,10,1.25373734368218
+R,RustScore,r_squared,1000,float64,regression,1000,11,1.16692648993598
+R,RustScore,r_squared,1000,float64,regression,1000,12,1.19815049348054
+R,RustScore,r_squared,1000,float64,regression,1000,13,1.16078058878581
+R,RustScore,r_squared,1000,float64,regression,1000,14,1.17769947758427
+R,RustScore,r_squared,1000,float64,regression,1000,15,1.15118203339753
+R,RustScore,r_squared,1000,float64,regression,1000,16,1.31899339181406
+R,RustScore,r_squared,1000,float64,regression,1000,17,1.20677771391692
+R,RustScore,r_squared,1000,float64,regression,1000,18,1.19529830084907
+R,RustScore,r_squared,1000,float64,regression,1000,19,1.16115146213108
+R,RustScore,r_squared,1000,float64,regression,1000,20,1.1795891655816
+R,RustScore,r_squared,1000,float64,regression,1000,21,1.26518143547906
+R,base R,r_squared,1000,float64,regression,1000,1,0.0124377419192149
+R,base R,r_squared,1000,float64,regression,1000,2,0.0156329338809094
+R,base R,r_squared,1000,float64,regression,1000,3,0.0124738877078137
+R,base R,r_squared,1000,float64,regression,1000,4,0.0138915925619593
+R,base R,r_squared,1000,float64,regression,1000,5,0.0137590978997778
+R,base R,r_squared,1000,float64,regression,1000,6,0.0124286456280444
+R,base R,r_squared,1000,float64,regression,1000,7,0.0124191902727487
+R,base R,r_squared,1000,float64,regression,1000,8,0.0138193009847618
+R,base R,r_squared,1000,float64,regression,1000,9,0.0139458112448574
+R,base R,r_squared,1000,float64,regression,1000,10,0.0124858565119854
+R,base R,r_squared,1000,float64,regression,1000,11,0.0138805812621212
+R,base R,r_squared,1000,float64,regression,1000,12,0.0137570632030686
+R,base R,r_squared,1000,float64,regression,1000,13,0.0124804705501081
+R,base R,r_squared,1000,float64,regression,1000,14,0.0137490441042735
+R,base R,r_squared,1000,float64,regression,1000,15,0.0137745376571594
+R,base R,r_squared,1000,float64,regression,1000,16,0.0124522241722628
+R,base R,r_squared,1000,float64,regression,1000,17,0.0124361859746726
+R,base R,r_squared,1000,float64,regression,1000,18,0.0138775890610783
+R,base R,r_squared,1000,float64,regression,1000,19,0.0137830355081214
+R,base R,r_squared,1000,float64,regression,1000,20,0.0124251746748346
+R,base R,r_squared,1000,float64,regression,1000,21,0.0124558148135143
+R,RustScore,accuracy_score,1000,int32,classification,1000,1,1.17326699770414
+R,RustScore,accuracy_score,1000,int32,classification,1000,2,1.21784210205078
+R,RustScore,accuracy_score,1000,int32,classification,1000,3,1.42834736750676
+R,RustScore,accuracy_score,1000,int32,classification,1000,4,1.21519198784461
+R,RustScore,accuracy_score,1000,int32,classification,1000,5,1.20846124795767
+R,RustScore,accuracy_score,1000,int32,classification,1000,6,1.24984521132249
+R,RustScore,accuracy_score,1000,int32,classification,1000,7,1.17850303649902
+R,RustScore,accuracy_score,1000,int32,classification,1000,8,1.36688122382531
+R,RustScore,accuracy_score,1000,int32,classification,1000,9,1.33273234734168
+R,RustScore,accuracy_score,1000,int32,classification,1000,10,0.789082967318021
+R,RustScore,accuracy_score,1000,int32,classification,1000,11,0.735878944396973
+R,RustScore,accuracy_score,1000,int32,classification,1000,12,0.768615649296687
+R,RustScore,accuracy_score,1000,int32,classification,1000,13,0.728579667898325
+R,RustScore,accuracy_score,1000,int32,classification,1000,14,0.929658229534443
+R,RustScore,accuracy_score,1000,int32,classification,1000,15,0.830301871666541
+R,RustScore,accuracy_score,1000,int32,classification,1000,16,0.726112952599159
+R,RustScore,accuracy_score,1000,int32,classification,1000,17,0.729845120356633
+R,RustScore,accuracy_score,1000,int32,classification,1000,18,0.75841867006742
+R,RustScore,accuracy_score,1000,int32,classification,1000,19,0.728964805603027
+R,RustScore,accuracy_score,1000,int32,classification,1000,20,0.87438179896428
+R,RustScore,accuracy_score,1000,int32,classification,1000,21,0.802883735069862
+R,base R,accuracy_score,1000,int32,classification,1000,1,0.0106864686788852
+R,base R,accuracy_score,1000,int32,classification,1000,2,0.00970811785809707
+R,base R,accuracy_score,1000,int32,classification,1000,3,0.00900610759740914
+R,base R,accuracy_score,1000,int32,classification,1000,4,0.0112701768744482
+R,base R,accuracy_score,1000,int32,classification,1000,5,0.00924879013131198
+R,base R,accuracy_score,1000,int32,classification,1000,6,0.010363406060856
+R,base R,accuracy_score,1000,int32,classification,1000,7,0.0112537561123411
+R,base R,accuracy_score,1000,int32,classification,1000,8,0.0098569026639291
+R,base R,accuracy_score,1000,int32,classification,1000,9,0.00851974458273506
+R,base R,accuracy_score,1000,int32,classification,1000,10,0.00765751848844996
+R,base R,accuracy_score,1000,int32,classification,1000,11,0.00625340724463151
+R,base R,accuracy_score,1000,int32,classification,1000,12,0.00519830523742025
+R,base R,accuracy_score,1000,int32,classification,1000,13,0.00623598853565605
+R,base R,accuracy_score,1000,int32,classification,1000,14,0.00581122605949413
+R,base R,accuracy_score,1000,int32,classification,1000,15,0.00510467967667718
+R,base R,accuracy_score,1000,int32,classification,1000,16,0.00660350515054967
+R,base R,accuracy_score,1000,int32,classification,1000,17,0.00626674344369084
+R,base R,accuracy_score,1000,int32,classification,1000,18,0.0052325075982731
+R,base R,accuracy_score,1000,int32,classification,1000,19,0.00606924068619309
+R,base R,accuracy_score,1000,int32,classification,1000,20,0.00584742431408376
+R,base R,accuracy_score,1000,int32,classification,1000,21,0.00505859267584628
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,1,74.2709636688232
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,2,72.037935256958
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,3,74.6159553527832
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,4,73.0819702148438
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,5,72.1681118011475
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,6,72.634220123291
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,7,80.3689956665039
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,8,73.5149383544922
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,9,88.8869762420654
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,10,70.5580711364746
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,11,71.6872215270996
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,12,77.178955078125
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,13,77.4648189544678
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,14,77.1210193634033
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,15,77.4538516998291
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,16,76.7428874969482
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,17,82.8888416290283
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,18,80.4920196533203
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,19,80.7321071624756
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,20,78.2778263092041
+R,RustScore,mean_absolute_error,100000,float64,regression,100000,21,76.4379501342773
+R,base R,mean_absolute_error,100000,float64,regression,100000,1,0.488924980163574
+R,base R,mean_absolute_error,100000,float64,regression,100000,2,0.450849533081055
+R,base R,mean_absolute_error,100000,float64,regression,100000,3,0.443711876869202
+R,base R,mean_absolute_error,100000,float64,regression,100000,4,0.666549801826477
+R,base R,mean_absolute_error,100000,float64,regression,100000,5,0.444760918617249
+R,base R,mean_absolute_error,100000,float64,regression,100000,6,0.456312298774719
+R,base R,mean_absolute_error,100000,float64,regression,100000,7,0.444939732551575
+R,base R,mean_absolute_error,100000,float64,regression,100000,8,0.460737943649292
+R,base R,mean_absolute_error,100000,float64,regression,100000,9,0.440824031829834
+R,base R,mean_absolute_error,100000,float64,regression,100000,10,0.70013701915741
+R,base R,mean_absolute_error,100000,float64,regression,100000,11,0.457611680030823
+R,base R,mean_absolute_error,100000,float64,regression,100000,12,0.498935580253601
+R,base R,mean_absolute_error,100000,float64,regression,100000,13,0.439402461051941
+R,base R,mean_absolute_error,100000,float64,regression,100000,14,0.448411703109741
+R,base R,mean_absolute_error,100000,float64,regression,100000,15,0.461861491203308
+R,base R,mean_absolute_error,100000,float64,regression,100000,16,0.649148225784302
+R,base R,mean_absolute_error,100000,float64,regression,100000,17,0.41738748550415
+R,base R,mean_absolute_error,100000,float64,regression,100000,18,0.433948636054993
+R,base R,mean_absolute_error,100000,float64,regression,100000,19,0.441712141036987
+R,base R,mean_absolute_error,100000,float64,regression,100000,20,0.507360696792603
+R,base R,mean_absolute_error,100000,float64,regression,100000,21,0.436010956764221
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,1,79.7839164733887
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,2,81.3870429992676
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,3,74.6400356292725
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,4,82.0770263671875
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,5,78.6190032958984
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,6,85.0210189819336
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,7,74.3889808654785
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,8,100.014925003052
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,9,121.706008911133
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,10,132.366895675659
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,11,116.73903465271
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,12,130.789995193481
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,13,120.970010757446
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,14,148.030996322632
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,15,118.070125579834
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,16,132.836103439331
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,17,122.843980789185
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,18,134.422063827515
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,19,125.892162322998
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,20,129.112958908081
+R,RustScore,root_mean_squared_error,100000,float64,regression,100000,21,120.770931243896
+R,base R,root_mean_squared_error,100000,float64,regression,100000,1,0.448120645729892
+R,base R,root_mean_squared_error,100000,float64,regression,100000,2,0.506047742912568
+R,base R,root_mean_squared_error,100000,float64,regression,100000,3,0.447299107011542
+R,base R,root_mean_squared_error,100000,float64,regression,100000,4,0.641880265201431
+R,base R,root_mean_squared_error,100000,float64,regression,100000,5,0.443854963923075
+R,base R,root_mean_squared_error,100000,float64,regression,100000,6,0.492205102759671
+R,base R,root_mean_squared_error,100000,float64,regression,100000,7,0.451831932527473
+R,base R,root_mean_squared_error,100000,float64,regression,100000,8,0.46893774744976
+R,base R,root_mean_squared_error,100000,float64,regression,100000,9,0.63960236239146
+R,base R,root_mean_squared_error,100000,float64,regression,100000,10,0.721420150205313
+R,base R,root_mean_squared_error,100000,float64,regression,100000,11,0.680710895951972
+R,base R,root_mean_squared_error,100000,float64,regression,100000,12,0.70732760142131
+R,base R,root_mean_squared_error,100000,float64,regression,100000,13,0.690951404801334
+R,base R,root_mean_squared_error,100000,float64,regression,100000,14,0.752457653183535
+R,base R,root_mean_squared_error,100000,float64,regression,100000,15,0.653407659875341
+R,base R,root_mean_squared_error,100000,float64,regression,100000,16,0.762649329311876
+R,base R,root_mean_squared_error,100000,float64,regression,100000,17,0.695432525083243
+R,base R,root_mean_squared_error,100000,float64,regression,100000,18,0.72056701384395
+R,base R,root_mean_squared_error,100000,float64,regression,100000,19,0.635109752057547
+R,base R,root_mean_squared_error,100000,float64,regression,100000,20,0.703578971954713
+R,base R,root_mean_squared_error,100000,float64,regression,100000,21,0.688891812979457
+R,RustScore,r_squared,100000,float64,regression,100000,1,126.368045806885
+R,RustScore,r_squared,100000,float64,regression,100000,2,126.601934432983
+R,RustScore,r_squared,100000,float64,regression,100000,3,131.241083145142
+R,RustScore,r_squared,100000,float64,regression,100000,4,127.46000289917
+R,RustScore,r_squared,100000,float64,regression,100000,5,126.698017120361
+R,RustScore,r_squared,100000,float64,regression,100000,6,124.846935272217
+R,RustScore,r_squared,100000,float64,regression,100000,7,135.118007659912
+R,RustScore,r_squared,100000,float64,regression,100000,8,126.073122024536
+R,RustScore,r_squared,100000,float64,regression,100000,9,121.340036392212
+R,RustScore,r_squared,100000,float64,regression,100000,10,89.2670154571533
+R,RustScore,r_squared,100000,float64,regression,100000,11,81.5150737762451
+R,RustScore,r_squared,100000,float64,regression,100000,12,80.3489685058594
+R,RustScore,r_squared,100000,float64,regression,100000,13,80.4228782653809
+R,RustScore,r_squared,100000,float64,regression,100000,14,79.4570446014404
+R,RustScore,r_squared,100000,float64,regression,100000,15,82.6170444488525
+R,RustScore,r_squared,100000,float64,regression,100000,16,79.1518688201904
+R,RustScore,r_squared,100000,float64,regression,100000,17,83.3938121795654
+R,RustScore,r_squared,100000,float64,regression,100000,18,85.0691795349121
+R,RustScore,r_squared,100000,float64,regression,100000,19,93.3408737182617
+R,RustScore,r_squared,100000,float64,regression,100000,20,81.3050270080566
+R,RustScore,r_squared,100000,float64,regression,100000,21,84.7840309143066
+R,base R,r_squared,100000,float64,regression,100000,1,1.33334100246429
+R,base R,r_squared,100000,float64,regression,100000,2,1.43009424209595
+R,base R,r_squared,100000,float64,regression,100000,3,1.41941010951996
+R,base R,r_squared,100000,float64,regression,100000,4,1.56547129154205
+R,base R,r_squared,100000,float64,regression,100000,5,1.38124823570251
+R,base R,r_squared,100000,float64,regression,100000,6,1.31268799304962
+R,base R,r_squared,100000,float64,regression,100000,7,1.39093399047852
+R,base R,r_squared,100000,float64,regression,100000,8,1.48487091064453
+R,base R,r_squared,100000,float64,regression,100000,9,1.0334700345993
+R,base R,r_squared,100000,float64,regression,100000,10,1.16518139839172
+R,base R,r_squared,100000,float64,regression,100000,11,0.985346734523773
+R,base R,r_squared,100000,float64,regression,100000,12,1.53478235006332
+R,base R,r_squared,100000,float64,regression,100000,13,0.814817845821381
+R,base R,r_squared,100000,float64,regression,100000,14,0.967748463153839
+R,base R,r_squared,100000,float64,regression,100000,15,0.880345702171326
+R,base R,r_squared,100000,float64,regression,100000,16,0.971786677837372
+R,base R,r_squared,100000,float64,regression,100000,17,0.898279249668121
+R,base R,r_squared,100000,float64,regression,100000,18,1.07572227716446
+R,base R,r_squared,100000,float64,regression,100000,19,0.92402845621109
+R,base R,r_squared,100000,float64,regression,100000,20,0.96796452999115
+R,base R,r_squared,100000,float64,regression,100000,21,0.837028026580811
+R,RustScore,accuracy_score,100000,int32,classification,100000,1,89.3509387969971
+R,RustScore,accuracy_score,100000,int32,classification,100000,2,112.872838973999
+R,RustScore,accuracy_score,100000,int32,classification,100000,3,106.997013092041
+R,RustScore,accuracy_score,100000,int32,classification,100000,4,92.310905456543
+R,RustScore,accuracy_score,100000,int32,classification,100000,5,98.8659858703613
+R,RustScore,accuracy_score,100000,int32,classification,100000,6,89.5729064941406
+R,RustScore,accuracy_score,100000,int32,classification,100000,7,97.4810123443604
+R,RustScore,accuracy_score,100000,int32,classification,100000,8,89.8890495300293
+R,RustScore,accuracy_score,100000,int32,classification,100000,9,100.71587562561
+R,RustScore,accuracy_score,100000,int32,classification,100000,10,89.0259742736816
+R,RustScore,accuracy_score,100000,int32,classification,100000,11,99.1981029510498
+R,RustScore,accuracy_score,100000,int32,classification,100000,12,89.9441242218018
+R,RustScore,accuracy_score,100000,int32,classification,100000,13,96.2748527526855
+R,RustScore,accuracy_score,100000,int32,classification,100000,14,89.7989273071289
+R,RustScore,accuracy_score,100000,int32,classification,100000,15,96.045970916748
+R,RustScore,accuracy_score,100000,int32,classification,100000,16,91.6740894317627
+R,RustScore,accuracy_score,100000,int32,classification,100000,17,142.425060272217
+R,RustScore,accuracy_score,100000,int32,classification,100000,18,134.371995925903
+R,RustScore,accuracy_score,100000,int32,classification,100000,19,145.205020904541
+R,RustScore,accuracy_score,100000,int32,classification,100000,20,140.117883682251
+R,RustScore,accuracy_score,100000,int32,classification,100000,21,145.412921905518
+R,base R,accuracy_score,100000,int32,classification,100000,1,0.316713537488665
+R,base R,accuracy_score,100000,int32,classification,100000,2,0.424901076725551
+R,base R,accuracy_score,100000,int32,classification,100000,3,0.298985413142613
+R,base R,accuracy_score,100000,int32,classification,100000,4,0.310371603284563
+R,base R,accuracy_score,100000,int32,classification,100000,5,0.282536234174456
+R,base R,accuracy_score,100000,int32,classification,100000,6,0.289343084607806
+R,base R,accuracy_score,100000,int32,classification,100000,7,0.2686721937997
+R,base R,accuracy_score,100000,int32,classification,100000,8,0.288144179752895
+R,base R,accuracy_score,100000,int32,classification,100000,9,0.267127582005092
+R,base R,accuracy_score,100000,int32,classification,100000,10,0.387070860181536
+R,base R,accuracy_score,100000,int32,classification,100000,11,0.27120794568743
+R,base R,accuracy_score,100000,int32,classification,100000,12,0.302178519112723
+R,base R,accuracy_score,100000,int32,classification,100000,13,0.267578874315534
+R,base R,accuracy_score,100000,int32,classification,100000,14,0.278106757572719
+R,base R,accuracy_score,100000,int32,classification,100000,15,0.265691961560931
+R,base R,accuracy_score,100000,int32,classification,100000,16,0.292507239750453
+R,base R,accuracy_score,100000,int32,classification,100000,17,0.42762075151716
+R,base R,accuracy_score,100000,int32,classification,100000,18,0.426643235342843
+R,base R,accuracy_score,100000,int32,classification,100000,19,0.433564186096191
+R,base R,accuracy_score,100000,int32,classification,100000,20,0.466057232448033
+R,base R,accuracy_score,100000,int32,classification,100000,21,0.42621408190046
