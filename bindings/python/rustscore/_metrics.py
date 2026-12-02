@@ -1961,6 +1961,34 @@ def yardstick_conf_mat(truth, estimate, *, case_weights=None, labels=None):
     """Yardstick confusion table."""
     return _score('classification', 'yardstick_conf_mat', truth, estimate, case_weights=case_weights, labels=labels)
 
+def sklearn_accuracy_score(y_true, y_pred, *, normalize=True, sample_weight=None):
+    """Accuracy with scikit-learn defaults."""
+    return _score('classification', 'sklearn_accuracy_score', y_true, y_pred, normalize=normalize, sample_weight=sample_weight)
+
+def sklearn_zero_one_loss(y_true, y_pred, *, normalize=True, sample_weight=None):
+    """Zero-one loss with scikit-learn defaults."""
+    return _score('classification', 'sklearn_zero_one_loss', y_true, y_pred, normalize=normalize, sample_weight=sample_weight)
+
+def sklearn_top_k_accuracy_score(y_true, y_score, *, k=2, normalize=True, sample_weight=None, labels=None):
+    """Top-k accuracy with scikit-learn defaults."""
+    return _score('classification', 'sklearn_top_k_accuracy_score', y_true, y_score, k=k, normalize=normalize, sample_weight=sample_weight, labels=labels)
+
+def coco_detection_report(reference_instances, predicted_instances, *, iou_type='bbox', box_format='xyxy', iou_thresholds=None, rec_thresholds=None, max_detection_thresholds=None, average='macro', class_metrics=False):
+    """COCO precision and recall for labeled boxes or instance masks."""
+    return _score('detection', 'coco_detection_report', reference_instances, predicted_instances, iou_type=iou_type, box_format=box_format, iou_thresholds=iou_thresholds, rec_thresholds=rec_thresholds, max_detection_thresholds=max_detection_thresholds, average=average, class_metrics=class_metrics)
+
+def evaluate_confusion_matrix(references, predictions, *, labels=None, sample_weight=None, normalize=None):
+    """Weighted confusion matrix with Evaluate-compatible normalization and label order."""
+    return _score('classification', 'evaluate_confusion_matrix', references, predictions, labels=labels, sample_weight=sample_weight, normalize=normalize)
+
+def evaluate_roc_auc(references, prediction_scores, *, average='macro', sample_weight=None, max_fpr=None, multi_class='raise', labels=None):
+    """Evaluate ROC AUC for binary, multiclass, and multilabel targets."""
+    return _score('classification', 'evaluate_roc_auc', references, prediction_scores, average=average, sample_weight=sample_weight, max_fpr=max_fpr, multi_class=multi_class, labels=labels)
+
+def torchmetrics_hausdorff_distance(reference_masks, predicted_masks, *, num_classes, include_background=False, distance_metric='euclidean', spacing=None, directed=False, input_format='one-hot'):
+    """Measure maximal nearest distances between batched segmentation surfaces."""
+    return _score('segmentation', 'torchmetrics_hausdorff_distance', reference_masks, predicted_masks, num_classes=num_classes, include_background=include_background, distance_metric=distance_metric, spacing=spacing, directed=directed, input_format=input_format)
+
 __all__ = [
     'mean_absolute_error',
     'mean_squared_error',
@@ -2497,4 +2525,11 @@ __all__ = [
     'yardstick_mcc',
     'yardstick_kap',
     'yardstick_conf_mat',
+    'sklearn_accuracy_score',
+    'sklearn_zero_one_loss',
+    'sklearn_top_k_accuracy_score',
+    'coco_detection_report',
+    'evaluate_confusion_matrix',
+    'evaluate_roc_auc',
+    'torchmetrics_hausdorff_distance',
 ]

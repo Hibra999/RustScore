@@ -4,6 +4,8 @@ use crate::detection::{box_overlap, BoundingBox, BoxOverlap};
 use crate::{MetricError, Result};
 use std::collections::BTreeMap;
 
+pub mod report;
+
 #[derive(Clone, Copy, Debug)]
 pub struct Annotation {
     pub image: i64,
@@ -47,6 +49,19 @@ impl Default for MapOptions<'_> {
 struct Image {
     truth: Vec<BoundingBox>,
     predictions: Vec<Detection>,
+}
+
+pub fn default_iou_grid() -> [f64; 10] {
+    std::array::from_fn(|i| {
+        if i == 9 {
+            0.95
+        } else {
+            0.5 + i as f64 * ((0.95 - 0.5) / 9.0)
+        }
+    })
+}
+pub fn default_recall_grid() -> [f64; 101] {
+    std::array::from_fn(|i| i as f64 * 0.01)
 }
 
 fn validated_grid(values: &[f64], name: &str) -> Result<()> {
@@ -128,14 +143,8 @@ pub fn mean_average_precision(
     options: MapOptions<'_>,
 ) -> Result<f64> {
     // Preserve COCO's float64 linspace grids, including its rounding at recall boundaries.
-    let default_iou: [f64; 10] = std::array::from_fn(|i| {
-        if i == 9 {
-            0.95
-        } else {
-            0.5 + i as f64 * ((0.95 - 0.5) / 9.0)
-        }
-    });
-    let default_recall: [f64; 101] = std::array::from_fn(|i| i as f64 * 0.01);
+    let default_iou = default_iou_grid();
+    let default_recall = default_recall_grid();
     let iou_grid = options.iou_thresholds.unwrap_or(&default_iou);
     let recall_grid = options.rec_thresholds.unwrap_or(&default_recall);
     validated_grid(iou_grid, "iou_thresholds")?;

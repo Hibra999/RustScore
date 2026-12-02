@@ -27040,5 +27040,535 @@
       ]
     },
     "nested": true
+  },
+  {
+    "family": "classification",
+    "id": "sklearn_accuracy_score",
+    "since": "0.15.0",
+    "summary": "Accuracy with scikit-learn defaults.",
+    "formula": "Calculate the weighted fraction of correct predictions. Set normalize to false for a weighted count. Dense inputs accept class label vectors or Boolean and zero-one indicator matrices. In multilabel classification, every label in a row must match. With normalize=false and Boolean weights, return one if any positively weighted prediction is correct, or zero otherwise.",
+    "params": [
+      [
+        "normalize",
+        true
+      ],
+      [
+        "sample_weight",
+        null
+      ]
+    ],
+    "upstream_partial": {
+      "sklearn": [
+        "accuracy_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "options": {
+        "sample_weight": [
+          1,
+          3,
+          2
+        ]
+      },
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "classification",
+    "id": "sklearn_zero_one_loss",
+    "since": "0.15.0",
+    "summary": "Zero-one loss with scikit-learn defaults.",
+    "formula": "Calculate the weighted fraction of incorrect predictions. Set normalize to false for a weighted count. Dense inputs accept class label vectors or Boolean and zero-one indicator matrices. In multilabel classification, every label in a row must match. With normalize=false and Boolean weights, subtract whether any positively weighted row matches from the number of true weights.",
+    "params": [
+      [
+        "normalize",
+        true
+      ],
+      [
+        "sample_weight",
+        null
+      ]
+    ],
+    "upstream_partial": {
+      "sklearn": [
+        "zero_one_loss"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "dog",
+        "fox",
+        "cat"
+      ],
+      "y_pred": [
+        "dog",
+        "dog",
+        "cat"
+      ],
+      "options": {
+        "normalize": false,
+        "sample_weight": [
+          1,
+          3,
+          2
+        ]
+      },
+      "expected": 3
+    }
+  },
+  {
+    "family": "classification",
+    "id": "sklearn_top_k_accuracy_score",
+    "since": "0.15.0",
+    "summary": "Top-k accuracy with scikit-learn defaults.",
+    "formula": "Calculate the weighted fraction or count of true labels in the top k scores. Larger class indices win ties. Multiclass score columns follow sorted class labels. Supply labels in sorted order if some classes are absent. For binary k equal to one, accept one score per row and predict the higher class above 0.5 if all scores are probabilities in [0, 1], or above zero otherwise. With normalize=false and Boolean weights, return one if any positively weighted prediction is correct, or zero otherwise.",
+    "params": [
+      [
+        "k",
+        2
+      ],
+      [
+        "normalize",
+        true
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "upstream_partial": {
+      "sklearn": [
+        "top_k_accuracy_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "a",
+        "c",
+        "b",
+        "b"
+      ],
+      "y_pred": [
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0,
+          0.7,
+          0.7
+        ],
+        [
+          0.2,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.6,
+          0.6
+        ]
+      ],
+      "options": {
+        "k": 1,
+        "sample_weight": [
+          1,
+          3,
+          4,
+          2
+        ]
+      },
+      "expected": 0.7
+    },
+    "arguments": [
+      "y_true",
+      "y_score"
+    ]
+  },
+  {
+    "family": "detection",
+    "id": "coco_detection_report",
+    "since": "0.15.0",
+    "summary": "COCO precision and recall for labeled boxes or instance masks.",
+    "formula": "Use aligned image lists. A reference record contains the box or binary mask, class ID, an optional crowd flag, and an optional reference area. A prediction record contains the box or mask, class ID, and confidence score. COCO matches predictions in confidence order. Crowd regions may absorb multiple detections and use intersection divided by prediction area. Average interpolated precision and recall over IoU thresholds. Results include all-size, small, medium, and large ranges and optionally one result per class. Detections on images without references still count as false positives when evaluated in a class with reference objects. Output contains parallel lists of names and values. Each call evaluates either bbox or segm summaries. The overall map uses the COCO maxDets=100 convention.",
+    "arguments": [
+      "reference_instances",
+      "predicted_instances"
+    ],
+    "params": [
+      [
+        "iou_type",
+        "bbox"
+      ],
+      [
+        "box_format",
+        "xyxy"
+      ],
+      [
+        "iou_thresholds",
+        null
+      ],
+      [
+        "rec_thresholds",
+        null
+      ],
+      [
+        "max_detection_thresholds",
+        null
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "class_metrics",
+        false
+      ]
+    ],
+    "nested": true,
+    "upstream_partial": {
+      "torchmetrics": [
+        "mean_average_precision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          [
+            [
+              0,
+              0,
+              20,
+              20
+            ],
+            1,
+            false,
+            400
+          ]
+        ]
+      ],
+      "y_pred": [
+        [
+          [
+            [
+              0,
+              0,
+              20,
+              20
+            ],
+            1,
+            0.9
+          ]
+        ]
+      ],
+      "options": {
+        "class_metrics": true
+      },
+      "expected": [
+        [
+          "map",
+          "map_50",
+          "map_75",
+          "map_small",
+          "map_medium",
+          "map_large",
+          "mar_1",
+          "mar_10",
+          "mar_100",
+          "mar_small",
+          "mar_medium",
+          "mar_large",
+          "map_per_class",
+          "mar_100_per_class",
+          "classes"
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "evaluate_confusion_matrix",
+    "since": "0.15.0",
+    "summary": "Weighted confusion matrix with Evaluate-compatible normalization and label order.",
+    "formula": "Add each sample's weight to its reference row and prediction column. Infer labels in sorted order or use the supplied labels in order and exclude samples outside them. Use normalize='true', 'pred', or 'all' to divide by row, column, or total mass. The Evaluate multilabel configuration accepts a single column per sample; use multilabel_confusion_matrix for independent label columns.",
+    "params": [
+      [
+        "labels",
+        null
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "normalize",
+        null
+      ]
+    ],
+    "arguments": [
+      "references",
+      "predictions"
+    ],
+    "upstream": {
+      "evaluate": [
+        "metrics/confusion_matrix",
+        "metrics/confusion_matrix/multilabel"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "y_pred": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "options": {
+        "labels": [
+          1,
+          0
+        ],
+        "sample_weight": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "normalize": "true"
+      },
+      "expected": [
+        [
+          0.75,
+          0.25
+        ],
+        [
+          0.3333333333333333,
+          0.6666666666666666
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "evaluate_roc_auc",
+    "since": "0.15.0",
+    "summary": "Evaluate ROC AUC for binary, multiclass, and multilabel targets.",
+    "formula": "Convert scores through Evaluate's float32 storage, group equal scores, and integrate the ROC curve by trapezoids. In binary mode the larger reference label is positive. Set max_fpr for a standardized partial area in binary or multilabel mode. Multiclass requires probability rows and multi_class='ovr' or 'ovo'. One-vs-rest supports macro, weighted, micro, or per-class averaging. One-vs-one uses macro or weighted averaging and has no sample weights. Multilabel also supports samples averaging.",
+    "params": [
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "max_fpr",
+        null
+      ],
+      [
+        "multi_class",
+        "raise"
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "arguments": [
+      "references",
+      "prediction_scores"
+    ],
+    "upstream": {
+      "evaluate": [
+        "metrics/roc_auc",
+        "metrics/roc_auc/multiclass",
+        "metrics/roc_auc/multilabel"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.4,
+        0.35,
+        0.8
+      ],
+      "options": {
+        "max_fpr": 0.5
+      },
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "segmentation",
+    "id": "torchmetrics_hausdorff_distance",
+    "since": "0.15.0",
+    "summary": "Measure maximal nearest distances between batched segmentation surfaces.",
+    "formula": "For each sample and class, compare foreground pixels or voxels with an exposed face. Use Euclidean, chessboard or taxicab distance with optional positive spacing per spatial axis. Directed scores go from prediction to reference. The symmetric score is the larger of the two directions. One empty surface yields infinity and two empty surfaces yield NaN. Index inputs have shape N×H×W or N×D×H×W. Channel inputs place the class axis immediately after N. Integer and Boolean channels are binary masks, while floating-point channels use argmax with ties resolved by the first channel. Mixed format pairs one of each encoding. Output is N by selected classes. Excluding background skips class zero when there is more than one class. Frozen TorchMetrics 1.9.0 parity is verified on square planar masks; RustScore also handles rectangular masks, volumes and entirely absent classes.",
+    "arguments": [
+      "reference_masks",
+      "predicted_masks"
+    ],
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "include_background",
+        false
+      ],
+      [
+        "distance_metric",
+        "euclidean"
+      ],
+      [
+        "spacing",
+        null
+      ],
+      [
+        "directed",
+        false
+      ],
+      [
+        "input_format",
+        "one-hot"
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "hausdorff_distance"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "y_pred": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "options": {
+        "num_classes": 2,
+        "input_format": "index",
+        "distance_metric": "taxicab",
+        "spacing": [
+          2,
+          1
+        ]
+      },
+      "expected": [
+        [
+          3.0
+        ],
+        [
+          1.0
+        ]
+      ]
+    }
   }
 ]

@@ -1872,3 +1872,31 @@ yardstick_kap <- function(truth, estimate, weighting="none", na_rm=TRUE, case_we
 yardstick_conf_mat <- function(truth, estimate, case_weights=NULL, labels=NULL) {
   score_metric("classification", "yardstick_conf_mat", truth, estimate, list(case_weights = case_weights, labels = labels), nested = TRUE, factor_levels = TRUE)
 }
+
+sklearn_accuracy_score <- function(y_true, y_pred, normalize=TRUE, sample_weight=NULL) {
+  score_metric("classification", "sklearn_accuracy_score", y_true, y_pred, list(normalize = normalize, sample_weight = sample_weight))
+}
+
+sklearn_zero_one_loss <- function(y_true, y_pred, normalize=TRUE, sample_weight=NULL) {
+  score_metric("classification", "sklearn_zero_one_loss", y_true, y_pred, list(normalize = normalize, sample_weight = sample_weight))
+}
+
+sklearn_top_k_accuracy_score <- function(y_true, y_score, k=2, normalize=TRUE, sample_weight=NULL, labels=NULL) {
+  score_metric("classification", "sklearn_top_k_accuracy_score", y_true, y_score, list(k = k, normalize = normalize, sample_weight = sample_weight, labels = labels))
+}
+
+coco_detection_report <- function(reference_instances, predicted_instances, iou_type="bbox", box_format="xyxy", iou_thresholds=NULL, rec_thresholds=NULL, max_detection_thresholds=NULL, average="macro", class_metrics=FALSE) {
+  score_metric("detection", "coco_detection_report", reference_instances, predicted_instances, list(iou_type = iou_type, box_format = box_format, iou_thresholds = iou_thresholds, rec_thresholds = rec_thresholds, max_detection_thresholds = max_detection_thresholds, average = average, class_metrics = class_metrics), nested = TRUE)
+}
+
+evaluate_confusion_matrix <- function(references, predictions, labels=NULL, sample_weight=NULL, normalize=NULL) {
+  score_metric("classification", "evaluate_confusion_matrix", references, predictions, list(labels = labels, sample_weight = sample_weight, normalize = normalize))
+}
+
+evaluate_roc_auc <- function(references, prediction_scores, average="macro", sample_weight=NULL, max_fpr=NULL, multi_class="raise", labels=NULL) {
+  score_metric("classification", "evaluate_roc_auc", references, prediction_scores, list(average = average, sample_weight = sample_weight, max_fpr = max_fpr, multi_class = multi_class, labels = labels))
+}
+
+torchmetrics_hausdorff_distance <- function(reference_masks, predicted_masks, num_classes, include_background=FALSE, distance_metric="euclidean", spacing=NULL, directed=FALSE, input_format="one-hot") {
+  score_metric("segmentation", "torchmetrics_hausdorff_distance", reference_masks, predicted_masks, list(num_classes = num_classes, include_background = include_background, distance_metric = distance_metric, spacing = spacing, directed = directed, input_format = input_format))
+}

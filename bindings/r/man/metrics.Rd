@@ -534,6 +534,13 @@
 \alias{yardstick_mcc}
 \alias{yardstick_kap}
 \alias{yardstick_conf_mat}
+\alias{sklearn_accuracy_score}
+\alias{sklearn_zero_one_loss}
+\alias{sklearn_top_k_accuracy_score}
+\alias{coco_detection_report}
+\alias{evaluate_confusion_matrix}
+\alias{evaluate_roc_auc}
+\alias{torchmetrics_hausdorff_distance}
 \title{Model evaluation metrics}
 \description{Evaluate machine-learning models using metrics implemented in Rust.}
 \usage{
@@ -1373,6 +1380,20 @@ yardstick_mcc(truth, estimate, na_rm=TRUE, case_weights=NULL, labels=NULL)
 yardstick_kap(truth, estimate, weighting="none", na_rm=TRUE, case_weights=NULL,
   labels=NULL)
 yardstick_conf_mat(truth, estimate, case_weights=NULL, labels=NULL)
+sklearn_accuracy_score(y_true, y_pred, normalize=TRUE, sample_weight=NULL)
+sklearn_zero_one_loss(y_true, y_pred, normalize=TRUE, sample_weight=NULL)
+sklearn_top_k_accuracy_score(y_true, y_score, k=2, normalize=TRUE,
+  sample_weight=NULL, labels=NULL)
+coco_detection_report(reference_instances, predicted_instances, iou_type="bbox",
+  box_format="xyxy", iou_thresholds=NULL, rec_thresholds=NULL,
+  max_detection_thresholds=NULL, average="macro", class_metrics=FALSE)
+evaluate_confusion_matrix(references, predictions, labels=NULL, sample_weight=NULL,
+  normalize=NULL)
+evaluate_roc_auc(references, prediction_scores, average="macro", sample_weight=NULL,
+  max_fpr=NULL, multi_class="raise", labels=NULL)
+torchmetrics_hausdorff_distance(reference_masks, predicted_masks, num_classes,
+  include_background=FALSE, distance_metric="euclidean", spacing=NULL,
+  directed=FALSE, input_format="one-hot")
 }
 \arguments{
   \item{y_true}{Observed values or reference partition, mask, or image.}
@@ -1428,6 +1449,8 @@ yardstick_conf_mat(truth, estimate, case_weights=NULL, labels=NULL)
   \item{delta}{Metric-specific option described in the online reference.}
   \item{dense_output}{Metric-specific option described in the online reference.}
   \item{dim}{Metric-specific option described in the online reference.}
+  \item{directed}{Metric-specific option described in the online reference.}
+  \item{distance_metric}{Metric-specific option described in the online reference.}
   \item{drop_intermediate}{Metric-specific option described in the online reference.}
   \item{dynamic_range}{Metric-specific option described in the online reference.}
   \item{empty_target_action}{Metric-specific option described in the online reference.}
@@ -1464,6 +1487,7 @@ yardstick_conf_mat(truth, estimate, case_weights=NULL, labels=NULL)
   \item{input_format}{Metric-specific option described in the online reference.}
   \item{iou_threshold}{Metric-specific option described in the online reference.}
   \item{iou_thresholds}{Metric-specific option described in the online reference.}
+  \item{iou_type}{Metric-specific option described in the online reference.}
   \item{is_binary}{Metric-specific option described in the online reference.}
   \item{is_multiclass}{Metric-specific option described in the online reference.}
   \item{is_probabilistic}{Metric-specific option described in the online reference.}
@@ -1483,6 +1507,7 @@ yardstick_conf_mat(truth, estimate, case_weights=NULL, labels=NULL)
   \item{m}{Metric-specific option described in the online reference.}
   \item{mae_train}{Metric-specific option described in the online reference.}
   \item{max_cf}{Metric-specific option described in the online reference.}
+  \item{max_detection_thresholds}{Metric-specific option described in the online reference.}
   \item{max_detections}{Metric-specific option described in the online reference.}
   \item{max_fpr}{Metric-specific option described in the online reference.}
   \item{max_k}{Metric-specific option described in the online reference.}
@@ -1499,6 +1524,7 @@ yardstick_conf_mat(truth, estimate, case_weights=NULL, labels=NULL)
   \item{mode}{Metric-specific option described in the online reference.}
   \item{model_json}{Metric-specific option described in the online reference.}
   \item{mouth_map}{Metric-specific option described in the online reference.}
+  \item{multi_class}{Metric-specific option described in the online reference.}
   \item{multichannel}{Metric-specific option described in the online reference.}
   \item{multidim_average}{Metric-specific option described in the online reference.}
   \item{multioutput}{Metric-specific option described in the online reference.}
@@ -1638,6 +1664,7 @@ yardstick_conf_mat(truth, estimate, case_weights=NULL, labels=NULL)
   \item{pred_decision}{Metric input described in the online reference.}
   \item{predicted_detections}{Metric input described in the online reference.}
   \item{predicted_embeddings}{Metric input described in the online reference.}
+  \item{predicted_instances}{Metric input described in the online reference.}
   \item{predicted_layers}{Metric input described in the online reference.}
   \item{predicted_masks}{Metric input described in the online reference.}
   \item{predicted_points}{Metric input described in the online reference.}
@@ -1645,6 +1672,7 @@ yardstick_conf_mat(truth, estimate, case_weights=NULL, labels=NULL)
   \item{predicted_vertices}{Metric input described in the online reference.}
   \item{prediction_a}{Metric input described in the online reference.}
   \item{prediction_b}{Metric input described in the online reference.}
+  \item{prediction_scores}{Metric input described in the online reference.}
   \item{predictions}{Metric input described in the online reference.}
   \item{prompt_embeddings}{Metric input described in the online reference.}
   \item{ranking_scores}{Metric input described in the online reference.}
@@ -1652,6 +1680,7 @@ yardstick_conf_mat(truth, estimate, case_weights=NULL, labels=NULL)
   \item{real_features}{Metric input described in the online reference.}
   \item{reference_detections}{Metric input described in the online reference.}
   \item{reference_embeddings}{Metric input described in the online reference.}
+  \item{reference_instances}{Metric input described in the online reference.}
   \item{reference_layers}{Metric input described in the online reference.}
   \item{reference_masks}{Metric input described in the online reference.}
   \item{reference_points}{Metric input described in the online reference.}
@@ -1671,6 +1700,7 @@ yardstick_conf_mat(truth, estimate, case_weights=NULL, labels=NULL)
   \item{y1}{Metric input described in the online reference.}
   \item{y2}{Metric input described in the online reference.}
   \item{y_proba}{Metric input described in the online reference.}
+  \item{y_score}{Metric input described in the online reference.}
 }
 \value{A numeric score, vector, or matrix, depending on the metric and its options.}
 \details{See the \href{https://hibra999.github.io/RustScore/reference/}{online reference} for formulas and conventions.}

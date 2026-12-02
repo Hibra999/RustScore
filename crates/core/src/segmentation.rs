@@ -1,6 +1,8 @@
 //! Metrics for row-major 2D or 3D label masks.
 
 use crate::{MetricError, Result};
+
+pub mod hausdorff_torch;
 use std::collections::BTreeMap;
 
 const SMOOTH: f64 = 1e-6;

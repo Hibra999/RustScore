@@ -627,7 +627,11 @@ pub fn confusion_matrix(y_true: &[i64], y_pred: &[i64]) -> Result<ConfusionMatri
     Ok(ConfusionMatrix { labels, counts })
 }
 
-fn score_columns(y_true: &[i64], scores: &[Vec<f64>], labels: &[i64]) -> Result<Vec<usize>> {
+pub(crate) fn score_columns(
+    y_true: &[i64],
+    scores: &[Vec<f64>],
+    labels: &[i64],
+) -> Result<Vec<usize>> {
     if y_true.is_empty() || y_true.len() != scores.len() || labels.len() < 2 {
         return Err(MetricError::new(
             "score rows must match a nonempty target vector and labels must contain at least two classes",
@@ -695,19 +699,18 @@ pub fn top_k_accuracy(
     let hits = scores
         .iter()
         .zip(columns)
-        .filter(|(row, column)| {
-            let target = row[*column];
-            let rank = row
-                .iter()
-                .enumerate()
-                .filter(|(index, score)| {
-                    **score > target || (**score == target && *index > *column)
-                })
-                .count();
-            rank < k
-        })
+        .filter(|(row, column)| top_k_hit(row, *column, k))
         .count();
     Ok(hits as f64 / y_true.len() as f64)
+}
+
+pub(crate) fn top_k_hit(row: &[f64], column: usize, k: usize) -> bool {
+    let target = row[column];
+    row.iter()
+        .enumerate()
+        .filter(|(index, score)| **score > target || (**score == target && *index > column))
+        .count()
+        < k
 }
 
 #[cfg(test)]

@@ -42,7 +42,7 @@ as_metric_option <- function(x, name) {
   vector_options <- c(
     "sample_weights", "case_weights", "labels", "spacing", "groups", "training",
     "quantile_levels", "estimate_quantile_levels", "times", "iou_thresholds",
-    "rec_thresholds", "things", "stuffs", "betas", "reference_weights",
+    "rec_thresholds", "max_detection_thresholds", "things", "stuffs", "betas", "reference_weights",
     "prediction_weights", "mouth_map", "no_answer_probabilities", "rouge_keys",
     "indexes", "question_ids", "sample_weight", "target_names", "references", "eval_points",
     "sources", "layer_weights", "alpha_weights", "beta_weights", "coefficients"

@@ -444,5 +444,12 @@
   "yardstick_f_meas": "F_\\beta=(1+\\beta^2)\\frac{PR}{\\beta^2P+R}",
   "yardstick_mcc": "\\operatorname{MCC}=\\frac{ct-\\sum_i a_i p_i}{\\sqrt{(t^2-\\sum_i a_i^2)(t^2-\\sum_i p_i^2)}}",
   "yardstick_kap": "\\kappa_w=1-\\frac{\\sum_{i,j} w_{ij}O_{ij}}{\\sum_{i,j}w_{ij}E_{ij}}",
-  "yardstick_conf_mat": "C_{ij}=\\sum_k w_k\\,[\\hat y_k=i\\land y_k=j]"
+  "yardstick_conf_mat": "C_{ij}=\\sum_k w_k\\,[\\hat y_k=i\\land y_k=j]",
+  "sklearn_accuracy_score": "\\operatorname{Accuracy}=\\frac{\\sum_i w_i\\,\\mathbb{1}\\{y_i=\\hat{y}_i\\}}{\\sum_i w_i}",
+  "sklearn_zero_one_loss": "L_{0/1}=\\frac{\\sum_i w_i\\,\\mathbb{1}\\{y_i\\ne\\hat{y}_i\\}}{\\sum_i w_i}",
+  "sklearn_top_k_accuracy_score": "\\operatorname{Accuracy@}k=\\frac{\\sum_i w_i\\,\\mathbb{1}\\{y_i\\in \\operatorname{Top}_k(s_i)\\}}{\\sum_i w_i}",
+  "coco_detection_report": "\\operatorname{mAP}=\\frac{1}{|\\mathcal T|\\,|\\mathcal C|\\,|\\mathcal R|}\\sum_{t\\in\\mathcal T}\\sum_{c\\in\\mathcal C}\\sum_{r\\in\\mathcal R}\\max_{r'\\ge r}\\operatorname{Precision}_{t,c}(r')",
+  "evaluate_confusion_matrix": "C_{ab}=\\sum_{i=1}^{n}w_i\\mathbf{1}\\{y_i=a,\\,\\hat y_i=b\\}",
+  "evaluate_roc_auc": "A=\\sum_{j=1}^{m}\\frac{(x_j-x_{j-1})(z_j+z_{j-1})}{2},\\qquad A_p=\\frac{1}{2}\\left(1+\\frac{\\int_0^p z(x)\\,dx-p^2/2}{p-p^2/2}\\right)",
+  "torchmetrics_hausdorff_distance": "h(P,T)=\\max_{p\\in\\partial P}\\min_{t\\in\\partial T}\\left\\|s\\odot(p-t)\\right\\|_q,\\qquad H(P,T)=\\max\\{h(P,T),h(T,P)\\},\\qquad q\\in\\{1,2,\\infty\\}"
 }

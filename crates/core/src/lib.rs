@@ -15,6 +15,7 @@ pub mod detection;
 pub mod detection_batch;
 pub mod directional;
 pub mod dnsmos;
+pub mod evaluate_classification_15;
 pub mod evaluate_compat;
 pub mod fairness;
 pub mod fairness_torch;

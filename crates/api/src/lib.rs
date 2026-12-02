@@ -14,17 +14,20 @@ mod classification_torch;
 mod clustering;
 mod clustering_extra;
 mod coco;
+mod coco_report;
 mod comparison;
 mod correlation;
 mod detection;
 mod detection_batch;
 mod directional;
 mod dnsmos;
+mod evaluate_classification_15;
 mod evaluate_compat;
 mod fairness;
 mod fairness_torch;
 mod forecasting;
 mod generation;
+mod hausdorff_torch;
 mod image;
 mod image_distribution;
 mod image_perceptual;
@@ -347,6 +350,9 @@ pub fn evaluate(
         {
             probability::evaluate(name, y_true, y_pred, options)
         }
+        "classification" if evaluate_classification_15::supports_name(name) => {
+            evaluate_classification_15::evaluate(name, y_true, y_pred, options)
+        }
         "classification" => classification::evaluate(name, y_true, y_pred, options),
         "clustering" if clustering_extra::supports_name(name) => {
             clustering_extra::evaluate(name, y_true, y_pred, options)
@@ -355,6 +361,9 @@ pub fn evaluate(
         "comparison" => comparison::evaluate(name, y_true, y_pred, options),
         "detection" if detection_batch::supports_name(name) => {
             detection_batch::evaluate(name, y_true, y_pred, options)
+        }
+        "detection" if name == "coco_detection_report" => {
+            coco_report::evaluate(y_true, y_pred, options)
         }
         "detection" => detection::evaluate(name, y_true, y_pred, options),
         "fairness" => fairness::evaluate(name, y_true, y_pred, options),
@@ -430,6 +439,9 @@ pub fn evaluate(
         "reinforcement_learning" => rl_reliability::evaluate(name, y_true, y_pred, options),
         "segmentation" if segmentation_batch::supports_name(name) => {
             segmentation_batch::evaluate(name, y_true, y_pred, options)
+        }
+        "segmentation" if name == "torchmetrics_hausdorff_distance" => {
+            hausdorff_torch::evaluate(y_true, y_pred, options)
         }
         "segmentation" => segmentation::evaluate(name, y_true, y_pred, options),
         "shape" => shape::evaluate(name, y_true, y_pred, options),

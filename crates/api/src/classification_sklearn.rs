@@ -11,6 +11,9 @@ use rustscore_core::{
 };
 use std::collections::BTreeSet;
 
+#[path = "classification_sklearn_accuracy.rs"]
+mod accuracy;
+
 pub(super) fn supports_name(name: &str) -> bool {
     matches!(
         name,
@@ -25,7 +28,7 @@ pub(super) fn supports_name(name: &str) -> bool {
             | "sklearn_matthews_corrcoef"
             | "sklearn_confusion_matrix"
             | "sklearn_log_loss"
-    )
+    ) || accuracy::supports_name(name)
 }
 
 fn labels<'a>(options: &'a Options<'_>) -> Result<Option<&'a [Value]>> {
@@ -109,6 +112,9 @@ pub(super) fn evaluate(
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
+    if accuracy::supports_name(name) {
+        return accuracy::evaluate(name, y_true, y_pred, options);
+    }
     let weights = weights(options)?;
     let weights = weights.as_deref();
     let selected = labels(options)?;
