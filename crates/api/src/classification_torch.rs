@@ -1,15 +1,30 @@
 use crate::{Options, Value};
 use rustscore_core::{
-    classification_torch::{self, Average, Metric, Predictions, Task, Tensor},
+    classification_torch::{
+        self, Average, KappaWeights, MatrixNormalization, Metric, Predictions, Task, Tensor,
+    },
     MetricError, Result,
 };
 
 fn split_name(name: &str) -> Option<(&str, Metric)> {
+    if name == "torch_multilabel_confusion_matrix" {
+        return Some((
+            "multilabel",
+            Metric::ConfusionMatrix(MatrixNormalization::None),
+        ));
+    }
     let (task, metric) = name.split_once('_')?;
+    if name == "multilabel_confusion_matrix" {
+        return None;
+    }
+    task_metric(task, metric).map(|metric| (task, metric))
+}
+
+fn task_metric(task: &str, metric: &str) -> Option<Metric> {
     if !matches!(task, "binary" | "multiclass" | "multilabel") {
         return None;
     }
-    let metric = match metric {
+    Some(match metric {
         "accuracy" => Metric::Accuracy,
         "f1_score" | "fbeta_score" => Metric::Fbeta,
         "precision" => Metric::Precision,
@@ -18,13 +33,27 @@ fn split_name(name: &str) -> Option<(&str, Metric)> {
         "hamming_distance" => Metric::Hamming,
         "jaccard_index" => Metric::Jaccard,
         "exact_match" if task != "binary" => Metric::ExactMatch,
+        "negative_predictive_value" => Metric::NegativePredictiveValue,
+        "stat_scores" => Metric::StatScores,
+        "matthews_corrcoef" => Metric::Matthews,
+        "confusion_matrix" => Metric::ConfusionMatrix(MatrixNormalization::None),
+        "cohen_kappa" if task != "multilabel" => Metric::CohenKappa(KappaWeights::None),
         _ => return None,
-    };
-    Some((task, metric))
+    })
+}
+
+fn generic_metric(name: &str) -> Option<&str> {
+    match name {
+        "negative_predictive_value" | "stat_scores" | "matthews_corrcoef" | "cohen_kappa" => {
+            Some(name)
+        }
+        "torch_confusion_matrix" => Some("confusion_matrix"),
+        _ => None,
+    }
 }
 
 pub fn supports_name(name: &str) -> bool {
-    split_name(name).is_some()
+    split_name(name).is_some() || generic_metric(name).is_some()
 }
 
 fn leaves(value: &Value) -> Result<(Vec<usize>, Vec<&Value>)> {
@@ -66,8 +95,42 @@ pub fn evaluate(
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
-    let (kind, metric) = split_name(name)
-        .ok_or_else(|| MetricError::new("unknown TorchMetrics classification metric"))?;
+    let generic = generic_metric(name);
+    let (kind, metric) = if let Some(name) = generic {
+        let kind = options.get("task").text()?;
+        let metric = task_metric(kind, name)
+            .ok_or_else(|| MetricError::new("task is unavailable for this metric"))?;
+        (kind, metric)
+    } else {
+        split_name(name)
+            .ok_or_else(|| MetricError::new("unknown TorchMetrics classification metric"))?
+    };
+    let metric = match metric {
+        Metric::ConfusionMatrix(_) => {
+            Metric::ConfusionMatrix(match options.text("normalize", "none")? {
+                "none" => MatrixNormalization::None,
+                "true" => MatrixNormalization::True,
+                "pred" => MatrixNormalization::Predicted,
+                "all" => MatrixNormalization::All,
+                _ => {
+                    return Err(MetricError::new(
+                        "normalize must be true, pred, all, or none",
+                    ))
+                }
+            })
+        }
+        Metric::CohenKappa(_) => Metric::CohenKappa(match options.text("weights", "none")? {
+            "none" => KappaWeights::None,
+            "linear" => KappaWeights::Linear,
+            "quadratic" => KappaWeights::Quadratic,
+            _ => {
+                return Err(MetricError::new(
+                    "weights must be linear, quadratic, or none",
+                ))
+            }
+        }),
+        _ => metric,
+    };
     let (target_shape, target) = leaves(y_true)?;
     let target: Vec<_> = target
         .iter()
@@ -76,6 +139,7 @@ pub fn evaluate(
     let (pred_shape, pred) = leaves(y_pred)?;
     let average = match options.get("average") {
         Value::Null if options.0.iter().any(|(name, _)| name == "average") => Average::PerClass,
+        Value::Null if generic.is_some() => Average::Micro,
         Value::Null => Average::Macro,
         value => match value.text()? {
             "micro" => Average::Micro,
@@ -188,6 +252,7 @@ pub fn evaluate(
             classification_torch::Value::Scalar(value) => value.into(),
             classification_torch::Value::Vector(values) => values.into(),
             classification_torch::Value::Matrix(values) => values.into(),
+            classification_torch::Value::Tensor(values) => values.into(),
         },
     )
 }

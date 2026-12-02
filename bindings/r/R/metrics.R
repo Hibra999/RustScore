@@ -1429,3 +1429,132 @@ evaluate_brier_score <- function(y_true, y_pred, sample_weight=NULL, pos_label=1
 xnli_score <- function(y_true, y_pred, task="default") {
   score_metric("classification", "xnli_score", y_true, y_pred, list(task = task))
 }
+
+binary_stat_scores <- function(y_true, y_pred, threshold=0.5, multidim_average="global", ignore_index=NULL) {
+  score_metric("classification", "binary_stat_scores", y_true, y_pred, list(threshold = threshold, multidim_average = multidim_average, ignore_index = ignore_index), nested = TRUE)
+}
+
+binary_negative_predictive_value <- function(y_true, y_pred, threshold=0.5, multidim_average="global", ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "binary_negative_predictive_value", y_true, y_pred, list(threshold = threshold, multidim_average = multidim_average, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+binary_matthews_corrcoef <- function(y_true, y_pred, threshold=0.5, ignore_index=NULL) {
+  score_metric("classification", "binary_matthews_corrcoef", y_true, y_pred, list(threshold = threshold, ignore_index = ignore_index))
+}
+
+binary_confusion_matrix <- function(y_true, y_pred, threshold=0.5, normalize=NULL, ignore_index=NULL) {
+  score_metric("classification", "binary_confusion_matrix", y_true, y_pred, list(threshold = threshold, normalize = normalize, ignore_index = ignore_index))
+}
+
+binary_cohen_kappa <- function(y_true, y_pred, threshold=0.5, weights=NULL, ignore_index=NULL) {
+  score_metric("classification", "binary_cohen_kappa", y_true, y_pred, list(threshold = threshold, weights = weights, ignore_index = ignore_index))
+}
+
+multiclass_stat_scores <- function(y_true, y_pred, num_classes, average="macro", top_k=1, multidim_average="global", ignore_index=NULL) {
+  score_metric("classification", "multiclass_stat_scores", y_true, y_pred, list(num_classes = num_classes, average = average, top_k = top_k, multidim_average = multidim_average, ignore_index = ignore_index), nested = TRUE)
+}
+
+multiclass_negative_predictive_value <- function(y_true, y_pred, num_classes, average="macro", top_k=1, multidim_average="global", ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "multiclass_negative_predictive_value", y_true, y_pred, list(num_classes = num_classes, average = average, top_k = top_k, multidim_average = multidim_average, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+multiclass_matthews_corrcoef <- function(y_true, y_pred, num_classes, ignore_index=NULL) {
+  score_metric("classification", "multiclass_matthews_corrcoef", y_true, y_pred, list(num_classes = num_classes, ignore_index = ignore_index))
+}
+
+multiclass_confusion_matrix <- function(y_true, y_pred, num_classes, normalize=NULL, ignore_index=NULL) {
+  score_metric("classification", "multiclass_confusion_matrix", y_true, y_pred, list(num_classes = num_classes, normalize = normalize, ignore_index = ignore_index))
+}
+
+multiclass_cohen_kappa <- function(y_true, y_pred, num_classes, weights=NULL, ignore_index=NULL) {
+  score_metric("classification", "multiclass_cohen_kappa", y_true, y_pred, list(num_classes = num_classes, weights = weights, ignore_index = ignore_index))
+}
+
+multilabel_stat_scores <- function(y_true, y_pred, num_labels, threshold=0.5, average="macro", multidim_average="global", ignore_index=NULL) {
+  score_metric("classification", "multilabel_stat_scores", y_true, y_pred, list(num_labels = num_labels, threshold = threshold, average = average, multidim_average = multidim_average, ignore_index = ignore_index), nested = TRUE)
+}
+
+multilabel_negative_predictive_value <- function(y_true, y_pred, num_labels, threshold=0.5, average="macro", multidim_average="global", ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "multilabel_negative_predictive_value", y_true, y_pred, list(num_labels = num_labels, threshold = threshold, average = average, multidim_average = multidim_average, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+multilabel_matthews_corrcoef <- function(y_true, y_pred, num_labels, threshold=0.5, ignore_index=NULL) {
+  score_metric("classification", "multilabel_matthews_corrcoef", y_true, y_pred, list(num_labels = num_labels, threshold = threshold, ignore_index = ignore_index))
+}
+
+torch_multilabel_confusion_matrix <- function(y_true, y_pred, num_labels, threshold=0.5, normalize=NULL, ignore_index=NULL) {
+  score_metric("classification", "torch_multilabel_confusion_matrix", y_true, y_pred, list(num_labels = num_labels, threshold = threshold, normalize = normalize, ignore_index = ignore_index), nested = TRUE)
+}
+
+stat_scores <- function(y_true, y_pred, task, threshold=0.5, num_classes=NULL, num_labels=NULL, average="micro", multidim_average="global", top_k=1, ignore_index=NULL) {
+  score_metric("classification", "stat_scores", y_true, y_pred, list(task = task, threshold = threshold, num_classes = num_classes, num_labels = num_labels, average = average, multidim_average = multidim_average, top_k = top_k, ignore_index = ignore_index), nested = TRUE)
+}
+
+negative_predictive_value <- function(y_true, y_pred, task, threshold=0.5, num_classes=NULL, num_labels=NULL, average="micro", multidim_average="global", top_k=1, ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "negative_predictive_value", y_true, y_pred, list(task = task, threshold = threshold, num_classes = num_classes, num_labels = num_labels, average = average, multidim_average = multidim_average, top_k = top_k, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+matthews_corrcoef <- function(y_true, y_pred, task, threshold=0.5, num_classes=NULL, num_labels=NULL, ignore_index=NULL) {
+  score_metric("classification", "matthews_corrcoef", y_true, y_pred, list(task = task, threshold = threshold, num_classes = num_classes, num_labels = num_labels, ignore_index = ignore_index))
+}
+
+torch_confusion_matrix <- function(y_true, y_pred, task, threshold=0.5, num_classes=NULL, num_labels=NULL, normalize=NULL, ignore_index=NULL) {
+  score_metric("classification", "torch_confusion_matrix", y_true, y_pred, list(task = task, threshold = threshold, num_classes = num_classes, num_labels = num_labels, normalize = normalize, ignore_index = ignore_index), nested = TRUE)
+}
+
+cohen_kappa <- function(y_true, y_pred, task, threshold=0.5, num_classes=NULL, weights=NULL, ignore_index=NULL) {
+  score_metric("classification", "cohen_kappa", y_true, y_pred, list(task = task, threshold = threshold, num_classes = num_classes, weights = weights, ignore_index = ignore_index))
+}
+
+yardstick_roc_auc <- function(y_true, y_pred, estimator=NULL, event_level="first", labels=NULL, case_weights=NULL, na_rm=TRUE) {
+  score_metric("classification", "yardstick_roc_auc", y_true, y_pred, list(estimator = estimator, event_level = event_level, labels = labels, case_weights = case_weights, na_rm = na_rm), factor_levels = TRUE)
+}
+roc_auc <- yardstick_roc_auc
+roc_auc_vec <- yardstick_roc_auc
+
+yardstick_roc_curve <- function(y_true, y_pred, event_level="first", labels=NULL, case_weights=NULL, na_rm=TRUE, thresholds=NULL) {
+  score_metric("classification", "yardstick_roc_curve", y_true, y_pred, list(event_level = event_level, labels = labels, case_weights = case_weights, na_rm = na_rm, thresholds = thresholds), nested = TRUE, factor_levels = TRUE)
+}
+
+yardstick_pr_auc <- function(y_true, y_pred, estimator=NULL, event_level="first", labels=NULL, case_weights=NULL, na_rm=TRUE) {
+  score_metric("classification", "yardstick_pr_auc", y_true, y_pred, list(estimator = estimator, event_level = event_level, labels = labels, case_weights = case_weights, na_rm = na_rm), factor_levels = TRUE)
+}
+pr_auc <- yardstick_pr_auc
+pr_auc_vec <- yardstick_pr_auc
+
+yardstick_pr_curve <- function(y_true, y_pred, event_level="first", labels=NULL, case_weights=NULL, na_rm=TRUE) {
+  score_metric("classification", "yardstick_pr_curve", y_true, y_pred, list(event_level = event_level, labels = labels, case_weights = case_weights, na_rm = na_rm), nested = TRUE, factor_levels = TRUE)
+}
+pr_curve <- yardstick_pr_curve
+
+yardstick_average_precision <- function(y_true, y_pred, estimator=NULL, event_level="first", labels=NULL, case_weights=NULL, na_rm=TRUE) {
+  score_metric("classification", "yardstick_average_precision", y_true, y_pred, list(estimator = estimator, event_level = event_level, labels = labels, case_weights = case_weights, na_rm = na_rm), factor_levels = TRUE)
+}
+average_precision_vec <- yardstick_average_precision
+
+roc_aunu <- function(y_true, y_pred, labels=NULL, case_weights=NULL, na_rm=TRUE) {
+  score_metric("classification", "roc_aunu", y_true, y_pred, list(labels = labels, case_weights = case_weights, na_rm = na_rm), factor_levels = TRUE)
+}
+roc_aunu_vec <- roc_aunu
+
+roc_aunp <- function(y_true, y_pred, labels=NULL, case_weights=NULL, na_rm=TRUE) {
+  score_metric("classification", "roc_aunp", y_true, y_pred, list(labels = labels, case_weights = case_weights, na_rm = na_rm), factor_levels = TRUE)
+}
+roc_aunp_vec <- roc_aunp
+
+gain_capture <- function(y_true, y_pred, estimator=NULL, event_level="first", labels=NULL, case_weights=NULL, na_rm=TRUE) {
+  score_metric("classification", "gain_capture", y_true, y_pred, list(estimator = estimator, event_level = event_level, labels = labels, case_weights = case_weights, na_rm = na_rm), factor_levels = TRUE)
+}
+gain_capture_vec <- gain_capture
+
+vmaf_from_features <- function(frame_features, model_json, enable_transform=FALSE, enable_clip=TRUE, reduction="mean") {
+  score_metric("video", "vmaf_from_features", frame_features, NULL, list(model_json = model_json, enable_transform = enable_transform, enable_clip = enable_clip, reduction = reduction))
+}
+
+seqeval <- function(references, predictions, suffix=FALSE, scheme=NULL, mode=NULL, sample_weight=NULL, zero_division="warn") {
+  score_metric("text", "seqeval", references, predictions, list(suffix = suffix, scheme = scheme, mode = mode, sample_weight = sample_weight, zero_division = zero_division), nested = TRUE)
+}
+
+meteor <- function(references, predictions, alpha=0.9, beta=3, gamma=0.5, stem_pairs=NULL, synonym_pairs=NULL) {
+  score_metric("text", "meteor", references, predictions, list(alpha = alpha, beta = beta, gamma = gamma, stem_pairs = stem_pairs, synonym_pairs = synonym_pairs))
+}

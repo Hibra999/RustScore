@@ -44,6 +44,8 @@ pub mod torch_regression;
 pub mod torch_regression_compat;
 pub mod video;
 pub mod vision;
+pub mod vmaf;
+pub mod yardstick_curves;
 pub mod yardstick_numeric;
 pub mod yardstick_probability;
 

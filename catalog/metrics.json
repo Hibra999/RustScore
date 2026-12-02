@@ -20305,5 +20305,2083 @@
       "options": {},
       "expected": 0.6666666666666666
     }
+  },
+  {
+    "family": "classification",
+    "id": "binary_stat_scores",
+    "since": "0.10.0",
+    "summary": "Binary support and confusion counts.",
+    "formula": "Return TP, FP, TN, FN, and true-label support in that order. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold. Samplewise reduction requires a spatial axis and preserves the batch dimension.",
+    "params": [
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "binary_stat_scores"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.2,
+        0.3,
+        0.4,
+        0.8
+      ],
+      "options": {},
+      "expected": [
+        1,
+        0,
+        2,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_negative_predictive_value",
+    "since": "0.10.0",
+    "summary": "Binary negative predictive value.",
+    "formula": "Divide true negatives by predicted negatives, TN + FN. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold. Samplewise reduction requires a spatial axis and preserves the batch dimension.",
+    "params": [
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "binary_negative_predictive_value"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.2,
+        0.3,
+        0.4,
+        0.8
+      ],
+      "options": {},
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_matthews_corrcoef",
+    "since": "0.10.0",
+    "summary": "Binary Matthews correlation coefficient.",
+    "formula": "Compute correlation from observed agreement and actual and predicted label marginals. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold.",
+    "params": [
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "binary_matthews_corrcoef"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.2,
+        0.3,
+        0.4,
+        0.8
+      ],
+      "options": {},
+      "expected": 0.5773502691896258
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_confusion_matrix",
+    "since": "0.10.0",
+    "summary": "Binary confusion matrix.",
+    "formula": "Rows are actual classes and columns are predicted classes. Normalize by true class, predicted class, or total with true, pred, or all. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold.",
+    "params": [
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "normalize",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "binary_confusion_matrix"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.2,
+        0.3,
+        0.4,
+        0.8
+      ],
+      "options": {
+        "normalize": "true"
+      },
+      "expected": [
+        [
+          1,
+          0
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_cohen_kappa",
+    "since": "0.10.0",
+    "summary": "Binary Cohen’s kappa.",
+    "formula": "Adjust agreement for chance using nominal, linear, or quadratic disagreement weights. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold.",
+    "params": [
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "weights",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "binary_cohen_kappa"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.2,
+        0.3,
+        0.4,
+        0.8
+      ],
+      "options": {},
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_stat_scores",
+    "since": "0.10.0",
+    "summary": "Multiclass support and confusion counts.",
+    "formula": "Return TP, FP, TN, FN, and true-label support in that order. Target values equal to ignore_index are excluded. Samplewise reduction requires a spatial axis and preserves the batch dimension. Top-k uses score columns, with ties in ascending class index.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "top_k",
+        1
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multiclass_stat_scores"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "y_pred": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "options": {
+        "num_classes": 3
+      },
+      "expected": [
+        1,
+        0.6666666666666666,
+        2.6666666666666665,
+        0.6666666666666666,
+        1.6666666666666667
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_negative_predictive_value",
+    "since": "0.10.0",
+    "summary": "Multiclass negative predictive value.",
+    "formula": "Divide true negatives by predicted negatives, TN + FN. Target values equal to ignore_index are excluded. Samplewise reduction requires a spatial axis and preserves the batch dimension. Top-k uses score columns, with ties in ascending class index.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "top_k",
+        1
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multiclass_negative_predictive_value"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "y_pred": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "options": {
+        "num_classes": 3
+      },
+      "expected": 0.8055555555555556
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_matthews_corrcoef",
+    "since": "0.10.0",
+    "summary": "Multiclass Matthews correlation coefficient.",
+    "formula": "Compute correlation from observed agreement and actual and predicted label marginals. Target values equal to ignore_index are excluded.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "multiclass_matthews_corrcoef"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "y_pred": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "options": {
+        "num_classes": 3
+      },
+      "expected": 0.4375
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_confusion_matrix",
+    "since": "0.10.0",
+    "summary": "Multiclass confusion matrix.",
+    "formula": "Rows are actual classes and columns are predicted classes. Normalize by true class, predicted class, or total with true, pred, or all. Target values equal to ignore_index are excluded.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "normalize",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "multiclass_confusion_matrix"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "y_pred": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "options": {
+        "num_classes": 3,
+        "normalize": "true"
+      },
+      "expected": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0,
+          0.5
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_cohen_kappa",
+    "since": "0.10.0",
+    "summary": "Multiclass Cohen’s kappa.",
+    "formula": "Adjust agreement for chance using nominal, linear, or quadratic disagreement weights. Target values equal to ignore_index are excluded.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "weights",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "multiclass_cohen_kappa"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "y_pred": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "options": {
+        "num_classes": 3,
+        "weights": "quadratic"
+      },
+      "expected": 0.2857142857142857
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_stat_scores",
+    "since": "0.10.0",
+    "summary": "Multilabel support and confusion counts.",
+    "formula": "Return TP, FP, TN, FN, and true-label support in that order. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold. Samplewise reduction requires a spatial axis and preserves the batch dimension. For weighted samplewise scores, normalize support across the whole batch.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multilabel_stat_scores"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "num_labels": 3,
+        "average": "none"
+      },
+      "expected": [
+        [
+          1,
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_negative_predictive_value",
+    "since": "0.10.0",
+    "summary": "Multilabel negative predictive value.",
+    "formula": "Divide true negatives by predicted negatives, TN + FN. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold. Samplewise reduction requires a spatial axis and preserves the batch dimension.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multilabel_negative_predictive_value"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "num_labels": 3
+      },
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_matthews_corrcoef",
+    "since": "0.10.0",
+    "summary": "Multilabel Matthews correlation coefficient.",
+    "formula": "Compute correlation from observed agreement and actual and predicted label marginals. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold. Pool all label-specific confusion matrices before computing the coefficient.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "multilabel_matthews_corrcoef"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "num_labels": 3
+      },
+      "expected": 0.1
+    }
+  },
+  {
+    "family": "classification",
+    "id": "torch_multilabel_confusion_matrix",
+    "since": "0.10.0",
+    "summary": "Multilabel confusion matrix.",
+    "formula": "Rows are actual classes and columns are predicted classes. Normalize by true class, predicted class, or total with true, pred, or all. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold. Results contain one 2 × 2 matrix per label.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "normalize",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "multilabel_confusion_matrix"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "num_labels": 3
+      },
+      "expected": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "stat_scores",
+    "since": "0.10.0",
+    "summary": "TorchMetrics support and confusion counts by task.",
+    "formula": "Return TP, FP, TN, FN, and true-label support in that order. Select task and supply num_classes or num_labels for the corresponding axis.",
+    "params": [
+      [
+        "task"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "num_labels",
+        null
+      ],
+      [
+        "average",
+        "micro"
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "top_k",
+        1
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "stat_scores"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "y_pred": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "options": {
+        "task": "multiclass",
+        "num_classes": 3
+      },
+      "expected": [
+        3,
+        2,
+        8,
+        2,
+        5
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "negative_predictive_value",
+    "since": "0.10.0",
+    "summary": "TorchMetrics negative predictive value by task.",
+    "formula": "Divide true negatives by predicted negatives, TN + FN. Select task and supply num_classes or num_labels for the corresponding axis.",
+    "params": [
+      [
+        "task"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "num_labels",
+        null
+      ],
+      [
+        "average",
+        "micro"
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "top_k",
+        1
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "negative_predictive_value"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.2,
+        0.3,
+        0.4,
+        0.8
+      ],
+      "options": {
+        "task": "binary"
+      },
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "classification",
+    "id": "matthews_corrcoef",
+    "since": "0.10.0",
+    "summary": "TorchMetrics Matthews correlation coefficient by task.",
+    "formula": "Compute correlation from observed agreement and actual and predicted label marginals. Select task and supply num_classes or num_labels for the corresponding axis.",
+    "params": [
+      [
+        "task"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "num_labels",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "matthews_corrcoef"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "task": "multilabel",
+        "num_labels": 3
+      },
+      "expected": 0.1
+    }
+  },
+  {
+    "family": "classification",
+    "id": "torch_confusion_matrix",
+    "since": "0.10.0",
+    "summary": "TorchMetrics confusion matrix by task.",
+    "formula": "Rows are actual classes and columns are predicted classes. Normalize by true class, predicted class, or total with true, pred, or all. Select task and supply num_classes or num_labels for the corresponding axis.",
+    "params": [
+      [
+        "task"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "num_labels",
+        null
+      ],
+      [
+        "normalize",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "confusion_matrix"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.2,
+        0.3,
+        0.4,
+        0.8
+      ],
+      "options": {
+        "task": "binary",
+        "normalize": "pred"
+      },
+      "expected": [
+        [
+          0.6666666666666666,
+          0
+        ],
+        [
+          0.3333333333333333,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "cohen_kappa",
+    "since": "0.10.0",
+    "summary": "TorchMetrics Cohen’s kappa by task.",
+    "formula": "Adjust agreement for chance using nominal, linear, or quadratic disagreement weights. Select binary or multiclass and supply num_classes for the multiclass task.",
+    "params": [
+      [
+        "task"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "weights",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "cohen_kappa"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "y_pred": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "options": {
+        "task": "multiclass",
+        "num_classes": 3
+      },
+      "expected": 0.4117647058823529
+    }
+  },
+  {
+    "family": "classification",
+    "id": "yardstick_roc_auc",
+    "since": "0.10.0",
+    "summary": "ROC area with yardstick event and multiclass conventions.",
+    "formula": "Binary ROC AUC gives half credit for tied scores and uses the first class as the event by default. Multiclass defaults to Hand–Till without case weights and macro one-vs-rest with case weights. Explicit estimators are binary, hand_till, macro, and macro_weighted. For Hand–Till, average both directed AUCs for each pair of observed classes and then average over the pairs.",
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "labels",
+        null
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "roc_auc",
+      "roc_auc_vec"
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "roc_auc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "z",
+        "m",
+        "a",
+        "z",
+        "m"
+      ],
+      "y_pred": [
+        [
+          0.7,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.8
+        ],
+        [
+          0.2,
+          0.5,
+          0.3
+        ],
+        [
+          0.4,
+          0.3,
+          0.3
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "labels": [
+          "z",
+          "a",
+          "m"
+        ]
+      },
+      "expected": 0.791666666666667
+    }
+  },
+  {
+    "family": "classification",
+    "id": "yardstick_roc_curve",
+    "since": "0.10.0",
+    "summary": "ROC operating points with ascending thresholds and both endpoints.",
+    "formula": "Return threshold, specificity, and sensitivity series in that order, with endpoints at negative and positive infinity. Case weights of zero are excluded. A probability matrix produces one group of series per class in class order. For an explicit threshold grid, yardstick sorts unique values in [0, 1] and uses the event and control counts at the lowest retained threshold as denominators.",
+    "params": [
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "labels",
+        null
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "thresholds",
+        null
+      ]
+    ],
+    "factor_levels": true,
+    "nested": true,
+    "upstream": {
+      "yardstick": [
+        "roc_curve"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "z",
+        "a",
+        "z",
+        "a",
+        "a",
+        "z"
+      ],
+      "y_pred": [
+        1,
+        0,
+        0.9,
+        0.2,
+        0.6,
+        0.6
+      ],
+      "options": {
+        "labels": [
+          "z",
+          "a"
+        ],
+        "case_weights": [
+          2,
+          1,
+          1,
+          3,
+          2,
+          0
+        ],
+        "thresholds": [
+          0.5,
+          0.3,
+          0.8,
+          0.3
+        ]
+      },
+      "expected": [
+        [
+          "-Infinity",
+          0.3,
+          0.5,
+          0.8,
+          "Infinity"
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "yardstick_pr_auc",
+    "since": "0.10.0",
+    "summary": "Trapezoidal precision–recall area.",
+    "formula": "Integrate precision over increasing recall with trapezoids beginning at recall zero and precision one. For a multiclass probability matrix, average one-vs-rest areas equally or weight them by observed class support. The binary event defaults to the first class.",
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "labels",
+        null
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "pr_auc",
+      "pr_auc_vec"
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "pr_auc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "z",
+        "a",
+        "z",
+        "a",
+        "a",
+        "z"
+      ],
+      "y_pred": [
+        1,
+        0,
+        0.9,
+        0.2,
+        0.6,
+        0.6
+      ],
+      "options": {
+        "event_level": "second",
+        "labels": [
+          "z",
+          "a"
+        ],
+        "case_weights": [
+          2,
+          1,
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      "expected": 0.430555555555555
+    }
+  },
+  {
+    "family": "classification",
+    "id": "yardstick_pr_curve",
+    "since": "0.10.0",
+    "summary": "Precision–recall operating points in descending threshold order.",
+    "formula": "Return threshold, recall, and precision series in that order. Begin at an infinite threshold, zero recall, and precision one. Group equal scores and exclude zero-weight observations. A probability matrix produces one group of series per class in class order.",
+    "params": [
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "labels",
+        null
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "pr_curve"
+    ],
+    "factor_levels": true,
+    "nested": true,
+    "upstream": {
+      "yardstick": [
+        "pr_curve"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "z",
+        "a",
+        "z",
+        "a",
+        "a",
+        "z"
+      ],
+      "y_pred": [
+        1,
+        0,
+        0.9,
+        0.2,
+        0.6,
+        0.6
+      ],
+      "options": {
+        "labels": [
+          "z",
+          "a"
+        ],
+        "case_weights": [
+          2,
+          1,
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      "expected": [
+        [
+          "Infinity",
+          1,
+          0.9,
+          0.6,
+          0.2,
+          0
+        ],
+        [
+          0,
+          0.666666666666667,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0.6,
+          0.375,
+          0.333333333333333
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "yardstick_average_precision",
+    "since": "0.10.0",
+    "summary": "Noninterpolated precision–recall area with yardstick defaults.",
+    "formula": "Sum each threshold's precision times its increase in recall. Default to a first-class event for binary input and macro one-vs-rest for multiclass input. With macro_weighted, weight by observed class support. Recall is undefined when all active rows are controls.",
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "labels",
+        null
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "average_precision_vec"
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "average_precision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "z",
+        "a",
+        "z",
+        "a",
+        "a",
+        "z"
+      ],
+      "y_pred": [
+        1,
+        0,
+        0.9,
+        0.2,
+        0.6,
+        0.6
+      ],
+      "options": {
+        "event_level": "second",
+        "labels": [
+          "z",
+          "a"
+        ],
+        "case_weights": [
+          2,
+          1,
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      "expected": 0.556944444444444
+    }
+  },
+  {
+    "family": "classification",
+    "id": "roc_aunu",
+    "since": "0.10.0",
+    "summary": "Unweighted macro mean of one-vs-rest ROC areas.",
+    "formula": "Compute the case-weighted ROC area for each class against all others. Average class areas with equal weight. Supply one probability column per class in class order.",
+    "params": [
+      [
+        "labels",
+        null
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "roc_aunu_vec"
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "roc_aunu"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "z",
+        "m",
+        "a",
+        "z",
+        "m"
+      ],
+      "y_pred": [
+        [
+          0.7,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.8
+        ],
+        [
+          0.2,
+          0.5,
+          0.3
+        ],
+        [
+          0.4,
+          0.3,
+          0.3
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "labels": [
+          "z",
+          "a",
+          "m"
+        ],
+        "case_weights": [
+          2,
+          1,
+          3,
+          0,
+          4
+        ]
+      },
+      "expected": 0.64952380952381
+    }
+  },
+  {
+    "family": "classification",
+    "id": "roc_aunp",
+    "since": "0.10.0",
+    "summary": "Prevalence-weighted mean of one-vs-rest ROC areas.",
+    "formula": "Compute each one-vs-rest ROC area and average using class support as the weight. With case weights, class support is the sum of case weights for the class. Supply one probability column per class in class order.",
+    "params": [
+      [
+        "labels",
+        null
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "roc_aunp_vec"
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "roc_aunp"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "z",
+        "m",
+        "a",
+        "z",
+        "m"
+      ],
+      "y_pred": [
+        [
+          0.7,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.8
+        ],
+        [
+          0.2,
+          0.5,
+          0.3
+        ],
+        [
+          0.4,
+          0.3,
+          0.3
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "labels": [
+          "z",
+          "a",
+          "m"
+        ],
+        "case_weights": [
+          2,
+          1,
+          3,
+          0,
+          4
+        ]
+      },
+      "expected": 0.588571428571429
+    }
+  },
+  {
+    "family": "classification",
+    "id": "gain_capture",
+    "since": "0.10.0",
+    "summary": "Gain-curve area above random ordering relative to perfect ordering.",
+    "formula": "Integrate the cumulative gain curve and subtract the random-order area. Divide by the analogous area for perfect ordering. In multiclass mode, average one-vs-rest captures equally or use class support with macro_weighted. Binary scores apply to event_level.",
+    "params": [
+      [
+        "estimator",
+        null
+      ],
+      [
+        "event_level",
+        "first"
+      ],
+      [
+        "labels",
+        null
+      ],
+      [
+        "case_weights",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ]
+    ],
+    "aliases": [
+      "gain_capture_vec"
+    ],
+    "factor_levels": true,
+    "upstream": {
+      "yardstick": [
+        "gain_capture"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "z",
+        "m",
+        "a",
+        "z",
+        "m"
+      ],
+      "y_pred": [
+        [
+          0.7,
+          0.2,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.8
+        ],
+        [
+          0.2,
+          0.5,
+          0.3
+        ],
+        [
+          0.4,
+          0.3,
+          0.3
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "estimator": "macro_weighted",
+        "labels": [
+          "z",
+          "a",
+          "m"
+        ],
+        "case_weights": [
+          2,
+          1,
+          3,
+          0,
+          4
+        ]
+      },
+      "expected": 0.177142857142857
+    }
+  },
+  {
+    "family": "video",
+    "id": "vmaf_from_features",
+    "since": "0.10.0",
+    "summary": "Evaluate a libvmaf RBF regressor on extracted frame features.",
+    "formula": "Pass one frame per row, with columns in model_dict.feature_names order. Supply the published libvmaf model as a JSON string. RustScore applies the model's feature scaling, RBF support-vector regression, output rescaling, optional polynomial transform, and clipping. Set reduction='none' to keep the scores by frame. Use features produced with the same libvmaf revision and the extractor options specified by the model. The default vmaf_v0.6.1 model is a single RBF regressor. Model collections, piecewise transform knots, and extraction from raw frames remain open.",
+    "arguments": [
+      "frame_features"
+    ],
+    "params": [
+      [
+        "model_json"
+      ],
+      [
+        "enable_transform",
+        false
+      ],
+      [
+        "enable_clip",
+        true
+      ],
+      [
+        "reduction",
+        "mean"
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "video_multi_method_assessment_fusion"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0.5
+        ],
+        [
+          1
+        ]
+      ],
+      "y_pred": null,
+      "options": {
+        "model_json": "{\"model_dict\":{\"model\":\"svm_type nu_svr\\nkernel_type rbf\\ngamma 1\\nrho 0\\ntotal_sv 1\\nSV\\n20 1:0\\n\",\"feature_names\":[\"feature\"],\"norm_type\":\"linear_rescale\",\"slopes\":[2,2],\"intercepts\":[0,-1],\"score_transform\":{\"p1\":2},\"score_clip\":[0,15]}}",
+        "enable_transform": true,
+        "reduction": "none"
+      },
+      "expected": [
+        15,
+        7.357588823428847
+      ]
+    }
+  },
+  {
+    "family": "text",
+    "id": "seqeval",
+    "since": "0.10.0",
+    "arguments": [
+      "references",
+      "predictions"
+    ],
+    "summary": "Named-entity span scores and token accuracy for sequence labels.",
+    "formula": "Match entities by type, sentence and exact token span. Report precision, recall, F1 and support per entity type, micro averages and token accuracy. Mode strict validates IOB1, IOB2, IOE1, IOE2, IOBES or BILOU transitions. With no scheme in strict mode, infer it from reference prefixes. Set suffix=True for type-first labels. Output [names, values], with each entity entry ordered [precision, recall, f1, support]. The sample_weight option does not affect these metrics in seqeval 1.2.2.",
+    "params": [
+      [
+        "suffix",
+        false
+      ],
+      [
+        "scheme",
+        null
+      ],
+      [
+        "mode",
+        null
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "zero_division",
+        "warn"
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "evaluate": [
+        "metrics/seqeval"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          "O",
+          "O",
+          "O",
+          "B-MISC",
+          "I-MISC",
+          "I-MISC",
+          "O"
+        ],
+        [
+          "B-PER",
+          "I-PER",
+          "O"
+        ]
+      ],
+      "y_pred": [
+        [
+          "O",
+          "O",
+          "B-MISC",
+          "I-MISC",
+          "I-MISC",
+          "I-MISC",
+          "O"
+        ],
+        [
+          "B-PER",
+          "I-PER",
+          "O"
+        ]
+      ],
+      "options": {},
+      "expected": [
+        [
+          "MISC",
+          "PER",
+          "overall_precision",
+          "overall_recall",
+          "overall_f1",
+          "overall_accuracy"
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          0.5,
+          0.5,
+          0.5,
+          0.8
+        ]
+      ]
+    }
+  },
+  {
+    "family": "text",
+    "id": "meteor",
+    "since": "0.10.0",
+    "arguments": [
+      "references",
+      "predictions"
+    ],
+    "summary": "METEOR for tokenized text with explicit lexical mappings.",
+    "formula": "Align lowercased tokens in three passes using exact matches, optional stem pairs and optional directed synonym pairs. Synonym pairs are ordered from prediction to reference after applying any stems. Score the weighted precision-recall mean with the fragmentation penalty. Keep the best reference per segment and average over segments. Pass one token list per prediction and one or more token lists per reference segment. By default the score uses exact token matches.",
+    "params": [
+      [
+        "alpha",
+        0.9
+      ],
+      [
+        "beta",
+        3
+      ],
+      [
+        "gamma",
+        0.5
+      ],
+      [
+        "stem_pairs",
+        null
+      ],
+      [
+        "synonym_pairs",
+        null
+      ]
+    ],
+    "upstream_partial": {
+      "evaluate": [
+        "metrics/meteor"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          [
+            "running",
+            "car"
+          ]
+        ]
+      ],
+      "y_pred": [
+        [
+          "runs",
+          "automobile"
+        ]
+      ],
+      "options": {
+        "stem_pairs": [
+          [
+            "running",
+            "run"
+          ],
+          [
+            "runs",
+            "run"
+          ]
+        ],
+        "synonym_pairs": [
+          [
+            "automobile",
+            "car"
+          ]
+        ]
+      },
+      "expected": 0.9375
+    }
   }
 ]

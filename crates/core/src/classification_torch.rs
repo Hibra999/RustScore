@@ -2,6 +2,10 @@
 
 use crate::{MetricError, Result};
 
+#[path = "classification_torch_counts.rs"]
+mod counts;
+pub use counts::{KappaWeights, MatrixNormalization};
+
 #[derive(Clone, Copy, Debug)]
 pub enum Task {
     Binary,
@@ -19,6 +23,20 @@ pub enum Metric {
     Hamming,
     Jaccard,
     ExactMatch,
+    NegativePredictiveValue,
+    StatScores,
+    ConfusionMatrix(MatrixNormalization),
+    Matthews,
+    CohenKappa(KappaWeights),
+}
+
+impl Metric {
+    fn needs_confusion(self) -> bool {
+        matches!(
+            self,
+            Self::ConfusionMatrix(_) | Self::Matthews | Self::CohenKappa(_)
+        )
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -70,6 +88,7 @@ pub enum Value {
     Scalar(f64),
     Vector(Vec<f64>),
     Matrix(Vec<Vec<f64>>),
+    Tensor(Vec<Vec<Vec<f64>>>),
 }
 
 #[derive(Clone, Copy, Default)]
@@ -139,6 +158,11 @@ fn score(counts: Count, metric: Metric, is_multiclass: bool, options: Options) -
             counts.negative(),
             0.0,
         ),
+        Metric::NegativePredictiveValue => divide(
+            counts.negative() - counts.false_positive(),
+            counts.total - counts.predicted,
+            options.zero_division,
+        ),
         Metric::Jaccard => divide(tp, counts.union(), options.zero_division),
         Metric::Fbeta => {
             let (actual, predicted) = if options.beta > 1.0 {
@@ -152,7 +176,11 @@ fn score(counts: Count, metric: Metric, is_multiclass: bool, options: Options) -
                 options.zero_division,
             )
         }
-        Metric::ExactMatch => unreachable!("exact match uses positions rather than pooled counts"),
+        Metric::ExactMatch
+        | Metric::StatScores
+        | Metric::ConfusionMatrix(_)
+        | Metric::Matthews
+        | Metric::CohenKappa(_) => unreachable!("this metric does not use scalar count reduction"),
     }
 }
 
@@ -194,7 +222,10 @@ fn reduce(counts: &[Count], task: Task, metric: Metric, options: Options) -> Vec
             let top_k_excludes_unsupported = options.top_k > 1
                 && matches!(
                     metric,
-                    Metric::Accuracy | Metric::Precision | Metric::Recall
+                    Metric::Accuracy
+                        | Metric::Precision
+                        | Metric::Recall
+                        | Metric::NegativePredictiveValue
                 );
             if top_k_excludes_unsupported {
                 count.actual > 0.0
@@ -253,6 +284,7 @@ fn threshold_predictions(
     prediction: Predictions<'_>,
     shape: &[usize],
     threshold: f64,
+    normalize_mask: Option<(&[i64], i64)>,
 ) -> Result<Vec<bool>> {
     match prediction {
         Predictions::Labels(tensor) => {
@@ -271,7 +303,10 @@ fn threshold_predictions(
                     "scores must be finite and match the target shape",
                 ));
             }
-            let logits = tensor.data.iter().any(|value| !(0.0..=1.0).contains(value));
+            let logits = tensor.data.iter().enumerate().any(|(i, value)| {
+                normalize_mask.is_none_or(|(target, mask)| target[i] != mask)
+                    && !(0.0..=1.0).contains(value)
+            });
             Ok(tensor
                 .data
                 .iter()
@@ -402,6 +437,15 @@ pub fn evaluate(
     if matches!(task, Task::Multilabel(_)) && target.shape[1] != classes {
         return Err(MetricError::new("the second axis must match num_labels"));
     }
+    if metric.needs_confusion()
+        && (options.samplewise
+            || options.top_k != 1
+            || (matches!(task, Task::Multilabel(_)) && matches!(metric, Metric::CohenKappa(_))))
+    {
+        return Err(MetricError::new(
+            "confusion metrics are global and Cohen's kappa requires a single label per position",
+        ));
+    }
     if target.data.iter().any(|&value| {
         Some(value) != options.ignore_index
             && usize::try_from(value).map_or(true, |index| index >= target_classes)
@@ -422,6 +466,15 @@ pub fn evaluate(
             options.top_k,
             options.ignore_index,
         )?;
+        if metric.needs_confusion() {
+            let mut matrix = counts::square(classes)?;
+            for (&truth, predicted) in target.data.iter().zip(labels) {
+                if Some(truth) != options.ignore_index {
+                    matrix[truth as usize][predicted] += 1.0;
+                }
+            }
+            return Ok(counts::from_matrices(task, metric, vec![matrix]));
+        }
         if metric == Metric::ExactMatch {
             let values: Vec<_> = target
                 .data
@@ -464,7 +517,12 @@ pub fn evaluate(
             }
         }
     } else {
-        let labels = threshold_predictions(predictions, target.shape, options.threshold)?;
+        let normalize_mask = options
+            .ignore_index
+            .filter(|_| matches!(task, Task::Binary) && metric.needs_confusion())
+            .map(|ignore| (target.data, ignore));
+        let labels =
+            threshold_predictions(predictions, target.shape, options.threshold, normalize_mask)?;
         if metric == Metric::ExactMatch {
             let mut correct = vec![true; samples * spatial];
             for (index, (&truth, predicted)) in target.data.iter().zip(labels).enumerate() {
@@ -497,6 +555,13 @@ pub fn evaluate(
             let column = (index / spatial) % classes;
             rows[row][column].binary(truth == 1, predicted);
         }
+    }
+    if metric == Metric::StatScores {
+        return Ok(counts::statistics(rows, task, options));
+    }
+    if metric.needs_confusion() {
+        let matrices = rows[0].iter().copied().map(counts::binary_matrix).collect();
+        return Ok(counts::from_matrices(task, metric, matrices));
     }
     let values = rows.iter().map(|row| reduce(row, task, metric, options));
     let per_class = options.average == Average::PerClass && !matches!(task, Task::Binary);

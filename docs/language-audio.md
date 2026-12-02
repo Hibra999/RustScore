@@ -8,6 +8,8 @@ Pair each candidate with the corresponding reference. Word error rate uses white
 
 Translation scoring also includes Google BLEU, SacreBLEU, and NIST. SARI evaluates edits to the original text alongside the reference and candidate. Use the same metric and tokenizer across systems, and record the output scale alongside each reported score. [Google BLEU](reference.md#google_bleu) · [SARI](reference.md#sari) · [SacreBLEU](reference.md#sacre_bleu_score) · [NIST](reference.md#nist_mt)
 
+Seqeval scores tagged entities, such as named entities with BIO tags. Supply one label sequence per document and choose the scheme when strict tag handling matters. METEOR takes explicit token sequences and accepts stem or synonym data supplied by the caller. [Seqeval](reference.md#seqeval) · [METEOR](reference.md#meteor)
+
 ## Audio
 
 Align the reference and prediction on the same time grid and use matching amplitude units. The final axis of an audio waveform is time. The source-aggregated score takes a source axis immediately before time, and the complex score stores real and imaginary components on the final axis. STOI uses the input sampling rate `fs` and computes classical intelligibility. [SNR](reference.md#signal_noise_ratio) · [SI-SDR](reference.md#scale_invariant_signal_distortion_ratio) · [STOI](reference.md#short_time_objective_intelligibility)

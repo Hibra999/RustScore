@@ -415,6 +415,45 @@
 \alias{evaluate_mse}
 \alias{evaluate_brier_score}
 \alias{xnli_score}
+\alias{binary_stat_scores}
+\alias{binary_negative_predictive_value}
+\alias{binary_matthews_corrcoef}
+\alias{binary_confusion_matrix}
+\alias{binary_cohen_kappa}
+\alias{multiclass_stat_scores}
+\alias{multiclass_negative_predictive_value}
+\alias{multiclass_matthews_corrcoef}
+\alias{multiclass_confusion_matrix}
+\alias{multiclass_cohen_kappa}
+\alias{multilabel_stat_scores}
+\alias{multilabel_negative_predictive_value}
+\alias{multilabel_matthews_corrcoef}
+\alias{torch_multilabel_confusion_matrix}
+\alias{stat_scores}
+\alias{negative_predictive_value}
+\alias{matthews_corrcoef}
+\alias{torch_confusion_matrix}
+\alias{cohen_kappa}
+\alias{yardstick_roc_auc}
+\alias{roc_auc}
+\alias{roc_auc_vec}
+\alias{yardstick_roc_curve}
+\alias{yardstick_pr_auc}
+\alias{pr_auc}
+\alias{pr_auc_vec}
+\alias{yardstick_pr_curve}
+\alias{pr_curve}
+\alias{yardstick_average_precision}
+\alias{average_precision_vec}
+\alias{roc_aunu}
+\alias{roc_aunu_vec}
+\alias{roc_aunp}
+\alias{roc_aunp_vec}
+\alias{gain_capture}
+\alias{gain_capture_vec}
+\alias{vmaf_from_features}
+\alias{seqeval}
+\alias{meteor}
 \title{Model evaluation metrics}
 \description{Evaluate machine-learning models using metrics implemented in Rust.}
 \usage{
@@ -1047,6 +1086,77 @@ evaluate_mse(y_true, y_pred, sample_weight=NULL, multioutput="uniform_average",
   squared=TRUE)
 evaluate_brier_score(y_true, y_pred, sample_weight=NULL, pos_label=1)
 xnli_score(y_true, y_pred, task="default")
+binary_stat_scores(y_true, y_pred, threshold=0.5, multidim_average="global",
+  ignore_index=NULL)
+binary_negative_predictive_value(y_true, y_pred, threshold=0.5,
+  multidim_average="global", ignore_index=NULL, zero_division=0)
+binary_matthews_corrcoef(y_true, y_pred, threshold=0.5, ignore_index=NULL)
+binary_confusion_matrix(y_true, y_pred, threshold=0.5, normalize=NULL,
+  ignore_index=NULL)
+binary_cohen_kappa(y_true, y_pred, threshold=0.5, weights=NULL, ignore_index=NULL)
+multiclass_stat_scores(y_true, y_pred, num_classes, average="macro", top_k=1,
+  multidim_average="global", ignore_index=NULL)
+multiclass_negative_predictive_value(y_true, y_pred, num_classes, average="macro",
+  top_k=1, multidim_average="global", ignore_index=NULL, zero_division=0)
+multiclass_matthews_corrcoef(y_true, y_pred, num_classes, ignore_index=NULL)
+multiclass_confusion_matrix(y_true, y_pred, num_classes, normalize=NULL,
+  ignore_index=NULL)
+multiclass_cohen_kappa(y_true, y_pred, num_classes, weights=NULL, ignore_index=NULL)
+multilabel_stat_scores(y_true, y_pred, num_labels, threshold=0.5, average="macro",
+  multidim_average="global", ignore_index=NULL)
+multilabel_negative_predictive_value(y_true, y_pred, num_labels, threshold=0.5,
+  average="macro", multidim_average="global", ignore_index=NULL, zero_division=0)
+multilabel_matthews_corrcoef(y_true, y_pred, num_labels, threshold=0.5,
+  ignore_index=NULL)
+torch_multilabel_confusion_matrix(y_true, y_pred, num_labels, threshold=0.5,
+  normalize=NULL, ignore_index=NULL)
+stat_scores(y_true, y_pred, task, threshold=0.5, num_classes=NULL, num_labels=NULL,
+  average="micro", multidim_average="global", top_k=1, ignore_index=NULL)
+negative_predictive_value(y_true, y_pred, task, threshold=0.5, num_classes=NULL,
+  num_labels=NULL, average="micro", multidim_average="global", top_k=1,
+  ignore_index=NULL, zero_division=0)
+matthews_corrcoef(y_true, y_pred, task, threshold=0.5, num_classes=NULL,
+  num_labels=NULL, ignore_index=NULL)
+torch_confusion_matrix(y_true, y_pred, task, threshold=0.5, num_classes=NULL,
+  num_labels=NULL, normalize=NULL, ignore_index=NULL)
+cohen_kappa(y_true, y_pred, task, threshold=0.5, num_classes=NULL, weights=NULL,
+  ignore_index=NULL)
+yardstick_roc_auc(y_true, y_pred, estimator=NULL, event_level="first", labels=NULL,
+  case_weights=NULL, na_rm=TRUE)
+roc_auc(y_true, y_pred, estimator=NULL, event_level="first", labels=NULL,
+  case_weights=NULL, na_rm=TRUE)
+roc_auc_vec(y_true, y_pred, estimator=NULL, event_level="first", labels=NULL,
+  case_weights=NULL, na_rm=TRUE)
+yardstick_roc_curve(y_true, y_pred, event_level="first", labels=NULL,
+  case_weights=NULL, na_rm=TRUE, thresholds=NULL)
+yardstick_pr_auc(y_true, y_pred, estimator=NULL, event_level="first", labels=NULL,
+  case_weights=NULL, na_rm=TRUE)
+pr_auc(y_true, y_pred, estimator=NULL, event_level="first", labels=NULL,
+  case_weights=NULL, na_rm=TRUE)
+pr_auc_vec(y_true, y_pred, estimator=NULL, event_level="first", labels=NULL,
+  case_weights=NULL, na_rm=TRUE)
+yardstick_pr_curve(y_true, y_pred, event_level="first", labels=NULL,
+  case_weights=NULL, na_rm=TRUE)
+pr_curve(y_true, y_pred, event_level="first", labels=NULL, case_weights=NULL,
+  na_rm=TRUE)
+yardstick_average_precision(y_true, y_pred, estimator=NULL, event_level="first",
+  labels=NULL, case_weights=NULL, na_rm=TRUE)
+average_precision_vec(y_true, y_pred, estimator=NULL, event_level="first",
+  labels=NULL, case_weights=NULL, na_rm=TRUE)
+roc_aunu(y_true, y_pred, labels=NULL, case_weights=NULL, na_rm=TRUE)
+roc_aunu_vec(y_true, y_pred, labels=NULL, case_weights=NULL, na_rm=TRUE)
+roc_aunp(y_true, y_pred, labels=NULL, case_weights=NULL, na_rm=TRUE)
+roc_aunp_vec(y_true, y_pred, labels=NULL, case_weights=NULL, na_rm=TRUE)
+gain_capture(y_true, y_pred, estimator=NULL, event_level="first", labels=NULL,
+  case_weights=NULL, na_rm=TRUE)
+gain_capture_vec(y_true, y_pred, estimator=NULL, event_level="first", labels=NULL,
+  case_weights=NULL, na_rm=TRUE)
+vmaf_from_features(frame_features, model_json, enable_transform=FALSE,
+  enable_clip=TRUE, reduction="mean")
+seqeval(references, predictions, suffix=FALSE, scheme=NULL, mode=NULL,
+  sample_weight=NULL, zero_division="warn")
+meteor(references, predictions, alpha=0.9, beta=3, gamma=0.5, stem_pairs=NULL,
+  synonym_pairs=NULL)
 }
 \arguments{
   \item{y_true}{Observed values or reference partition, mask, or image.}
@@ -1100,6 +1210,8 @@ xnli_score(y_true, y_pred, task="default")
   \item{drop_intermediate}{Metric-specific option described in the online reference.}
   \item{dynamic_range}{Metric-specific option described in the online reference.}
   \item{empty_target_action}{Metric-specific option described in the online reference.}
+  \item{enable_clip}{Metric-specific option described in the online reference.}
+  \item{enable_transform}{Metric-specific option described in the online reference.}
   \item{eps}{Metric-specific option described in the online reference.}
   \item{epsilon}{Metric-specific option described in the online reference.}
   \item{estimate_quantile_levels}{Metric-specific option described in the online reference.}
@@ -1153,6 +1265,7 @@ xnli_score(y_true, y_pred, task="default")
   \item{min_specificity}{Metric-specific option described in the online reference.}
   \item{missing_values}{Metric-specific option described in the online reference.}
   \item{mode}{Metric-specific option described in the online reference.}
+  \item{model_json}{Metric-specific option described in the online reference.}
   \item{mouth_map}{Metric-specific option described in the online reference.}
   \item{multichannel}{Metric-specific option described in the online reference.}
   \item{multidim_average}{Metric-specific option described in the online reference.}
@@ -1218,6 +1331,7 @@ xnli_score(y_true, y_pred, task="default")
   \item{scale}{Metric-specific option described in the online reference.}
   \item{scale_by_half}{Metric-specific option described in the online reference.}
   \item{scale_invariant}{Metric-specific option described in the online reference.}
+  \item{scheme}{Metric-specific option described in the online reference.}
   \item{seed}{Metric-specific option described in the online reference.}
   \item{sigma}{Metric-specific option described in the online reference.}
   \item{sigma_n_sq}{Metric-specific option described in the online reference.}
@@ -1227,11 +1341,14 @@ xnli_score(y_true, y_pred, task="default")
   \item{spacing}{Metric-specific option described in the online reference.}
   \item{splits}{Metric-specific option described in the online reference.}
   \item{squared}{Metric-specific option described in the online reference.}
+  \item{stem_pairs}{Metric-specific option described in the online reference.}
   \item{stuffs}{Metric-specific option described in the online reference.}
   \item{subset_size}{Metric-specific option described in the online reference.}
   \item{subsets}{Metric-specific option described in the online reference.}
   \item{substitution_cost}{Metric-specific option described in the online reference.}
+  \item{suffix}{Metric-specific option described in the online reference.}
   \item{sum}{Metric-specific option described in the online reference.}
+  \item{synonym_pairs}{Metric-specific option described in the online reference.}
   \item{target_names}{Metric-specific option described in the online reference.}
   \item{task}{Metric-specific option described in the online reference.}
   \item{tau}{Metric-specific option described in the online reference.}
@@ -1260,6 +1377,7 @@ xnli_score(y_true, y_pred, task="default")
   \item{data}{Metric input described in the online reference.}
   \item{document_relevance}{Metric input described in the online reference.}
   \item{estimated_signal}{Metric input described in the online reference.}
+  \item{frame_features}{Metric input described in the online reference.}
   \item{full_features}{Metric input described in the online reference.}
   \item{generated_features}{Metric input described in the online reference.}
   \item{generated_texts}{Metric input described in the online reference.}
