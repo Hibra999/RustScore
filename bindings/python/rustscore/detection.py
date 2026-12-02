@@ -7,6 +7,10 @@ from ._metrics import (
     mean_average_precision,
     panoptic_quality,
     modified_panoptic_quality,
+    torchmetrics_intersection_over_union,
+    torchmetrics_generalized_intersection_over_union,
+    torchmetrics_distance_intersection_over_union,
+    torchmetrics_complete_intersection_over_union,
 )
 
-__all__ = ['intersection_over_union', 'generalized_intersection_over_union', 'distance_intersection_over_union', 'complete_intersection_over_union', 'mean_average_precision', 'panoptic_quality', 'modified_panoptic_quality']
+__all__ = ['intersection_over_union', 'generalized_intersection_over_union', 'distance_intersection_over_union', 'complete_intersection_over_union', 'mean_average_precision', 'panoptic_quality', 'modified_panoptic_quality', 'torchmetrics_intersection_over_union', 'torchmetrics_generalized_intersection_over_union', 'torchmetrics_distance_intersection_over_union', 'torchmetrics_complete_intersection_over_union']

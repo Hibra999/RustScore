@@ -14,6 +14,11 @@ from ._metrics import (
     sdr,
     short_time_objective_intelligibility,
     stoi,
+    extended_short_time_objective_intelligibility,
+    estoi,
+    dnsmos_p835_postprocess,
+    speech_reverberation_modulation_energy_ratio,
+    srmr,
 )
 
-__all__ = ['signal_noise_ratio', 'snr', 'scale_invariant_signal_noise_ratio', 'si_snr', 'scale_invariant_signal_distortion_ratio', 'si_sdr', 'source_aggregated_signal_distortion_ratio', 'sa_sdr', 'complex_scale_invariant_signal_noise_ratio', 'complex_si_snr', 'signal_distortion_ratio', 'sdr', 'short_time_objective_intelligibility', 'stoi']
+__all__ = ['signal_noise_ratio', 'snr', 'scale_invariant_signal_noise_ratio', 'si_snr', 'scale_invariant_signal_distortion_ratio', 'si_sdr', 'source_aggregated_signal_distortion_ratio', 'sa_sdr', 'complex_scale_invariant_signal_noise_ratio', 'complex_si_snr', 'signal_distortion_ratio', 'sdr', 'short_time_objective_intelligibility', 'stoi', 'extended_short_time_objective_intelligibility', 'estoi', 'dnsmos_p835_postprocess', 'speech_reverberation_modulation_energy_ratio', 'srmr']

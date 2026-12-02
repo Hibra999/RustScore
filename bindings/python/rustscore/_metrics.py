@@ -1757,6 +1757,90 @@ def sklearn_mean_pinball_loss(y_true, y_pred, *, sample_weight=None, alpha=0.5, 
     """Mean pinball loss at a specified quantile."""
     return _score('regression', 'sklearn_mean_pinball_loss', y_true, y_pred, sample_weight=sample_weight, alpha=alpha, multioutput=multioutput)
 
+def extended_short_time_objective_intelligibility(reference_signal, estimated_signal, *, fs, reduction='none'):
+    """Extended short-time objective intelligibility with deterministic normalization."""
+    return _score('audio', 'extended_short_time_objective_intelligibility', reference_signal, estimated_signal, fs=fs, reduction=reduction)
+
+estoi = extended_short_time_objective_intelligibility
+
+def dnsmos_p835_postprocess(p808_scores, p835_scores, *, personalized=False):
+    """DNSMOS calibration and averaging from explicit per-window model scores."""
+    return _score('audio', 'dnsmos_p835_postprocess', p808_scores, p835_scores, personalized=personalized)
+
+def sklearn_precision_score(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn'):
+    """Precision with scikit-learn defaults."""
+    return _score('classification', 'sklearn_precision_score', y_true, y_pred, labels=labels, pos_label=pos_label, average=average, sample_weight=sample_weight, zero_division=zero_division)
+
+def sklearn_recall_score(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn'):
+    """Recall with scikit-learn defaults."""
+    return _score('classification', 'sklearn_recall_score', y_true, y_pred, labels=labels, pos_label=pos_label, average=average, sample_weight=sample_weight, zero_division=zero_division)
+
+def sklearn_f1_score(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn'):
+    """F1 score with scikit-learn defaults."""
+    return _score('classification', 'sklearn_f1_score', y_true, y_pred, labels=labels, pos_label=pos_label, average=average, sample_weight=sample_weight, zero_division=zero_division)
+
+def sklearn_fbeta_score(y_true, y_pred, *, beta, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn'):
+    """F-beta score with scikit-learn defaults."""
+    return _score('classification', 'sklearn_fbeta_score', y_true, y_pred, beta=beta, labels=labels, pos_label=pos_label, average=average, sample_weight=sample_weight, zero_division=zero_division)
+
+def sklearn_jaccard_score(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn'):
+    """Jaccard similarity with scikit-learn defaults."""
+    return _score('classification', 'sklearn_jaccard_score', y_true, y_pred, labels=labels, pos_label=pos_label, average=average, sample_weight=sample_weight, zero_division=zero_division)
+
+def sklearn_balanced_accuracy_score(y_true, y_pred, *, sample_weight=None, adjusted=False):
+    """Balanced accuracy with scikit-learn defaults."""
+    return _score('classification', 'sklearn_balanced_accuracy_score', y_true, y_pred, sample_weight=sample_weight, adjusted=adjusted)
+
+def sklearn_hamming_loss(y_true, y_pred, *, sample_weight=None):
+    """Hamming loss with scikit-learn defaults."""
+    return _score('classification', 'sklearn_hamming_loss', y_true, y_pred, sample_weight=sample_weight)
+
+def sklearn_cohen_kappa_score(y1, y2, *, labels=None, weights=None, sample_weight=None, replace_undefined_by=None):
+    """Cohen’s kappa with scikit-learn defaults."""
+    return _score('classification', 'sklearn_cohen_kappa_score', y1, y2, labels=labels, weights=weights, sample_weight=sample_weight, replace_undefined_by=replace_undefined_by)
+
+def sklearn_matthews_corrcoef(y_true, y_pred, *, sample_weight=None):
+    """Matthews correlation coefficient with scikit-learn defaults."""
+    return _score('classification', 'sklearn_matthews_corrcoef', y_true, y_pred, sample_weight=sample_weight)
+
+def sklearn_confusion_matrix(y_true, y_pred, *, labels=None, sample_weight=None, normalize=None):
+    """Confusion matrix with scikit-learn defaults."""
+    return _score('classification', 'sklearn_confusion_matrix', y_true, y_pred, labels=labels, sample_weight=sample_weight, normalize=normalize)
+
+def sklearn_log_loss(y_true, y_proba, *, normalize=True, sample_weight=None, labels=None):
+    """Float64 log loss with scikit-learn defaults."""
+    return _score('classification', 'sklearn_log_loss', y_true, y_proba, normalize=normalize, sample_weight=sample_weight, labels=labels)
+
+def torchmetrics_intersection_over_union(reference_detections, predicted_detections, *, box_format='xyxy', iou_threshold=None, class_metrics=False, respect_labels=True):
+    """Labeled detection intersection over union."""
+    return _score('detection', 'torchmetrics_intersection_over_union', reference_detections, predicted_detections, box_format=box_format, iou_threshold=iou_threshold, class_metrics=class_metrics, respect_labels=respect_labels)
+
+def torchmetrics_generalized_intersection_over_union(reference_detections, predicted_detections, *, box_format='xyxy', iou_threshold=None, class_metrics=False, respect_labels=True):
+    """Labeled detection generalized intersection over union."""
+    return _score('detection', 'torchmetrics_generalized_intersection_over_union', reference_detections, predicted_detections, box_format=box_format, iou_threshold=iou_threshold, class_metrics=class_metrics, respect_labels=respect_labels)
+
+def torchmetrics_distance_intersection_over_union(reference_detections, predicted_detections, *, box_format='xyxy', iou_threshold=None, class_metrics=False, respect_labels=True):
+    """Labeled detection distance intersection over union."""
+    return _score('detection', 'torchmetrics_distance_intersection_over_union', reference_detections, predicted_detections, box_format=box_format, iou_threshold=iou_threshold, class_metrics=class_metrics, respect_labels=respect_labels)
+
+def torchmetrics_complete_intersection_over_union(reference_detections, predicted_detections, *, box_format='xyxy', iou_threshold=None, class_metrics=False, respect_labels=True):
+    """Labeled detection complete intersection over union."""
+    return _score('detection', 'torchmetrics_complete_intersection_over_union', reference_detections, predicted_detections, box_format=box_format, iou_threshold=iou_threshold, class_metrics=class_metrics, respect_labels=respect_labels)
+
+def evaluate_mape(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average'):
+    """Evaluate-compatible mean absolute percentage error."""
+    return _score('regression', 'evaluate_mape', y_true, y_pred, sample_weight=sample_weight, multioutput=multioutput)
+
+def evaluate_r_squared(y_true, y_pred):
+    """Evaluate-compatible coefficient of determination rounded to three decimal places."""
+    return _score('regression', 'evaluate_r_squared', y_true, y_pred)
+
+def speech_reverberation_modulation_energy_ratio(waveform, fs, *, n_cochlear_filters=23, low_freq=125, min_cf=4, max_cf=None, norm=False, fast=False):
+    """Speech-to-reverberation modulation energy ratio from a time-domain gammatone filterbank."""
+    return _score('audio', 'speech_reverberation_modulation_energy_ratio', waveform, fs, n_cochlear_filters=n_cochlear_filters, low_freq=low_freq, min_cf=min_cf, max_cf=max_cf, norm=norm, fast=fast)
+
+srmr = speech_reverberation_modulation_energy_ratio
+
 __all__ = [
     'mean_absolute_error',
     'mean_squared_error',
@@ -2241,4 +2325,26 @@ __all__ = [
     'sklearn_mean_tweedie_deviance',
     'sklearn_max_error',
     'sklearn_mean_pinball_loss',
+    'extended_short_time_objective_intelligibility',
+    'estoi',
+    'dnsmos_p835_postprocess',
+    'sklearn_precision_score',
+    'sklearn_recall_score',
+    'sklearn_f1_score',
+    'sklearn_fbeta_score',
+    'sklearn_jaccard_score',
+    'sklearn_balanced_accuracy_score',
+    'sklearn_hamming_loss',
+    'sklearn_cohen_kappa_score',
+    'sklearn_matthews_corrcoef',
+    'sklearn_confusion_matrix',
+    'sklearn_log_loss',
+    'torchmetrics_intersection_over_union',
+    'torchmetrics_generalized_intersection_over_union',
+    'torchmetrics_distance_intersection_over_union',
+    'torchmetrics_complete_intersection_over_union',
+    'evaluate_mape',
+    'evaluate_r_squared',
+    'speech_reverberation_modulation_energy_ratio',
+    'srmr',
 ]

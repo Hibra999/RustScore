@@ -15,6 +15,19 @@ fn shaped_values(shape: &[usize], values: &mut impl Iterator<Item = f64>) -> Val
 }
 
 pub fn evaluate(y_true: &Value, y_pred: &Value, options: &Options<'_>) -> Result<Value> {
+    evaluate_mode(y_true, y_pred, options, false)
+}
+
+pub fn evaluate_extended(y_true: &Value, y_pred: &Value, options: &Options<'_>) -> Result<Value> {
+    evaluate_mode(y_true, y_pred, options, true)
+}
+
+fn evaluate_mode(
+    y_true: &Value,
+    y_pred: &Value,
+    options: &Options<'_>,
+    extended: bool,
+) -> Result<Value> {
     let (dimensions, target) = y_true.numeric_array()?;
     let (prediction_dimensions, predictions) = y_pred.numeric_array()?;
     if dimensions != prediction_dimensions || dimensions.is_empty() {
@@ -33,7 +46,11 @@ pub fn evaluate(y_true: &Value, y_pred: &Value, options: &Options<'_>) -> Result
         .chunks_exact(width)
         .zip(predictions.chunks_exact(width))
         .map(|(actual, estimated)| {
-            stoi::short_time_objective_intelligibility(actual, estimated, fs)
+            if extended {
+                stoi::extended_short_time_objective_intelligibility(actual, estimated, fs)
+            } else {
+                stoi::short_time_objective_intelligibility(actual, estimated, fs)
+            }
         })
         .collect::<Result<Vec<_>>>()?;
     match options.text("reduction", "none")? {

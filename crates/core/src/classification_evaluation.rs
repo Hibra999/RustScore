@@ -3,6 +3,9 @@
 use crate::{classification::Average, MetricError, Result};
 use std::collections::{BTreeMap, BTreeSet};
 
+#[path = "classification_sklearn.rs"]
+pub mod sklearn;
+
 #[derive(Clone, Copy)]
 pub enum TargetPairs<'a> {
     Labels(&'a [i64], &'a [i64]),
@@ -319,6 +322,21 @@ fn prf_average(values: &[PrfScore], average: Average, weights: Option<&[f64]>) -
     })
 }
 
+fn check_binary_event(pairs: TargetPairs<'_>, event: i64) -> Result<()> {
+    let TargetPairs::Labels(truth, pred) = pairs else {
+        return Err(MetricError::new(
+            "binary averaging requires binary label vectors",
+        ));
+    };
+    let observed: BTreeSet<_> = truth.iter().chain(pred).copied().collect();
+    if observed.len() > 2 || (observed.len() == 2 && !observed.contains(&event)) {
+        return Err(MetricError::new(
+            "binary averaging requires a valid positive label for binary targets",
+        ));
+    }
+    Ok(())
+}
+
 /// Per-label or averaged precision, recall, and F-beta, with true-label support.
 pub fn precision_recall_fscore_support(
     pairs: TargetPairs<'_>,
@@ -338,17 +356,7 @@ pub fn precision_recall_fscore_support(
     }
     let event_label;
     let labels = if let Average::Binary(event) = average {
-        let TargetPairs::Labels(truth, pred) = pairs else {
-            return Err(MetricError::new(
-                "binary averaging requires binary label vectors",
-            ));
-        };
-        let observed: BTreeSet<_> = truth.iter().chain(pred).copied().collect();
-        if observed.len() > 2 || (observed.len() == 2 && !observed.contains(&event)) {
-            return Err(MetricError::new(
-                "binary averaging requires a valid positive label for binary targets",
-            ));
-        }
+        check_binary_event(pairs, event)?;
         event_label = [event];
         Some(event_label.as_slice())
     } else {

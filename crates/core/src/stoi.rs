@@ -1,4 +1,4 @@
-//! Classical short-time objective intelligibility (STOI).
+//! Classical and extended short-time objective intelligibility (STOI).
 
 use crate::{MetricError, Result};
 use std::borrow::Cow;
@@ -241,12 +241,74 @@ fn band_correlation(
         .sum()
 }
 
+fn normalize_centered(values: &mut [f64]) {
+    if values.iter().all(|value| *value == values[0]) {
+        values.fill(0.0);
+        return;
+    }
+    let mean = values.iter().sum::<f64>() / values.len() as f64;
+    for value in &mut *values {
+        *value -= mean;
+    }
+    let scale = norm(values);
+    if scale == 0.0 {
+        values.fill(0.0);
+    } else {
+        for value in values {
+            *value /= scale;
+        }
+    }
+}
+
+fn normalized_segment(window: &[[f64; BANDS]]) -> [[f64; BANDS]; WINDOW] {
+    let mut values = [[0.0; BANDS]; WINDOW];
+    for band in 0..BANDS {
+        let mut values_in_band: [f64; WINDOW] = std::array::from_fn(|frame| window[frame][band]);
+        normalize_centered(&mut values_in_band);
+        for (frame, value) in values.iter_mut().zip(values_in_band) {
+            frame[band] = value;
+        }
+    }
+    for frame in &mut values {
+        normalize_centered(frame);
+    }
+    values
+}
+
+fn extended_correlation(reference: &[[f64; BANDS]], prediction: &[[f64; BANDS]]) -> f64 {
+    normalized_segment(reference)
+        .into_iter()
+        .flatten()
+        .zip(normalized_segment(prediction).into_iter().flatten())
+        .map(|(reference, prediction)| reference * prediction)
+        .sum()
+}
+
 /// Classical STOI with Octave-compatible FIR resampling and third-octave bands.
 /// Fewer than 30 post-silence STFT frames return the pystoi sentinel 1e-5.
 pub fn short_time_objective_intelligibility(
     reference: &[f64],
     prediction: &[f64],
     fs: usize,
+) -> Result<f64> {
+    intelligibility(reference, prediction, fs, false)
+}
+
+/// Extended STOI with deterministic row and column normalization.
+/// A constant row or column contributes zeros, with no random jitter.
+pub fn extended_short_time_objective_intelligibility(
+    reference: &[f64],
+    prediction: &[f64],
+    fs: usize,
+) -> Result<f64> {
+    intelligibility(reference, prediction, fs, true)
+}
+
+fn intelligibility(
+    reference: &[f64],
+    prediction: &[f64],
+    fs: usize,
+    extended: bool,
 ) -> Result<f64> {
     if fs == 0
         || reference.is_empty()
@@ -289,11 +351,16 @@ pub fn short_time_objective_intelligibility(
     let clip = 1.0 + 10.0_f64.powf(15.0 / 20.0);
     let mut total = 0.0;
     for (clean_window, degraded_window) in clean.windows(WINDOW).zip(degraded.windows(WINDOW)) {
-        for band in 0..BANDS {
-            total += band_correlation(clean_window, degraded_window, band, clip);
+        if extended {
+            total += extended_correlation(clean_window, degraded_window);
+        } else {
+            for band in 0..BANDS {
+                total += band_correlation(clean_window, degraded_window, band, clip);
+            }
         }
     }
-    let score = total / ((clean.len() - WINDOW + 1) * BANDS) as f64;
+    let normalized_length = if extended { WINDOW } else { BANDS };
+    let score = total / ((clean.len() - WINDOW + 1) * normalized_length) as f64;
     if !score.is_finite() {
         return Err(MetricError::new(
             "STOI spectral energy exceeds the finite numeric range",
@@ -338,6 +405,34 @@ mod tests {
             let perfect = short_time_objective_intelligibility(&reference, &reference, fs).unwrap();
             assert!((perfect - 1.0).abs() < 1e-12);
         }
+    }
+
+    #[test]
+    fn extended_matches_pystoi_on_nondegenerate_waveforms() {
+        for (n, fs, expected) in [
+            (6400, 8000, 0.706703589396247),
+            (8000, 10000, 0.7721573478956195),
+            (12800, 16000, 0.8659627164590061),
+            (35280, 44100, 0.8806317901833326),
+        ] {
+            let (reference, prediction) = wave(n);
+            let actual =
+                extended_short_time_objective_intelligibility(&reference, &prediction, fs).unwrap();
+            assert!(
+                (actual - expected).abs() < 1e-10,
+                "{fs}: {actual} differs from {expected}"
+            );
+        }
+        let (reference, _) = wave(8000);
+        assert_eq!(
+            extended_short_time_objective_intelligibility(&reference, &[0.0; 8000], FS).unwrap(),
+            0.0
+        );
+        assert_eq!(
+            extended_short_time_objective_intelligibility(&reference[..300], &[0.0; 300], FS)
+                .unwrap(),
+            1e-5
+        );
     }
 
     #[test]

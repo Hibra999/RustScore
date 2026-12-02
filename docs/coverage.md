@@ -70,10 +70,10 @@ Partial entries remain open for the 1.0.0 coverage gate.
 
 | Source | Catalog entries | Implemented | Partial | Pending |
 | --- | ---: | ---: | ---: | ---: |
-| sklearn | 86 | 58 | 12 | 16 |
+| sklearn | 86 | 62 | 19 | 5 |
 | yardstick | 63 | 47 | 0 | 16 |
-| torchmetrics | 233 | 105 | 97 | 31 |
-| evaluate | 127 | 69 | 26 | 32 |
+| torchmetrics | 233 | 109 | 95 | 29 |
+| evaluate | 127 | 72 | 26 | 29 |
 
 ## sklearn 1.9.1
 
@@ -89,15 +89,15 @@ Public classification, ranking, regression, clustering and named pairwise comput
 | `adjusted_rand_score` | clustering | 0.0.0 | Implemented |
 | `auc` | ranking | 0.6.0 | Implemented |
 | `average_precision_score` | ranking | 0.1.0 | Implemented |
-| `balanced_accuracy_score` | classification | 0.1.0 | Pending verification |
+| `balanced_accuracy_score` | classification | 0.12.0 | Implemented |
 | `brier_score_loss` | classification | 0.1.0 | Implemented |
 | `calinski_harabasz_score` | clustering | 0.0.0 | Implemented |
 | `chi2_kernel` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `class_likelihood_ratios` | classification | 0.5.0 | Partial · `class_likelihood_ratios` |
 | `classification_report` | classification | 0.6.0 | Partial · `classification_report` |
-| `cohen_kappa_score` | classification | 0.1.0 | Pending verification |
+| `cohen_kappa_score` | classification | 0.12.0 | Implemented |
 | `completeness_score` | clustering | 0.0.0 | Implemented |
-| `confusion_matrix` | classification | 0.1.0 | Pending verification |
+| `confusion_matrix` | classification | 0.12.0 | Implemented |
 | `confusion_matrix_at_thresholds` | ranking | 0.6.0 | Partial · `confusion_matrix_at_thresholds` |
 | `consensus_score` | clustering | 0.6.0 | Implemented |
 | `contingency_matrix` | clustering | 0.0.0 | Partial · `contingency_matrix` |
@@ -116,22 +116,22 @@ Public classification, ranking, regression, clustering and named pairwise comput
 | `euclidean_distances` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `expected_mutual_information` | clustering | 0.6.0 | Implemented |
 | `explained_variance_score` | regression | 0.11.0 | Implemented |
-| `f1_score` | classification | 0.1.0 | Pending verification |
-| `fbeta_score` | classification | 0.1.0 | Pending verification |
+| `f1_score` | classification | 0.12.0 | Partial · `sklearn_f1_score` |
+| `fbeta_score` | classification | 0.12.0 | Partial · `sklearn_fbeta_score` |
 | `fowlkes_mallows_score` | clustering | 0.0.0 | Implemented |
-| `hamming_loss` | classification | 0.1.0 | Pending verification |
+| `hamming_loss` | classification | 0.12.0 | Partial · `sklearn_hamming_loss` |
 | `haversine_distances` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `hinge_loss` | classification | 0.6.0 | Implemented |
 | `homogeneity_completeness_v_measure` | clustering | 0.5.0 | Implemented |
 | `homogeneity_score` | clustering | 0.0.0 | Implemented |
-| `jaccard_score` | classification | 0.1.0 | Pending verification |
+| `jaccard_score` | classification | 0.12.0 | Partial · `sklearn_jaccard_score` |
 | `label_ranking_average_precision_score` | ranking | 0.1.0 | Implemented |
 | `label_ranking_loss` | ranking | 0.1.0 | Implemented |
 | `laplacian_kernel` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `linear_kernel` | pairwise | 0.1.0 | Implemented for dense arrays |
-| `log_loss` | classification | 0.1.0 | Pending verification |
+| `log_loss` | classification | 0.12.0 | Partial · `sklearn_log_loss` |
 | `manhattan_distances` | pairwise | 0.1.0 | Implemented for dense arrays |
-| `matthews_corrcoef` | classification | 0.1.0 | Pending verification |
+| `matthews_corrcoef` | classification | 0.12.0 | Implemented |
 | `max_error` | regression | 0.11.0 | Implemented |
 | `mean_absolute_error` | regression | 0.11.0 | Implemented |
 | `mean_absolute_percentage_error` | regression | 0.11.0 | Implemented |
@@ -154,11 +154,11 @@ Public classification, ranking, regression, clustering and named pairwise comput
 | `polynomial_kernel` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `precision_recall_curve` | ranking | 0.1.0 | Implemented |
 | `precision_recall_fscore_support` | classification | 0.6.0 | Partial · `precision_recall_fscore_support` |
-| `precision_score` | classification | 0.1.0 | Pending verification |
+| `precision_score` | classification | 0.12.0 | Partial · `sklearn_precision_score` |
 | `r2_score` | regression | 0.11.0 | Implemented |
 | `rand_score` | clustering | 0.0.0 | Implemented |
 | `rbf_kernel` | pairwise | 0.1.0 | Implemented for dense arrays |
-| `recall_score` | classification | 0.1.0 | Pending verification |
+| `recall_score` | classification | 0.12.0 | Partial · `sklearn_recall_score` |
 | `roc_auc_score` | ranking | 0.1.0 | Implemented |
 | `roc_curve` | ranking | 0.1.0 | Implemented |
 | `root_mean_squared_error` | regression | 0.11.0 | Implemented |
@@ -298,7 +298,7 @@ Public family exports and documented metric entry points, including optional dep
 | `clip_score` | multimodal | 0.4.0 | Partial · `clip_score_from_embeddings` |
 | `cluster_accuracy` | clustering | 0.6.0 | Implemented |
 | `cohen_kappa` | classification | 0.10.0 | Implemented |
-| `complete_intersection_over_union` | detection | 0.3.0 | Partial · `complete_intersection_over_union` |
+| `complete_intersection_over_union` | detection | 0.12.0 | Implemented |
 | `completeness_score` | clustering | 0.1.0 | Pending verification |
 | `complex_scale_invariant_signal_noise_ratio` | audio | 0.4.0 | Implemented |
 | `concordance_corrcoef` | regression | 0.5.0 | Partial · `concordance_corrcoef` |
@@ -310,10 +310,10 @@ Public family exports and documented metric entry points, including optional dep
 | `critical_success_index` | regression | 0.6.0 | Implemented |
 | `davies_bouldin_score` | clustering | 0.1.0 | Pending verification |
 | `deep_image_structure_and_texture_similarity` | image | 0.8.0 | Partial · `dists_from_features` |
-| `deep_noise_suppression_mean_opinion_score` | audio | 0.4.0 | Pending verification |
+| `deep_noise_suppression_mean_opinion_score` | audio | 0.12.0 | Partial · `dnsmos_p835_postprocess` |
 | `demographic_parity` | classification | 0.1.0 | Pending verification |
 | `dice_score` | segmentation | 0.11.0 | Implemented |
-| `distance_intersection_over_union` | detection | 0.3.0 | Partial · `distance_intersection_over_union` |
+| `distance_intersection_over_union` | detection | 0.12.0 | Implemented |
 | `dunn_index` | clustering | 0.6.0 | Implemented |
 | `edit_distance` | text | 0.4.0 | Implemented |
 | `eer` | classification | 0.11.0 | Implemented |
@@ -327,13 +327,13 @@ Public family exports and documented metric entry points, including optional dep
 | `fleiss_kappa` | nominal | 0.5.0 | Partial · `fleiss_kappa` |
 | `fowlkes_mallows_index` | clustering | 0.1.0 | Pending verification |
 | `generalized_dice_score` | segmentation | 0.11.0 | Implemented |
-| `generalized_intersection_over_union` | detection | 0.3.0 | Partial · `generalized_intersection_over_union` |
+| `generalized_intersection_over_union` | detection | 0.12.0 | Implemented |
 | `hamming_distance` | classification | 0.1.0 | Pending verification |
 | `hausdorff_distance` | segmentation | 0.3.0 | Pending verification |
 | `hinge_loss` | classification | 0.6.0 | Partial · `hinge_loss` |
 | `homogeneity_score` | clustering | 0.1.0 | Pending verification |
 | `infolm` | text | 0.4.0 | Pending verification |
-| `intersection_over_union` | detection | 0.3.0 | Partial · `intersection_over_union` |
+| `intersection_over_union` | detection | 0.12.0 | Implemented |
 | `jaccard_index` | classification | 0.1.0 | Pending verification |
 | `jensen_shannon_divergence` | regression | 0.6.0 | Implemented |
 | `kendall_rank_corrcoef` | regression | 0.5.0 | Partial · `kendall_rank_corrcoef` |
@@ -452,7 +452,7 @@ Public family exports and documented metric entry points, including optional dep
 | `scale_invariant_signal_distortion_ratio` | audio | 0.4.0 | Implemented |
 | `scale_invariant_signal_noise_ratio` | audio | 0.4.0 | Implemented |
 | `sensitivity_at_specificity` | classification | 0.11.0 | Implemented |
-| `short_time_objective_intelligibility` | audio | 0.4.0 | Partial · `short_time_objective_intelligibility` |
+| `short_time_objective_intelligibility` | audio | 0.12.0 | Partial · `extended_short_time_objective_intelligibility` |
 | `signal_distortion_ratio` | audio | 0.4.0 | Partial · `signal_distortion_ratio` |
 | `signal_noise_ratio` | audio | 0.4.0 | Implemented |
 | `source_aggregated_signal_distortion_ratio` | audio | 0.4.0 | Implemented |
@@ -463,7 +463,7 @@ Public family exports and documented metric entry points, including optional dep
 | `specificity_at_sensitivity` | classification | 0.11.0 | Implemented |
 | `spectral_angle_mapper` | image | 0.3.0 | Implemented |
 | `spectral_distortion_index` | image | 0.3.0 | Implemented |
-| `speech_reverberation_modulation_energy_ratio` | audio | 0.4.0 | Pending verification |
+| `speech_reverberation_modulation_energy_ratio` | audio | 0.12.0 | Partial · `speech_reverberation_modulation_energy_ratio` |
 | `squad` | text | 0.4.0 | Partial · `squad` |
 | `stat_scores` | classification | 0.10.0 | Partial · `stat_scores` |
 | `structural_similarity_index_measure` | image | 0.9.0 | Partial · `structural_similarity_index_measure` |
@@ -558,8 +558,8 @@ Metrics and comparisons bundled in the tagged repository, plus configurations ex
 | `metrics/mae` | regression | 0.9.0 | Implemented |
 | `metrics/mae/multilist` | regression | 0.9.0 | Implemented |
 | `metrics/mahalanobis` | pairwise | 0.1.0 | Pending verification |
-| `metrics/mape` | regression | 0.1.0 | Pending verification |
-| `metrics/mape/multilist` | regression | 0.1.0 | Pending verification |
+| `metrics/mape` | regression | 0.12.0 | Implemented |
+| `metrics/mape/multilist` | regression | 0.12.0 | Implemented |
 | `metrics/mase` | forecasting | 0.2.0 | Implemented |
 | `metrics/mase/multilist` | forecasting | 0.2.0 | Implemented |
 | `metrics/matthews_correlation` | classification | 0.9.0 | Implemented |
@@ -575,7 +575,7 @@ Metrics and comparisons bundled in the tagged repository, plus configurations ex
 | `metrics/poseval` | text | 0.4.0 | Pending verification |
 | `metrics/precision` | classification | 0.9.0 | Implemented |
 | `metrics/precision/multilabel` | classification | 0.9.0 | Implemented |
-| `metrics/r_squared` | regression | 0.1.0 | Pending verification |
+| `metrics/r_squared` | regression | 0.12.0 | Implemented |
 | `metrics/recall` | classification | 0.9.0 | Implemented |
 | `metrics/recall/multilabel` | classification | 0.9.0 | Implemented |
 | `metrics/rl_reliability` | reinforcement_learning | 0.8.0 | Partial · `rl_reliability_online` |

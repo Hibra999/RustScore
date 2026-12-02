@@ -14,6 +14,8 @@ pub fn supports_name(name: &str) -> bool {
             | "evaluate_matthews_correlation"
             | "evaluate_mae"
             | "evaluate_mse"
+            | "evaluate_mape"
+            | "evaluate_r_squared"
             | "evaluate_brier_score"
             | "xnli_score"
     )
@@ -206,6 +208,14 @@ fn regression(
             "regression inputs must be vectors or matrices of the same shape",
         ));
     }
+    if name == "evaluate_r_squared" {
+        if shape.len() != 1 {
+            return Err(MetricError::new(
+                "Evaluate R-squared requires one-dimensional inputs",
+            ));
+        }
+        return evaluate_compat::rounded_r_squared(&truth, &prediction).map(Value::from);
+    }
     let quantize = |values: Vec<f64>| {
         values
             .into_iter()
@@ -215,6 +225,8 @@ fn regression(
     let outputs = shape.get(1).copied().unwrap_or(1);
     let loss = if name == "evaluate_mae" {
         Loss::Absolute
+    } else if name == "evaluate_mape" {
+        Loss::Percentage
     } else if options.boolean("squared", true)? {
         Loss::Squared
     } else {
@@ -227,14 +239,18 @@ fn regression(
         weights,
         loss,
     )?;
-    Ok(match options.get("multioutput") {
-        Value::Null => (result.iter().sum::<f64>() / outputs as f64).into(),
+    aggregate_per_output(result, options.get("multioutput"))
+}
+
+fn aggregate_per_output(result: Vec<f64>, multioutput: &Value) -> Result<Value> {
+    let outputs = result.len();
+    let uniform = |values: &[f64]| (values.iter().sum::<f64>() / outputs as f64).into();
+    Ok(match multioutput {
+        Value::Null => uniform(&result),
         Value::Text(mode) if mode == "raw_values" => result.into(),
-        Value::Text(mode) if mode == "uniform_average" => {
-            (result.iter().sum::<f64>() / outputs as f64).into()
-        }
+        Value::Text(mode) if mode == "uniform_average" => uniform(&result),
         Value::Array(_) if outputs > 1 => {
-            let output_weights = options.get("multioutput").numbers()?;
+            let output_weights = multioutput.numbers()?;
             let denominator = output_weights.iter().sum::<f64>();
             if output_weights.len() != outputs || denominator == 0.0 {
                 return Err(MetricError::new(
@@ -403,7 +419,9 @@ pub fn evaluate(
         )
         .map(Value::from),
         "evaluate_matthews_correlation" => matthews(truth, prediction, weights, options),
-        "evaluate_mae" | "evaluate_mse" => regression(name, truth, prediction, weights, options),
+        "evaluate_mae" | "evaluate_mse" | "evaluate_mape" | "evaluate_r_squared" => {
+            regression(name, truth, prediction, weights, options)
+        }
         "evaluate_brier_score" => brier(truth, prediction, weights, options).map(Value::from),
         "xnli_score" => {
             let value = match options.text("task", "default")? {

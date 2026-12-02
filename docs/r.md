@@ -5,7 +5,7 @@ Download a matching binary from [GitHub Releases](https://github.com/Hibra999/Ru
 Download the artifact to your working directory, then pass its filename to `install.packages()`.
 
 ```r
-artifact <- "rustscore_0.11.0.zip"
+artifact <- "rustscore_0.12.0.zip"
 install.packages(artifact, repos = NULL)
 ```
 
