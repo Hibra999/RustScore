@@ -219,11 +219,12 @@ class InstalledRustScore(unittest.TestCase):
         clustering_outputs = {"silhouette_samples", "pair_confusion_matrix"}
         for metric in json.loads(CATALOG.read_text(encoding="utf-8")):
             family, name = metric["family"], metric["id"]
-            if family == "pairwise" or (family == "clustering" and name in clustering_outputs):
+            references = metric.get("upstream", {"sklearn": [name]}).get("sklearn", [])
+            if references and (family == "pairwise" or (family == "clustering" and name in clustering_outputs)):
                 with self.subTest(metric=name, case="catalog"):
                     example = metric["example"]
                     actual = getattr(getattr(rustscore, family), name)
-                    reference = getattr(pairwise if family == "pairwise" else metrics, name)
+                    reference = getattr(pairwise if family == "pairwise" else metrics, references[0])
                     args = example["y_true"], example["y_pred"]
                     self.assert_result(actual(*args, **example["options"]),
                                        reference(*args, **example["options"]))

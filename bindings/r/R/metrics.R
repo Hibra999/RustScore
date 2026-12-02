@@ -1012,3 +1012,175 @@ consensus_score <- function(a, b, similarity="jaccard") {
 expected_mutual_information <- function(contingency, n_samples) {
   score_metric("clustering", "expected_mutual_information", contingency, n_samples, list())
 }
+
+prediction_agreement <- function(prediction_a, prediction_b) {
+  score_metric("comparison", "prediction_agreement", prediction_a, prediction_b, list())
+}
+
+mcnemar_test <- function(prediction_a, prediction_b, references) {
+  score_metric("comparison", "mcnemar_test", prediction_a, prediction_b, list(references = references), nested = TRUE)
+}
+
+wilcoxon_signed_rank <- function(scores_a, scores_b) {
+  score_metric("comparison", "wilcoxon_signed_rank", scores_a, scores_b, list(), nested = TRUE)
+}
+
+pairwise_cosine_similarity <- function(x, y=NULL, reduction=NULL, zero_diagonal=NULL) {
+  score_metric("pairwise", "pairwise_cosine_similarity", x, y, list(reduction = reduction, zero_diagonal = zero_diagonal))
+}
+
+pairwise_euclidean_distance <- function(x, y=NULL, reduction=NULL, zero_diagonal=NULL) {
+  score_metric("pairwise", "pairwise_euclidean_distance", x, y, list(reduction = reduction, zero_diagonal = zero_diagonal))
+}
+
+pairwise_linear_similarity <- function(x, y=NULL, reduction=NULL, zero_diagonal=NULL) {
+  score_metric("pairwise", "pairwise_linear_similarity", x, y, list(reduction = reduction, zero_diagonal = zero_diagonal))
+}
+
+pairwise_manhattan_distance <- function(x, y=NULL, reduction=NULL, zero_diagonal=NULL) {
+  score_metric("pairwise", "pairwise_manhattan_distance", x, y, list(reduction = reduction, zero_diagonal = zero_diagonal))
+}
+
+pairwise_minkowski_distance <- function(x, y=NULL, exponent=2, reduction=NULL, zero_diagonal=NULL) {
+  score_metric("pairwise", "pairwise_minkowski_distance", x, y, list(exponent = exponent, reduction = reduction, zero_diagonal = zero_diagonal))
+}
+
+binary_accuracy <- function(y_true, y_pred, threshold=0.5, multidim_average="global", ignore_index=NULL) {
+  score_metric("classification", "binary_accuracy", y_true, y_pred, list(threshold = threshold, multidim_average = multidim_average, ignore_index = ignore_index), nested = TRUE)
+}
+
+binary_f1_score <- function(y_true, y_pred, threshold=0.5, multidim_average="global", ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "binary_f1_score", y_true, y_pred, list(threshold = threshold, multidim_average = multidim_average, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+binary_fbeta_score <- function(y_true, y_pred, beta, threshold=0.5, multidim_average="global", ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "binary_fbeta_score", y_true, y_pred, list(beta = beta, threshold = threshold, multidim_average = multidim_average, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+binary_precision <- function(y_true, y_pred, threshold=0.5, multidim_average="global", ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "binary_precision", y_true, y_pred, list(threshold = threshold, multidim_average = multidim_average, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+binary_recall <- function(y_true, y_pred, threshold=0.5, multidim_average="global", ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "binary_recall", y_true, y_pred, list(threshold = threshold, multidim_average = multidim_average, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+binary_specificity <- function(y_true, y_pred, threshold=0.5, multidim_average="global", ignore_index=NULL) {
+  score_metric("classification", "binary_specificity", y_true, y_pred, list(threshold = threshold, multidim_average = multidim_average, ignore_index = ignore_index), nested = TRUE)
+}
+
+binary_hamming_distance <- function(y_true, y_pred, threshold=0.5, multidim_average="global", ignore_index=NULL) {
+  score_metric("classification", "binary_hamming_distance", y_true, y_pred, list(threshold = threshold, multidim_average = multidim_average, ignore_index = ignore_index), nested = TRUE)
+}
+
+binary_jaccard_index <- function(y_true, y_pred, threshold=0.5, ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "binary_jaccard_index", y_true, y_pred, list(threshold = threshold, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+multiclass_accuracy <- function(y_true, y_pred, num_classes=NULL, average="macro", top_k=1, multidim_average="global", ignore_index=NULL) {
+  score_metric("classification", "multiclass_accuracy", y_true, y_pred, list(num_classes = num_classes, average = average, top_k = top_k, multidim_average = multidim_average, ignore_index = ignore_index), nested = TRUE)
+}
+
+multiclass_f1_score <- function(y_true, y_pred, num_classes, average="macro", top_k=1, multidim_average="global", ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "multiclass_f1_score", y_true, y_pred, list(num_classes = num_classes, average = average, top_k = top_k, multidim_average = multidim_average, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+multiclass_fbeta_score <- function(y_true, y_pred, beta, num_classes, average="macro", top_k=1, multidim_average="global", ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "multiclass_fbeta_score", y_true, y_pred, list(beta = beta, num_classes = num_classes, average = average, top_k = top_k, multidim_average = multidim_average, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+multiclass_precision <- function(y_true, y_pred, num_classes, average="macro", top_k=1, multidim_average="global", ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "multiclass_precision", y_true, y_pred, list(num_classes = num_classes, average = average, top_k = top_k, multidim_average = multidim_average, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+multiclass_recall <- function(y_true, y_pred, num_classes, average="macro", top_k=1, multidim_average="global", ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "multiclass_recall", y_true, y_pred, list(num_classes = num_classes, average = average, top_k = top_k, multidim_average = multidim_average, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+multiclass_specificity <- function(y_true, y_pred, num_classes, average="macro", top_k=1, multidim_average="global", ignore_index=NULL) {
+  score_metric("classification", "multiclass_specificity", y_true, y_pred, list(num_classes = num_classes, average = average, top_k = top_k, multidim_average = multidim_average, ignore_index = ignore_index), nested = TRUE)
+}
+
+multiclass_hamming_distance <- function(y_true, y_pred, num_classes, average="macro", top_k=1, multidim_average="global", ignore_index=NULL) {
+  score_metric("classification", "multiclass_hamming_distance", y_true, y_pred, list(num_classes = num_classes, average = average, top_k = top_k, multidim_average = multidim_average, ignore_index = ignore_index), nested = TRUE)
+}
+
+multiclass_jaccard_index <- function(y_true, y_pred, num_classes, average="macro", ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "multiclass_jaccard_index", y_true, y_pred, list(num_classes = num_classes, average = average, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+multiclass_exact_match <- function(y_true, y_pred, num_classes, multidim_average="global", ignore_index=NULL) {
+  score_metric("classification", "multiclass_exact_match", y_true, y_pred, list(num_classes = num_classes, multidim_average = multidim_average, ignore_index = ignore_index), nested = TRUE)
+}
+
+multilabel_accuracy <- function(y_true, y_pred, num_labels, threshold=0.5, average="macro", multidim_average="global", ignore_index=NULL) {
+  score_metric("classification", "multilabel_accuracy", y_true, y_pred, list(num_labels = num_labels, threshold = threshold, average = average, multidim_average = multidim_average, ignore_index = ignore_index), nested = TRUE)
+}
+
+multilabel_f1_score <- function(y_true, y_pred, num_labels, threshold=0.5, average="macro", multidim_average="global", ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "multilabel_f1_score", y_true, y_pred, list(num_labels = num_labels, threshold = threshold, average = average, multidim_average = multidim_average, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+multilabel_fbeta_score <- function(y_true, y_pred, beta, num_labels, threshold=0.5, average="macro", multidim_average="global", ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "multilabel_fbeta_score", y_true, y_pred, list(beta = beta, num_labels = num_labels, threshold = threshold, average = average, multidim_average = multidim_average, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+multilabel_precision <- function(y_true, y_pred, num_labels, threshold=0.5, average="macro", multidim_average="global", ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "multilabel_precision", y_true, y_pred, list(num_labels = num_labels, threshold = threshold, average = average, multidim_average = multidim_average, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+multilabel_recall <- function(y_true, y_pred, num_labels, threshold=0.5, average="macro", multidim_average="global", ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "multilabel_recall", y_true, y_pred, list(num_labels = num_labels, threshold = threshold, average = average, multidim_average = multidim_average, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+multilabel_specificity <- function(y_true, y_pred, num_labels, threshold=0.5, average="macro", multidim_average="global", ignore_index=NULL) {
+  score_metric("classification", "multilabel_specificity", y_true, y_pred, list(num_labels = num_labels, threshold = threshold, average = average, multidim_average = multidim_average, ignore_index = ignore_index), nested = TRUE)
+}
+
+multilabel_hamming_distance <- function(y_true, y_pred, num_labels, threshold=0.5, average="macro", multidim_average="global", ignore_index=NULL) {
+  score_metric("classification", "multilabel_hamming_distance", y_true, y_pred, list(num_labels = num_labels, threshold = threshold, average = average, multidim_average = multidim_average, ignore_index = ignore_index), nested = TRUE)
+}
+
+multilabel_jaccard_index <- function(y_true, y_pred, num_labels, threshold=0.5, average="macro", ignore_index=NULL, zero_division=0) {
+  score_metric("classification", "multilabel_jaccard_index", y_true, y_pred, list(num_labels = num_labels, threshold = threshold, average = average, ignore_index = ignore_index, zero_division = zero_division), nested = TRUE)
+}
+
+multilabel_exact_match <- function(y_true, y_pred, num_labels, threshold=0.5, multidim_average="global", ignore_index=NULL) {
+  score_metric("classification", "multilabel_exact_match", y_true, y_pred, list(num_labels = num_labels, threshold = threshold, multidim_average = multidim_average, ignore_index = ignore_index), nested = TRUE)
+}
+
+torchmetrics_mean_absolute_error <- function(y_true, y_pred, num_outputs=1) {
+  score_metric("regression", "torchmetrics_mean_absolute_error", y_true, y_pred, list(num_outputs = num_outputs))
+}
+
+torchmetrics_mean_squared_error <- function(y_true, y_pred, squared=TRUE, num_outputs=1) {
+  score_metric("regression", "torchmetrics_mean_squared_error", y_true, y_pred, list(squared = squared, num_outputs = num_outputs))
+}
+
+torchmetrics_mean_squared_log_error <- function(y_true, y_pred) {
+  score_metric("regression", "torchmetrics_mean_squared_log_error", y_true, y_pred, list())
+}
+
+log_cosh_error <- function(y_true, y_pred) {
+  score_metric("regression", "log_cosh_error", y_true, y_pred, list())
+}
+
+torchmetrics_mean_absolute_percentage_error <- function(y_true, y_pred) {
+  score_metric("regression", "torchmetrics_mean_absolute_percentage_error", y_true, y_pred, list())
+}
+
+torchmetrics_cosine_similarity <- function(y_true, y_pred, reduction="sum") {
+  score_metric("regression", "torchmetrics_cosine_similarity", y_true, y_pred, list(reduction = reduction))
+}
+
+torchmetrics_r2_score <- function(y_true, y_pred, adjusted=0, multioutput="uniform_average") {
+  score_metric("regression", "torchmetrics_r2_score", y_true, y_pred, list(adjusted = adjusted, multioutput = multioutput))
+}
+
+torchmetrics_explained_variance <- function(y_true, y_pred, multioutput="uniform_average") {
+  score_metric("regression", "torchmetrics_explained_variance", y_true, y_pred, list(multioutput = multioutput))
+}
+
+tweedie_deviance_score <- function(y_true, y_pred, power=0.0) {
+  score_metric("regression", "tweedie_deviance_score", y_true, y_pred, list(power = power))
+}

@@ -1087,6 +1087,178 @@ def expected_mutual_information(contingency, n_samples):
     """Expected mutual information for random partitions with fixed cluster sizes."""
     return _score('clustering', 'expected_mutual_information', contingency, n_samples)
 
+def prediction_agreement(prediction_a, prediction_b):
+    """Measure exact agreement between two aligned prediction sets."""
+    return _score('comparison', 'prediction_agreement', prediction_a, prediction_b)
+
+def mcnemar_test(prediction_a, prediction_b, *, references):
+    """Compare paired classifier error rates with the McNemar chi-square test."""
+    return _score('comparison', 'mcnemar_test', prediction_a, prediction_b, references=references)
+
+def wilcoxon_signed_rank(scores_a, scores_b):
+    """Compare finite paired evaluations with the Wilcoxon signed-rank test."""
+    return _score('comparison', 'wilcoxon_signed_rank', scores_a, scores_b)
+
+def pairwise_cosine_similarity(x, y=None, *, reduction=None, zero_diagonal=None):
+    """TorchMetrics pairwise cosine similarity."""
+    return _score('pairwise', 'pairwise_cosine_similarity', x, y, reduction=reduction, zero_diagonal=zero_diagonal)
+
+def pairwise_euclidean_distance(x, y=None, *, reduction=None, zero_diagonal=None):
+    """TorchMetrics pairwise Euclidean distance."""
+    return _score('pairwise', 'pairwise_euclidean_distance', x, y, reduction=reduction, zero_diagonal=zero_diagonal)
+
+def pairwise_linear_similarity(x, y=None, *, reduction=None, zero_diagonal=None):
+    """TorchMetrics pairwise linear similarity."""
+    return _score('pairwise', 'pairwise_linear_similarity', x, y, reduction=reduction, zero_diagonal=zero_diagonal)
+
+def pairwise_manhattan_distance(x, y=None, *, reduction=None, zero_diagonal=None):
+    """TorchMetrics pairwise Manhattan distance."""
+    return _score('pairwise', 'pairwise_manhattan_distance', x, y, reduction=reduction, zero_diagonal=zero_diagonal)
+
+def pairwise_minkowski_distance(x, y=None, *, exponent=2, reduction=None, zero_diagonal=None):
+    """TorchMetrics pairwise Minkowski distance."""
+    return _score('pairwise', 'pairwise_minkowski_distance', x, y, exponent=exponent, reduction=reduction, zero_diagonal=zero_diagonal)
+
+def binary_accuracy(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None):
+    """Binary accuracy."""
+    return _score('classification', 'binary_accuracy', y_true, y_pred, threshold=threshold, multidim_average=multidim_average, ignore_index=ignore_index)
+
+def binary_f1_score(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None, zero_division=0):
+    """Binary f1 score."""
+    return _score('classification', 'binary_f1_score', y_true, y_pred, threshold=threshold, multidim_average=multidim_average, ignore_index=ignore_index, zero_division=zero_division)
+
+def binary_fbeta_score(y_true, y_pred, *, beta, threshold=0.5, multidim_average='global', ignore_index=None, zero_division=0):
+    """Binary f-beta score."""
+    return _score('classification', 'binary_fbeta_score', y_true, y_pred, beta=beta, threshold=threshold, multidim_average=multidim_average, ignore_index=ignore_index, zero_division=zero_division)
+
+def binary_precision(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None, zero_division=0):
+    """Binary precision."""
+    return _score('classification', 'binary_precision', y_true, y_pred, threshold=threshold, multidim_average=multidim_average, ignore_index=ignore_index, zero_division=zero_division)
+
+def binary_recall(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None, zero_division=0):
+    """Binary recall."""
+    return _score('classification', 'binary_recall', y_true, y_pred, threshold=threshold, multidim_average=multidim_average, ignore_index=ignore_index, zero_division=zero_division)
+
+def binary_specificity(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None):
+    """Binary specificity."""
+    return _score('classification', 'binary_specificity', y_true, y_pred, threshold=threshold, multidim_average=multidim_average, ignore_index=ignore_index)
+
+def binary_hamming_distance(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None):
+    """Binary normalized Hamming distance."""
+    return _score('classification', 'binary_hamming_distance', y_true, y_pred, threshold=threshold, multidim_average=multidim_average, ignore_index=ignore_index)
+
+def binary_jaccard_index(y_true, y_pred, *, threshold=0.5, ignore_index=None, zero_division=0):
+    """Binary jaccard index."""
+    return _score('classification', 'binary_jaccard_index', y_true, y_pred, threshold=threshold, ignore_index=ignore_index, zero_division=zero_division)
+
+def multiclass_accuracy(y_true, y_pred, *, num_classes=None, average='macro', top_k=1, multidim_average='global', ignore_index=None):
+    """Multiclass accuracy."""
+    return _score('classification', 'multiclass_accuracy', y_true, y_pred, num_classes=num_classes, average=average, top_k=top_k, multidim_average=multidim_average, ignore_index=ignore_index)
+
+def multiclass_f1_score(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None, zero_division=0):
+    """Multiclass f1 score."""
+    return _score('classification', 'multiclass_f1_score', y_true, y_pred, num_classes=num_classes, average=average, top_k=top_k, multidim_average=multidim_average, ignore_index=ignore_index, zero_division=zero_division)
+
+def multiclass_fbeta_score(y_true, y_pred, *, beta, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None, zero_division=0):
+    """Multiclass f-beta score."""
+    return _score('classification', 'multiclass_fbeta_score', y_true, y_pred, beta=beta, num_classes=num_classes, average=average, top_k=top_k, multidim_average=multidim_average, ignore_index=ignore_index, zero_division=zero_division)
+
+def multiclass_precision(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None, zero_division=0):
+    """Multiclass precision."""
+    return _score('classification', 'multiclass_precision', y_true, y_pred, num_classes=num_classes, average=average, top_k=top_k, multidim_average=multidim_average, ignore_index=ignore_index, zero_division=zero_division)
+
+def multiclass_recall(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None, zero_division=0):
+    """Multiclass recall."""
+    return _score('classification', 'multiclass_recall', y_true, y_pred, num_classes=num_classes, average=average, top_k=top_k, multidim_average=multidim_average, ignore_index=ignore_index, zero_division=zero_division)
+
+def multiclass_specificity(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None):
+    """Multiclass specificity."""
+    return _score('classification', 'multiclass_specificity', y_true, y_pred, num_classes=num_classes, average=average, top_k=top_k, multidim_average=multidim_average, ignore_index=ignore_index)
+
+def multiclass_hamming_distance(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None):
+    """Multiclass normalized Hamming distance."""
+    return _score('classification', 'multiclass_hamming_distance', y_true, y_pred, num_classes=num_classes, average=average, top_k=top_k, multidim_average=multidim_average, ignore_index=ignore_index)
+
+def multiclass_jaccard_index(y_true, y_pred, *, num_classes, average='macro', ignore_index=None, zero_division=0):
+    """Multiclass jaccard index."""
+    return _score('classification', 'multiclass_jaccard_index', y_true, y_pred, num_classes=num_classes, average=average, ignore_index=ignore_index, zero_division=zero_division)
+
+def multiclass_exact_match(y_true, y_pred, *, num_classes, multidim_average='global', ignore_index=None):
+    """Multiclass exact match."""
+    return _score('classification', 'multiclass_exact_match', y_true, y_pred, num_classes=num_classes, multidim_average=multidim_average, ignore_index=ignore_index)
+
+def multilabel_accuracy(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None):
+    """Multilabel accuracy."""
+    return _score('classification', 'multilabel_accuracy', y_true, y_pred, num_labels=num_labels, threshold=threshold, average=average, multidim_average=multidim_average, ignore_index=ignore_index)
+
+def multilabel_f1_score(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None, zero_division=0):
+    """Multilabel f1 score."""
+    return _score('classification', 'multilabel_f1_score', y_true, y_pred, num_labels=num_labels, threshold=threshold, average=average, multidim_average=multidim_average, ignore_index=ignore_index, zero_division=zero_division)
+
+def multilabel_fbeta_score(y_true, y_pred, *, beta, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None, zero_division=0):
+    """Multilabel f-beta score."""
+    return _score('classification', 'multilabel_fbeta_score', y_true, y_pred, beta=beta, num_labels=num_labels, threshold=threshold, average=average, multidim_average=multidim_average, ignore_index=ignore_index, zero_division=zero_division)
+
+def multilabel_precision(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None, zero_division=0):
+    """Multilabel precision."""
+    return _score('classification', 'multilabel_precision', y_true, y_pred, num_labels=num_labels, threshold=threshold, average=average, multidim_average=multidim_average, ignore_index=ignore_index, zero_division=zero_division)
+
+def multilabel_recall(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None, zero_division=0):
+    """Multilabel recall."""
+    return _score('classification', 'multilabel_recall', y_true, y_pred, num_labels=num_labels, threshold=threshold, average=average, multidim_average=multidim_average, ignore_index=ignore_index, zero_division=zero_division)
+
+def multilabel_specificity(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None):
+    """Multilabel specificity."""
+    return _score('classification', 'multilabel_specificity', y_true, y_pred, num_labels=num_labels, threshold=threshold, average=average, multidim_average=multidim_average, ignore_index=ignore_index)
+
+def multilabel_hamming_distance(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None):
+    """Multilabel normalized Hamming distance."""
+    return _score('classification', 'multilabel_hamming_distance', y_true, y_pred, num_labels=num_labels, threshold=threshold, average=average, multidim_average=multidim_average, ignore_index=ignore_index)
+
+def multilabel_jaccard_index(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', ignore_index=None, zero_division=0):
+    """Multilabel jaccard index."""
+    return _score('classification', 'multilabel_jaccard_index', y_true, y_pred, num_labels=num_labels, threshold=threshold, average=average, ignore_index=ignore_index, zero_division=zero_division)
+
+def multilabel_exact_match(y_true, y_pred, *, num_labels, threshold=0.5, multidim_average='global', ignore_index=None):
+    """Multilabel exact match."""
+    return _score('classification', 'multilabel_exact_match', y_true, y_pred, num_labels=num_labels, threshold=threshold, multidim_average=multidim_average, ignore_index=ignore_index)
+
+def torchmetrics_mean_absolute_error(y_true, y_pred, *, num_outputs=1):
+    """Mean absolute error with TorchMetrics output selection."""
+    return _score('regression', 'torchmetrics_mean_absolute_error', y_true, y_pred, num_outputs=num_outputs)
+
+def torchmetrics_mean_squared_error(y_true, y_pred, *, squared=True, num_outputs=1):
+    """Mean squared error or RMSE with TorchMetrics output selection."""
+    return _score('regression', 'torchmetrics_mean_squared_error', y_true, y_pred, squared=squared, num_outputs=num_outputs)
+
+def torchmetrics_mean_squared_log_error(y_true, y_pred):
+    """Mean squared difference of logarithms after adding one."""
+    return _score('regression', 'torchmetrics_mean_squared_log_error', y_true, y_pred)
+
+def log_cosh_error(y_true, y_pred):
+    """Mean log-cosh error per output column."""
+    return _score('regression', 'log_cosh_error', y_true, y_pred)
+
+def torchmetrics_mean_absolute_percentage_error(y_true, y_pred):
+    """Mean absolute percentage error with the TorchMetrics reference floor."""
+    return _score('regression', 'torchmetrics_mean_absolute_percentage_error', y_true, y_pred)
+
+def torchmetrics_cosine_similarity(y_true, y_pred, *, reduction='sum'):
+    """Cosine similarity between corresponding rows of two matrices."""
+    return _score('regression', 'torchmetrics_cosine_similarity', y_true, y_pred, reduction=reduction)
+
+def torchmetrics_r2_score(y_true, y_pred, *, adjusted=0, multioutput='uniform_average'):
+    """Coefficient of determination with TorchMetrics near-zero handling."""
+    return _score('regression', 'torchmetrics_r2_score', y_true, y_pred, adjusted=adjusted, multioutput=multioutput)
+
+def torchmetrics_explained_variance(y_true, y_pred, *, multioutput='uniform_average'):
+    """Explained variance with TorchMetrics constant-reference handling."""
+    return _score('regression', 'torchmetrics_explained_variance', y_true, y_pred, multioutput=multioutput)
+
+def tweedie_deviance_score(y_true, y_pred, *, power=0.0):
+    """Mean Tweedie deviance with TorchMetrics power domain."""
+    return _score('regression', 'tweedie_deviance_score', y_true, y_pred, power=power)
+
 __all__ = [
     'mean_absolute_error',
     'mean_squared_error',
@@ -1396,4 +1568,47 @@ __all__ = [
     'cluster_accuracy',
     'consensus_score',
     'expected_mutual_information',
+    'prediction_agreement',
+    'mcnemar_test',
+    'wilcoxon_signed_rank',
+    'pairwise_cosine_similarity',
+    'pairwise_euclidean_distance',
+    'pairwise_linear_similarity',
+    'pairwise_manhattan_distance',
+    'pairwise_minkowski_distance',
+    'binary_accuracy',
+    'binary_f1_score',
+    'binary_fbeta_score',
+    'binary_precision',
+    'binary_recall',
+    'binary_specificity',
+    'binary_hamming_distance',
+    'binary_jaccard_index',
+    'multiclass_accuracy',
+    'multiclass_f1_score',
+    'multiclass_fbeta_score',
+    'multiclass_precision',
+    'multiclass_recall',
+    'multiclass_specificity',
+    'multiclass_hamming_distance',
+    'multiclass_jaccard_index',
+    'multiclass_exact_match',
+    'multilabel_accuracy',
+    'multilabel_f1_score',
+    'multilabel_fbeta_score',
+    'multilabel_precision',
+    'multilabel_recall',
+    'multilabel_specificity',
+    'multilabel_hamming_distance',
+    'multilabel_jaccard_index',
+    'multilabel_exact_match',
+    'torchmetrics_mean_absolute_error',
+    'torchmetrics_mean_squared_error',
+    'torchmetrics_mean_squared_log_error',
+    'log_cosh_error',
+    'torchmetrics_mean_absolute_percentage_error',
+    'torchmetrics_cosine_similarity',
+    'torchmetrics_r2_score',
+    'torchmetrics_explained_variance',
+    'tweedie_deviance_score',
 ]

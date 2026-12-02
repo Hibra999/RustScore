@@ -1,6 +1,6 @@
 # Metric reference
 
-RustScore exposes 235 definitions in Python and R.
+RustScore exposes 278 definitions in Python and R.
 
 Run `import rustscore` before using the Python examples.
 
@@ -1122,6 +1122,204 @@ rustscore::weighted_mean_absolute_percentage_error(y_true = y_true, y_pred = y_p
 
 Expected result is `0.34782609`.
 
+### torchmetrics_mean_absolute_error
+
+Average the absolute residuals. num_outputs=1 flattens all elements. For a matrix with multiple output columns, set num_outputs to its column count to return one mean per column.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
+
+`torchmetrics_mean_absolute_error(y_true, y_pred, *, num_outputs=1)`
+
+```python
+y_true = [[1, 4], [3, -2], [8, -5]]
+y_pred = [[2, 4], [2, -2], [10, -4]]
+rustscore.torchmetrics_mean_absolute_error(y_true=y_true, y_pred=y_pred, num_outputs=2)
+```
+
+```r
+y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(2, 4, 2, -2, 10, -4), nrow = 3, byrow = TRUE)
+rustscore::torchmetrics_mean_absolute_error(y_true = y_true, y_pred = y_pred, num_outputs = 2)
+```
+
+Expected result is `[1.3333333, 0.33333333]`.
+
+### torchmetrics_mean_squared_error
+
+Average squared residuals. With squared=False, return the square root. num_outputs=1 flattens all elements. For a matrix with multiple output columns, set num_outputs to its column count to return one value per column.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
+
+`torchmetrics_mean_squared_error(y_true, y_pred, *, squared=True, num_outputs=1)`
+
+```python
+y_true = [[1, 4], [3, -2], [8, -5]]
+y_pred = [[2, 4], [2, -2], [10, -4]]
+rustscore.torchmetrics_mean_squared_error(y_true=y_true, y_pred=y_pred, squared=False, num_outputs=2)
+```
+
+```r
+y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(2, 4, 2, -2, 10, -4), nrow = 3, byrow = TRUE)
+rustscore::torchmetrics_mean_squared_error(y_true = y_true, y_pred = y_pred, squared = FALSE, num_outputs = 2)
+```
+
+Expected result is `[1.4142136, 0.57735027]`.
+
+### torchmetrics_mean_squared_log_error
+
+Apply log1p to both inputs and average squared differences across all elements. Values at or below −1 follow floating-point log1p behavior and may produce infinity or NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>i</mi></msub><mo stretchy="false">[</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow></math></div>
+
+`torchmetrics_mean_squared_log_error(y_true, y_pred)`
+
+```python
+y_true = [[1, 3], [2, -0.5]]
+y_pred = [[0, 2], [4, 0.25]]
+rustscore.torchmetrics_mean_squared_log_error(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- matrix(c(1, 3, 2, -0.5), nrow = 2, byrow = TRUE)
+y_pred <- matrix(c(0, 2, 4, 0.25), nrow = 2, byrow = TRUE)
+rustscore::torchmetrics_mean_squared_log_error(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.41593638`.
+
+### log_cosh_error
+
+Average the natural logarithm of the hyperbolic cosine of the residual. A vector or single-column matrix returns one value. A multioutput matrix returns one mean per column. Extreme residuals can overflow in the TorchMetrics exponential expression.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>i</mi></msub><mi>log</mi><mspace width="negativethinmathspace" /><mo minsize="1.2em" maxsize="1.2em">[</mo><mi>cosh</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">]</mo></mrow></math></div>
+
+`log_cosh_error(y_true, y_pred)`
+
+```python
+y_true = [[1, 4], [3, -2], [8, -5]]
+y_pred = [[2, 3], [2, 0], [10, -4]]
+rustscore.log_cosh_error(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(2, 3, 2, 0, 10, -4), nrow = 3, byrow = TRUE)
+rustscore::log_cosh_error(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `[0.7308548, 0.7308548]`.
+
+### torchmetrics_mean_absolute_percentage_error
+
+Divide each absolute error by the larger of the absolute reference and 1.17e-6. Average across all elements and return the ratio in units of one.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>i</mi></msub><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002C;</mo><mn>1.17</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_mean_absolute_percentage_error(y_true, y_pred)`
+
+```python
+y_true = [0, -2, 3]
+y_pred = [1, -1, 2]
+rustscore.torchmetrics_mean_absolute_percentage_error(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, -2, 3)
+y_pred <- c(1, -1, 2)
+rustscore::torchmetrics_mean_absolute_percentage_error(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `284900.56`.
+
+### torchmetrics_cosine_similarity
+
+Convert rows to float32 as in TorchMetrics, then divide each row-pair dot product by the product of its two norms. A zero norm yields NaN. Use reduction=sum, mean, or none.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>&#x000B7;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow><mrow><mo>&#x02016;</mo><msub><mi>y</mi><mi>i</mi></msub><msub><mo>&#x02016;</mo><mn>2</mn></msub><mo>&#x02016;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msub><mo>&#x02016;</mo><mn>2</mn></msub></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_cosine_similarity(y_true, y_pred, *, reduction='sum')`
+
+```python
+y_true = [[1, 2], [3, 4], [-1, 2]]
+y_pred = [[2, 0], [1, 2], [1, -2]]
+rustscore.torchmetrics_cosine_similarity(y_true=y_true, y_pred=y_pred, reduction='none')
+```
+
+```r
+y_true <- matrix(c(1, 2, 3, 4, -1, 2), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(2, 0, 1, 2, 1, -2), nrow = 3, byrow = TRUE)
+rustscore::torchmetrics_cosine_similarity(y_true = y_true, y_pred = y_pred, reduction = "none")
+```
+
+Expected result is `[0.44721359, 0.98386991, -1]`.
+
+### torchmetrics_r2_score
+
+Calculate one minus residual sum of squares over centered reference sum of squares. With absolute tolerance 1e-4, return one for negligible residuals and zero for negligible reference variance with larger residuals. Adjusted R² uses the supplied predictor count when it is less than the row count minus one, otherwise it returns standard R². Select uniform_average, raw_values, or variance_weighted.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>R</mi><mi>j</mi><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_r2_score(y_true, y_pred, *, adjusted=0, multioutput='uniform_average')`
+
+```python
+y_true = [[1, 4], [3, -2], [8, -5]]
+y_pred = [[2, 3], [2, 0], [10, -4]]
+rustscore.torchmetrics_r2_score(y_true=y_true, y_pred=y_pred, adjusted=1)
+```
+
+```r
+y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(2, 3, 2, 0, 10, -4), nrow = 3, byrow = TRUE)
+rustscore::torchmetrics_r2_score(y_true = y_true, y_pred = y_pred, adjusted = 1)
+```
+
+Expected result is `0.62637363`.
+
+### torchmetrics_explained_variance
+
+Subtract the population residual variance divided by population reference variance from one. Return one for zero residual variance and zero for a constant reference with varying residuals. For multioutput inputs, use uniform_average, raw_values, or variance_weighted.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">V</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_explained_variance(y_true, y_pred, *, multioutput='uniform_average')`
+
+```python
+y_true = [[1, 4], [3, -2], [8, -5]]
+y_pred = [[2, 3], [2, 0], [10, -4]]
+rustscore.torchmetrics_explained_variance(y_true=y_true, y_pred=y_pred, multioutput='variance_weighted')
+```
+
+```r
+y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(2, 3, 2, 0, 10, -4), nrow = 3, byrow = TRUE)
+rustscore::torchmetrics_explained_variance(y_true = y_true, y_pred = y_pred, multioutput = "variance_weighted")
+```
+
+Expected result is `0.8627451`.
+
+### tweedie_deviance_score
+
+Average the per-element Tweedie unit deviance. Use power=0 for squared error, 1 for Poisson deviance, and 2 for Gamma deviance. Predictions must be positive for nonzero powers. References must be nonnegative from power=1 and strictly positive from power=2. Powers between zero and one are undefined.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mn>2</mn><mspace width="0.167em" /><msub><mo>mean</mo><mi>i</mi></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mfrac><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub><msubsup><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msubsup></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msubsup><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msubsup></mrow><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mi>p</mi><mo>&#x02209;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
+
+`tweedie_deviance_score(y_true, y_pred, *, power=0.0)`
+
+```python
+y_true = [0, 2, 4]
+y_pred = [1, 3, 2]
+rustscore.tweedie_deviance_score(y_true=y_true, y_pred=y_pred, power=1.5)
+```
+
+```r
+y_true <- c(0, 2, 4)
+y_pred <- c(1, 3, 2)
+rustscore::tweedie_deviance_score(y_true = y_true, y_pred = y_pred, power = 1.5)
+```
+
+Expected result is `1.7346199`.
+
 ## Classification
 
 ### accuracy_score
@@ -2127,6 +2325,578 @@ rustscore::classification_report(y_true = y_true, y_pred = y_pred, target_names 
 ```
 
 Expected result is `[[negative, positive, accuracy, macro avg, weighted avg], [[0.66666667, 1, 0.8, 2], [1, 0.5, 0.66666667, 2], 0.75, [0.83333333, 0.75, 0.73333333, 4], [0.83333333, 0.75, 0.73333333, 4]]]`.
+
+### binary_accuracy
+
+Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`binary_accuracy(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None)`
+
+```python
+y_true = [0, 1, 1, 0, 0]
+y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
+rustscore.binary_accuracy(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 1, 1, 0, 0)
+y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
+rustscore::binary_accuracy(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.6`.
+
+### binary_f1_score
+
+Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`binary_f1_score(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None, zero_division=0)`
+
+```python
+y_true = [0, 1, 1, 0, 0]
+y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
+rustscore.binary_f1_score(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 1, 1, 0, 0)
+y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
+rustscore::binary_f1_score(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.5`.
+
+### binary_fbeta_score
+
+Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mi>F</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
+
+`binary_fbeta_score(y_true, y_pred, *, beta, threshold=0.5, multidim_average='global', ignore_index=None, zero_division=0)`
+
+```python
+y_true = [0, 1, 1, 0, 0]
+y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
+rustscore.binary_fbeta_score(y_true=y_true, y_pred=y_pred, beta=2.0)
+```
+
+```r
+y_true <- c(0, 1, 1, 0, 0)
+y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
+rustscore::binary_fbeta_score(y_true = y_true, y_pred = y_pred, beta = 2.0)
+```
+
+Expected result is `0.5`.
+
+### binary_precision
+
+Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
+
+`binary_precision(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None, zero_division=0)`
+
+```python
+y_true = [0, 1, 1, 0, 0]
+y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
+rustscore.binary_precision(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 1, 1, 0, 0)
+y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
+rustscore::binary_precision(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.5`.
+
+### binary_recall
+
+Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`binary_recall(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None, zero_division=0)`
+
+```python
+y_true = [0, 1, 1, 0, 0]
+y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
+rustscore.binary_recall(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 1, 1, 0, 0)
+y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
+rustscore::binary_recall(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.5`.
+
+### binary_specificity
+
+Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
+
+`binary_specificity(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None)`
+
+```python
+y_true = [0, 1, 1, 0, 0]
+y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
+rustscore.binary_specificity(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 1, 1, 0, 0)
+y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
+rustscore::binary_specificity(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.66666667`.
+
+### binary_hamming_distance
+
+Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>H</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow></mrow></math></div>
+
+`binary_hamming_distance(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None)`
+
+```python
+y_true = [0, 1, 1, 0, 0]
+y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
+rustscore.binary_hamming_distance(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 1, 1, 0, 0)
+y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
+rustscore::binary_hamming_distance(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.4`.
+
+### binary_jaccard_index
+
+Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`binary_jaccard_index(y_true, y_pred, *, threshold=0.5, ignore_index=None, zero_division=0)`
+
+```python
+y_true = [0, 1, 1, 0, 0]
+y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
+rustscore.binary_jaccard_index(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 1, 1, 0, 0)
+y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
+rustscore::binary_jaccard_index(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.33333333`.
+
+### multiclass_accuracy
+
+Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Per-class accuracy is recall. Hamming distance uses one minus accuracy. Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow><mi>k</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub></mrow><mrow><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>k</mi></msub></mrow></mfrac></mrow></math></div>
+
+`multiclass_accuracy(y_true, y_pred, *, num_classes=None, average='macro', top_k=1, multidim_average='global', ignore_index=None)`
+
+```python
+y_true = [0, 1, 2, 2, 1]
+y_pred = [0, 2, 2, 0, 1]
+rustscore.multiclass_accuracy(y_true=y_true, y_pred=y_pred, num_classes=3)
+```
+
+```r
+y_true <- c(0, 1, 2, 2, 1)
+y_pred <- c(0, 2, 2, 0, 1)
+rustscore::multiclass_accuracy(y_true = y_true, y_pred = y_pred, num_classes = 3)
+```
+
+Expected result is `0.66666667`.
+
+### multiclass_f1_score
+
+Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`multiclass_f1_score(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None, zero_division=0)`
+
+```python
+y_true = [0, 1, 2, 2, 1]
+y_pred = [0, 2, 2, 0, 1]
+rustscore.multiclass_f1_score(y_true=y_true, y_pred=y_pred, num_classes=3)
+```
+
+```r
+y_true <- c(0, 1, 2, 2, 1)
+y_pred <- c(0, 2, 2, 0, 1)
+rustscore::multiclass_f1_score(y_true = y_true, y_pred = y_pred, num_classes = 3)
+```
+
+Expected result is `0.61111111`.
+
+### multiclass_fbeta_score
+
+Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mi>F</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
+
+`multiclass_fbeta_score(y_true, y_pred, *, beta, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None, zero_division=0)`
+
+```python
+y_true = [0, 1, 2, 2, 1]
+y_pred = [0, 2, 2, 0, 1]
+rustscore.multiclass_fbeta_score(y_true=y_true, y_pred=y_pred, num_classes=3, beta=2.0)
+```
+
+```r
+y_true <- c(0, 1, 2, 2, 1)
+y_pred <- c(0, 2, 2, 0, 1)
+rustscore::multiclass_fbeta_score(y_true = y_true, y_pred = y_pred, num_classes = 3, beta = 2.0)
+```
+
+Expected result is `0.62962963`.
+
+### multiclass_precision
+
+Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
+
+`multiclass_precision(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None, zero_division=0)`
+
+```python
+y_true = [0, 1, 2, 2, 1]
+y_pred = [0, 2, 2, 0, 1]
+rustscore.multiclass_precision(y_true=y_true, y_pred=y_pred, num_classes=3)
+```
+
+```r
+y_true <- c(0, 1, 2, 2, 1)
+y_pred <- c(0, 2, 2, 0, 1)
+rustscore::multiclass_precision(y_true = y_true, y_pred = y_pred, num_classes = 3)
+```
+
+Expected result is `0.66666667`.
+
+### multiclass_recall
+
+Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`multiclass_recall(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None, zero_division=0)`
+
+```python
+y_true = [0, 1, 2, 2, 1]
+y_pred = [0, 2, 2, 0, 1]
+rustscore.multiclass_recall(y_true=y_true, y_pred=y_pred, num_classes=3)
+```
+
+```r
+y_true <- c(0, 1, 2, 2, 1)
+y_pred <- c(0, 2, 2, 0, 1)
+rustscore::multiclass_recall(y_true = y_true, y_pred = y_pred, num_classes = 3)
+```
+
+Expected result is `0.66666667`.
+
+### multiclass_specificity
+
+Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
+
+`multiclass_specificity(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None)`
+
+```python
+y_true = [0, 1, 2, 2, 1]
+y_pred = [0, 2, 2, 0, 1]
+rustscore.multiclass_specificity(y_true=y_true, y_pred=y_pred, num_classes=3)
+```
+
+```r
+y_true <- c(0, 1, 2, 2, 1)
+y_pred <- c(0, 2, 2, 0, 1)
+rustscore::multiclass_specificity(y_true = y_true, y_pred = y_pred, num_classes = 3)
+```
+
+Expected result is `0.80555556`.
+
+### multiclass_hamming_distance
+
+Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Per-class accuracy is recall. Hamming distance uses one minus accuracy. Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>H</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow></mrow></math></div>
+
+`multiclass_hamming_distance(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None)`
+
+```python
+y_true = [0, 1, 2, 2, 1]
+y_pred = [0, 2, 2, 0, 1]
+rustscore.multiclass_hamming_distance(y_true=y_true, y_pred=y_pred, num_classes=3)
+```
+
+```r
+y_true <- c(0, 1, 2, 2, 1)
+y_pred <- c(0, 2, 2, 0, 1)
+rustscore::multiclass_hamming_distance(y_true = y_true, y_pred = y_pred, num_classes = 3)
+```
+
+Expected result is `0.33333333`.
+
+### multiclass_jaccard_index
+
+Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Reduce with micro, macro, weighted, or none. Weighted uses target support. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`multiclass_jaccard_index(y_true, y_pred, *, num_classes, average='macro', ignore_index=None, zero_division=0)`
+
+```python
+y_true = [0, 1, 2, 2, 1]
+y_pred = [0, 2, 2, 0, 1]
+rustscore.multiclass_jaccard_index(y_true=y_true, y_pred=y_pred, num_classes=3)
+```
+
+```r
+y_true <- c(0, 1, 2, 2, 1)
+y_pred <- c(0, 2, 2, 0, 1)
+rustscore::multiclass_jaccard_index(y_true = y_true, y_pred = y_pred, num_classes = 3)
+```
+
+Expected result is `0.44444444`.
+
+### multiclass_exact_match
+
+Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). A sample is correct when every position matches. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><mo>&#x02200;</mo><mi>j</mi><mi>:</mi><msub><mi>Y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mover><mi>Y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
+
+`multiclass_exact_match(y_true, y_pred, *, num_classes, multidim_average='global', ignore_index=None)`
+
+```python
+y_true = [0, 1, 2, 2, 1]
+y_pred = [0, 2, 2, 0, 1]
+rustscore.multiclass_exact_match(y_true=y_true, y_pred=y_pred, num_classes=3)
+```
+
+```r
+y_true <- c(0, 1, 2, 2, 1)
+y_pred <- c(0, 2, 2, 0, 1)
+rustscore::multiclass_exact_match(y_true = y_true, y_pred = y_pred, num_classes = 3)
+```
+
+Expected result is `0.6`.
+
+### multilabel_accuracy
+
+Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`multilabel_accuracy(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None)`
+
+```python
+y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+rustscore.multilabel_accuracy(y_true=y_true, y_pred=y_pred, num_labels=3)
+```
+
+```r
+y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+rustscore::multilabel_accuracy(y_true = y_true, y_pred = y_pred, num_labels = 3)
+```
+
+Expected result is `0.55555556`.
+
+### multilabel_f1_score
+
+Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`multilabel_f1_score(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None, zero_division=0)`
+
+```python
+y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+rustscore.multilabel_f1_score(y_true=y_true, y_pred=y_pred, num_labels=3)
+```
+
+```r
+y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+rustscore::multilabel_f1_score(y_true = y_true, y_pred = y_pred, num_labels = 3)
+```
+
+Expected result is `0.61111111`.
+
+### multilabel_fbeta_score
+
+Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mi>F</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
+
+`multilabel_fbeta_score(y_true, y_pred, *, beta, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None, zero_division=0)`
+
+```python
+y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+rustscore.multilabel_fbeta_score(y_true=y_true, y_pred=y_pred, num_labels=3, beta=2.0)
+```
+
+```r
+y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+rustscore::multilabel_fbeta_score(y_true = y_true, y_pred = y_pred, num_labels = 3, beta = 2.0)
+```
+
+Expected result is `0.62962963`.
+
+### multilabel_precision
+
+Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
+
+`multilabel_precision(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None, zero_division=0)`
+
+```python
+y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+rustscore.multilabel_precision(y_true=y_true, y_pred=y_pred, num_labels=3)
+```
+
+```r
+y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+rustscore::multilabel_precision(y_true = y_true, y_pred = y_pred, num_labels = 3)
+```
+
+Expected result is `0.66666667`.
+
+### multilabel_recall
+
+Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`multilabel_recall(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None, zero_division=0)`
+
+```python
+y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+rustscore.multilabel_recall(y_true=y_true, y_pred=y_pred, num_labels=3)
+```
+
+```r
+y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+rustscore::multilabel_recall(y_true = y_true, y_pred = y_pred, num_labels = 3)
+```
+
+Expected result is `0.66666667`.
+
+### multilabel_specificity
+
+Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
+
+`multilabel_specificity(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None)`
+
+```python
+y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+rustscore.multilabel_specificity(y_true=y_true, y_pred=y_pred, num_labels=3)
+```
+
+```r
+y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+rustscore::multilabel_specificity(y_true = y_true, y_pred = y_pred, num_labels = 3)
+```
+
+Expected result is `0.5`.
+
+### multilabel_hamming_distance
+
+Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>H</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow></mrow></math></div>
+
+`multilabel_hamming_distance(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None)`
+
+```python
+y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+rustscore.multilabel_hamming_distance(y_true=y_true, y_pred=y_pred, num_labels=3)
+```
+
+```r
+y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+rustscore::multilabel_hamming_distance(y_true = y_true, y_pred = y_pred, num_labels = 3)
+```
+
+Expected result is `0.44444444`.
+
+### multilabel_jaccard_index
+
+Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`multilabel_jaccard_index(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', ignore_index=None, zero_division=0)`
+
+```python
+y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+rustscore.multilabel_jaccard_index(y_true=y_true, y_pred=y_pred, num_labels=3)
+```
+
+```r
+y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+rustscore::multilabel_jaccard_index(y_true = y_true, y_pred = y_pred, num_labels = 3)
+```
+
+Expected result is `0.44444444`.
+
+### multilabel_exact_match
+
+Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. A position is correct when every label at that position matches. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><mo>&#x02200;</mo><mi>j</mi><mi>:</mi><msub><mi>Y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mover><mi>Y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
+
+`multilabel_exact_match(y_true, y_pred, *, num_labels, threshold=0.5, multidim_average='global', ignore_index=None)`
+
+```python
+y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+y_pred = [[1, 0, 1], [0, 1, 0], [0, 0, 1]]
+rustscore.multilabel_exact_match(y_true=y_true, y_pred=y_pred, num_labels=3)
+```
+
+```r
+y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(1, 0, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+rustscore::multilabel_exact_match(y_true = y_true, y_pred = y_pred, num_labels = 3)
+```
+
+Expected result is `0.33333333`.
 
 ## Clustering
 
@@ -3821,6 +4591,116 @@ rustscore::paired_cosine_distances(x = x, y = y)
 ```
 
 Expected result is `[0, 0]`.
+
+### pairwise_cosine_similarity
+
+Take the dot product of L2-normalized rows. Zero-norm rows yield NaN unless the entry is masked by zero_diagonal. Omit y to compare x with itself. By default the diagonal is set to zero only when y is omitted. Set reduction to sum or mean to aggregate along columns.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>s</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>d</mi></msub><msub><mi>x</mi><mi>d</mi></msub><msub><mi>y</mi><mi>d</mi></msub></mrow><mrow><msqrt><mrow><msub><mo>&#x02211;</mo><mi>d</mi></msub><msubsup><mi>x</mi><mi>d</mi><mn>2</mn></msubsup></mrow></msqrt><msqrt><mrow><msub><mo>&#x02211;</mo><mi>d</mi></msub><msubsup><mi>y</mi><mi>d</mi><mn>2</mn></msubsup></mrow></msqrt></mrow></mfrac></mrow></math></div>
+
+`pairwise_cosine_similarity(x, y=None, *, reduction=None, zero_diagonal=None)`
+
+```python
+x = [[0, 1], [1, 0]]
+y = [[3, 4], [4, 3], [0, 2]]
+rustscore.pairwise_cosine_similarity(x=x, y=y, reduction='sum')
+```
+
+```r
+x <- matrix(c(0, 1, 1, 0), nrow = 2, byrow = TRUE)
+y <- matrix(c(3, 4, 4, 3, 0, 2), nrow = 3, byrow = TRUE)
+rustscore::pairwise_cosine_similarity(x = x, y = y, reduction = "sum")
+```
+
+Expected result is `[2.4, 1.4]`.
+
+### pairwise_euclidean_distance
+
+Calculate the L2 norm of each difference between input rows. Omit y to compare x with itself. By default the diagonal is set to zero only when y is omitted. Set reduction to sum or mean to aggregate along columns.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msqrt><mrow><msub><mo>&#x02211;</mo><mi>d</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>d</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>d</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
+
+`pairwise_euclidean_distance(x, y=None, *, reduction=None, zero_diagonal=None)`
+
+```python
+x = [[0, 0], [3, 4]]
+y = None
+rustscore.pairwise_euclidean_distance(x=x, y=y)
+```
+
+```r
+x <- matrix(c(0, 0, 3, 4), nrow = 2, byrow = TRUE)
+y <- NULL
+rustscore::pairwise_euclidean_distance(x = x, y = y)
+```
+
+Expected result is `[[0, 5], [5, 0]]`.
+
+### pairwise_linear_similarity
+
+Take the dot product of each pair of rows. Omit y to compare x with itself. By default the diagonal is set to zero only when y is omitted. Set reduction to sum or mean to aggregate along columns.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>s</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>d</mi></munder><msub><mi>x</mi><mi>d</mi></msub><msub><mi>y</mi><mi>d</mi></msub></mrow></math></div>
+
+`pairwise_linear_similarity(x, y=None, *, reduction=None, zero_diagonal=None)`
+
+```python
+x = [[1], [2]]
+y = [[3], [4], [5]]
+rustscore.pairwise_linear_similarity(x=x, y=y, zero_diagonal=True, reduction='sum')
+```
+
+```r
+x <- matrix(c(1, 2), nrow = 2, byrow = TRUE)
+y <- matrix(c(3, 4, 5), nrow = 3, byrow = TRUE)
+rustscore::pairwise_linear_similarity(x = x, y = y, zero_diagonal = TRUE, reduction = "sum")
+```
+
+Expected result is `[9, 16]`.
+
+### pairwise_manhattan_distance
+
+Sum the absolute coordinate differences for each pair of rows. Omit y to compare x with itself. By default the diagonal is set to zero only when y is omitted. Set reduction to sum or mean to aggregate along columns.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>d</mi></munder><mo>&#x0007C;</mo><msub><mi>x</mi><mi>d</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>d</mi></msub><mo>&#x0007C;</mo></mrow></math></div>
+
+`pairwise_manhattan_distance(x, y=None, *, reduction=None, zero_diagonal=None)`
+
+```python
+x = [[0, 0], [3, 4]]
+y = [[0, 1], [1, 0], [1, 1]]
+rustscore.pairwise_manhattan_distance(x=x, y=y, reduction='mean')
+```
+
+```r
+x <- matrix(c(0, 0, 3, 4), nrow = 2, byrow = TRUE)
+y <- matrix(c(0, 1, 1, 0, 1, 1), nrow = 3, byrow = TRUE)
+rustscore::pairwise_manhattan_distance(x = x, y = y, reduction = "mean")
+```
+
+Expected result is `[1.3333333, 5.6666667]`.
+
+### pairwise_minkowski_distance
+
+Take the Lp norm of each pair of row differences. The exponent must be finite and at least 1. Omit y to compare x with itself. By default the diagonal is set to zero only when y is omitted. Set reduction to sum or mean to aggregate along columns.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mo>&#x02211;</mo><mi>d</mi></msub><mo>&#x0007C;</mo><msub><mi>x</mi><mi>d</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>d</mi></msub><msup><mo>&#x0007C;</mo><mi>p</mi></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>p</mi></mrow></msup></mrow></math></div>
+
+`pairwise_minkowski_distance(x, y=None, *, exponent=2, reduction=None, zero_diagonal=None)`
+
+```python
+x = [[-1, 2], [0, 0]]
+y = [[1, 1], [0, 1]]
+rustscore.pairwise_minkowski_distance(x=x, y=y, exponent=3)
+```
+
+```r
+x <- matrix(c(-1, 2, 0, 0), nrow = 2, byrow = TRUE)
+y <- matrix(c(1, 1, 0, 1), nrow = 2, byrow = TRUE)
+rustscore::pairwise_minkowski_distance(x = x, y = y, exponent = 3)
+```
+
+Expected result is `[[2.0800838, 1.259921], [1.259921, 1]]`.
 
 ## Forecasting
 
@@ -5525,3 +6405,73 @@ rustscore::det_curve(y_true = y_true, y_pred = y_pred)
 ```
 
 Expected result is `[[0.5, 0.5, 0], [0, 0.5, 0.5], [0.7, 0.8, 0.9]]`.
+
+## Paired model comparisons
+
+### prediction_agreement
+
+Count equal predictions and divide by the number of examples. Use one class label or string per example in each set.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo stretchy="false">[</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">]</mo></mrow></math></div>
+
+`prediction_agreement(prediction_a, prediction_b)`
+
+```python
+prediction_a = ['cat', 'dog', 'dog']
+prediction_b = ['cat', 'dog', 'fox']
+rustscore.prediction_agreement(prediction_a=prediction_a, prediction_b=prediction_b)
+```
+
+```r
+prediction_a <- c("cat", "dog", "dog")
+prediction_b <- c("cat", "dog", "fox")
+rustscore::prediction_agreement(prediction_a = prediction_a, prediction_b = prediction_b)
+```
+
+Expected result is `0.66666667`.
+
+### mcnemar_test
+
+Count cases where only one model predicts the reference correctly. Compute the uncorrected chi-square statistic and a p-value with one degree of freedom. The result is two corresponding lists for statistic names and values. At least one example must have different correctness between the sets.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo>&#x02212;</mo><mi>c</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><mi>b</mi><mo>&#x0002B;</mo><mi>c</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>p</mi><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><msubsup><mi>&#x003C7;</mi><mn>1</mn><mn>2</mn></msubsup><mo>&#x02265;</mo><msup><mi>&#x003C7;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`mcnemar_test(prediction_a, prediction_b, *, references)`
+
+```python
+prediction_a = [1, 0, 0]
+prediction_b = [0, 1, 1]
+references = [1, 0, 0]
+rustscore.mcnemar_test(prediction_a=prediction_a, prediction_b=prediction_b, references=references)
+```
+
+```r
+prediction_a <- c(1, 0, 0)
+prediction_b <- c(0, 1, 1)
+references <- c(1, 0, 0)
+rustscore::mcnemar_test(prediction_a = prediction_a, prediction_b = prediction_b, references = references)
+```
+
+Expected result is `[[stat, p], [3, 0.083264517]]`.
+
+### wilcoxon_signed_rank
+
+Discard zero differences and rank their absolute values with average ranks for ties. The statistic is the smaller of the positive and negative rank sums. Use exact sign probabilities up to 50 untied nonzero observations or up to 13 pairs with ties or zeros. Larger samples use the normal approximation with a tie correction and no continuity correction. Return the statistic and two-sided p-value in corresponding name and value lists.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>W</mi><mo>&#x0003D;</mo><mo>min</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mo>&#x02211;</mo><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></msub><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">k</mi></mrow><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>d</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><msub><mo>&#x02211;</mo><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>&#x0003C;</mo><mn>0</mn></mrow></msub><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">k</mi></mrow><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>d</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`wilcoxon_signed_rank(scores_a, scores_b)`
+
+```python
+scores_a = [2, 1, -1, -3, 0]
+scores_b = [0, 0, 0, 0, 0]
+rustscore.wilcoxon_signed_rank(scores_a=scores_a, scores_b=scores_b)
+```
+
+```r
+scores_a <- c(2, 1, -1, -3, 0)
+scores_b <- c(0, 0, 0, 0, 0)
+rustscore::wilcoxon_signed_rank(scores_a = scores_a, scores_b = scores_b)
+```
+
+Expected result is `[[stat, p], [4.5, 1]]`.

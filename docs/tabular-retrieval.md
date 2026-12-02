@@ -21,3 +21,9 @@ Benchmark functions return metric names and their values in two corresponding li
 In RustScore 0.6.0, `confusion_matrix_at_thresholds` evaluates score cutoffs from highest to lowest and includes every score equal to a cutoff. `det_curve` orders cutoffs from lowest to highest and reports false-positive and false-negative rates. Use the same positive label and weight convention for both calculations. [Threshold confusion counts](reference.md#confusion_matrix_at_thresholds) · [DET curve](reference.md#det_curve)
 
 DCG and nDCG take a matrix of true document relevance and a matching matrix of ranking scores. Both use one row per query. The default averages relevance across tied scores. The classification report returns row names and values, preserving class order and the values for macro and weighted averages. [nDCG](reference.md#ndcg_score) · [Classification report](reference.md#classification_report)
+
+## Classification tensors and paired comparisons
+
+Binary functions can take labels, probabilities, or logits. Multiclass scores put the class dimension immediately after the sample dimension. Multilabel scores use the same layout with one independent label per column. Choose a global aggregation or per-sample output where supported. [Binary F1](reference.md#binary_f1_score) · [Multiclass accuracy](reference.md#multiclass_accuracy) · [Multilabel Jaccard](reference.md#multilabel_jaccard_index)
+
+Pass predictions in the same order for both models. Prediction agreement compares the outputs directly. McNemar also uses the reference labels. Wilcoxon ranks the differences between paired numeric results and reports a two-sided p-value. [Agreement](reference.md#prediction_agreement) · [McNemar](reference.md#mcnemar_test) · [Wilcoxon](reference.md#wilcoxon_signed_rank)

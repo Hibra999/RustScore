@@ -13838,5 +13838,2405 @@
       "options": {},
       "expected": 0.23104906018664842
     }
+  },
+  {
+    "family": "comparison",
+    "id": "prediction_agreement",
+    "since": "0.7.0",
+    "summary": "Measure exact agreement between two aligned prediction sets.",
+    "formula": "Count equal predictions and divide by the number of examples. Use one class label or string per example in each set.",
+    "arguments": [
+      "prediction_a",
+      "prediction_b"
+    ],
+    "params": [],
+    "upstream": {
+      "evaluate": [
+        "comparisons/exact_match"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "cat",
+        "dog",
+        "dog"
+      ],
+      "y_pred": [
+        "cat",
+        "dog",
+        "fox"
+      ],
+      "options": {},
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "comparison",
+    "id": "mcnemar_test",
+    "since": "0.7.0",
+    "summary": "Compare paired classifier error rates with the McNemar chi-square test.",
+    "formula": "Count cases where only one model predicts the reference correctly. Compute the uncorrected chi-square statistic and a p-value with one degree of freedom. The result is two corresponding lists for statistic names and values. At least one example must have different correctness between the sets.",
+    "arguments": [
+      "prediction_a",
+      "prediction_b"
+    ],
+    "params": [
+      [
+        "references"
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "evaluate": [
+        "comparisons/mcnemar"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        0,
+        0
+      ],
+      "y_pred": [
+        0,
+        1,
+        1
+      ],
+      "options": {
+        "references": [
+          1,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        [
+          "stat",
+          "p"
+        ],
+        [
+          3,
+          0.08326451666355042
+        ]
+      ]
+    }
+  },
+  {
+    "family": "comparison",
+    "id": "wilcoxon_signed_rank",
+    "since": "0.7.0",
+    "summary": "Compare finite paired evaluations with the Wilcoxon signed-rank test.",
+    "formula": "Discard zero differences and rank their absolute values with average ranks for ties. The statistic is the smaller of the positive and negative rank sums. Use exact sign probabilities up to 50 untied nonzero observations or up to 13 pairs with ties or zeros. Larger samples use the normal approximation with a tie correction and no continuity correction. Return the statistic and two-sided p-value in corresponding name and value lists.",
+    "arguments": [
+      "scores_a",
+      "scores_b"
+    ],
+    "params": [],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "evaluate": [
+        "comparisons/wilcoxon"
+      ]
+    },
+    "example": {
+      "y_true": [
+        2,
+        1,
+        -1,
+        -3,
+        0
+      ],
+      "y_pred": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "options": {},
+      "expected": [
+        [
+          "stat",
+          "p"
+        ],
+        [
+          4.5,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "family": "pairwise",
+    "id": "pairwise_cosine_similarity",
+    "since": "0.7.0",
+    "summary": "TorchMetrics pairwise cosine similarity.",
+    "formula": "Take the dot product of L2-normalized rows. Zero-norm rows yield NaN unless the entry is masked by zero_diagonal. Omit y to compare x with itself. By default the diagonal is set to zero only when y is omitted. Set reduction to sum or mean to aggregate along columns.",
+    "params": [
+      [
+        "reduction",
+        null
+      ],
+      [
+        "zero_diagonal",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "pairwise_cosine_similarity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "options": {
+        "reduction": "sum"
+      },
+      "expected": [
+        2.4,
+        1.4
+      ]
+    }
+  },
+  {
+    "family": "pairwise",
+    "id": "pairwise_euclidean_distance",
+    "since": "0.7.0",
+    "summary": "TorchMetrics pairwise Euclidean distance.",
+    "formula": "Calculate the L2 norm of each difference between input rows. Omit y to compare x with itself. By default the diagonal is set to zero only when y is omitted. Set reduction to sum or mean to aggregate along columns.",
+    "params": [
+      [
+        "reduction",
+        null
+      ],
+      [
+        "zero_diagonal",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "pairwise_euclidean_distance"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "y_pred": null,
+      "options": {},
+      "expected": [
+        [
+          0,
+          5
+        ],
+        [
+          5,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "family": "pairwise",
+    "id": "pairwise_linear_similarity",
+    "since": "0.7.0",
+    "summary": "TorchMetrics pairwise linear similarity.",
+    "formula": "Take the dot product of each pair of rows. Omit y to compare x with itself. By default the diagonal is set to zero only when y is omitted. Set reduction to sum or mean to aggregate along columns.",
+    "params": [
+      [
+        "reduction",
+        null
+      ],
+      [
+        "zero_diagonal",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "pairwise_linear_similarity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "y_pred": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "options": {
+        "zero_diagonal": true,
+        "reduction": "sum"
+      },
+      "expected": [
+        9,
+        16
+      ]
+    }
+  },
+  {
+    "family": "pairwise",
+    "id": "pairwise_manhattan_distance",
+    "since": "0.7.0",
+    "summary": "TorchMetrics pairwise Manhattan distance.",
+    "formula": "Sum the absolute coordinate differences for each pair of rows. Omit y to compare x with itself. By default the diagonal is set to zero only when y is omitted. Set reduction to sum or mean to aggregate along columns.",
+    "params": [
+      [
+        "reduction",
+        null
+      ],
+      [
+        "zero_diagonal",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "pairwise_manhattan_distance"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "y_pred": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "options": {
+        "reduction": "mean"
+      },
+      "expected": [
+        1.3333333333333333,
+        5.666666666666667
+      ]
+    }
+  },
+  {
+    "family": "pairwise",
+    "id": "pairwise_minkowski_distance",
+    "since": "0.7.0",
+    "summary": "TorchMetrics pairwise Minkowski distance.",
+    "formula": "Take the Lp norm of each pair of row differences. The exponent must be finite and at least 1. Omit y to compare x with itself. By default the diagonal is set to zero only when y is omitted. Set reduction to sum or mean to aggregate along columns.",
+    "params": [
+      [
+        "exponent",
+        2
+      ],
+      [
+        "reduction",
+        null
+      ],
+      [
+        "zero_diagonal",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "pairwise_minkowski_distance"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          -1,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "exponent": 3
+      },
+      "expected": [
+        [
+          2.080083823051904,
+          1.2599210498948732
+        ],
+        [
+          1.2599210498948732,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_accuracy",
+    "since": "0.7.0",
+    "summary": "Binary accuracy.",
+    "formula": "Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "binary_accuracy"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "y_pred": [
+        0.2,
+        0.7,
+        0.4,
+        0.8,
+        0.1
+      ],
+      "options": {},
+      "expected": 0.6
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_f1_score",
+    "since": "0.7.0",
+    "summary": "Binary f1 score.",
+    "formula": "Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "binary_f1_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "y_pred": [
+        0.2,
+        0.7,
+        0.4,
+        0.8,
+        0.1
+      ],
+      "options": {},
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_fbeta_score",
+    "since": "0.7.0",
+    "summary": "Binary f-beta score.",
+    "formula": "Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "beta"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "binary_fbeta_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "y_pred": [
+        0.2,
+        0.7,
+        0.4,
+        0.8,
+        0.1
+      ],
+      "options": {
+        "beta": 2.0
+      },
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_precision",
+    "since": "0.7.0",
+    "summary": "Binary precision.",
+    "formula": "Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "binary_precision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "y_pred": [
+        0.2,
+        0.7,
+        0.4,
+        0.8,
+        0.1
+      ],
+      "options": {},
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_recall",
+    "since": "0.7.0",
+    "summary": "Binary recall.",
+    "formula": "Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "binary_recall"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "y_pred": [
+        0.2,
+        0.7,
+        0.4,
+        0.8,
+        0.1
+      ],
+      "options": {},
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_specificity",
+    "since": "0.7.0",
+    "summary": "Binary specificity.",
+    "formula": "Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "binary_specificity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "y_pred": [
+        0.2,
+        0.7,
+        0.4,
+        0.8,
+        0.1
+      ],
+      "options": {},
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_hamming_distance",
+    "since": "0.7.0",
+    "summary": "Binary normalized Hamming distance.",
+    "formula": "Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "binary_hamming_distance"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "y_pred": [
+        0.2,
+        0.7,
+        0.4,
+        0.8,
+        0.1
+      ],
+      "options": {},
+      "expected": 0.4
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_jaccard_index",
+    "since": "0.7.0",
+    "summary": "Binary jaccard index.",
+    "formula": "Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. ignore_index skips matching target values.",
+    "params": [
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "binary_jaccard_index"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "y_pred": [
+        0.2,
+        0.7,
+        0.4,
+        0.8,
+        0.1
+      ],
+      "options": {},
+      "expected": 0.3333333333333333
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_accuracy",
+    "since": "0.7.0",
+    "summary": "Multiclass accuracy.",
+    "formula": "Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Per-class accuracy is recall. Hamming distance uses one minus accuracy. Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "top_k",
+        1
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multiclass_accuracy"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "y_pred": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "options": {
+        "num_classes": 3
+      },
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_f1_score",
+    "since": "0.7.0",
+    "summary": "Multiclass f1 score.",
+    "formula": "Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "top_k",
+        1
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multiclass_f1_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "y_pred": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "options": {
+        "num_classes": 3
+      },
+      "expected": 0.6111111111111112
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_fbeta_score",
+    "since": "0.7.0",
+    "summary": "Multiclass f-beta score.",
+    "formula": "Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "beta"
+      ],
+      [
+        "num_classes"
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "top_k",
+        1
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multiclass_fbeta_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "y_pred": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "options": {
+        "num_classes": 3,
+        "beta": 2.0
+      },
+      "expected": 0.6296296296296297
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_precision",
+    "since": "0.7.0",
+    "summary": "Multiclass precision.",
+    "formula": "Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "top_k",
+        1
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multiclass_precision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "y_pred": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "options": {
+        "num_classes": 3
+      },
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_recall",
+    "since": "0.7.0",
+    "summary": "Multiclass recall.",
+    "formula": "Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "top_k",
+        1
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multiclass_recall"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "y_pred": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "options": {
+        "num_classes": 3
+      },
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_specificity",
+    "since": "0.7.0",
+    "summary": "Multiclass specificity.",
+    "formula": "Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "top_k",
+        1
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multiclass_specificity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "y_pred": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "options": {
+        "num_classes": 3
+      },
+      "expected": 0.8055555555555556
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_hamming_distance",
+    "since": "0.7.0",
+    "summary": "Multiclass normalized Hamming distance.",
+    "formula": "Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Per-class accuracy is recall. Hamming distance uses one minus accuracy. Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "top_k",
+        1
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multiclass_hamming_distance"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "y_pred": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "options": {
+        "num_classes": 3
+      },
+      "expected": 0.3333333333333333
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_jaccard_index",
+    "since": "0.7.0",
+    "summary": "Multiclass jaccard index.",
+    "formula": "Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Reduce with micro, macro, weighted, or none. Weighted uses target support. ignore_index skips matching target values.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "multiclass_jaccard_index"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "y_pred": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "options": {
+        "num_classes": 3
+      },
+      "expected": 0.4444444444444444
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multiclass_exact_match",
+    "since": "0.7.0",
+    "summary": "Multiclass exact match.",
+    "formula": "Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). A sample is correct when every position matches. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "multiclass_exact_match"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "y_pred": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "options": {
+        "num_classes": 3
+      },
+      "expected": 0.6
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_accuracy",
+    "since": "0.7.0",
+    "summary": "Multilabel accuracy.",
+    "formula": "Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multilabel_accuracy"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "num_labels": 3
+      },
+      "expected": 0.5555555555555556
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_f1_score",
+    "since": "0.7.0",
+    "summary": "Multilabel f1 score.",
+    "formula": "Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multilabel_f1_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "num_labels": 3
+      },
+      "expected": 0.6111111111111112
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_fbeta_score",
+    "since": "0.7.0",
+    "summary": "Multilabel f-beta score.",
+    "formula": "Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "beta"
+      ],
+      [
+        "num_labels"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multilabel_fbeta_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "num_labels": 3,
+        "beta": 2.0
+      },
+      "expected": 0.6296296296296297
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_precision",
+    "since": "0.7.0",
+    "summary": "Multilabel precision.",
+    "formula": "Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multilabel_precision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "num_labels": 3
+      },
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_recall",
+    "since": "0.7.0",
+    "summary": "Multilabel recall.",
+    "formula": "Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multilabel_recall"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "num_labels": 3
+      },
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_specificity",
+    "since": "0.7.0",
+    "summary": "Multilabel specificity.",
+    "formula": "Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multilabel_specificity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "num_labels": 3
+      },
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_hamming_distance",
+    "since": "0.7.0",
+    "summary": "Multilabel normalized Hamming distance.",
+    "formula": "Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "multilabel_hamming_distance"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "num_labels": 3
+      },
+      "expected": 0.4444444444444444
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_jaccard_index",
+    "since": "0.7.0",
+    "summary": "Multilabel jaccard index.",
+    "formula": "Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. ignore_index skips matching target values.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "ignore_index",
+        null
+      ],
+      [
+        "zero_division",
+        0
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "multilabel_jaccard_index"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "num_labels": 3
+      },
+      "expected": 0.4444444444444444
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_exact_match",
+    "since": "0.7.0",
+    "summary": "Multilabel exact match.",
+    "formula": "Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. A position is correct when every label at that position matches. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.",
+    "params": [
+      [
+        "num_labels"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "multidim_average",
+        "global"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "multilabel_exact_match"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "num_labels": 3
+      },
+      "expected": 0.3333333333333333
+    }
+  },
+  {
+    "family": "regression",
+    "id": "torchmetrics_mean_absolute_error",
+    "since": "0.7.0",
+    "summary": "Mean absolute error with TorchMetrics output selection.",
+    "formula": "Average the absolute residuals. num_outputs=1 flattens all elements. For a matrix with multiple output columns, set num_outputs to its column count to return one mean per column.",
+    "params": [
+      [
+        "num_outputs",
+        1
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "mean_absolute_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          -2
+        ],
+        [
+          8,
+          -5
+        ]
+      ],
+      "y_pred": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          10,
+          -4
+        ]
+      ],
+      "options": {
+        "num_outputs": 2
+      },
+      "expected": [
+        1.3333333333333333,
+        0.3333333333333333
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "torchmetrics_mean_squared_error",
+    "since": "0.7.0",
+    "summary": "Mean squared error or RMSE with TorchMetrics output selection.",
+    "formula": "Average squared residuals. With squared=False, return the square root. num_outputs=1 flattens all elements. For a matrix with multiple output columns, set num_outputs to its column count to return one value per column.",
+    "params": [
+      [
+        "squared",
+        true
+      ],
+      [
+        "num_outputs",
+        1
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "mean_squared_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          -2
+        ],
+        [
+          8,
+          -5
+        ]
+      ],
+      "y_pred": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          10,
+          -4
+        ]
+      ],
+      "options": {
+        "squared": false,
+        "num_outputs": 2
+      },
+      "expected": [
+        1.4142135623730951,
+        0.5773502691896257
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "torchmetrics_mean_squared_log_error",
+    "since": "0.7.0",
+    "summary": "Mean squared difference of logarithms after adding one.",
+    "formula": "Apply log1p to both inputs and average squared differences across all elements. Values at or below −1 follow floating-point log1p behavior and may produce infinity or NaN.",
+    "params": [],
+    "upstream": {
+      "torchmetrics": [
+        "mean_squared_log_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          -0.5
+        ]
+      ],
+      "y_pred": [
+        [
+          0,
+          2
+        ],
+        [
+          4,
+          0.25
+        ]
+      ],
+      "options": {},
+      "expected": 0.4159363779856853
+    }
+  },
+  {
+    "family": "regression",
+    "id": "log_cosh_error",
+    "since": "0.7.0",
+    "summary": "Mean log-cosh error per output column.",
+    "formula": "Average the natural logarithm of the hyperbolic cosine of the residual. A vector or single-column matrix returns one value. A multioutput matrix returns one mean per column. Extreme residuals can overflow in the TorchMetrics exponential expression.",
+    "params": [],
+    "upstream": {
+      "torchmetrics": [
+        "log_cosh_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          -2
+        ],
+        [
+          8,
+          -5
+        ]
+      ],
+      "y_pred": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          10,
+          -4
+        ]
+      ],
+      "options": {},
+      "expected": [
+        0.7308548027746395,
+        0.7308548027746395
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "torchmetrics_mean_absolute_percentage_error",
+    "since": "0.7.0",
+    "summary": "Mean absolute percentage error with the TorchMetrics reference floor.",
+    "formula": "Divide each absolute error by the larger of the absolute reference and 1.17e-6. Average across all elements and return the ratio in units of one.",
+    "params": [],
+    "upstream": {
+      "torchmetrics": [
+        "mean_absolute_percentage_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        -2,
+        3
+      ],
+      "y_pred": [
+        1,
+        -1,
+        2
+      ],
+      "options": {},
+      "expected": 284900.56267806265
+    }
+  },
+  {
+    "family": "regression",
+    "id": "torchmetrics_cosine_similarity",
+    "since": "0.7.0",
+    "summary": "Cosine similarity between corresponding rows of two matrices.",
+    "formula": "Convert rows to float32 as in TorchMetrics, then divide each row-pair dot product by the product of its two norms. A zero norm yields NaN. Use reduction=sum, mean, or none.",
+    "params": [
+      [
+        "reduction",
+        "sum"
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "cosine_similarity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          -1,
+          2
+        ]
+      ],
+      "y_pred": [
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          -2
+        ]
+      ],
+      "options": {
+        "reduction": "none"
+      },
+      "expected": [
+        0.4472135901451111,
+        0.9838699102401733,
+        -1.0
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "torchmetrics_r2_score",
+    "since": "0.7.0",
+    "summary": "Coefficient of determination with TorchMetrics near-zero handling.",
+    "formula": "Calculate one minus residual sum of squares over centered reference sum of squares. With absolute tolerance 1e-4, return one for negligible residuals and zero for negligible reference variance with larger residuals. Adjusted R² uses the supplied predictor count when it is less than the row count minus one, otherwise it returns standard R². Select uniform_average, raw_values, or variance_weighted.",
+    "params": [
+      [
+        "adjusted",
+        0
+      ],
+      [
+        "multioutput",
+        "uniform_average"
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "r2_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          -2
+        ],
+        [
+          8,
+          -5
+        ]
+      ],
+      "y_pred": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          10,
+          -4
+        ]
+      ],
+      "options": {
+        "adjusted": 1
+      },
+      "expected": 0.6263736263736264
+    }
+  },
+  {
+    "family": "regression",
+    "id": "torchmetrics_explained_variance",
+    "since": "0.7.0",
+    "summary": "Explained variance with TorchMetrics constant-reference handling.",
+    "formula": "Subtract the population residual variance divided by population reference variance from one. Return one for zero residual variance and zero for a constant reference with varying residuals. For multioutput inputs, use uniform_average, raw_values, or variance_weighted.",
+    "params": [
+      [
+        "multioutput",
+        "uniform_average"
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "explained_variance"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          -2
+        ],
+        [
+          8,
+          -5
+        ]
+      ],
+      "y_pred": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          10,
+          -4
+        ]
+      ],
+      "options": {
+        "multioutput": "variance_weighted"
+      },
+      "expected": 0.8627450980392156
+    }
+  },
+  {
+    "family": "regression",
+    "id": "tweedie_deviance_score",
+    "since": "0.7.0",
+    "summary": "Mean Tweedie deviance with TorchMetrics power domain.",
+    "formula": "Average the per-element Tweedie unit deviance. Use power=0 for squared error, 1 for Poisson deviance, and 2 for Gamma deviance. Predictions must be positive for nonzero powers. References must be nonnegative from power=1 and strictly positive from power=2. Powers between zero and one are undefined.",
+    "params": [
+      [
+        "power",
+        0.0
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "tweedie_deviance_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        2,
+        4
+      ],
+      "y_pred": [
+        1,
+        3,
+        2
+      ],
+      "options": {
+        "power": 1.5
+      },
+      "expected": 1.7346198777616315
+    }
   }
 ]

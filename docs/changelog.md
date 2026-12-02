@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0
+
+- Added TorchMetrics-style binary, multiclass, and multilabel classification scores with thresholds, top-k, and samplewise options where applicable.
+- Added dense TorchMetrics variants of pairwise computations and regression metrics.
+- Added prediction agreement, McNemar, and Wilcoxon paired comparisons.
+
 ## 0.6.0
 
 - Added classification reports, precision/recall/F-score support, cost-based classification losses, and multilabel confusion matrices.
