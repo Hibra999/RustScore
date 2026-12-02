@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "measured_at_utc": "2026-12-02T04:29:01.884705+00:00",
+  "revision": "51c73e5318fa2c7ed4bdfb2b9e630db85cf3fea8",
+  "cpu": "Intel(R) Core(TM) i9-14900KF",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "architecture": "AMD64",
+  "logical_processors": 32,
+  "versions": {
+    "rustscore_python": "0.0.0",
+    "python": "3.13.13",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.9.1",
+    "torch": "2.12.1+cpu",
+    "torchmetrics": "1.9.0",
+    "r": "4.6.2",
+    "rustscore_r": "0.0.0",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprints": {
+    "python_extension_sha256": "24bf7aeb6ae2dd36ace5fe01e4f69f6e88a273b9a621f9fae14e62a923a85f6b",
+    "r_libraries_sha256": {
+      "rustscore.dll": "cb13da8ba969d69ee4242495640f045f719b1581012821c3b8f751d1bc0b877d"
+    },
+    "rust_example_sha256": "d1552033cd2ccb4dbc22889689acd3e72e20d864c3c316bed8da9c16a588dca7"
+  },
+  "rounds": 21,
+  "warmup_calls": 3,
+  "target_batch_ms": 25.0,
+  "thread_limit": 1,
+  "timing_unit": "wall clock milliseconds per call",
+  "p95_method": "nearest rank",
+  "quartile_method": "inclusive linear interpolation",
+  "dispersion": "median absolute deviation",
+  "numeric_comparison": "absolute error <= abs_tol + rel_tol * abs(reference)",
+  "value_summary": "scalar value or mean of the entire array; tolerances check every element",
+  "relative_error": "maximum absolute relative error among nonzero reference entries",
+  "measurements": 96,
+  "round_measurements": 2016
+}
