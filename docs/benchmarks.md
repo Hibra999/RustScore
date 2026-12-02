@@ -1,5 +1,22 @@
 # Benchmarks
 
+## Vision and video in 0.3.0
+
+The Python benchmark compares one public RustScore call with an equivalent vectorized NumPy formula. Box IoU uses 512 aligned boxes. Video PSNR uses four 64 × 64 grayscale frames, with the squared errors pooled across the clip. Latency includes conversion of NumPy arrays in the RustScore binding.
+
+![Grouped bars compare median latency in milliseconds for box IoU and video PSNR, split by float32 and float64 input. Horizontal marks show p95.](assets/benchmarks/vision-runtime.png)
+
+| Metric | Input type | RustScore median / p95 ms | NumPy median / p95 ms | RustScore absolute error | NumPy absolute error |
+|---|---|---:|---:|---:|---:|
+| Box IoU | `float32` | 0.584 / 0.604 | 0.0713 / 0.0745 | `5.55e-16` | `3.56e-8` |
+| Box IoU | `float64` | 0.348 / 0.358 | 0.0417 / 0.0425 | `2.33e-15` | `0` |
+| Video PSNR | `float32` | 1.692 / 1.703 | 0.0120 / 0.0120 | `1.99e-13` | `4.96e-7` |
+| Video PSNR | `float64` | 1.688 / 1.711 | 0.0120 / 0.0122 | `8.53e-14` | `0` |
+
+All eight measurements met the tolerances against direct formulas computed in `float64` from the same quantized inputs. NumPy had lower latency in all four comparisons. The run used an Intel Core i9-14900KF on Windows 10, Python 3.13.13, and NumPy 2.5.5. Each median and p95 uses 15 calibrated rounds. Reproduce it with `python benchmarks/bench_vision.py` after installing RustScore 0.3.0 and the Python benchmark dependencies. [Vision and video data](assets/benchmarks/vision.csv)
+
+## Tabular baseline in 0.0.0
+
 This run compares the RustScore 0.0.0 core, its public Python and R bindings, and equivalent scikit-learn and base R calculations. The benchmarks use four metrics on dense inputs of 1,000 and 100,000 observations.
 
 ## Latency

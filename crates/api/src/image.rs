@@ -7,6 +7,18 @@ pub fn evaluate(
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
+    if matches!(
+        name,
+        "kernel_inception_distance"
+            | "inception_score"
+            | "frechet_inception_distance"
+            | "memorization_informed_frechet_inception_distance"
+    ) {
+        return crate::image_distribution::evaluate(name, y_true, y_pred, options);
+    }
+    if !matches!(name, "psnr" | "ssim") {
+        return crate::vision::evaluate(name, y_true, y_pred, options);
+    }
     let (shape, truth) = y_true.numeric_array()?;
     let (prediction_shape, prediction) = y_pred.numeric_array()?;
     if shape.is_empty() || shape != prediction_shape {

@@ -41,7 +41,8 @@ as_metric_option <- function(x, name) {
   }
   vector_options <- c(
     "sample_weights", "case_weights", "labels", "spacing", "groups", "training",
-    "quantile_levels", "estimate_quantile_levels", "times"
+    "quantile_levels", "estimate_quantile_levels", "times", "iou_thresholds",
+    "rec_thresholds", "things", "stuffs", "betas"
   )
   if (name %in% vector_options || !is.null(dim(x)) ||
       (name == "multioutput" && is.numeric(x)) || length(x) != 1L) {
@@ -60,7 +61,8 @@ metric_result <- function(value) {
   unlist(value, use.names = FALSE)
 }
 
-score_metric <- function(family, metric, y_true, y_pred, options = list(), series = FALSE) {
+score_metric <- function(family, metric, y_true, y_pred, options = list(), series = FALSE,
+                         nested = FALSE) {
   prepared <- Map(as_metric_option, options, names(options))
   names(prepared) <- names(options)
   value <- .Call(
@@ -72,6 +74,9 @@ score_metric <- function(family, metric, y_true, y_pred, options = list(), serie
   }
   if (series) {
     return(lapply(value, function(items) as.numeric(unlist(items, use.names = FALSE))))
+  }
+  if (nested && is.list(value)) {
+    return(value)
   }
   metric_result(value)
 }

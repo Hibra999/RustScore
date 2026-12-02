@@ -1,6 +1,7 @@
 //! Metrics for row-major 2D or 3D label masks.
 
 use crate::{MetricError, Result};
+use std::collections::BTreeMap;
 
 const SMOOTH: f64 = 1e-6;
 
@@ -13,6 +14,102 @@ pub enum SegmentationMetric {
     Precision,
     Hausdorff,
     AverageSymmetricSurfaceDistance,
+}
+
+/// One mask pair summarized by the support and intersection of each active class.
+pub struct ClassOverlap {
+    counts: BTreeMap<i64, [usize; 3]>,
+    classes: std::ops::Range<i64>,
+}
+
+impl ClassOverlap {
+    /// Builds counts for integer masks. Pixels with the ignored reference label are omitted.
+    pub fn new(
+        y_true: &[i64],
+        y_pred: &[i64],
+        shape: &[usize],
+        n_classes: i64,
+        include_background: bool,
+        ignore_index: Option<i64>,
+    ) -> Result<Self> {
+        validate_shape(y_true, y_pred, shape)?;
+        let start = i64::from(!include_background);
+        if n_classes <= start {
+            return Err(MetricError::new("at least one class must be included"));
+        }
+        let classes = start..n_classes;
+        let mut counts = BTreeMap::<i64, [usize; 3]>::new();
+        for (&truth, &prediction) in y_true.iter().zip(y_pred) {
+            if Some(truth) == ignore_index {
+                continue;
+            }
+            if !(0..n_classes).contains(&truth) || !(0..n_classes).contains(&prediction) {
+                return Err(MetricError::new("mask labels must be in [0, n_classes)"));
+            }
+            if classes.contains(&truth) {
+                let count = counts.entry(truth).or_default();
+                count[0] += 1;
+                count[2] += usize::from(truth == prediction);
+            }
+            if classes.contains(&prediction) {
+                counts.entry(prediction).or_default()[1] += 1;
+            }
+        }
+        Ok(Self { counts, classes })
+    }
+
+    /// Averages classes with a nonzero union. An empty union in every class returns −1.
+    pub fn mean_iou(&self) -> f64 {
+        if self.counts.is_empty() {
+            return -1.0;
+        }
+        self.counts.values().copied().map(class_iou).sum::<f64>() / self.counts.len() as f64
+    }
+
+    /// Returns IoU in class order, with −1 for a class absent from both masks.
+    pub fn class_iou(&self) -> Result<Vec<f64>> {
+        let mut scores = Vec::new();
+        scores
+            .try_reserve_exact((self.classes.end - self.classes.start) as usize)
+            .map_err(|_| MetricError::new("class count is too large"))?;
+        scores.extend(
+            self.classes
+                .clone()
+                .map(|class| self.counts.get(&class).copied().map_or(-1.0, class_iou)),
+        );
+        Ok(scores)
+    }
+
+    /// Uses inverse reference support (`power` is 0, 1, or 2) for generalized Dice.
+    pub fn generalized_dice(&self, power: i32) -> Result<f64> {
+        if !(0..=2).contains(&power) {
+            return Err(MetricError::new("Dice weighting power must be 0, 1, or 2"));
+        }
+        let (numerator, denominator) = self.counts.values().fold((0.0, 0.0), |sum, counts| {
+            let [truth, prediction, intersection] = counts.map(|count| count as f64);
+            let weight = if power == 0 {
+                1.0
+            } else if truth > 0.0 {
+                truth.powi(-power)
+            } else {
+                0.0
+            };
+            (
+                sum.0 + 2.0 * intersection * weight,
+                sum.1 + (truth + prediction) * weight,
+            )
+        });
+        Ok(if denominator == 0.0 {
+            0.0
+        } else {
+            numerator / denominator
+        })
+    }
+}
+
+fn class_iou(counts: [usize; 3]) -> f64 {
+    let [truth, prediction, intersection] = counts.map(|count| count as f64);
+    intersection / (truth + prediction - intersection)
 }
 
 /// Treats predictions strictly above `threshold` as foreground (label 1).

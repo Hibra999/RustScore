@@ -40,14 +40,16 @@ class InstalledRustScore(unittest.TestCase):
         for metric in json.loads(CATALOG.read_text(encoding="utf-8")):
             family = getattr(rustscore, metric["family"])
             example = metric["example"]
+            arguments = ("y_true", "y_pred")[:len(metric.get("arguments", (None, None)))]
+            inputs = [example[key] for key in arguments]
             for name in [metric["id"], *metric.get("aliases", [])]:
                 with self.subTest(family=metric["family"], name=name):
                     function = getattr(family, name)
-                    result = function(example["y_true"], example["y_pred"], **example["options"])
+                    result = function(*inputs, **example["options"])
                     tolerance = example.get("abs_tol", 1e-10)
                     self.assert_result(result, example["expected"], tolerance)
                     top_level = getattr(rustscore, name)
-                    self.assert_result(top_level(example["y_true"], example["y_pred"], **example["options"]),
+                    self.assert_result(top_level(*inputs, **example["options"]),
                                        example["expected"], tolerance)
 
     @unittest.skipUnless(importlib.util.find_spec("numpy"), "NumPy is not installed")
