@@ -120,11 +120,15 @@ pub fn evaluate(
         "mutual_information" | "mutual_info_score" => {
             clustering::mutual_information(&truth, &prediction)?
         }
-        "normalized_mutual_info_score" => clustering::normalized_mutual_info_score(
-            &truth,
-            &prediction,
-            average_method(options, "geometric")?,
-        )?,
+        "normalized_mutual_info_score" | "sklearn_normalized_mutual_info_score" => {
+            let sklearn = name == "sklearn_normalized_mutual_info_score";
+            let average =
+                average_method(options, if sklearn { "arithmetic" } else { "geometric" })?;
+            if sklearn && truth.is_empty() && prediction.is_empty() {
+                return Ok(1.0.into());
+            }
+            clustering::normalized_mutual_info_score(&truth, &prediction, average)?
+        }
         "adjusted_mutual_info_score" => {
             let compatibility = match options.text("compatibility", "legacy")? {
                 "legacy" => AmiCompatibility::Legacy,

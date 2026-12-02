@@ -1,6 +1,9 @@
 use crate::{Options, Value};
 use rustscore_core::{pairwise, MetricError, Result};
 
+#[path = "pairwise_sklearn.rs"]
+mod sklearn;
+
 fn missing_number(value: &Value) -> Result<f64> {
     match value {
         Value::Null => Ok(f64::NAN),
@@ -28,6 +31,9 @@ fn optional_gamma(options: &Options<'_>) -> Result<Option<f64>> {
 }
 
 pub fn evaluate(name: &str, x: &Value, y: &Value, options: &Options<'_>) -> Result<Value> {
+    if sklearn::supports_name(name) {
+        return sklearn::evaluate(name, x, y, options);
+    }
     let allow_missing = name == "nan_euclidean_distances";
     let x = matrix(x, allow_missing)?;
     let y = match y {

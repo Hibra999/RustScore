@@ -63,7 +63,7 @@ def default_arguments(row):
 
 def signature(row, literal):
     args = default_arguments(row)
-    if row["family"] == "pairwise" and not row["id"].startswith("paired_"):
+    if row["family"] == "pairwise" and not row.get("requires_y", row["id"].startswith("paired_")):
         args[-1] += f"={literal(None)}"
     if literal is repr and row["params"]:
         args.append("*")

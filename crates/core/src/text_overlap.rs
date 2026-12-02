@@ -258,7 +258,7 @@ impl AnswerScore {
     }
 }
 
-fn answer_tokens(text: &str) -> Vec<String> {
+pub(crate) fn answer_tokens(text: &str) -> Vec<String> {
     let bare: String = text
         .to_lowercase()
         .chars()
@@ -289,7 +289,7 @@ fn push_answer_word(output: &mut String, word: &str) {
     }
 }
 
-fn best_answer(references: &[&str], prediction: &str, v2: bool) -> AnswerScore {
+pub(crate) fn best_answer(references: &[&str], prediction: &str, v2: bool) -> AnswerScore {
     let prediction = answer_tokens(prediction);
     let mut best = AnswerScore::default();
     let mut has_nonempty = false;

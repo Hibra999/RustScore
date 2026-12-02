@@ -1,6 +1,6 @@
 # Metric reference
 
-RustScore exposes 416 definitions in Python and R.
+RustScore exposes 433 definitions in Python and R.
 
 Run `import rustscore` before using the Python examples.
 
@@ -1699,6 +1699,182 @@ rustscore::evaluate_r_squared(y_true = y_true, y_pred = y_pred)
 ```
 
 Expected result is `0.98`.
+
+### yardstick_mae
+
+Average the absolute residuals. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>MAE</mo><mi>w</mi></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub></mrow></math></div>
+
+`yardstick_mae(truth, estimate, *, na_rm=True, case_weights=None)`
+
+```python
+truth = [5, 10]
+estimate = [4, 6]
+rustscore.yardstick_mae(truth=truth, estimate=estimate)
+```
+
+```r
+truth <- c(5, 10)
+estimate <- c(4, 6)
+rustscore::yardstick_mae(truth = truth, estimate = estimate)
+```
+
+Expected result is `2.5`.
+
+### yardstick_mse
+
+Average the squared residuals. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>MSE</mo><mi>w</mi></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002F;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub></mrow></math></div>
+
+`yardstick_mse(truth, estimate, *, na_rm=True, case_weights=None)`
+
+```python
+truth = [5, 10]
+estimate = [4, 6]
+rustscore.yardstick_mse(truth=truth, estimate=estimate)
+```
+
+```r
+truth <- c(5, 10)
+estimate <- c(4, 6)
+rustscore::yardstick_mse(truth = truth, estimate = estimate)
+```
+
+Expected result is `8.5`.
+
+### yardstick_rmse
+
+Take the square root after averaging squared residuals. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>RMSE</mo><mi>w</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><msub><mo>MSE</mo><mi>w</mi></msub></mrow></msqrt></mrow></math></div>
+
+`yardstick_rmse(truth, estimate, *, na_rm=True, case_weights=None)`
+
+```python
+truth = [5, 10]
+estimate = [4, 6]
+rustscore.yardstick_rmse(truth=truth, estimate=estimate)
+```
+
+```r
+truth <- c(5, 10)
+estimate <- c(4, 6)
+rustscore::yardstick_rmse(truth = truth, estimate = estimate)
+```
+
+Expected result is `2.9154759`.
+
+### yardstick_mape
+
+Average absolute relative errors and multiply by 100. Zero truth uses IEEE division. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>MAPE</mo><mi>w</mi></msub><mo>&#x0003D;</mo><mn>100</mn><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow><mo>&#x0002F;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub></mrow></math></div>
+
+`yardstick_mape(truth, estimate, *, na_rm=True, case_weights=None)`
+
+```python
+truth = [5, 10]
+estimate = [4, 6]
+rustscore.yardstick_mape(truth=truth, estimate=estimate)
+```
+
+```r
+truth <- c(5, 10)
+estimate <- c(4, 6)
+rustscore::yardstick_mape(truth = truth, estimate = estimate)
+```
+
+Expected result is `30`.
+
+### yardstick_msd
+
+Average truth minus estimate. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>MSD</mo><mi>w</mi></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub></mrow></math></div>
+
+`yardstick_msd(truth, estimate, *, na_rm=True, case_weights=None)`
+
+```python
+truth = [5, 10]
+estimate = [4, 6]
+rustscore.yardstick_msd(truth=truth, estimate=estimate)
+```
+
+```r
+truth <- c(5, 10)
+estimate <- c(4, 6)
+rustscore::yardstick_msd(truth = truth, estimate = estimate)
+```
+
+Expected result is `2.5`.
+
+### yardstick_huber_loss
+
+Take the weighted mean of the Huber cost. Delta zero is allowed. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>&#x003B4;</mi></msub><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><msup><mi>e</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mtd><mtd columnalign="left"><mo stretchy="false">&#x0007C;</mo><mi>e</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mi>&#x003B4;</mi></mtd></mtr><mtr><mtd columnalign="left"><mi>&#x003B4;</mi><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><mi>e</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02212;</mo><mi>&#x003B4;</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mtd><mtd columnalign="left"><mo stretchy="false">&#x0007C;</mo><mi>e</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003E;</mo><mi>&#x003B4;</mi></mtd></mtr></mtable></mrow></mrow></math></div>
+
+`yardstick_huber_loss(truth, estimate, *, delta=1.0, na_rm=True, case_weights=None)`
+
+```python
+truth = [5, 10]
+estimate = [4, 6]
+rustscore.yardstick_huber_loss(truth=truth, estimate=estimate)
+```
+
+```r
+truth <- c(5, 10)
+estimate <- c(4, 6)
+rustscore::yardstick_huber_loss(truth = truth, estimate = estimate)
+```
+
+Expected result is `2`.
+
+### yardstick_mase
+
+Scale each residual by mae_train when supplied. Otherwise compute the unweighted mean absolute difference at lag m on complete truth values. Zero scale uses IEEE division. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>MASE</mo><mo>&#x0003D;</mo><msub><mo>MAE</mo><mi>w</mi></msub><mo minsize="2.047em" maxsize="2.047em">/</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mi>m</mi><mo>&#x0002B;</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mi>m</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mi>m</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`yardstick_mase(truth, estimate, *, m=1, mae_train=None, na_rm=True, case_weights=None)`
+
+```python
+truth = [5, 10]
+estimate = [4, 6]
+rustscore.yardstick_mase(truth=truth, estimate=estimate)
+```
+
+```r
+truth <- c(5, 10)
+estimate <- c(4, 6)
+rustscore::yardstick_mase(truth = truth, estimate = estimate)
+```
+
+Expected result is `0.5`.
+
+### yardstick_rsq_trad
+
+Compare weighted residual variation to weighted reference variation. A constant reference produces NaN or negative infinity. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>R</mi><mi>w</mi><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>w</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+
+`yardstick_rsq_trad(truth, estimate, *, na_rm=True, case_weights=None)`
+
+```python
+truth = [5, 10]
+estimate = [4, 6]
+rustscore.yardstick_rsq_trad(truth=truth, estimate=estimate)
+```
+
+```r
+truth <- c(5, 10)
+estimate <- c(4, 6)
+rustscore::yardstick_rsq_trad(truth = truth, estimate = estimate)
+```
+
+Expected result is `-0.36`.
 
 ## Classification
 
@@ -6016,6 +6192,28 @@ rustscore::expected_mutual_information(contingency = contingency, n_samples = n_
 
 Expected result is `0.23104906`.
 
+### sklearn_normalized_mutual_info_score
+
+Divide mutual information by a generalized mean of the two label entropies. The default is arithmetic. Choose min, geometric, arithmetic, or max. Two empty partitions score one. Labels can be integers or text.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>NMI</mo><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x0002C;</mo><mover><mrow><mi>Y</mi></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mi>;</mi><mover><mrow><mi>Y</mi></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>M</mi><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mover><mrow><mi>Y</mi></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>M</mi><mrow><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+
+`sklearn_normalized_mutual_info_score(labels_true, labels_pred, *, average_method='arithmetic')`
+
+```python
+labels_true = [0, 0, 0, 1, 1, 2]
+labels_pred = [0, 0, 0, 0, 1, 1]
+rustscore.sklearn_normalized_mutual_info_score(labels_true=labels_true, labels_pred=labels_pred)
+```
+
+```r
+labels_true <- c(0, 0, 0, 1, 1, 2)
+labels_pred <- c(0, 0, 0, 0, 1, 1)
+rustscore::sklearn_normalized_mutual_info_score(labels_true = labels_true, labels_pred = labels_pred)
+```
+
+Expected result is `0.49209366`.
+
 ## Segmentation
 
 ### dice_score
@@ -7644,6 +7842,116 @@ rustscore::pairwise_minkowski_distance(x = x, y = y, exponent = 3)
 
 Expected result is `[[2.0800838, 1.259921], [1.259921, 1]]`.
 
+### pairwise_distances
+
+Compute a distance for each pair of rows. Omit y for self-comparisons. A precomputed input must be a nonnegative matrix with one column per candidate. Dense float64 distances for euclidean/l2, sqeuclidean, manhattan/cityblock/l1, cosine, haversine, nan_euclidean, minkowski, chebyshev, hamming, and canberra. Supply squared, missing_values, or p directly where applicable.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`pairwise_distances(x, y=None, *, metric='euclidean', squared=None, missing_values=None, p=None)`
+
+```python
+x = [[0, 0], [3, 4]]
+y = [[0, 4], [6, 8]]
+rustscore.pairwise_distances(x=x, y=y, metric='chebyshev')
+```
+
+```r
+x <- matrix(c(0, 0, 3, 4), nrow = 2, byrow = TRUE)
+y <- matrix(c(0, 4, 6, 8), nrow = 2, byrow = TRUE)
+rustscore::pairwise_distances(x = x, y = y, metric = "chebyshev")
+```
+
+Expected result is `[[4, 8], [3, 4]]`.
+
+### pairwise_kernels
+
+Compute a kernel value for each pair of rows. Supports linear, polynomial/poly, sigmoid, rbf, laplacian, cosine, additive_chi2, chi2, and precomputed. Omit y for self-comparisons. Set filter_params to ignore parameters the selected kernel does not accept. gamma, degree, and coef0 accept finite numbers.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`pairwise_kernels(x, y=None, *, metric='linear', filter_params=False, gamma=None, degree=None, coef0=None, dense_output=None)`
+
+```python
+x = [[0], [2]]
+y = [[1], [4]]
+rustscore.pairwise_kernels(x=x, y=y, metric='rbf', gamma=0.5)
+```
+
+```r
+x <- matrix(c(0, 2), nrow = 2, byrow = TRUE)
+y <- matrix(c(1, 4), nrow = 2, byrow = TRUE)
+rustscore::pairwise_kernels(x = x, y = y, metric = "rbf", gamma = 0.5)
+```
+
+Expected result is `[[0.60653066, 0.00033546263], [0.60653066, 0.13533528]]`.
+
+### paired_distances
+
+Compute one distance per pair of corresponding rows using euclidean/l2, manhattan/cityblock/l1, or cosine. Paired cosine uses half the squared Euclidean distance between normalized rows.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`paired_distances(x, y, *, metric='euclidean')`
+
+```python
+x = [[0, 0], [1, 1]]
+y = [[1, 0], [1, -1]]
+rustscore.paired_distances(x=x, y=y, metric='cosine')
+```
+
+```r
+x <- matrix(c(0, 0, 1, 1), nrow = 2, byrow = TRUE)
+y <- matrix(c(1, 0, 1, -1), nrow = 2, byrow = TRUE)
+rustscore::paired_distances(x = x, y = y, metric = "cosine")
+```
+
+Expected result is `[0.5, 1]`.
+
+### pairwise_distances_argmin
+
+Use axis 1 to search y for each x row, or axis 0 to search x for each y row. Indices are zero-based. Dense float64 distances for euclidean/l2, sqeuclidean, manhattan/cityblock/l1, cosine, haversine, nan_euclidean, minkowski, chebyshev, hamming, and canberra. Supply squared, missing_values, or p directly where applicable.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>j</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mo /><mo>&#x0002A;</mo><msub><mrow><mi>a</mi><mi>r</mi><mi>g</mi><mspace width="0.167em" /><mi>m</mi><mi>i</mi><mi>n</mi></mrow><mrow><mi>j</mi></mrow></msub><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`pairwise_distances_argmin(x, y, *, axis=1, metric='euclidean', squared=None, missing_values=None, p=None)`
+
+```python
+x = [[0], [7]]
+y = [[1], [3], [6]]
+rustscore.pairwise_distances_argmin(x=x, y=y)
+```
+
+```r
+x <- matrix(c(0, 7), nrow = 2, byrow = TRUE)
+y <- matrix(c(1, 3, 6), nrow = 3, byrow = TRUE)
+rustscore::pairwise_distances_argmin(x = x, y = y)
+```
+
+Expected result is `[0, 2]`.
+
+### pairwise_distances_argmin_min
+
+Use axis 1 to search y for each x row, or axis 0 to search x for each y row. Indices are zero-based. Dense float64 distances for euclidean/l2, sqeuclidean, manhattan/cityblock/l1, cosine, haversine, nan_euclidean, minkowski, chebyshev, hamming, and canberra. Supply squared, missing_values, or p directly where applicable. Return two vectors in a list, indices followed by minimum distances.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>j</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>m</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo /><mo>&#x0002A;</mo><msub><mrow><mi>a</mi><mi>r</mi><mi>g</mi><mspace width="0.167em" /><mi>m</mi><mi>i</mi><mi>n</mi></mrow><mrow><mi>j</mi></mrow></msub><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mo>min</mo><mi>j</mi></msub><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`pairwise_distances_argmin_min(x, y, *, axis=1, metric='euclidean', squared=None, missing_values=None, p=None)`
+
+```python
+x = [[0], [2]]
+y = [[1], [3], [6]]
+rustscore.pairwise_distances_argmin_min(x=x, y=y, axis=0)
+```
+
+```r
+x <- matrix(c(0, 2), nrow = 2, byrow = TRUE)
+y <- matrix(c(1, 3, 6), nrow = 3, byrow = TRUE)
+rustscore::pairwise_distances_argmin_min(x = x, y = y, axis = 0)
+```
+
+Expected result is `[[0, 1, 1], [1, 1, 4]]`.
+
 ## Forecasting
 
 ### mase
@@ -8538,6 +8846,78 @@ rustscore::meteor(references = references, predictions = predictions, stem_pairs
 
 Expected result is `0.9375`.
 
+### competition_math
+
+Apply the benchmark's notation rules to each answer pair. These include short fraction and square-root forms, certain units, and decimal one-half. Count exact equality after normalization. Malformed notation uses the original strings. Fractions are compared by their normalized terms.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">[</mo><mi>M</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>M</mi><mo stretchy="false">&#x00028;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">]</mo></mrow></math></div>
+
+`competition_math(references, predictions)`
+
+```python
+references = ['\\frac{1}{2}', '\\sqrt{2}', '\\frac{1}{2}']
+predictions = ['.5', '\\sqrt2', '2/4']
+rustscore.competition_math(references=references, predictions=predictions)
+```
+
+```r
+references <- c("\\frac{1}{2}", "\\sqrt{2}", "\\frac{1}{2}")
+predictions <- c(".5", "\\sqrt2", "2/4")
+rustscore::competition_math(references = references, predictions = predictions)
+```
+
+Expected result is `0.66666667`.
+
+### wiki_split
+
+Combine SARI, SacreBLEU using 13a and exponential smoothing, and normalized exact match. Provide each original sentence as sources and the same number of reference strings for every prediction. Scores are on a 0–100 scale and return as parallel lists of names and values. Article removal uses Rust Unicode word boundaries, which can differ for some combining marks.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">I</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>100</mn></mrow><mrow><mn>12</mn><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>k</mi></mrow></munder><mo stretchy="false">&#x00028;</mo><msubsup><mi>F</mi><mrow><mn>1</mn><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi></mrow></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002C;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0002B;</mo><msubsup><mi>F</mi><mrow><mn>1</mn><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">p</mi></mrow></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002C;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0002B;</mo><msubsup><mi>P</mi><mrow><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002C;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace linebreak="newline" /><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">U</mi></mrow><mo>&#x0003D;</mo><mn>100</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">P</mi></mrow><mi>exp</mi><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mn>4</mn></msubsup><mi>log</mi><msub><mi>p</mi><mi>k</mi></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace linebreak="newline" /><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>100</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">[</mo><mo>&#x02203;</mo><mi>r</mi><mi>:</mi><mspace width="0.167em" /><mi>M</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>r</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>M</mi><mo stretchy="false">&#x00028;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">]</mo></mrow></mrow></math></div>
+
+`wiki_split(references, predictions, *, sources)`
+
+```python
+references = [['About 95 species are currently known .']]
+predictions = ['About 95 you now get in .']
+sources = ['About 95 species are currently accepted .']
+rustscore.wiki_split(references=references, predictions=predictions, sources=sources)
+```
+
+```r
+references <- matrix(c("About 95 species are currently known ."), nrow = 1, byrow = TRUE)
+predictions <- c("About 95 you now get in .")
+sources <- c("About 95 species are currently accepted .")
+rustscore::wiki_split(references = references, predictions = predictions, sources = sources)
+```
+
+Expected result is `[[sari, sacrebleu, exact], [21.805556, 14.535768, 0]]`.
+
+### evaluate_squad
+
+Select the best normalized exact match and token F1 across a question's reference answers. Empty normalized answers give zero token F1. Align by position or provide both reference_ids and prediction_ids. Missing predictions count as zero. If a prediction ID is repeated, its last value is used. Return parallel lists of names and 0–100 scores. Article removal uses Rust Unicode word boundaries, which can differ for some combining marks.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">M</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>100</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mo>max</mo><mi>r</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">[</mo><mi>M</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>r</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>M</mi><mo stretchy="false">&#x00028;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">]</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>100</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mo>max</mo><mi>r</mi></msub><mfrac><mrow><mn>2</mn><msub><mi>m</mi><mrow><mi>i</mi><mi>r</mi></mrow></msub></mrow><mrow><msub><mi>n</mi><mrow><mi>i</mi><mi>r</mi></mrow></msub><mo>&#x0002B;</mo><msub><mover accent="true"><mi>n</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+
+`evaluate_squad(references, predictions, *, reference_ids=None, prediction_ids=None)`
+
+```python
+references = [['the'], ['A red apple'], ['blue']]
+predictions = ['red apple', '!']
+reference_ids = ['empty', 'fruit', 'missing']
+prediction_ids = ['fruit', 'empty']
+rustscore.evaluate_squad(references=references, predictions=predictions, reference_ids=reference_ids, prediction_ids=prediction_ids)
+```
+
+```r
+references <- matrix(c("the", "A red apple", "blue"), nrow = 3, byrow = TRUE)
+predictions <- c("red apple", "!")
+reference_ids <- c("empty", "fruit", "missing")
+prediction_ids <- c("fruit", "empty")
+rustscore::evaluate_squad(references = references, predictions = predictions, reference_ids = reference_ids, prediction_ids = prediction_ids)
+```
+
+Expected result is `[[exact_match, f1], [66.666667, 33.333333]]`.
+
 ## Audio comparison
 
 ### signal_noise_ratio
@@ -8756,7 +9136,7 @@ Expected result is `[3.1666667, 3.1869238, 2.6209853, 2.9955588]`.
 
 ### speech_reverberation_modulation_energy_ratio
 
-Apply four second-order gammatone sections to each acoustic channel, then take its Hilbert envelope and filter it into eight modulation bands. Average squared windowed modulation amplitudes across 256 ms frames with a 64 ms hop. The first four bands form the numerator. The denominator includes higher bands selected by the acoustic channels containing 90% of modulation energy. Set norm=True for 30 dB energy normalization. The default max_cf is 128 Hz with norm=False and 30 Hz with norm=True, following the executable reference. The time-domain path uses fast=False. Waveform time is the final axis. A single waveform returns a one-element score vector.
+Estimate acoustic envelopes with four second-order gammatone sections and a Hilbert transform when fast=False. With fast=True, use a 10 ms Hann-windowed magnitude FFT, a 2.5 ms hop, and gammatone response weights, following Gammatone 1.0.3. Filter either set of envelopes into eight modulation bands. Average squared windowed modulation amplitudes over 256 ms frames with a 64 ms hop. Divide energy in the first four bands by the selected higher-band energy. Select the higher bands using the acoustic bandwidth that first exceeds 90% of energy. Set norm=True for 30 dB energy normalization. The default max_cf is 128 Hz with norm=False and 30 Hz with norm=True. Waveform time is the final axis. A single waveform returns a one-element score vector. The FFT mode is available since 0.13.0.
 
 <div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><msubsup><mo>&#x02211;</mo><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mn>4</mn></mrow></msubsup><msub><mover><mi>E</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi>c</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><msubsup><mo>&#x02211;</mo><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>5</mn></mrow><mrow><msup><mi>m</mi><mo>&#x0002A;</mo></msup></mrow></msubsup><msub><mover><mi>E</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi>c</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub></mrow></mfrac></mrow></math></div>
 

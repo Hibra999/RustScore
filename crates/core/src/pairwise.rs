@@ -2,6 +2,7 @@
 
 use crate::{MetricError, Result};
 
+pub mod sklearn;
 pub mod torch;
 
 type Rows = [Vec<f64>];
@@ -174,38 +175,40 @@ pub fn nan_euclidean_distances(
         ));
     }
     let nan_marker = missing_values.is_nan();
-    let present = |value: f64| {
-        if nan_marker {
-            !value.is_nan()
-        } else {
-            value != missing_values
-        }
-    };
     let matrices = Matrices::new(
         x,
         y,
         |value| value.is_finite() || (nan_marker && value.is_nan()),
         "input matrices must contain finite numbers or the selected missing marker",
     )?;
-    Ok(matrices.pairwise(|left, right| {
-        let mut overlap = 0;
-        let mut norm = 0.0_f64;
-        for (&a, &b) in left.iter().zip(right) {
-            if present(a) && present(b) {
-                overlap += 1;
-                norm = norm.hypot(a - b);
-            }
-        }
-        if overlap == 0 {
-            return f64::NAN;
-        }
-        let weighted = norm * (matrices.features as f64 / overlap as f64).sqrt();
-        if squared {
-            weighted.powi(2)
+    Ok(matrices.pairwise(|left, right| nan_euclidean(left, right, squared, missing_values)))
+}
+
+fn nan_euclidean(left: &[f64], right: &[f64], squared: bool, missing: f64) -> f64 {
+    let present = |value: f64| {
+        if missing.is_nan() {
+            !value.is_nan()
         } else {
-            weighted
+            value != missing
         }
-    }))
+    };
+    let mut overlap = 0;
+    let mut norm = 0.0_f64;
+    for (&a, &b) in left.iter().zip(right) {
+        if present(a) && present(b) {
+            overlap += 1;
+            norm = norm.hypot(a - b);
+        }
+    }
+    if overlap == 0 {
+        return f64::NAN;
+    }
+    let weighted = norm * (left.len() as f64 / overlap as f64).sqrt();
+    if squared {
+        weighted.powi(2)
+    } else {
+        weighted
+    }
 }
 
 /// Angular separation of latitude/longitude rows in radians.
@@ -216,14 +219,16 @@ pub fn haversine_distances(x: &Rows, y: Option<&Rows>) -> Result<Vec<Vec<f64>>> 
             "haversine requires exactly two features per row",
         ));
     }
-    Ok(matrices.pairwise(|left, right| {
-        let half_latitude = (right[0] * 0.5 - left[0] * 0.5).sin();
-        let half_longitude = (right[1] * 0.5 - left[1] * 0.5).sin();
-        let haversine = (half_latitude.powi(2)
-            + left[0].cos() * right[0].cos() * half_longitude.powi(2))
-        .clamp(0.0, 1.0);
-        2.0 * haversine.sqrt().atan2((1.0 - haversine).sqrt())
-    }))
+    Ok(matrices.pairwise(haversine))
+}
+
+fn haversine(left: &[f64], right: &[f64]) -> f64 {
+    let half_latitude = (right[0] * 0.5 - left[0] * 0.5).sin();
+    let half_longitude = (right[1] * 0.5 - left[1] * 0.5).sin();
+    let haversine = (half_latitude.powi(2)
+        + left[0].cos() * right[0].cos() * half_longitude.powi(2))
+    .clamp(0.0, 1.0);
+    2.0 * haversine.sqrt().atan2((1.0 - haversine).sqrt())
 }
 
 /// Manhattan (L1) distance for each combination of feature rows.
@@ -301,7 +306,16 @@ pub fn polynomial_kernel(
     }
     let matrices = Matrices::finite(x, y)?;
     let gamma = gamma_or_default(gamma, 1.0 / matrices.features as f64)?;
-    Ok(matrices.pairwise(|left, right| shifted_dot(left, right, gamma, coef0).powf(degree)))
+    Ok(polynomial_scores(&matrices, degree, gamma, coef0))
+}
+
+fn polynomial_scores(
+    matrices: &Matrices<'_>,
+    degree: f64,
+    gamma: f64,
+    coef0: f64,
+) -> Vec<Vec<f64>> {
+    matrices.pairwise(|left, right| shifted_dot(left, right, gamma, coef0).powf(degree))
 }
 
 /// Hyperbolic tangent of the scaled and shifted dot product.
@@ -316,7 +330,11 @@ pub fn sigmoid_kernel(
     }
     let matrices = Matrices::finite(x, y)?;
     let gamma = gamma_or_default(gamma, 1.0 / matrices.features as f64)?;
-    Ok(matrices.pairwise(|left, right| shifted_dot(left, right, gamma, coef0).tanh()))
+    Ok(sigmoid_scores(&matrices, gamma, coef0))
+}
+
+fn sigmoid_scores(matrices: &Matrices<'_>, gamma: f64, coef0: f64) -> Vec<Vec<f64>> {
+    matrices.pairwise(|left, right| shifted_dot(left, right, gamma, coef0).tanh())
 }
 
 /// Radial basis function kernel with squared Euclidean distances.
@@ -367,6 +385,10 @@ pub fn chi2_kernel(x: &Rows, y: Option<&Rows>, gamma: f64) -> Result<Vec<Vec<f64
     if gamma <= 0.0 || !gamma.is_finite() {
         return Err(MetricError::new("gamma must be positive and finite"));
     }
+    chi2_kernel_finite(x, y, gamma)
+}
+
+fn chi2_kernel_finite(x: &Rows, y: Option<&Rows>, gamma: f64) -> Result<Vec<Vec<f64>>> {
     Ok(chi2_input(x, y)?.pairwise(|left, right| (-chi2_distance(left, right, gamma)).exp()))
 }
 

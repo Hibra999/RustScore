@@ -3,6 +3,7 @@
 use super::translation::{tokenize, Tokenization};
 use super::{levenshtein, ngrams, validate_pairs, whitespace};
 use crate::{pairwise::torch::unit_rows, MetricError, Result};
+use std::collections::HashMap;
 
 fn centered_unit_rows(embeddings: &[Vec<f64>], width: usize) -> Result<Vec<Vec<f64>>> {
     let mut mean = vec![0.0; width];
@@ -145,9 +146,33 @@ pub fn covost2_bleu(
     smoothing: BleuSmoothing,
     use_effective_order: bool,
 ) -> Result<f64> {
-    validate_pairs(reference, prediction)?;
-    if reference.is_empty() {
-        return Err(MetricError::new("CoVoST2 requires a nonempty corpus"));
+    let reference: Vec<_> = reference.iter().map(std::slice::from_ref).collect();
+    standard_corpus_bleu(
+        &reference,
+        prediction,
+        tokenization,
+        lowercase,
+        smoothing,
+        use_effective_order,
+    )
+}
+
+/// SacreBLEU score with nearest reference lengths and maximum clipped n-gram frequencies.
+pub fn standard_corpus_bleu(
+    references: &[&[&str]],
+    prediction: &[&str],
+    tokenization: Tokenization,
+    lowercase: bool,
+    smoothing: BleuSmoothing,
+    use_effective_order: bool,
+) -> Result<f64> {
+    if references.is_empty()
+        || references.len() != prediction.len()
+        || references.iter().any(|row| row.is_empty())
+    {
+        return Err(MetricError::new(
+            "BLEU requires a nonempty corpus and one or more references per prediction",
+        ));
     }
     if let BleuSmoothing::Floor(value) | BleuSmoothing::AddK(value) = smoothing {
         if !value.is_finite() || value < 0.0 {
@@ -168,15 +193,28 @@ pub fn covost2_bleu(
     let mut totals = [0.0; 4];
     let mut truth_length = 0;
     let mut pred_length = 0;
-    for (&truth, &prediction) in reference.iter().zip(prediction) {
-        let truth = prepare(truth);
+    for (&truth, &prediction) in references.iter().zip(prediction) {
+        let truth: Vec<_> = truth.iter().map(|sentence| prepare(sentence)).collect();
         let prediction = prepare(prediction);
-        let truth: Vec<_> = truth.split_whitespace().collect();
         let prediction: Vec<_> = prediction.split_whitespace().collect();
-        truth_length += truth.len();
+        let truth: Vec<Vec<_>> = truth
+            .iter()
+            .map(|sentence| sentence.split_whitespace().collect())
+            .collect();
+        truth_length += truth
+            .iter()
+            .map(Vec::len)
+            .min_by_key(|&length| (length.abs_diff(prediction.len()), length))
+            .expect("reference groups are nonempty");
         pred_length += prediction.len();
         for order in 1..=4.min(prediction.len()) {
-            let expected = ngrams(&truth, order);
+            let mut expected = HashMap::new();
+            for truth in &truth {
+                for (gram, count) in ngrams(truth, order) {
+                    let maximum = expected.entry(gram).or_default();
+                    *maximum = count.max(*maximum);
+                }
+            }
             let overlap: usize = ngrams(&prediction, order)
                 .into_iter()
                 .map(|(gram, count)| count.min(expected.get(gram).copied().unwrap_or_default()))

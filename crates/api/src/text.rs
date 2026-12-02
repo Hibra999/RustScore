@@ -2,6 +2,7 @@ use crate::{Options, Value};
 use rustscore_core::text::{self, BleuOptions, ChrfOptions, ExactMatchOptions, SpeechMetric};
 use rustscore_core::{MetricError, Result};
 
+mod evaluate_13;
 mod meteor;
 mod sequence;
 mod translation;
@@ -12,6 +13,9 @@ pub fn evaluate(
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
+    if matches!(name, "competition_math" | "wiki_split" | "evaluate_squad") {
+        return evaluate_13::evaluate(name, y_true, y_pred, options);
+    }
     if name == "meteor" {
         return meteor::evaluate(y_true, y_pred, options);
     }

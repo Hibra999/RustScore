@@ -200,14 +200,14 @@ dependencies = [
 
 [[package]]
 name = "rustscore-api"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "rustscore-core",
 ]
 
 [[package]]
 name = "rustscore-core"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "libm",
  "nalgebra",
@@ -216,7 +216,7 @@ dependencies = [
 
 [[package]]
 name = "rustscore-r"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "extendr-api",
  "rustscore-api",

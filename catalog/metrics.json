@@ -25494,8 +25494,8 @@
     "family": "audio",
     "id": "speech_reverberation_modulation_energy_ratio",
     "since": "0.12.0",
-    "summary": "Speech-to-reverberation modulation energy ratio from a time-domain gammatone filterbank.",
-    "formula": "Apply four second-order gammatone sections to each acoustic channel, then take its Hilbert envelope and filter it into eight modulation bands. Average squared windowed modulation amplitudes across 256 ms frames with a 64 ms hop. The first four bands form the numerator. The denominator includes higher bands selected by the acoustic channels containing 90% of modulation energy. Set norm=True for 30 dB energy normalization. The default max_cf is 128 Hz with norm=False and 30 Hz with norm=True, following the executable reference. The time-domain path uses fast=False. Waveform time is the final axis. A single waveform returns a one-element score vector.",
+    "summary": "Speech-to-reverberation modulation energy ratio with time-domain and FFT gammatone analysis.",
+    "formula": "Estimate acoustic envelopes with four second-order gammatone sections and a Hilbert transform when fast=False. With fast=True, use a 10 ms Hann-windowed magnitude FFT, a 2.5 ms hop, and gammatone response weights, following Gammatone 1.0.3. Filter either set of envelopes into eight modulation bands. Average squared windowed modulation amplitudes over 256 ms frames with a 64 ms hop. Divide energy in the first four bands by the selected higher-band energy. Select the higher bands using the acoustic bandwidth that first exceeds 90% of energy. Set norm=True for 30 dB energy normalization. The default max_cf is 128 Hz with norm=False and 30 Hz with norm=True. Waveform time is the final axis. A single waveform returns a one-element score vector. The FFT mode is available since 0.13.0.",
     "arguments": [
       "waveform",
       "fs"
@@ -25529,11 +25529,7 @@
     "aliases": [
       "srmr"
     ],
-    "upstream_partial": {
-      "torchmetrics": [
-        "speech_reverberation_modulation_energy_ratio"
-      ]
-    },
+    "upstream_partial": {},
     "example": {
       "y_true": [
         -0.24454365079365079,
@@ -25596,6 +25592,804 @@
         0.5891053566465577
       ],
       "abs_tol": 1e-08
+    },
+    "upstream": {
+      "torchmetrics": [
+        "speech_reverberation_modulation_energy_ratio"
+      ]
+    }
+  },
+  {
+    "family": "clustering",
+    "id": "sklearn_normalized_mutual_info_score",
+    "since": "0.13.0",
+    "summary": "Normalized mutual information with scikit-learn defaults.",
+    "formula": "Divide mutual information by a generalized mean of the two label entropies. The default is arithmetic. Choose min, geometric, arithmetic, or max. Two empty partitions score one. Labels can be integers or text.",
+    "arguments": [
+      "labels_true",
+      "labels_pred"
+    ],
+    "params": [
+      [
+        "average_method",
+        "arithmetic"
+      ]
+    ],
+    "upstream_partial": {
+      "sklearn": [
+        "normalized_mutual_info_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "y_pred": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "options": {},
+      "expected": 0.4920936619047235
+    }
+  },
+  {
+    "family": "pairwise",
+    "id": "pairwise_distances",
+    "since": "0.13.0",
+    "summary": "Compute a dense distance matrix.",
+    "formula": "Compute a distance for each pair of rows. Omit y for self-comparisons. A precomputed input must be a nonnegative matrix with one column per candidate. Dense float64 distances for euclidean/l2, sqeuclidean, manhattan/cityblock/l1, cosine, haversine, nan_euclidean, minkowski, chebyshev, hamming, and canberra. Supply squared, missing_values, or p directly where applicable.",
+    "params": [
+      [
+        "metric",
+        "euclidean"
+      ],
+      [
+        "squared",
+        null
+      ],
+      [
+        "missing_values",
+        null
+      ],
+      [
+        "p",
+        null
+      ]
+    ],
+    "example": {
+      "y_true": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "y_pred": [
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "options": {
+        "metric": "chebyshev"
+      },
+      "expected": [
+        [
+          4,
+          8
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    }
+  },
+  {
+    "family": "pairwise",
+    "id": "pairwise_kernels",
+    "since": "0.13.0",
+    "summary": "Compute a dense kernel matrix.",
+    "formula": "Compute a kernel value for each pair of rows. Supports linear, polynomial/poly, sigmoid, rbf, laplacian, cosine, additive_chi2, chi2, and precomputed. Omit y for self-comparisons. Set filter_params to ignore parameters the selected kernel does not accept. gamma, degree, and coef0 accept finite numbers.",
+    "params": [
+      [
+        "metric",
+        "linear"
+      ],
+      [
+        "filter_params",
+        false
+      ],
+      [
+        "gamma",
+        null
+      ],
+      [
+        "degree",
+        null
+      ],
+      [
+        "coef0",
+        null
+      ],
+      [
+        "dense_output",
+        null
+      ]
+    ],
+    "example": {
+      "y_true": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "y_pred": [
+        [
+          1
+        ],
+        [
+          4
+        ]
+      ],
+      "options": {
+        "metric": "rbf",
+        "gamma": 0.5
+      },
+      "expected": [
+        [
+          0.6065306597126334,
+          0.00033546262790251185
+        ],
+        [
+          0.6065306597126334,
+          0.1353352832366127
+        ]
+      ]
+    }
+  },
+  {
+    "family": "pairwise",
+    "id": "paired_distances",
+    "since": "0.13.0",
+    "summary": "Compute the distances between corresponding rows.",
+    "formula": "Compute one distance per pair of corresponding rows using euclidean/l2, manhattan/cityblock/l1, or cosine. Paired cosine uses half the squared Euclidean distance between normalized rows.",
+    "params": [
+      [
+        "metric",
+        "euclidean"
+      ]
+    ],
+    "example": {
+      "y_true": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "options": {
+        "metric": "cosine"
+      },
+      "expected": [
+        0.5,
+        1
+      ]
+    }
+  },
+  {
+    "family": "pairwise",
+    "id": "pairwise_distances_argmin",
+    "since": "0.13.0",
+    "summary": "Find the index of a closest row.",
+    "formula": "Use axis 1 to search y for each x row, or axis 0 to search x for each y row. Indices are zero-based. Dense float64 distances for euclidean/l2, sqeuclidean, manhattan/cityblock/l1, cosine, haversine, nan_euclidean, minkowski, chebyshev, hamming, and canberra. Supply squared, missing_values, or p directly where applicable.",
+    "params": [
+      [
+        "axis",
+        1
+      ],
+      [
+        "metric",
+        "euclidean"
+      ],
+      [
+        "squared",
+        null
+      ],
+      [
+        "missing_values",
+        null
+      ],
+      [
+        "p",
+        null
+      ]
+    ],
+    "example": {
+      "y_true": [
+        [
+          0
+        ],
+        [
+          7
+        ]
+      ],
+      "y_pred": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          6
+        ]
+      ],
+      "options": {},
+      "expected": [
+        0,
+        2
+      ]
+    },
+    "requires_y": true
+  },
+  {
+    "family": "pairwise",
+    "id": "pairwise_distances_argmin_min",
+    "since": "0.13.0",
+    "summary": "Find the index and distance of a closest row.",
+    "formula": "Use axis 1 to search y for each x row, or axis 0 to search x for each y row. Indices are zero-based. Dense float64 distances for euclidean/l2, sqeuclidean, manhattan/cityblock/l1, cosine, haversine, nan_euclidean, minkowski, chebyshev, hamming, and canberra. Supply squared, missing_values, or p directly where applicable. Return two vectors in a list, indices followed by minimum distances.",
+    "params": [
+      [
+        "axis",
+        1
+      ],
+      [
+        "metric",
+        "euclidean"
+      ],
+      [
+        "squared",
+        null
+      ],
+      [
+        "missing_values",
+        null
+      ],
+      [
+        "p",
+        null
+      ]
+    ],
+    "example": {
+      "y_true": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "y_pred": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          6
+        ]
+      ],
+      "options": {
+        "axis": 0
+      },
+      "expected": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          4
+        ]
+      ]
+    },
+    "requires_y": true,
+    "series": true
+  },
+  {
+    "family": "text",
+    "id": "competition_math",
+    "since": "0.13.0",
+    "arguments": [
+      "references",
+      "predictions"
+    ],
+    "summary": "Competition MATH accuracy after canonicalizing LaTeX notation.",
+    "formula": "Apply the benchmark's notation rules to each answer pair. These include short fraction and square-root forms, certain units, and decimal one-half. Count exact equality after normalization. Malformed notation uses the original strings. Fractions are compared by their normalized terms.",
+    "params": [],
+    "upstream": {
+      "evaluate": [
+        "metrics/competition_math"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "\\frac{1}{2}",
+        "\\sqrt{2}",
+        "\\frac{1}{2}"
+      ],
+      "y_pred": [
+        ".5",
+        "\\sqrt2",
+        "2/4"
+      ],
+      "options": {},
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "text",
+    "id": "wiki_split",
+    "since": "0.13.0",
+    "arguments": [
+      "references",
+      "predictions"
+    ],
+    "summary": "WikiSplit SARI, corpus SacreBLEU and normalized exact match.",
+    "formula": "Combine SARI, SacreBLEU using 13a and exponential smoothing, and normalized exact match. Provide each original sentence as sources and the same number of reference strings for every prediction. Scores are on a 0–100 scale and return as parallel lists of names and values. Article removal uses Rust Unicode word boundaries, which can differ for some combining marks.",
+    "params": [
+      [
+        "sources"
+      ]
+    ],
+    "nested": true,
+    "upstream_partial": {
+      "evaluate": [
+        "metrics/wiki_split"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          "About 95 species are currently known ."
+        ]
+      ],
+      "y_pred": [
+        "About 95 you now get in ."
+      ],
+      "options": {
+        "sources": [
+          "About 95 species are currently accepted ."
+        ]
+      },
+      "expected": [
+        [
+          "sari",
+          "sacrebleu",
+          "exact"
+        ],
+        [
+          21.805555555555557,
+          14.535768424205482,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "family": "text",
+    "id": "evaluate_squad",
+    "since": "0.13.0",
+    "arguments": [
+      "references",
+      "predictions"
+    ],
+    "summary": "Evaluate SQuAD 1.1 exact match and token F1 with question ID alignment.",
+    "formula": "Select the best normalized exact match and token F1 across a question's reference answers. Empty normalized answers give zero token F1. Align by position or provide both reference_ids and prediction_ids. Missing predictions count as zero. If a prediction ID is repeated, its last value is used. Return parallel lists of names and 0–100 scores. Article removal uses Rust Unicode word boundaries, which can differ for some combining marks.",
+    "params": [
+      [
+        "reference_ids",
+        null
+      ],
+      [
+        "prediction_ids",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream_partial": {
+      "evaluate": [
+        "metrics/squad"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          "the"
+        ],
+        [
+          "A red apple"
+        ],
+        [
+          "blue"
+        ]
+      ],
+      "y_pred": [
+        "red apple",
+        "!"
+      ],
+      "options": {
+        "reference_ids": [
+          "empty",
+          "fruit",
+          "missing"
+        ],
+        "prediction_ids": [
+          "fruit",
+          "empty"
+        ]
+      },
+      "expected": [
+        [
+          "exact_match",
+          "f1"
+        ],
+        [
+          66.66666666666667,
+          33.333333333333336
+        ]
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "yardstick_mae",
+    "since": "0.13.0",
+    "summary": "Yardstick mean absolute error.",
+    "formula": "Average the absolute residuals. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.",
+    "arguments": [
+      "truth",
+      "estimate"
+    ],
+    "params": [
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ]
+    ],
+    "upstream": {
+      "yardstick": [
+        "mae"
+      ]
+    },
+    "example": {
+      "y_true": [
+        5,
+        10
+      ],
+      "y_pred": [
+        4,
+        6
+      ],
+      "options": {},
+      "expected": 2.5
+    }
+  },
+  {
+    "family": "regression",
+    "id": "yardstick_mse",
+    "since": "0.13.0",
+    "summary": "Yardstick mean squared error.",
+    "formula": "Average the squared residuals. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.",
+    "arguments": [
+      "truth",
+      "estimate"
+    ],
+    "params": [
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ]
+    ],
+    "upstream": {
+      "yardstick": [
+        "mse"
+      ]
+    },
+    "example": {
+      "y_true": [
+        5,
+        10
+      ],
+      "y_pred": [
+        4,
+        6
+      ],
+      "options": {},
+      "expected": 8.5
+    }
+  },
+  {
+    "family": "regression",
+    "id": "yardstick_rmse",
+    "since": "0.13.0",
+    "summary": "Yardstick root mean squared error.",
+    "formula": "Take the square root after averaging squared residuals. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.",
+    "arguments": [
+      "truth",
+      "estimate"
+    ],
+    "params": [
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ]
+    ],
+    "upstream": {
+      "yardstick": [
+        "rmse"
+      ]
+    },
+    "example": {
+      "y_true": [
+        5,
+        10
+      ],
+      "y_pred": [
+        4,
+        6
+      ],
+      "options": {},
+      "expected": 2.9154759474226504
+    }
+  },
+  {
+    "family": "regression",
+    "id": "yardstick_mape",
+    "since": "0.13.0",
+    "summary": "Yardstick mean absolute percentage error.",
+    "formula": "Average absolute relative errors and multiply by 100. Zero truth uses IEEE division. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.",
+    "arguments": [
+      "truth",
+      "estimate"
+    ],
+    "params": [
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ]
+    ],
+    "upstream": {
+      "yardstick": [
+        "mape"
+      ]
+    },
+    "example": {
+      "y_true": [
+        5,
+        10
+      ],
+      "y_pred": [
+        4,
+        6
+      ],
+      "options": {},
+      "expected": 30.0
+    }
+  },
+  {
+    "family": "regression",
+    "id": "yardstick_msd",
+    "since": "0.13.0",
+    "summary": "Yardstick mean signed deviation.",
+    "formula": "Average truth minus estimate. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.",
+    "arguments": [
+      "truth",
+      "estimate"
+    ],
+    "params": [
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ]
+    ],
+    "upstream": {
+      "yardstick": [
+        "msd"
+      ]
+    },
+    "example": {
+      "y_true": [
+        5,
+        10
+      ],
+      "y_pred": [
+        4,
+        6
+      ],
+      "options": {},
+      "expected": 2.5
+    }
+  },
+  {
+    "family": "regression",
+    "id": "yardstick_huber_loss",
+    "since": "0.13.0",
+    "summary": "Yardstick Huber loss.",
+    "formula": "Take the weighted mean of the Huber cost. Delta zero is allowed. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.",
+    "arguments": [
+      "truth",
+      "estimate"
+    ],
+    "params": [
+      [
+        "delta",
+        1.0
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ]
+    ],
+    "upstream": {
+      "yardstick": [
+        "huber_loss"
+      ]
+    },
+    "example": {
+      "y_true": [
+        5,
+        10
+      ],
+      "y_pred": [
+        4,
+        6
+      ],
+      "options": {},
+      "expected": 2.0
+    }
+  },
+  {
+    "family": "regression",
+    "id": "yardstick_mase",
+    "since": "0.13.0",
+    "summary": "Yardstick mean absolute scaled error.",
+    "formula": "Scale each residual by mae_train when supplied. Otherwise compute the unweighted mean absolute difference at lag m on complete truth values. Zero scale uses IEEE division. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.",
+    "arguments": [
+      "truth",
+      "estimate"
+    ],
+    "params": [
+      [
+        "m",
+        1
+      ],
+      [
+        "mae_train",
+        null
+      ],
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ]
+    ],
+    "upstream": {
+      "yardstick": [
+        "mase"
+      ]
+    },
+    "example": {
+      "y_true": [
+        5,
+        10
+      ],
+      "y_pred": [
+        4,
+        6
+      ],
+      "options": {},
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "regression",
+    "id": "yardstick_rsq_trad",
+    "since": "0.13.0",
+    "summary": "Yardstick coefficient of determination.",
+    "formula": "Compare weighted residual variation to weighted reference variation. A constant reference produces NaN or negative infinity. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.",
+    "arguments": [
+      "truth",
+      "estimate"
+    ],
+    "params": [
+      [
+        "na_rm",
+        true
+      ],
+      [
+        "case_weights",
+        null
+      ]
+    ],
+    "upstream": {
+      "yardstick": [
+        "rsq_trad"
+      ]
+    },
+    "example": {
+      "y_true": [
+        5,
+        10
+      ],
+      "y_pred": [
+        4,
+        6
+      ],
+      "options": {},
+      "expected": -0.36
     }
   }
 ]

@@ -1,4 +1,4 @@
-//! Time-domain speech-to-reverberation modulation energy ratio (SRMR).
+//! Time-domain and FFT-based speech-to-reverberation modulation energy ratio.
 
 use crate::{MetricError, Result};
 use nalgebra::Complex;
@@ -70,20 +70,23 @@ fn acoustic_channel(center: f64, fs: f64) -> AcousticChannel {
         a: [-2.0 * decay * cos, decay * decay],
     });
     // Evaluate the four sections' transfer function at their common center frequency.
-    let shift = unit_circle(-angle);
-    let denominator =
-        Complex::new(1.0, 0.0) + shift * sections[0].a[0] + shift * shift * sections[0].a[1];
-    let gain = sections
-        .iter()
-        .map(|section| {
-            ((Complex::new(section.b[0], 0.0) + shift * section.b[1]) / denominator).norm()
-        })
-        .product();
+    let gain = bank_response(&sections, unit_circle(-angle));
     AcousticChannel {
         sections,
         gain,
         erb,
     }
+}
+
+fn bank_response(sections: &[Biquad; 4], shift: Complex64) -> f64 {
+    let denominator =
+        Complex::new(1.0, 0.0) + shift * sections[0].a[0] + shift * shift * sections[0].a[1];
+    sections
+        .iter()
+        .map(|section| {
+            ((Complex::new(section.b[0], 0.0) + shift * section.b[1]) / denominator).norm()
+        })
+        .product()
 }
 
 fn fft_radix_two(values: &mut [Complex64], roots: &[Complex64], inverse: bool) {
@@ -192,20 +195,145 @@ impl FourierPlan {
     }
 }
 
+struct TimeDomain {
+    plan: FourierPlan,
+    analytic: Vec<Complex64>,
+    scratch: Vec<Complex64>,
+    envelope: Vec<f64>,
+    filtered: Vec<f64>,
+}
+
+impl TimeDomain {
+    fn new(length: usize) -> Result<Self> {
+        let fft_length = length
+            .div_ceil(16)
+            .checked_mul(16)
+            .ok_or_else(|| MetricError::new("SRMR FFT length is too large"))?;
+        let plan = FourierPlan::new(fft_length)?;
+        Ok(Self {
+            analytic: vec![Complex::default(); fft_length],
+            scratch: vec![Complex::default(); plan.kernel.len()],
+            envelope: vec![0.0; length],
+            filtered: vec![0.0; length],
+            plan,
+        })
+    }
+
+    fn analyze(&mut self, wave: &[f64], channel: &AcousticChannel) -> &[f64] {
+        self.envelope.copy_from_slice(wave);
+        for section in &channel.sections {
+            section.filter(&self.envelope, &mut self.filtered, true);
+            std::mem::swap(&mut self.filtered, &mut self.envelope);
+        }
+        for value in &mut self.envelope {
+            *value /= channel.gain;
+        }
+        self.plan
+            .analytic_envelope(&self.envelope, &mut self.analytic, &mut self.scratch);
+        for (value, &sample) in self.envelope.iter_mut().zip(&self.analytic) {
+            *value = sample.norm();
+        }
+        &self.envelope
+    }
+}
+
+fn fft_gammatonegram(wave: &[f64], fs: f64, channels: &[AcousticChannel]) -> Result<Vec<Vec<f64>>> {
+    let frame_width = (0.010 * fs).round() as usize;
+    let hop = (0.0025 * fs).round() as usize;
+    let fft = ((0.020 * fs).ceil() as usize)
+        .checked_next_power_of_two()
+        .ok_or_else(|| MetricError::new("SRMR FFT length is too large"))?;
+    if hop == 0 || wave.len() < fft {
+        return Err(MetricError::new(
+            "fast SRMR requires a positive gammatonegram hop and one FFT window",
+        ));
+    }
+    let bins = fft / 2 + 1;
+    let phases = (0..bins)
+        .map(|index| unit_circle(-TAU * index as f64 / fft as f64))
+        .collect::<Vec<_>>();
+    let weights = channels
+        .iter()
+        .rev()
+        .map(|channel| {
+            phases
+                .iter()
+                .map(|&phase| bank_response(&channel.sections, phase) / channel.gain)
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
+    let half_width = frame_width / 2;
+    let middle = fft / 2;
+    let window = (0..fft)
+        .map(|index| {
+            let distance = index.abs_diff(middle);
+            if distance < half_width.min(middle) {
+                0.5 * (1.0 + (PI * distance as f64 / half_width as f64).cos())
+            } else {
+                0.0
+            }
+        })
+        .collect::<Vec<_>>();
+    let columns = (wave.len() - fft) / hop + 1;
+    let mut envelopes = vec![vec![0.0; columns]; channels.len()];
+    let mut spectrum = vec![Complex::default(); fft];
+    let mut magnitudes = vec![0.0; bins];
+    // Gammatone allocates the last column but leaves it zero when the final FFT window fits exactly.
+    for (column, start) in (0..wave.len() - fft).step_by(hop).enumerate() {
+        for (value, (&sample, &window)) in spectrum
+            .iter_mut()
+            .zip(wave[start..start + fft].iter().zip(&window))
+        {
+            *value = Complex::new(sample * window, 0.0);
+        }
+        fft_radix_two(&mut spectrum, &phases, false);
+        for (amplitude, &value) in magnitudes.iter_mut().zip(&spectrum) {
+            *amplitude = value.norm();
+        }
+        for (channel, weights) in envelopes.iter_mut().zip(&weights) {
+            channel[column] = magnitudes
+                .iter()
+                .zip(weights)
+                .map(|(amplitude, weight)| amplitude * weight)
+                .sum::<f64>()
+                / fft as f64;
+        }
+    }
+    Ok(envelopes)
+}
+
+enum Envelopes {
+    Time(TimeDomain),
+    Frequency(Vec<Vec<f64>>),
+}
+
 pub fn speech_reverberation_modulation_energy_ratio(
     wave: &[f64],
     options: &SrmrOptions,
 ) -> Result<f64> {
+    srmr(wave, options, false)
+}
+
+/// SRMR using the FFT approximation to gammatone subbands.
+pub fn speech_reverberation_modulation_energy_ratio_fast(
+    wave: &[f64],
+    options: &SrmrOptions,
+) -> Result<f64> {
+    srmr(wave, options, true)
+}
+
+fn srmr(wave: &[f64], options: &SrmrOptions, fast: bool) -> Result<f64> {
     let fs = options.fs as f64;
     let high = fs / 2.0;
+    let modulation_fs = if fast { 400.0 } else { fs };
     let max_cf = options
         .max_cf
         .unwrap_or(if options.norm { 30.0 } else { 128.0 });
-    let valid = |value: f64| value.is_finite() && value > 0.0 && value < high;
+    let valid = |value: f64, upper: f64| value.is_finite() && value > 0.0 && value < upper;
     if options.n_cochlear_filters == 0
-        || !valid(options.low_freq)
-        || !valid(options.min_cf)
-        || !valid(max_cf)
+        || !valid(options.low_freq, high)
+        || !valid(options.min_cf, modulation_fs / 2.0)
+        || !valid(max_cf, modulation_fs / 2.0)
         || options.min_cf > max_cf
         || wave.iter().any(|sample| !sample.is_finite())
     {
@@ -213,24 +341,14 @@ pub fn speech_reverberation_modulation_energy_ratio(
             "SRMR requires finite signals and positive ordered filter frequencies below Nyquist",
         ));
     }
-    let width = (0.256 * fs).ceil() as usize;
-    let hop = (0.064 * fs).ceil() as usize;
+    let width = (0.256 * modulation_fs).ceil() as usize;
+    let hop = (0.064 * modulation_fs).ceil() as usize;
     if wave.len() < width {
         return Err(MetricError::new(
             "SRMR requires one 256 ms modulation-energy frame",
         ));
     }
-    let frames = (wave.len() - width) / hop + 1;
-    let fft_length = wave
-        .len()
-        .div_ceil(16)
-        .checked_mul(16)
-        .ok_or_else(|| MetricError::new("SRMR FFT length is too large"))?;
-    let plan = FourierPlan::new(fft_length)?;
-    let mut analytic = vec![Complex::default(); fft_length];
-    let mut scratch = vec![Complex::default(); plan.kernel.len()];
-    let mut envelope = vec![0.0; wave.len()];
-    let mut filtered = vec![0.0; wave.len()];
+    let requested_frames = (wave.len() - width) / hop + 1;
     let window = (0..width)
         .map(|index| 0.54 - 0.46 * (TAU * index as f64 / (width + 1) as f64).cos())
         .collect::<Vec<_>>();
@@ -240,10 +358,10 @@ pub fn speech_reverberation_modulation_energy_ratio(
     let mut center = options.min_cf;
     let spacing = (max_cf / center).powf(1.0 / (CHANNELS - 1) as f64);
     let modulation: [(Biquad, f64); CHANNELS] = std::array::from_fn(|_| {
-        let w = (PI * center / fs).tan();
+        let w = (PI * center / modulation_fs).tan();
         let b = w / 2.0;
         let a0 = 1.0 + b + w * w;
-        let cut = center - b * fs / TAU;
+        let cut = center - b * modulation_fs / TAU;
         center *= spacing;
         (
             Biquad {
@@ -255,6 +373,47 @@ pub fn speech_reverberation_modulation_energy_ratio(
     });
 
     let n = options.n_cochlear_filters;
+    let base = EAR_Q * MIN_BANDWIDTH;
+    let log_spacing = (options.low_freq + base).ln() - (high + base).ln();
+    let mut channels = Vec::new();
+    channels
+        .try_reserve_exact(n)
+        .map_err(|_| MetricError::new("SRMR filterbank is too large"))?;
+    for index in 1..=n {
+        let center = (index as f64 / n as f64 * log_spacing).exp() * (high + base) - base;
+        let channel = acoustic_channel(center, fs);
+        if channel.gain <= 0.0 || !channel.gain.is_finite() {
+            return Err(MetricError::new(
+                "SRMR acoustic filter gain is outside the finite range",
+            ));
+        }
+        channels.push(channel);
+    }
+    let mut envelopes = if fast {
+        Envelopes::Frequency(fft_gammatonegram(&normalized_input, fs, &channels)?)
+    } else {
+        Envelopes::Time(TimeDomain::new(wave.len())?)
+    };
+    let envelope_length = match &envelopes {
+        Envelopes::Time(_) => wave.len(),
+        Envelopes::Frequency(envelopes) => envelopes[0].len(),
+    };
+    // Match TorchMetrics' padding and frame limit, both computed from the original sample count.
+    let padding = if fast {
+        (hop - wave.len() % hop) % hop
+    } else {
+        0
+    };
+    let padded_length = envelope_length
+        .checked_add(padding)
+        .ok_or_else(|| MetricError::new("SRMR padded envelope length is too large"))?;
+    if padded_length < width {
+        return Err(MetricError::new(
+            "SRMR requires one 256 ms modulation-energy frame",
+        ));
+    }
+    let frames = requested_frames.min((padded_length - width) / hop + 1);
+    let mut filtered = vec![0.0; padded_length];
     let energy_length = n
         .checked_mul(CHANNELS)
         .and_then(|len| len.checked_mul(frames))
@@ -263,32 +422,13 @@ pub fn speech_reverberation_modulation_energy_ratio(
     energies
         .try_reserve_exact(energy_length)
         .map_err(|_| MetricError::new("SRMR energy dimensions are too large"))?;
-    let base = EAR_Q * MIN_BANDWIDTH;
-    let log_spacing = (options.low_freq + base).ln() - (high + base).ln();
-    let mut bandwidths = Vec::with_capacity(n);
-    for index in 1..=n {
-        let center = (index as f64 / n as f64 * log_spacing).exp() * (high + base) - base;
-        let acoustic = acoustic_channel(center, fs);
-        if acoustic.gain <= 0.0 || !acoustic.gain.is_finite() {
-            return Err(MetricError::new(
-                "SRMR acoustic filter gain is outside the finite range",
-            ));
-        }
-        bandwidths.push(acoustic.erb);
-        envelope.copy_from_slice(&normalized_input);
-        for section in acoustic.sections {
-            section.filter(&envelope, &mut filtered, true);
-            std::mem::swap(&mut filtered, &mut envelope);
-        }
-        for sample in &mut envelope {
-            *sample /= acoustic.gain;
-        }
-        plan.analytic_envelope(&envelope, &mut analytic, &mut scratch);
-        for (destination, &sample) in envelope.iter_mut().zip(&analytic) {
-            *destination = sample.norm();
-        }
+    for (index, acoustic) in channels.iter().enumerate() {
+        let envelope = match &mut envelopes {
+            Envelopes::Time(bank) => bank.analyze(&normalized_input, acoustic),
+            Envelopes::Frequency(bank) => &bank[index],
+        };
         for (filter, _) in &modulation {
-            filter.filter(&envelope, &mut filtered, false);
+            filter.filter(envelope, &mut filtered[..envelope_length], false);
             for frame in 0..frames {
                 let start = frame * hop;
                 let energy = filtered[start..start + width]
@@ -326,19 +466,29 @@ pub fn speech_reverberation_modulation_energy_ratio(
     }
     let mut cumulative = 0.0;
     let energies_by_channel = mean_energies.as_chunks::<CHANNELS>().0;
+    // TorchMetrics uses reversed center bandwidths for both filterbank orders.
     let bandwidth = energies_by_channel
         .iter()
         .rev()
-        .zip(bandwidths.into_iter().rev())
+        .zip(channels.iter().rev().map(|channel| channel.erb))
         .find_map(|(bins, bandwidth)| {
             cumulative += bins.iter().sum::<f64>() * 100.0 / total;
             (cumulative > 90.0).then_some(bandwidth)
         })
         .ok_or_else(|| MetricError::new("SRMR could not locate 90% of modulation energy"))?;
-    let bands = modulation[4..]
-        .iter()
-        .take_while(|(_, cutoff)| bandwidth >= *cutoff)
-        .count();
+    let bands = if fast {
+        (4..7)
+            .find(|&i| modulation[i].1 <= bandwidth && modulation[i + 1].1 > bandwidth)
+            .map_or_else(
+                || if modulation[7].1 <= bandwidth { 4 } else { 0 },
+                |i| i - 3,
+            )
+    } else {
+        modulation[4..]
+            .iter()
+            .take_while(|(_, cutoff)| bandwidth >= *cutoff)
+            .count()
+    };
     if bands == 0 {
         return Err(MetricError::new(
             "SRMR effective bandwidth is below the fifth modulation cutoff",
@@ -428,5 +578,67 @@ mod tests {
         };
         assert!(speech_reverberation_modulation_energy_ratio(&[0.0; 2500], &options).is_err());
         assert!(speech_reverberation_modulation_energy_ratio(&[0.0; 128], &options).is_err());
+    }
+
+    #[test]
+    fn srmr_matches_frozen_torchmetrics_fft_path() {
+        for (n, fs, filters, low, min_cf, max_cf, norm, expected) in [
+            (
+                5856,
+                8000,
+                23,
+                125.0,
+                4.0,
+                None,
+                false,
+                7.675032600086652_f64,
+            ),
+            (
+                7001,
+                8000,
+                23,
+                125.0,
+                4.0,
+                None,
+                false,
+                7.648540145460742_f64,
+            ),
+            (10019, 16000, 23, 125.0, 4.0, None, false, 3.167944300383853),
+            (10019, 16000, 23, 125.0, 4.0, None, true, 0.6056806902685655),
+            (
+                15901,
+                44100,
+                16,
+                100.0,
+                5.0,
+                Some(96.0),
+                true,
+                0.3746061509310479,
+            ),
+            (
+                120,
+                400,
+                4,
+                50.0,
+                2.0,
+                Some(16.0),
+                false,
+                0.4504292090822746,
+            ),
+        ] {
+            let opts = SrmrOptions {
+                fs,
+                n_cochlear_filters: filters,
+                low_freq: low,
+                min_cf,
+                max_cf,
+                norm,
+            };
+            let got = speech_reverberation_modulation_energy_ratio_fast(&wave(n), &opts).unwrap();
+            assert!(
+                (got - expected).abs() < 1e-8 * expected.abs().max(1.0),
+                "{fs}: {got} differs from {expected}"
+            );
+        }
     }
 }

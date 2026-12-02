@@ -54,6 +54,7 @@ pub mod vmaf;
 pub mod yardstick_curves;
 pub mod yardstick_numeric;
 pub mod yardstick_probability;
+pub mod yardstick_residuals;
 
 use std::fmt;
 

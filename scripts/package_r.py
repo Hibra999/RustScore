@@ -19,6 +19,8 @@ def main() -> None:
         work = Path(directory)
         package = work / "rustscore"
         shutil.copytree(root / "bindings" / "r", package)
+        (package / "inst").mkdir(exist_ok=True)
+        shutil.copy2(root / "LICENSE", package / "inst" / "COPYRIGHTS")
         rust = package / "src" / "rust"
         for name in ("api", "core"):
             shutil.copytree(root / "crates" / name, rust / name)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0
+
+- Added dense pairwise distances, kernels, and nearest-row indexes, plus scikit-learn normalized mutual information.
+- Added eight weighted yardstick regression scores with missing-value handling.
+- Added Competition MATH, WikiSplit, and SQuAD evaluation, plus FFT-based SRMR.
+
 ## 0.12.0
 
 - Added labeled box-overlap reports for IoU, GIoU, DIoU, and CIoU across images.
