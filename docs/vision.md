@@ -16,6 +16,8 @@ For a labeled report across images, supply aligned `reference_detections` and `p
 
 For COCO-style mAP, include the image ID, class ID, and prediction confidence. This release reports overall bounding-box mAP for non-crowd references. Each threshold uses greedy matching by descending confidence within an image and class. [Bounding-box IoU](reference.md#intersection_over_union) · [Mean average precision](reference.md#mean_average_precision)
 
+For an area-stratified COCO report, group your detections by image. A reference instance contains its region, class ID, and optional crowd flag and reference area. Each prediction includes its region, class ID, and confidence. Use boxes with `iou_type="bbox"` or binary masks with `iou_type="segm"`. The report includes precision and recall by object size. [COCO detection report](reference.md#coco_detection_report)
+
 For panoptic quality, each pixel carries a category ID and an instance ID. Supply a batch of masks and identify the categories that use instance IDs (`things`) and those that use a single segment per category (`stuffs`). [Panoptic quality](reference.md#panoptic_quality)
 
 ## Image distributions

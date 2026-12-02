@@ -1,6 +1,6 @@
 # Metric reference
 
-RustScore exposes 446 definitions in Python and R.
+RustScore exposes 453 definitions in Python and R.
 
 Run `import rustscore` before using the Python examples.
 
@@ -5942,6 +5942,126 @@ rustscore::yardstick_conf_mat(truth = truth, estimate = estimate)
 
 Expected result is `[[0, 1], [[2, 1], [0, 1]]]`.
 
+### sklearn_accuracy_score
+
+Calculate the weighted fraction of correct predictions. Set normalize to false for a weighted count. Dense inputs accept class label vectors or Boolean and zero-one indicator matrices. In multilabel classification, every label in a row must match. With normalize=false and Boolean weights, return one if any positively weighted prediction is correct, or zero otherwise.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Accuracy</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mspace width="0.167em" /><mrow><mn mathvariant="double-struck">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+
+`sklearn_accuracy_score(y_true, y_pred, *, normalize=True, sample_weight=None)`
+
+```python
+y_true = [[0, 1], [1, 1], [1, 0]]
+y_pred = [[0, 1], [1, 0], [1, 0]]
+sample_weight = [1, 3, 2]
+rustscore.sklearn_accuracy_score(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight)
+```
+
+```r
+y_true <- matrix(c(0, 1, 1, 1, 1, 0), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(0, 1, 1, 0, 1, 0), nrow = 3, byrow = TRUE)
+sample_weight <- c(1, 3, 2)
+rustscore::sklearn_accuracy_score(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight)
+```
+
+Expected result is `0.5`.
+
+### sklearn_zero_one_loss
+
+Calculate the weighted fraction of incorrect predictions. Set normalize to false for a weighted count. Dense inputs accept class label vectors or Boolean and zero-one indicator matrices. In multilabel classification, every label in a row must match. With normalize=false and Boolean weights, subtract whether any positively weighted row matches from the number of true weights.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mn>0</mn><mo>&#x0002F;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mspace width="0.167em" /><mrow><mn mathvariant="double-struck">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02260;</mo><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+
+`sklearn_zero_one_loss(y_true, y_pred, *, normalize=True, sample_weight=None)`
+
+```python
+y_true = ['dog', 'fox', 'cat']
+y_pred = ['dog', 'dog', 'cat']
+sample_weight = [1, 3, 2]
+rustscore.sklearn_zero_one_loss(y_true=y_true, y_pred=y_pred, normalize=False, sample_weight=sample_weight)
+```
+
+```r
+y_true <- c("dog", "fox", "cat")
+y_pred <- c("dog", "dog", "cat")
+sample_weight <- c(1, 3, 2)
+rustscore::sklearn_zero_one_loss(y_true = y_true, y_pred = y_pred, normalize = FALSE, sample_weight = sample_weight)
+```
+
+Expected result is `3`.
+
+### sklearn_top_k_accuracy_score
+
+Calculate the weighted fraction or count of true labels in the top k scores. Larger class indices win ties. Multiclass score columns follow sorted class labels. Supply labels in sorted order if some classes are absent. For binary k equal to one, accept one score per row and predict the higher class above 0.5 if all scores are probabilities in [0, 1], or above zero otherwise. With normalize=false and Boolean weights, return one if any positively weighted prediction is correct, or zero otherwise.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo /><mrow><mi>A</mi><mi>c</mi><mi>c</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>c</mi><mi>y</mi><mi>@</mi></mrow><mi>k</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mspace width="0.167em" /><mrow><mn mathvariant="double-struck">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02208;</mo><msub><mo>Top</mo><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+
+`sklearn_top_k_accuracy_score(y_true, y_score, *, k=2, normalize=True, sample_weight=None, labels=None)`
+
+```python
+y_true = ['a', 'c', 'b', 'b']
+y_score = [[0.5, 0.5, 0.5], [0, 0.7, 0.7], [0.2, 0.2, 0.1], [0.1, 0.6, 0.6]]
+sample_weight = [1, 3, 4, 2]
+rustscore.sklearn_top_k_accuracy_score(y_true=y_true, y_score=y_score, k=1, sample_weight=sample_weight)
+```
+
+```r
+y_true <- c("a", "c", "b", "b")
+y_score <- matrix(c(0.5, 0.5, 0.5, 0, 0.7, 0.7, 0.2, 0.2, 0.1, 0.1, 0.6, 0.6), nrow = 4, byrow = TRUE)
+sample_weight <- c(1, 3, 4, 2)
+rustscore::sklearn_top_k_accuracy_score(y_true = y_true, y_score = y_score, k = 1, sample_weight = sample_weight)
+```
+
+Expected result is `0.7`.
+
+### evaluate_confusion_matrix
+
+Add each sample's weight to its reference row and prediction column. Infer labels in sorted order or use the supplied labels in order and exclude samples outside them. Use normalize='true', 'pred', or 'all' to divide by row, column, or total mass. The Evaluate multilabel configuration accepts a single column per sample; use multilabel_confusion_matrix for independent label columns.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>w</mi><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>a</mi><mo>&#x0002C;</mo><mspace width="0.167em" /><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0003D;</mo><mi>b</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
+
+`evaluate_confusion_matrix(references, predictions, *, labels=None, sample_weight=None, normalize=None)`
+
+```python
+references = [0, 1, 1, 0]
+predictions = [0, 0, 1, 1]
+labels = [1, 0]
+sample_weight = [2, 1, 3, 1]
+rustscore.evaluate_confusion_matrix(references=references, predictions=predictions, labels=labels, sample_weight=sample_weight, normalize='true')
+```
+
+```r
+references <- c(0, 1, 1, 0)
+predictions <- c(0, 0, 1, 1)
+labels <- c(1, 0)
+sample_weight <- c(2, 1, 3, 1)
+rustscore::evaluate_confusion_matrix(references = references, predictions = predictions, labels = labels, sample_weight = sample_weight, normalize = "true")
+```
+
+Expected result is `[[0.75, 0.25], [0.33333333, 0.66666667]]`.
+
+### evaluate_roc_auc
+
+Convert scores through Evaluate's float32 storage, group equal scores, and integrate the ROC curve by trapezoids. In binary mode the larger reference label is positive. Set max_fpr for a standardized partial area in binary or multilabel mode. Multiclass requires probability rows and multi_class='ovr' or 'ovo'. One-vs-rest supports macro, weighted, micro, or per-class averaging. One-vs-one uses macro or weighted averaging and has no sample weights. Multilabel also supports samples averaging.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></munderover><mfrac><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>x</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>z</mi><mi>j</mi></msub><mo>&#x0002B;</mo><msub><mi>z</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>A</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><msubsup><mo>&#x0222B;</mo><mn>0</mn><mi>p</mi></msubsup><mi>z</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>x</mi><mo>&#x02212;</mo><msup><mi>p</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mrow><mrow><mi>p</mi><mo>&#x02212;</mo><msup><mi>p</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`evaluate_roc_auc(references, prediction_scores, *, average='macro', sample_weight=None, max_fpr=None, multi_class='raise', labels=None)`
+
+```python
+references = [0, 0, 1, 1]
+prediction_scores = [0.1, 0.4, 0.35, 0.8]
+rustscore.evaluate_roc_auc(references=references, prediction_scores=prediction_scores, max_fpr=0.5)
+```
+
+```r
+references <- c(0, 0, 1, 1)
+prediction_scores <- c(0.1, 0.4, 0.35, 0.8)
+rustscore::evaluate_roc_auc(references = references, prediction_scores = prediction_scores, max_fpr = 0.5)
+```
+
+Expected result is `0.66666667`.
+
 ## Clustering
 
 ### adjusted_rand_index
@@ -6767,6 +6887,30 @@ rustscore::torchmetrics_mean_iou(reference_masks = reference_masks, predicted_ma
 ```
 
 Expected result is `[0.5]`.
+
+### torchmetrics_hausdorff_distance
+
+For each sample and class, compare foreground pixels or voxels with an exposed face. Use Euclidean, chessboard or taxicab distance with optional positive spacing per spatial axis. Directed scores go from prediction to reference. The symmetric score is the larger of the two directions. One empty surface yields infinity and two empty surfaces yield NaN. Index inputs have shape N×H×W or N×D×H×W. Channel inputs place the class axis immediately after N. Integer and Boolean channels are binary masks, while floating-point channels use argmax with ties resolved by the first channel. Mixed format pairs one of each encoding. Output is N by selected classes. Excluding background skips class zero when there is more than one class. Frozen TorchMetrics 1.9.0 parity is verified on square planar masks; RustScore also handles rectangular masks, volumes and entirely absent classes.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>P</mi><mo>&#x0002C;</mo><mi>T</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>max</mo><mrow><mi>p</mi><mo>&#x02208;</mo><mo>&#x02202;</mo><mi>P</mi></mrow></msub><msub><mo>min</mo><mrow><mi>t</mi><mo>&#x02208;</mo><mo>&#x02202;</mo><mi>T</mi></mrow></msub><msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x02016;</mo><mi>s</mi><mo>&#x02299;</mo><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02212;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x02016;</mo></mrow><mi>q</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>P</mi><mo>&#x0002C;</mo><mi>T</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>max</mo><mo stretchy="false">&#x0007B;</mo><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>P</mi><mo>&#x0002C;</mo><mi>T</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x0002C;</mo><mi>P</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007D;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mi>q</mi><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mo>&#x0221E;</mo><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
+
+`torchmetrics_hausdorff_distance(reference_masks, predicted_masks, *, num_classes, include_background=False, distance_metric='euclidean', spacing=None, directed=False, input_format='one-hot')`
+
+```python
+reference_masks = [[[1, 0], [0, 0]], [[0, 1], [0, 0]]]
+predicted_masks = [[[0, 0], [0, 1]], [[1, 0], [0, 0]]]
+spacing = [2, 1]
+rustscore.torchmetrics_hausdorff_distance(reference_masks=reference_masks, predicted_masks=predicted_masks, num_classes=2, input_format='index', distance_metric='taxicab', spacing=spacing)
+```
+
+```r
+reference_masks <- list(list(list(1, 0), list(0, 0)), list(list(0, 1), list(0, 0)))
+predicted_masks <- list(list(list(0, 0), list(0, 1)), list(list(1, 0), list(0, 0)))
+spacing <- c(2, 1)
+rustscore::torchmetrics_hausdorff_distance(reference_masks = reference_masks, predicted_masks = predicted_masks, num_classes = 2, input_format = "index", distance_metric = "taxicab", spacing = spacing)
+```
+
+Expected result is `[[3], [1]]`.
 
 ## Image comparison
 
@@ -7637,6 +7781,28 @@ rustscore::torchmetrics_complete_intersection_over_union(reference_detections = 
 ```
 
 Expected result is `[[ciou, ciou/cl_7, ciou/cl_8], [0.031746032, 0.031746032, 0]]`.
+
+### coco_detection_report
+
+Use aligned image lists. A reference record contains the box or binary mask, class ID, an optional crowd flag, and an optional reference area. A prediction record contains the box or mask, class ID, and confidence score. COCO matches predictions in confidence order. Crowd regions may absorb multiple detections and use intersection divided by prediction area. Average interpolated precision and recall over IoU thresholds. Results include all-size, small, medium, and large ranges and optionally one result per class. Detections on images without references still count as false positives when evaluated in a class with reference objects. Output contains parallel lists of names and values. Each call evaluates either bbox or segm summaries. The overall map uses the COCO maxDets=100 convention.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>mAP</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mi mathvariant="script">T</mi><mo stretchy="false">&#x0007C;</mo><mspace width="0.167em" /><mo stretchy="false">&#x0007C;</mo><mi mathvariant="script">C</mi><mo stretchy="false">&#x0007C;</mo><mspace width="0.167em" /><mo stretchy="false">&#x0007C;</mo><mi mathvariant="script">R</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x02208;</mo><mi mathvariant="script">T</mi></mrow></munder><munder><mo>&#x02211;</mo><mrow><mi>c</mi><mo>&#x02208;</mo><mi mathvariant="script">C</mi></mrow></munder><munder><mo>&#x02211;</mo><mrow><mi>r</mi><mo>&#x02208;</mo><mi mathvariant="script">R</mi></mrow></munder><msub><mo>max</mo><mrow><msup><mi>r</mi><mi>&#x02032;</mi></msup><mo>&#x02265;</mo><mi>r</mi></mrow></msub><msub><mo>Precision</mo><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>c</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><msup><mi>r</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`coco_detection_report(reference_instances, predicted_instances, *, iou_type='bbox', box_format='xyxy', iou_thresholds=None, rec_thresholds=None, max_detection_thresholds=None, average='macro', class_metrics=False)`
+
+```python
+reference_instances = [[[[0, 0, 20, 20], 1, False, 400]]]
+predicted_instances = [[[[0, 0, 20, 20], 1, 0.9]]]
+rustscore.coco_detection_report(reference_instances=reference_instances, predicted_instances=predicted_instances, class_metrics=True)
+```
+
+```r
+reference_instances <- list(list(list(list(0, 0, 20, 20), 1, FALSE, 400)))
+predicted_instances <- list(list(list(list(0, 0, 20, 20), 1, 0.9)))
+rustscore::coco_detection_report(reference_instances = reference_instances, predicted_instances = predicted_instances, class_metrics = TRUE)
+```
+
+Expected result is `[[map, map_50, map_75, map_small, map_medium, map_large, mar_1, mar_10, mar_100, mar_small, mar_medium, mar_large, map_per_class, mar_100_per_class, classes], [1, 1, 1, 1, -1, -1, 1, 1, 1, 1, -1, -1, [1], [1], [1]]]`.
 
 ## Shape comparison
 

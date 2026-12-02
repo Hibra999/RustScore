@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0
+
+- Added COCO precision and recall reports for boxes and instance masks, including crowd annotations and object sizes.
+- Added Hausdorff distance by sample and class, including rectangular masks and volumes.
+- Added scikit-learn accuracy, zero-one loss, and top-k accuracy, plus Evaluate confusion matrix and ROC AUC variants.
+
 ## 0.14.0
 
 - Added classification scores and confusion tables with yardstick case weights and factor levels.

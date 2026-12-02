@@ -5,6 +5,8 @@ use std::collections::{BTreeMap, BTreeSet};
 
 #[path = "classification_sklearn.rs"]
 pub mod sklearn;
+#[path = "classification_sklearn_accuracy.rs"]
+pub mod sklearn_accuracy;
 
 #[derive(Clone, Copy)]
 pub enum TargetPairs<'a> {
@@ -63,12 +65,7 @@ fn normalized(sum: f64, denominator: f64) -> Result<f64> {
     Ok(sum / denominator)
 }
 
-/// Zero-one loss compares each complete row in multilabel mode.
-pub fn zero_one_loss(
-    pairs: TargetPairs<'_>,
-    normalize: bool,
-    weights: Option<&[f64]>,
-) -> Result<f64> {
+fn correct_total_weight(pairs: TargetPairs<'_>, weights: Option<&[f64]>) -> Result<(f64, f64)> {
     let (samples, _) = pairs.dimensions()?;
     let total = checked_weights(weights, samples)?;
     let correct: f64 = (0..samples)
@@ -78,6 +75,16 @@ pub fn zero_one_loss(
         })
         .map(|i| weight_at(weights, i))
         .sum();
+    Ok((correct, total))
+}
+
+/// Zero-one loss compares each complete row in multilabel mode.
+pub fn zero_one_loss(
+    pairs: TargetPairs<'_>,
+    normalize: bool,
+    weights: Option<&[f64]>,
+) -> Result<f64> {
+    let (correct, total) = correct_total_weight(pairs, weights)?;
     if normalize {
         Ok(1.0 - normalized(correct, total)?)
     } else {

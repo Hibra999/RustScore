@@ -70,10 +70,10 @@ Partial entries remain open for the 1.0.0 coverage gate.
 
 | Source | Catalog entries | Implemented | Partial | Pending |
 | --- | ---: | ---: | ---: | ---: |
-| sklearn | 86 | 63 | 21 | 2 |
+| sklearn | 86 | 63 | 23 | 0 |
 | yardstick | 63 | 63 | 0 | 0 |
-| torchmetrics | 233 | 112 | 92 | 29 |
-| evaluate | 127 | 75 | 25 | 27 |
+| torchmetrics | 233 | 112 | 93 | 28 |
+| evaluate | 127 | 80 | 25 | 22 |
 
 ## sklearn 1.9.1
 
@@ -83,7 +83,7 @@ Public classification, ranking, regression, clustering and named pairwise comput
 
 | Upstream entry | Family | Target | Coverage |
 | --- | --- | --- | --- |
-| `accuracy_score` | classification | 0.1.0 | Pending verification |
+| `accuracy_score` | classification | 0.15.0 | Partial · `sklearn_accuracy_score` |
 | `additive_chi2_kernel` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `adjusted_mutual_info_score` | clustering | 0.0.0 | Partial · `adjusted_mutual_info_score` |
 | `adjusted_rand_score` | clustering | 0.0.0 | Implemented |
@@ -166,9 +166,9 @@ Public classification, ranking, regression, clustering and named pairwise comput
 | `sigmoid_kernel` | pairwise | 0.1.0 | Implemented for dense arrays |
 | `silhouette_samples` | clustering | 0.1.0 | Implemented |
 | `silhouette_score` | clustering | 0.14.0 | Partial · `sklearn_silhouette_score` |
-| `top_k_accuracy_score` | ranking | 0.1.0 | Pending verification |
+| `top_k_accuracy_score` | ranking | 0.15.0 | Partial · `sklearn_top_k_accuracy_score` |
 | `v_measure_score` | clustering | 0.0.0 | Implemented |
-| `zero_one_loss` | classification | 0.6.0 | Partial · `zero_one_loss` |
+| `zero_one_loss` | classification | 0.15.0 | Partial · `sklearn_zero_one_loss` |
 
 ## yardstick 1.5.0
 
@@ -329,7 +329,7 @@ Public family exports and documented metric entry points, including optional dep
 | `generalized_dice_score` | segmentation | 0.11.0 | Implemented |
 | `generalized_intersection_over_union` | detection | 0.12.0 | Implemented |
 | `hamming_distance` | classification | 0.1.0 | Pending verification |
-| `hausdorff_distance` | segmentation | 0.3.0 | Pending verification |
+| `hausdorff_distance` | segmentation | 0.15.0 | Partial · `torchmetrics_hausdorff_distance` |
 | `hinge_loss` | classification | 0.6.0 | Partial · `hinge_loss` |
 | `homogeneity_score` | clustering | 0.1.0 | Pending verification |
 | `infolm` | text | 0.4.0 | Pending verification |
@@ -346,7 +346,7 @@ Public family exports and documented metric entry points, including optional dep
 | `matthews_corrcoef` | classification | 0.10.0 | Implemented |
 | `mean_absolute_error` | regression | 0.7.0 | Implemented |
 | `mean_absolute_percentage_error` | regression | 0.7.0 | Implemented |
-| `mean_average_precision` | detection | 0.3.0 | Partial · `mean_average_precision` |
+| `mean_average_precision` | detection | 0.15.0 | Partial · `coco_detection_report` |
 | `mean_iou` | segmentation | 0.11.0 | Implemented |
 | `mean_squared_error` | regression | 0.7.0 | Implemented |
 | `mean_squared_log_error` | regression | 0.7.0 | Implemented |
@@ -519,8 +519,8 @@ Metrics and comparisons bundled in the tagged repository, plus configurations ex
 | `metrics/code_eval` | code | 0.4.0 | Partial · `pass_at_k` |
 | `metrics/comet` | text | 0.4.0 | Pending verification |
 | `metrics/competition_math` | text | 0.13.0 | Implemented |
-| `metrics/confusion_matrix` | classification | 0.1.0 | Pending verification |
-| `metrics/confusion_matrix/multilabel` | classification | 0.1.0 | Pending verification |
+| `metrics/confusion_matrix` | classification | 0.15.0 | Implemented |
+| `metrics/confusion_matrix/multilabel` | classification | 0.15.0 | Implemented |
 | `metrics/coval` | text | 0.4.0 | Pending verification |
 | `metrics/cuad` | text | 0.4.0 | Pending verification |
 | `metrics/exact_match` | text | 0.4.0 | Partial · `exact_match` |
@@ -581,9 +581,9 @@ Metrics and comparisons bundled in the tagged repository, plus configurations ex
 | `metrics/rl_reliability` | reinforcement_learning | 0.8.0 | Partial · `rl_reliability_online` |
 | `metrics/rl_reliability/offline` | reinforcement_learning | 0.8.0 | Implemented |
 | `metrics/rl_reliability/online` | reinforcement_learning | 0.8.0 | Partial · `rl_reliability_online` |
-| `metrics/roc_auc` | classification | 0.1.0 | Pending verification |
-| `metrics/roc_auc/multiclass` | classification | 0.1.0 | Pending verification |
-| `metrics/roc_auc/multilabel` | classification | 0.1.0 | Pending verification |
+| `metrics/roc_auc` | classification | 0.15.0 | Implemented |
+| `metrics/roc_auc/multiclass` | classification | 0.15.0 | Implemented |
+| `metrics/roc_auc/multilabel` | classification | 0.15.0 | Implemented |
 | `metrics/rouge` | text | 0.4.0 | Partial · `rouge_score` |
 | `metrics/sacrebleu` | text | 0.4.0 | Pending verification |
 | `metrics/sari` | text | 0.8.0 | Implemented |
