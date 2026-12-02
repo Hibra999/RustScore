@@ -2,13 +2,9 @@
 
 Use CPython 3.11 or later. Wheels are built for Linux x64, Windows x64, and macOS Intel and ARM.
 
-Download the wheel for your platform from [GitHub Releases](https://github.com/Hibra999/RustScore/releases). For example, on Windows x64, run this command from the directory containing the wheel.
+Download the wheel for your platform from the consolidated release. On Windows x64, run the command below in the directory containing that wheel. The reinstall flag also replaces a local installation of the original `0.0.0` package. [Python wheels for 0.0.0](https://github.com/Hibra999/RustScore/releases/tag/v0.0.0-baseline.1)
 
-    pip install rustscore-0.15.0-cp311-abi3-win_amd64.whl
-
-For versions available on PyPI, use the package name instead of a wheel filename.
-
-    pip install RustScore
+    python -m pip install --force-reinstall rustscore-0.0.0-cp311-abi3-win_amd64.whl
 
 ## Evaluate predictions
 

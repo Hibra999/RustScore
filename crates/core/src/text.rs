@@ -6,6 +6,7 @@ use std::hash::Hash;
 
 pub mod benchmark_tasks;
 pub mod evaluate_13;
+pub mod evaluate_16;
 pub mod meteor;
 pub mod sequence;
 pub mod translation;

@@ -31,6 +31,7 @@ fn distance(options: &Options<'_>) -> Result<Distance> {
 
 #[path = "clustering_sklearn_geometry.rs"]
 mod sklearn_geometry;
+mod torch;
 
 pub fn evaluate(
     name: &str,
@@ -38,6 +39,9 @@ pub fn evaluate(
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
+    if torch::supports_name(name) {
+        return torch::evaluate(name, y_true, y_pred, options);
+    }
     if sklearn_geometry::supports_name(name) {
         return sklearn_geometry::evaluate(name, y_true, y_pred, options);
     }

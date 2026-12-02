@@ -3,6 +3,8 @@
 use crate::{MetricError, Result};
 use nalgebra::DMatrix;
 
+pub mod torch;
+
 /// Fits an orthogonal transformation, including reflection, and a scalar dilation.
 pub fn procrustes_disparity(
     reference: &[f64],

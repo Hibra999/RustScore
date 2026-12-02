@@ -1900,3 +1900,127 @@ evaluate_roc_auc <- function(references, prediction_scores, average="macro", sam
 torchmetrics_hausdorff_distance <- function(reference_masks, predicted_masks, num_classes, include_background=FALSE, distance_metric="euclidean", spacing=NULL, directed=FALSE, input_format="one-hot") {
   score_metric("segmentation", "torchmetrics_hausdorff_distance", reference_masks, predicted_masks, list(num_classes = num_classes, include_background = include_background, distance_metric = distance_metric, spacing = spacing, directed = directed, input_format = input_format))
 }
+
+torch_accuracy <- function(y_true, y_pred, task, threshold=0.5, num_classes=NULL, num_labels=NULL, average="micro", multidim_average="global", top_k=1, ignore_index=NULL, validate_args=TRUE) {
+  score_metric("classification", "torch_accuracy", y_true, y_pred, list(task = task, threshold = threshold, num_classes = num_classes, num_labels = num_labels, average = average, multidim_average = multidim_average, top_k = top_k, ignore_index = ignore_index, validate_args = validate_args), nested = TRUE)
+}
+
+torch_f1_score <- function(y_true, y_pred, task, threshold=0.5, num_classes=NULL, num_labels=NULL, average="micro", multidim_average="global", top_k=1, ignore_index=NULL, validate_args=TRUE, zero_division=0) {
+  score_metric("classification", "torch_f1_score", y_true, y_pred, list(task = task, threshold = threshold, num_classes = num_classes, num_labels = num_labels, average = average, multidim_average = multidim_average, top_k = top_k, ignore_index = ignore_index, validate_args = validate_args, zero_division = zero_division), nested = TRUE)
+}
+
+torch_fbeta_score <- function(y_true, y_pred, task, beta=1, threshold=0.5, num_classes=NULL, num_labels=NULL, average="micro", multidim_average="global", top_k=1, ignore_index=NULL, validate_args=TRUE, zero_division=0) {
+  score_metric("classification", "torch_fbeta_score", y_true, y_pred, list(task = task, beta = beta, threshold = threshold, num_classes = num_classes, num_labels = num_labels, average = average, multidim_average = multidim_average, top_k = top_k, ignore_index = ignore_index, validate_args = validate_args, zero_division = zero_division), nested = TRUE)
+}
+
+torch_precision <- function(y_true, y_pred, task, threshold=0.5, num_classes=NULL, num_labels=NULL, average="micro", multidim_average="global", top_k=1, ignore_index=NULL, validate_args=TRUE, zero_division=0) {
+  score_metric("classification", "torch_precision", y_true, y_pred, list(task = task, threshold = threshold, num_classes = num_classes, num_labels = num_labels, average = average, multidim_average = multidim_average, top_k = top_k, ignore_index = ignore_index, validate_args = validate_args, zero_division = zero_division), nested = TRUE)
+}
+
+torch_recall <- function(y_true, y_pred, task, threshold=0.5, num_classes=NULL, num_labels=NULL, average="micro", multidim_average="global", top_k=1, ignore_index=NULL, validate_args=TRUE, zero_division=0) {
+  score_metric("classification", "torch_recall", y_true, y_pred, list(task = task, threshold = threshold, num_classes = num_classes, num_labels = num_labels, average = average, multidim_average = multidim_average, top_k = top_k, ignore_index = ignore_index, validate_args = validate_args, zero_division = zero_division), nested = TRUE)
+}
+
+torch_specificity <- function(y_true, y_pred, task, threshold=0.5, num_classes=NULL, num_labels=NULL, average="micro", multidim_average="global", top_k=1, ignore_index=NULL, validate_args=TRUE) {
+  score_metric("classification", "torch_specificity", y_true, y_pred, list(task = task, threshold = threshold, num_classes = num_classes, num_labels = num_labels, average = average, multidim_average = multidim_average, top_k = top_k, ignore_index = ignore_index, validate_args = validate_args), nested = TRUE)
+}
+
+torch_hamming_distance <- function(y_true, y_pred, task, threshold=0.5, num_classes=NULL, num_labels=NULL, average="micro", multidim_average="global", top_k=1, ignore_index=NULL, validate_args=TRUE) {
+  score_metric("classification", "torch_hamming_distance", y_true, y_pred, list(task = task, threshold = threshold, num_classes = num_classes, num_labels = num_labels, average = average, multidim_average = multidim_average, top_k = top_k, ignore_index = ignore_index, validate_args = validate_args), nested = TRUE)
+}
+
+torch_jaccard_index <- function(y_true, y_pred, task, threshold=0.5, num_classes=NULL, num_labels=NULL, average="macro", ignore_index=NULL, validate_args=TRUE, zero_division=0) {
+  score_metric("classification", "torch_jaccard_index", y_true, y_pred, list(task = task, threshold = threshold, num_classes = num_classes, num_labels = num_labels, average = average, ignore_index = ignore_index, validate_args = validate_args, zero_division = zero_division), nested = TRUE)
+}
+
+torch_exact_match <- function(y_true, y_pred, task, num_classes=NULL, num_labels=NULL, threshold=0.5, multidim_average="global", ignore_index=NULL, validate_args=TRUE) {
+  score_metric("classification", "torch_exact_match", y_true, y_pred, list(task = task, num_classes = num_classes, num_labels = num_labels, threshold = threshold, multidim_average = multidim_average, ignore_index = ignore_index, validate_args = validate_args), nested = TRUE)
+}
+
+binary_hinge_loss <- function(y_true, y_pred, squared=FALSE, ignore_index=NULL, validate_args=FALSE) {
+  score_metric("classification", "binary_hinge_loss", y_true, y_pred, list(squared = squared, ignore_index = ignore_index, validate_args = validate_args))
+}
+
+multiclass_hinge_loss <- function(y_true, y_pred, num_classes, squared=FALSE, multiclass_mode="crammer-singer", ignore_index=NULL, validate_args=FALSE) {
+  score_metric("classification", "multiclass_hinge_loss", y_true, y_pred, list(num_classes = num_classes, squared = squared, multiclass_mode = multiclass_mode, ignore_index = ignore_index, validate_args = validate_args))
+}
+
+torch_hinge_loss <- function(y_true, y_pred, task, num_classes=NULL, squared=FALSE, multiclass_mode="crammer-singer", ignore_index=NULL, validate_args=TRUE) {
+  score_metric("classification", "torch_hinge_loss", y_true, y_pred, list(task = task, num_classes = num_classes, squared = squared, multiclass_mode = multiclass_mode, ignore_index = ignore_index, validate_args = validate_args))
+}
+
+torchmetrics_procrustes_disparity <- function(reference_points, predicted_points, return_all=FALSE) {
+  score_metric("shape", "torchmetrics_procrustes_disparity", reference_points, predicted_points, list(return_all = return_all), nested = TRUE)
+}
+
+torchmetrics_pearson_corrcoef <- function(y_true, y_pred) {
+  score_metric("regression", "torchmetrics_pearson_corrcoef", y_true, y_pred, list())
+}
+
+torchmetrics_spearman_corrcoef <- function(y_true, y_pred) {
+  score_metric("regression", "torchmetrics_spearman_corrcoef", y_true, y_pred, list())
+}
+
+torchmetrics_concordance_corrcoef <- function(y_true, y_pred) {
+  score_metric("regression", "torchmetrics_concordance_corrcoef", y_true, y_pred, list())
+}
+
+evaluate_wer <- function(references, predictions, concatenate_texts=FALSE) {
+  score_metric("text", "evaluate_wer", references, predictions, list(concatenate_texts = concatenate_texts))
+}
+
+evaluate_cer <- function(references, predictions, concatenate_texts=FALSE) {
+  score_metric("text", "evaluate_cer", references, predictions, list(concatenate_texts = concatenate_texts))
+}
+
+evaluate_chrf <- function(references, predictions, char_order=6, word_order=0, beta=2, lowercase=FALSE, whitespace=FALSE, eps_smoothing=FALSE) {
+  score_metric("text", "evaluate_chrf", references, predictions, list(char_order = char_order, word_order = word_order, beta = beta, lowercase = lowercase, whitespace = whitespace, eps_smoothing = eps_smoothing))
+}
+
+evaluate_exact_agreement <- function(predictions1, predictions2) {
+  score_metric("text", "evaluate_exact_agreement", predictions1, predictions2, list())
+}
+
+torchmetrics_adjusted_rand_score <- function(y_true, y_pred) {
+  score_metric("clustering", "torchmetrics_adjusted_rand_score", y_true, y_pred, list())
+}
+
+torchmetrics_rand_score <- function(y_true, y_pred) {
+  score_metric("clustering", "torchmetrics_rand_score", y_true, y_pred, list())
+}
+
+torchmetrics_fowlkes_mallows_index <- function(y_true, y_pred) {
+  score_metric("clustering", "torchmetrics_fowlkes_mallows_index", y_true, y_pred, list())
+}
+
+torchmetrics_mutual_info_score <- function(y_true, y_pred) {
+  score_metric("clustering", "torchmetrics_mutual_info_score", y_true, y_pred, list())
+}
+
+torchmetrics_adjusted_mutual_info_score <- function(y_true, y_pred, average_method="arithmetic") {
+  score_metric("clustering", "torchmetrics_adjusted_mutual_info_score", y_true, y_pred, list(average_method = average_method))
+}
+
+torchmetrics_normalized_mutual_info_score <- function(y_true, y_pred, average_method="arithmetic") {
+  score_metric("clustering", "torchmetrics_normalized_mutual_info_score", y_true, y_pred, list(average_method = average_method))
+}
+
+torchmetrics_homogeneity_score <- function(y_true, y_pred) {
+  score_metric("clustering", "torchmetrics_homogeneity_score", y_true, y_pred, list())
+}
+
+torchmetrics_completeness_score <- function(y_true, y_pred) {
+  score_metric("clustering", "torchmetrics_completeness_score", y_true, y_pred, list())
+}
+
+torchmetrics_v_measure_score <- function(y_true, y_pred, beta=1.0) {
+  score_metric("clustering", "torchmetrics_v_measure_score", y_true, y_pred, list(beta = beta))
+}
+
+torchmetrics_calinski_harabasz_score <- function(features, labels) {
+  score_metric("clustering", "torchmetrics_calinski_harabasz_score", features, labels, list())
+}
+
+torchmetrics_davies_bouldin_score <- function(features, labels) {
+  score_metric("clustering", "torchmetrics_davies_bouldin_score", features, labels, list())
+}

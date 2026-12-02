@@ -249,14 +249,14 @@ checksum = "60a357793950651c4ed0f3f52338f53b2f809f32d83a07f72909fa13e4c6c1e3"
 
 [[package]]
 name = "rustscore-api"
-version = "0.15.0"
+version = "0.0.0"
 dependencies = [
  "rustscore-core",
 ]
 
 [[package]]
 name = "rustscore-core"
-version = "0.15.0"
+version = "0.0.0"
 dependencies = [
  "libm",
  "nalgebra",
@@ -265,7 +265,7 @@ dependencies = [
 
 [[package]]
 name = "rustscore-python"
-version = "0.15.0"
+version = "0.0.0"
 dependencies = [
  "pyo3",
  "rustscore-api",

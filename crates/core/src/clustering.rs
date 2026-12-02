@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 
 pub mod extra;
 pub mod sklearn;
+pub mod torch;
 
 /// Combination of the true and predicted entropies for mutual information scores.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

@@ -541,6 +541,37 @@
 \alias{evaluate_confusion_matrix}
 \alias{evaluate_roc_auc}
 \alias{torchmetrics_hausdorff_distance}
+\alias{torch_accuracy}
+\alias{torch_f1_score}
+\alias{torch_fbeta_score}
+\alias{torch_precision}
+\alias{torch_recall}
+\alias{torch_specificity}
+\alias{torch_hamming_distance}
+\alias{torch_jaccard_index}
+\alias{torch_exact_match}
+\alias{binary_hinge_loss}
+\alias{multiclass_hinge_loss}
+\alias{torch_hinge_loss}
+\alias{torchmetrics_procrustes_disparity}
+\alias{torchmetrics_pearson_corrcoef}
+\alias{torchmetrics_spearman_corrcoef}
+\alias{torchmetrics_concordance_corrcoef}
+\alias{evaluate_wer}
+\alias{evaluate_cer}
+\alias{evaluate_chrf}
+\alias{evaluate_exact_agreement}
+\alias{torchmetrics_adjusted_rand_score}
+\alias{torchmetrics_rand_score}
+\alias{torchmetrics_fowlkes_mallows_index}
+\alias{torchmetrics_mutual_info_score}
+\alias{torchmetrics_adjusted_mutual_info_score}
+\alias{torchmetrics_normalized_mutual_info_score}
+\alias{torchmetrics_homogeneity_score}
+\alias{torchmetrics_completeness_score}
+\alias{torchmetrics_v_measure_score}
+\alias{torchmetrics_calinski_harabasz_score}
+\alias{torchmetrics_davies_bouldin_score}
 \title{Model evaluation metrics}
 \description{Evaluate machine-learning models using metrics implemented in Rust.}
 \usage{
@@ -1394,6 +1425,60 @@ evaluate_roc_auc(references, prediction_scores, average="macro", sample_weight=N
 torchmetrics_hausdorff_distance(reference_masks, predicted_masks, num_classes,
   include_background=FALSE, distance_metric="euclidean", spacing=NULL,
   directed=FALSE, input_format="one-hot")
+torch_accuracy(y_true, y_pred, task, threshold=0.5, num_classes=NULL,
+  num_labels=NULL, average="micro", multidim_average="global", top_k=1,
+  ignore_index=NULL, validate_args=TRUE)
+torch_f1_score(y_true, y_pred, task, threshold=0.5, num_classes=NULL,
+  num_labels=NULL, average="micro", multidim_average="global", top_k=1,
+  ignore_index=NULL, validate_args=TRUE, zero_division=0)
+torch_fbeta_score(y_true, y_pred, task, beta=1, threshold=0.5, num_classes=NULL,
+  num_labels=NULL, average="micro", multidim_average="global", top_k=1,
+  ignore_index=NULL, validate_args=TRUE, zero_division=0)
+torch_precision(y_true, y_pred, task, threshold=0.5, num_classes=NULL,
+  num_labels=NULL, average="micro", multidim_average="global", top_k=1,
+  ignore_index=NULL, validate_args=TRUE, zero_division=0)
+torch_recall(y_true, y_pred, task, threshold=0.5, num_classes=NULL, num_labels=NULL,
+  average="micro", multidim_average="global", top_k=1, ignore_index=NULL,
+  validate_args=TRUE, zero_division=0)
+torch_specificity(y_true, y_pred, task, threshold=0.5, num_classes=NULL,
+  num_labels=NULL, average="micro", multidim_average="global", top_k=1,
+  ignore_index=NULL, validate_args=TRUE)
+torch_hamming_distance(y_true, y_pred, task, threshold=0.5, num_classes=NULL,
+  num_labels=NULL, average="micro", multidim_average="global", top_k=1,
+  ignore_index=NULL, validate_args=TRUE)
+torch_jaccard_index(y_true, y_pred, task, threshold=0.5, num_classes=NULL,
+  num_labels=NULL, average="macro", ignore_index=NULL, validate_args=TRUE,
+  zero_division=0)
+torch_exact_match(y_true, y_pred, task, num_classes=NULL, num_labels=NULL,
+  threshold=0.5, multidim_average="global", ignore_index=NULL, validate_args=TRUE)
+binary_hinge_loss(y_true, y_pred, squared=FALSE, ignore_index=NULL,
+  validate_args=FALSE)
+multiclass_hinge_loss(y_true, y_pred, num_classes, squared=FALSE,
+  multiclass_mode="crammer-singer", ignore_index=NULL, validate_args=FALSE)
+torch_hinge_loss(y_true, y_pred, task, num_classes=NULL, squared=FALSE,
+  multiclass_mode="crammer-singer", ignore_index=NULL, validate_args=TRUE)
+torchmetrics_procrustes_disparity(reference_points, predicted_points,
+  return_all=FALSE)
+torchmetrics_pearson_corrcoef(y_true, y_pred)
+torchmetrics_spearman_corrcoef(y_true, y_pred)
+torchmetrics_concordance_corrcoef(y_true, y_pred)
+evaluate_wer(references, predictions, concatenate_texts=FALSE)
+evaluate_cer(references, predictions, concatenate_texts=FALSE)
+evaluate_chrf(references, predictions, char_order=6, word_order=0, beta=2,
+  lowercase=FALSE, whitespace=FALSE, eps_smoothing=FALSE)
+evaluate_exact_agreement(predictions1, predictions2)
+torchmetrics_adjusted_rand_score(y_true, y_pred)
+torchmetrics_rand_score(y_true, y_pred)
+torchmetrics_fowlkes_mallows_index(y_true, y_pred)
+torchmetrics_mutual_info_score(y_true, y_pred)
+torchmetrics_adjusted_mutual_info_score(y_true, y_pred, average_method="arithmetic")
+torchmetrics_normalized_mutual_info_score(y_true, y_pred,
+  average_method="arithmetic")
+torchmetrics_homogeneity_score(y_true, y_pred)
+torchmetrics_completeness_score(y_true, y_pred)
+torchmetrics_v_measure_score(y_true, y_pred, beta=1.0)
+torchmetrics_calinski_harabasz_score(features, labels)
+torchmetrics_davies_bouldin_score(features, labels)
 }
 \arguments{
   \item{y_true}{Observed values or reference partition, mask, or image.}
@@ -1435,6 +1520,7 @@ torchmetrics_hausdorff_distance(reference_masks, predicted_masks, num_classes,
   \item{censoring_truth}{Metric-specific option described in the online reference.}
   \item{censoring_weights}{Metric-specific option described in the online reference.}
   \item{channel_axis}{Metric-specific option described in the online reference.}
+  \item{char_order}{Metric-specific option described in the online reference.}
   \item{class_metrics}{Metric-specific option described in the online reference.}
   \item{coef}{Metric-specific option described in the online reference.}
   \item{coef0}{Metric-specific option described in the online reference.}
@@ -1457,6 +1543,7 @@ torchmetrics_hausdorff_distance(reference_masks, predicted_masks, num_classes,
   \item{enable_clip}{Metric-specific option described in the online reference.}
   \item{enable_transform}{Metric-specific option described in the online reference.}
   \item{eps}{Metric-specific option described in the online reference.}
+  \item{eps_smoothing}{Metric-specific option described in the online reference.}
   \item{epsilon}{Metric-specific option described in the online reference.}
   \item{estimate_quantile_levels}{Metric-specific option described in the online reference.}
   \item{estimator}{Metric-specific option described in the online reference.}
@@ -1526,6 +1613,7 @@ torchmetrics_hausdorff_distance(reference_masks, predicted_masks, num_classes,
   \item{mouth_map}{Metric-specific option described in the online reference.}
   \item{multi_class}{Metric-specific option described in the online reference.}
   \item{multichannel}{Metric-specific option described in the online reference.}
+  \item{multiclass_mode}{Metric-specific option described in the online reference.}
   \item{multidim_average}{Metric-specific option described in the online reference.}
   \item{multioutput}{Metric-specific option described in the online reference.}
   \item{n}{Metric-specific option described in the online reference.}
@@ -1578,6 +1666,7 @@ torchmetrics_hausdorff_distance(reference_masks, predicted_masks, num_classes,
   \item{relative}{Metric-specific option described in the online reference.}
   \item{replace_undefined_by}{Metric-specific option described in the online reference.}
   \item{respect_labels}{Metric-specific option described in the online reference.}
+  \item{return_all}{Metric-specific option described in the online reference.}
   \item{return_contrast_sensitivity}{Metric-specific option described in the online reference.}
   \item{return_full_image}{Metric-specific option described in the online reference.}
   \item{return_index}{Metric-specific option described in the online reference.}
@@ -1628,6 +1717,7 @@ torchmetrics_hausdorff_distance(reference_masks, predicted_masks, num_classes,
   \item{training}{Metric-specific option described in the online reference.}
   \item{upper_discard}{Metric-specific option described in the online reference.}
   \item{use_effective_order}{Metric-specific option described in the online reference.}
+  \item{validate_args}{Metric-specific option described in the online reference.}
   \item{variant}{Metric-specific option described in the online reference.}
   \item{weight_type}{Metric-specific option described in the online reference.}
   \item{weighting}{Metric-specific option described in the online reference.}
@@ -1636,6 +1726,7 @@ torchmetrics_hausdorff_distance(reference_masks, predicted_masks, num_classes,
   \item{whitespace}{Metric-specific option described in the online reference.}
   \item{window_size}{Metric-specific option described in the online reference.}
   \item{window_size_trimmed}{Metric-specific option described in the online reference.}
+  \item{word_order}{Metric-specific option described in the online reference.}
   \item{zero_diagonal}{Metric-specific option described in the online reference.}
   \item{zero_division}{Metric-specific option described in the online reference.}
   \item{zero_mean}{Metric-specific option described in the online reference.}
@@ -1647,6 +1738,7 @@ torchmetrics_hausdorff_distance(reference_masks, predicted_masks, num_classes,
   \item{document_relevance}{Metric input described in the online reference.}
   \item{estimate}{Metric input described in the online reference.}
   \item{estimated_signal}{Metric input described in the online reference.}
+  \item{features}{Metric input described in the online reference.}
   \item{frame_features}{Metric input described in the online reference.}
   \item{full_features}{Metric input described in the online reference.}
   \item{generated_features}{Metric input described in the online reference.}
@@ -1674,6 +1766,8 @@ torchmetrics_hausdorff_distance(reference_masks, predicted_masks, num_classes,
   \item{prediction_b}{Metric input described in the online reference.}
   \item{prediction_scores}{Metric input described in the online reference.}
   \item{predictions}{Metric input described in the online reference.}
+  \item{predictions1}{Metric input described in the online reference.}
+  \item{predictions2}{Metric input described in the online reference.}
   \item{prompt_embeddings}{Metric input described in the online reference.}
   \item{ranking_scores}{Metric input described in the online reference.}
   \item{ratings}{Metric input described in the online reference.}

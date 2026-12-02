@@ -73,7 +73,7 @@ pub fn indic_precision_at_10(reference: &[Vec<f64>], prediction: &[Vec<f64>]) ->
     Ok(matched as f64 / prediction.len() as f64)
 }
 
-fn collapse_space_runs(text: &str) -> String {
+pub(super) fn collapse_space_runs(text: &str) -> String {
     let text = text.trim_matches(whitespace);
     let mut chars = text.chars().peekable();
     let mut result = String::with_capacity(text.len());

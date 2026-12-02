@@ -10,13 +10,13 @@
 
 ## What RustScore does
 
-RustScore compares model predictions with observed values. Version 0.15.0 provides 453 definitions spanning tabular evaluation, forecasting, fairness, survival, vision, video, text, audio, generation, retrieval, and benchmark task scores. The [metric reference](https://hibra999.github.io/RustScore/reference/) shows each formula, signature, and expected result.
+RustScore compares model predictions with observed values. The consolidated `0.0.0` baseline provides **484 metric definitions** spanning regression, classification, forecasting, fairness, survival, vision, video, text, audio, generation, and retrieval. Each reference entry includes its formula, named inputs, and expected result. [Metric reference](https://hibra999.github.io/RustScore/reference/)
 
 Model evaluation depends on choices such as class averaging, mask spacing, and how to handle an undefined score. RustScore grew from the idea behind AllMetrics and keeps these choices in one documented implementation that both bindings use. [AllMetrics paper](https://arxiv.org/abs/2505.15931)
 
 ## Download
 
-Choose a version in [GitHub Releases](https://github.com/Hibra999/RustScore/releases) to download source or a platform package.
+Download the consolidated `0.0.0` source or platform package. The GitHub tag for this build is `v0.0.0-baseline.1`. [Download RustScore 0.0.0](https://github.com/Hibra999/RustScore/releases/tag/v0.0.0-baseline.1)
 
 | Interface | Start here |
 | --- | --- |
@@ -26,7 +26,7 @@ Choose a version in [GitHub Releases](https://github.com/Hibra999/RustScore/rele
 
 ## Coverage and performance
 
-The [coverage catalog](https://hibra999.github.io/RustScore/coverage/) tracks the baseline and four frozen reference libraries. The [benchmark report](https://hibra999.github.io/RustScore/benchmarks/) records latency and numerical error by implementation, input size, and data type.
+The coverage catalog tracks the AllMetrics baseline and four frozen reference libraries. The benchmark report shows measured latency, variation across rounds, and numerical error by implementation, input size, and data type. [Coverage](https://hibra999.github.io/RustScore/coverage/) · [Benchmarks](https://hibra999.github.io/RustScore/benchmarks/)
 
 ## Development
 
@@ -38,7 +38,7 @@ Use stable Rust, CPython 3.11 or later, and R 4.4 or later. Regenerate the API b
     python -m pip install .
     python tests/check_python.py
     python scripts/package_r.py
-    R CMD check --no-manual dist/rustscore_0.15.0.tar.gz
+    R CMD check --no-manual dist/rustscore_0.0.0.tar.gz
     python -m mkdocs build --strict
 
 ## License

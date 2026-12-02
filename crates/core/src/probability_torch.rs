@@ -6,6 +6,9 @@ use crate::{
 };
 use std::cmp::Ordering;
 
+#[path = "classification_torch_hinge.rs"]
+pub mod hinge;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Metric {
     Auroc,
@@ -119,10 +122,21 @@ fn prepare(
     scores: Tensor<'_, f64>,
     ignore: Option<i64>,
 ) -> Result<Input> {
-    if !shape_matches(&target)
-        || !shape_matches(&scores)
-        || scores.data.iter().any(|x| !x.is_finite())
-    {
+    if scores.data.iter().any(|value| !value.is_finite()) {
+        return Err(MetricError::new(
+            "score and target tensors must be nonempty and scores finite",
+        ));
+    }
+    prepare_scores(task, target, scores, ignore)
+}
+
+fn prepare_scores(
+    task: Task,
+    target: Tensor<'_, i64>,
+    scores: Tensor<'_, f64>,
+    ignore: Option<i64>,
+) -> Result<Input> {
+    if !shape_matches(&target) || !shape_matches(&scores) {
         return Err(MetricError::new(
             "score and target tensors must be nonempty and scores finite",
         ));

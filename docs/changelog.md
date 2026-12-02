@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.0 (consolidated baseline)
+
+- Consolidated 484 metric definitions from the development releases into the active baseline.
+- Added classification task dispatchers and binary or multiclass hinge loss.
+- Added TorchMetrics clustering and correlation variants and Procrustes scale and rotation.
+- Added Evaluate WER, CER, chrF, and exact label agreement.
+
 ## 0.15.0
 
 - Added COCO precision and recall reports for boxes and instance masks, including crowd annotations and object sizes.
@@ -97,7 +104,7 @@
 - Added Brier loss, ROC AUC, average precision, ROC and precision-recall curves, and expected calibration error.
 - Added multilabel ranking scores, per-sample silhouette scores, and ordered-pair clustering counts.
 
-## 0.0.0
+## 0.0.0 (original release)
 
 - Implemented regression, classification, clustering, 2D/3D segmentation, and paired-image metrics in Rust.
 - Added Python and R functions, a shared validation layer, and matching numerical examples.

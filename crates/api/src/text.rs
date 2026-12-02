@@ -3,6 +3,7 @@ use rustscore_core::text::{self, BleuOptions, ChrfOptions, ExactMatchOptions, Sp
 use rustscore_core::{MetricError, Result};
 
 mod evaluate_13;
+mod evaluate_16;
 mod meteor;
 mod sequence;
 mod translation;
@@ -21,6 +22,9 @@ pub fn evaluate(
     }
     if name == "seqeval" {
         return sequence::evaluate(y_true, y_pred, options);
+    }
+    if evaluate_16::supports_name(name) {
+        return evaluate_16::evaluate(name, y_true, y_pred, options);
     }
     if translation::supports_name(name) {
         return translation::evaluate(name, y_true, y_pred, options);

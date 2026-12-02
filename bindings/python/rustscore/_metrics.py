@@ -1989,6 +1989,130 @@ def torchmetrics_hausdorff_distance(reference_masks, predicted_masks, *, num_cla
     """Measure maximal nearest distances between batched segmentation surfaces."""
     return _score('segmentation', 'torchmetrics_hausdorff_distance', reference_masks, predicted_masks, num_classes=num_classes, include_background=include_background, distance_metric=distance_metric, spacing=spacing, directed=directed, input_format=input_format)
 
+def torch_accuracy(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True):
+    """Accuracy by TorchMetrics task."""
+    return _score('classification', 'torch_accuracy', y_true, y_pred, task=task, threshold=threshold, num_classes=num_classes, num_labels=num_labels, average=average, multidim_average=multidim_average, top_k=top_k, ignore_index=ignore_index, validate_args=validate_args)
+
+def torch_f1_score(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True, zero_division=0):
+    """F1 score by TorchMetrics task."""
+    return _score('classification', 'torch_f1_score', y_true, y_pred, task=task, threshold=threshold, num_classes=num_classes, num_labels=num_labels, average=average, multidim_average=multidim_average, top_k=top_k, ignore_index=ignore_index, validate_args=validate_args, zero_division=zero_division)
+
+def torch_fbeta_score(y_true, y_pred, *, task, beta=1, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True, zero_division=0):
+    """F-beta score by TorchMetrics task."""
+    return _score('classification', 'torch_fbeta_score', y_true, y_pred, task=task, beta=beta, threshold=threshold, num_classes=num_classes, num_labels=num_labels, average=average, multidim_average=multidim_average, top_k=top_k, ignore_index=ignore_index, validate_args=validate_args, zero_division=zero_division)
+
+def torch_precision(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True, zero_division=0):
+    """Precision by TorchMetrics task."""
+    return _score('classification', 'torch_precision', y_true, y_pred, task=task, threshold=threshold, num_classes=num_classes, num_labels=num_labels, average=average, multidim_average=multidim_average, top_k=top_k, ignore_index=ignore_index, validate_args=validate_args, zero_division=zero_division)
+
+def torch_recall(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True, zero_division=0):
+    """Recall by TorchMetrics task."""
+    return _score('classification', 'torch_recall', y_true, y_pred, task=task, threshold=threshold, num_classes=num_classes, num_labels=num_labels, average=average, multidim_average=multidim_average, top_k=top_k, ignore_index=ignore_index, validate_args=validate_args, zero_division=zero_division)
+
+def torch_specificity(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True):
+    """Specificity by TorchMetrics task."""
+    return _score('classification', 'torch_specificity', y_true, y_pred, task=task, threshold=threshold, num_classes=num_classes, num_labels=num_labels, average=average, multidim_average=multidim_average, top_k=top_k, ignore_index=ignore_index, validate_args=validate_args)
+
+def torch_hamming_distance(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True):
+    """Hamming distance by TorchMetrics task."""
+    return _score('classification', 'torch_hamming_distance', y_true, y_pred, task=task, threshold=threshold, num_classes=num_classes, num_labels=num_labels, average=average, multidim_average=multidim_average, top_k=top_k, ignore_index=ignore_index, validate_args=validate_args)
+
+def torch_jaccard_index(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='macro', ignore_index=None, validate_args=True, zero_division=0):
+    """Jaccard index by TorchMetrics task."""
+    return _score('classification', 'torch_jaccard_index', y_true, y_pred, task=task, threshold=threshold, num_classes=num_classes, num_labels=num_labels, average=average, ignore_index=ignore_index, validate_args=validate_args, zero_division=zero_division)
+
+def torch_exact_match(y_true, y_pred, *, task, num_classes=None, num_labels=None, threshold=0.5, multidim_average='global', ignore_index=None, validate_args=True):
+    """Exact-match accuracy by TorchMetrics task."""
+    return _score('classification', 'torch_exact_match', y_true, y_pred, task=task, num_classes=num_classes, num_labels=num_labels, threshold=threshold, multidim_average=multidim_average, ignore_index=ignore_index, validate_args=validate_args)
+
+def binary_hinge_loss(y_true, y_pred, *, squared=False, ignore_index=None, validate_args=False):
+    """Binary hinge loss with TorchMetrics conventions."""
+    return _score('classification', 'binary_hinge_loss', y_true, y_pred, squared=squared, ignore_index=ignore_index, validate_args=validate_args)
+
+def multiclass_hinge_loss(y_true, y_pred, *, num_classes, squared=False, multiclass_mode='crammer-singer', ignore_index=None, validate_args=False):
+    """Multiclass hinge loss with TorchMetrics conventions."""
+    return _score('classification', 'multiclass_hinge_loss', y_true, y_pred, num_classes=num_classes, squared=squared, multiclass_mode=multiclass_mode, ignore_index=ignore_index, validate_args=validate_args)
+
+def torch_hinge_loss(y_true, y_pred, *, task, num_classes=None, squared=False, multiclass_mode='crammer-singer', ignore_index=None, validate_args=True):
+    """Hinge loss by TorchMetrics task."""
+    return _score('classification', 'torch_hinge_loss', y_true, y_pred, task=task, num_classes=num_classes, squared=squared, multiclass_mode=multiclass_mode, ignore_index=ignore_index, validate_args=validate_args)
+
+def torchmetrics_procrustes_disparity(reference_points, predicted_points, *, return_all=False):
+    """Fit the scale and orthogonal alignment of batched point clouds."""
+    return _score('shape', 'torchmetrics_procrustes_disparity', reference_points, predicted_points, return_all=return_all)
+
+def torchmetrics_pearson_corrcoef(y_true, y_pred):
+    """Compute Pearson correlation with the TorchMetrics float64 variance check."""
+    return _score('regression', 'torchmetrics_pearson_corrcoef', y_true, y_pred)
+
+def torchmetrics_spearman_corrcoef(y_true, y_pred):
+    """Compute stabilized Spearman correlation for each output."""
+    return _score('regression', 'torchmetrics_spearman_corrcoef', y_true, y_pred)
+
+def torchmetrics_concordance_corrcoef(y_true, y_pred):
+    """Compute sample Lin concordance with the TorchMetrics float64 variance check."""
+    return _score('regression', 'torchmetrics_concordance_corrcoef', y_true, y_pred)
+
+def evaluate_wer(references, predictions, *, concatenate_texts=False):
+    """Evaluate word error rate with JiWER tokenization."""
+    return _score('text', 'evaluate_wer', references, predictions, concatenate_texts=concatenate_texts)
+
+def evaluate_cer(references, predictions, *, concatenate_texts=False):
+    """Evaluate character error rate with JiWER tokenization."""
+    return _score('text', 'evaluate_cer', references, predictions, concatenate_texts=concatenate_texts)
+
+def evaluate_chrf(references, predictions, *, char_order=6, word_order=0, beta=2, lowercase=False, whitespace=False, eps_smoothing=False):
+    """SacreBLEU chrF and chrF++ with Evaluate defaults and a 0–100 scale."""
+    return _score('text', 'evaluate_chrf', references, predictions, char_order=char_order, word_order=word_order, beta=beta, lowercase=lowercase, whitespace=whitespace, eps_smoothing=eps_smoothing)
+
+def evaluate_exact_agreement(predictions1, predictions2):
+    """Exact agreement between two integer prediction vectors."""
+    return _score('text', 'evaluate_exact_agreement', predictions1, predictions2)
+
+def torchmetrics_adjusted_rand_score(y_true, y_pred):
+    """TorchMetrics adjusted Rand score."""
+    return _score('clustering', 'torchmetrics_adjusted_rand_score', y_true, y_pred)
+
+def torchmetrics_rand_score(y_true, y_pred):
+    """TorchMetrics Rand score."""
+    return _score('clustering', 'torchmetrics_rand_score', y_true, y_pred)
+
+def torchmetrics_fowlkes_mallows_index(y_true, y_pred):
+    """TorchMetrics Fowlkes–Mallows index."""
+    return _score('clustering', 'torchmetrics_fowlkes_mallows_index', y_true, y_pred)
+
+def torchmetrics_mutual_info_score(y_true, y_pred):
+    """TorchMetrics mutual information."""
+    return _score('clustering', 'torchmetrics_mutual_info_score', y_true, y_pred)
+
+def torchmetrics_adjusted_mutual_info_score(y_true, y_pred, *, average_method='arithmetic'):
+    """TorchMetrics adjusted mutual information in float64."""
+    return _score('clustering', 'torchmetrics_adjusted_mutual_info_score', y_true, y_pred, average_method=average_method)
+
+def torchmetrics_normalized_mutual_info_score(y_true, y_pred, *, average_method='arithmetic'):
+    """TorchMetrics normalized mutual information."""
+    return _score('clustering', 'torchmetrics_normalized_mutual_info_score', y_true, y_pred, average_method=average_method)
+
+def torchmetrics_homogeneity_score(y_true, y_pred):
+    """TorchMetrics homogeneity."""
+    return _score('clustering', 'torchmetrics_homogeneity_score', y_true, y_pred)
+
+def torchmetrics_completeness_score(y_true, y_pred):
+    """TorchMetrics completeness."""
+    return _score('clustering', 'torchmetrics_completeness_score', y_true, y_pred)
+
+def torchmetrics_v_measure_score(y_true, y_pred, *, beta=1.0):
+    """TorchMetrics V-measure."""
+    return _score('clustering', 'torchmetrics_v_measure_score', y_true, y_pred, beta=beta)
+
+def torchmetrics_calinski_harabasz_score(features, labels):
+    """TorchMetrics Calinski–Harabasz score."""
+    return _score('clustering', 'torchmetrics_calinski_harabasz_score', features, labels)
+
+def torchmetrics_davies_bouldin_score(features, labels):
+    """TorchMetrics Davies–Bouldin score."""
+    return _score('clustering', 'torchmetrics_davies_bouldin_score', features, labels)
+
 __all__ = [
     'mean_absolute_error',
     'mean_squared_error',
@@ -2532,4 +2656,35 @@ __all__ = [
     'evaluate_confusion_matrix',
     'evaluate_roc_auc',
     'torchmetrics_hausdorff_distance',
+    'torch_accuracy',
+    'torch_f1_score',
+    'torch_fbeta_score',
+    'torch_precision',
+    'torch_recall',
+    'torch_specificity',
+    'torch_hamming_distance',
+    'torch_jaccard_index',
+    'torch_exact_match',
+    'binary_hinge_loss',
+    'multiclass_hinge_loss',
+    'torch_hinge_loss',
+    'torchmetrics_procrustes_disparity',
+    'torchmetrics_pearson_corrcoef',
+    'torchmetrics_spearman_corrcoef',
+    'torchmetrics_concordance_corrcoef',
+    'evaluate_wer',
+    'evaluate_cer',
+    'evaluate_chrf',
+    'evaluate_exact_agreement',
+    'torchmetrics_adjusted_rand_score',
+    'torchmetrics_rand_score',
+    'torchmetrics_fowlkes_mallows_index',
+    'torchmetrics_mutual_info_score',
+    'torchmetrics_adjusted_mutual_info_score',
+    'torchmetrics_normalized_mutual_info_score',
+    'torchmetrics_homogeneity_score',
+    'torchmetrics_completeness_score',
+    'torchmetrics_v_measure_score',
+    'torchmetrics_calinski_harabasz_score',
+    'torchmetrics_davies_bouldin_score',
 ]

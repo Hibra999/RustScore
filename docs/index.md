@@ -2,7 +2,7 @@
 
 <img src="assets/rustscore.png" width="144" alt="RustScore logo, a terracotta crab framing a histogram">
 
-RustScore is an open-source library for evaluating machine-learning models. Its Rust core covers tabular predictions, forecasting, fairness, survival analysis, vision, video, text, audio, and generation.
+RustScore is an open-source library for evaluating machine-learning models. The consolidated `0.0.0` baseline contains 484 Rust metric definitions for tabular predictions, forecasting, fairness, survival analysis, vision, video, text, audio, and generation.
 
 ## Why RustScore exists
 
@@ -10,7 +10,9 @@ Evaluation libraries can use different formulas or defaults for metrics with the
 
 ## Download RustScore
 
-Choose a version under [GitHub Releases](https://github.com/Hibra999/RustScore/releases) for a source archive and platform packages. To work directly with the Rust source, clone the repository and run the core tests.
+The consolidated baseline includes source archives and packages for Linux, Windows, and macOS. [Download RustScore 0.0.0](https://github.com/Hibra999/RustScore/releases/tag/v0.0.0-baseline.1)
+
+To work directly with the Rust source, clone the repository and run the core tests.
 
     git clone https://github.com/Hibra999/RustScore.git
     cd RustScore

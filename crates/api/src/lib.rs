@@ -17,6 +17,7 @@ mod coco;
 mod coco_report;
 mod comparison;
 mod correlation;
+mod correlation_torch;
 mod detection;
 mod detection_batch;
 mod directional;
@@ -50,6 +51,7 @@ mod sdr;
 mod segmentation;
 mod segmentation_batch;
 mod shape;
+mod shape_torch;
 mod sklearn_regression;
 mod srmr;
 mod ssim_3d;
@@ -434,6 +436,9 @@ pub fn evaluate(
         "regression" if yardstick_residuals::supports_name(name) => {
             yardstick_residuals::evaluate(name, y_true, y_pred, options)
         }
+        "regression" if correlation_torch::supports_name(name) => {
+            correlation_torch::evaluate(name, y_true, y_pred)
+        }
         "regression" => regression::evaluate(name, y_true, y_pred, options),
         "retrieval" => retrieval::evaluate(name, y_true, y_pred, options),
         "reinforcement_learning" => rl_reliability::evaluate(name, y_true, y_pred, options),
@@ -444,6 +449,9 @@ pub fn evaluate(
             hausdorff_torch::evaluate(y_true, y_pred, options)
         }
         "segmentation" => segmentation::evaluate(name, y_true, y_pred, options),
+        "shape" if name == "torchmetrics_procrustes_disparity" => {
+            shape_torch::evaluate(y_true, y_pred, options)
+        }
         "shape" => shape::evaluate(name, y_true, y_pred, options),
         "survival" => survival::evaluate(name, y_true, y_pred, options),
         "text" if matches!(name, "rouge_score" | "squad" | "squad_v2") => {
