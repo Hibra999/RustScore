@@ -431,5 +431,18 @@
   "yardstick_msd": "\\operatorname{MSD}_w=\\sum_i w_i(y_i-\\hat y_i)/\\sum_i w_i",
   "yardstick_huber_loss": "L_\\delta(e)=\\begin{cases}e^2/2&|e|\\le\\delta\\\\\\delta(|e|-\\delta/2)&|e|>\\delta\\end{cases}",
   "yardstick_mase": "\\operatorname{MASE}=\\operatorname{MAE}_w\\bigg/\\left(\\frac{\\sum_{i=m+1}^n|y_i-y_{i-m}|}{n-m}\\right)",
-  "yardstick_rsq_trad": "R_w^2=1-\\frac{\\sum_i w_i(y_i-\\hat y_i)^2}{\\sum_i w_i(y_i-\\bar y_w)^2}"
+  "yardstick_rsq_trad": "R_w^2=1-\\frac{\\sum_i w_i(y_i-\\hat y_i)^2}{\\sum_i w_i(y_i-\\bar y_w)^2}",
+  "sklearn_silhouette_samples": "s_i=\\frac{b_i-a_i}{\\max(a_i,b_i)},\\qquad b_i=\\min_{C\\ne C_i}\\frac{1}{|C|}\\sum_{j\\in C}d(x_i,x_j)",
+  "sklearn_silhouette_score": "\\operatorname{Silhouette}=\\frac1n\\sum_{i=1}^{n}s_i,\\qquad s_i=\\frac{b_i-a_i}{\\max(a_i,b_i)}",
+  "sklearn_davies_bouldin_score": "\\operatorname{DB}=\\frac1K\\sum_{i=1}^{K}\\max_{\\substack{j\\ne i\\\\ \\mu_j\\ne\\mu_i}}\\frac{S_i+S_j}{\\lVert\\mu_i-\\mu_j\\rVert_2},\\qquad S_i=\\frac1{|C_i|}\\sum_{x\\in C_i}\\lVert x-\\mu_i\\rVert_2",
+  "evaluate_pearsonr": "r=\\frac{\\sum_i(x_i-\\bar{x})(y_i-\\bar{y})}{\\sqrt{\\sum_i(x_i-\\bar{x})^2\\sum_i(y_i-\\bar{y})^2}},\\quad p=I_{1-r^2}\\left(\\frac{N-2}{2},\\frac{1}{2}\\right)",
+  "evaluate_spearmanr": "\\rho=\\mathrm{corr}(\\operatorname{rank}(x),\\operatorname{rank}(y)),\\quad p=I_{1-\\rho^2}\\left(\\frac{N-2}{2},\\frac{1}{2}\\right)",
+  "yardstick_accuracy": "\\operatorname{Accuracy}=\\frac{\\sum_i w_i\\,[y_i=\\hat y_i]}{\\sum_i w_i}",
+  "yardstick_bal_accuracy": "\\operatorname{BA}=(\\operatorname{TPR}+\\operatorname{TNR})/2",
+  "yardstick_precision": "\\operatorname{Precision}=\\frac{TP}{TP+FP}",
+  "yardstick_recall": "\\operatorname{Recall}=\\frac{TP}{TP+FN}",
+  "yardstick_f_meas": "F_\\beta=(1+\\beta^2)\\frac{PR}{\\beta^2P+R}",
+  "yardstick_mcc": "\\operatorname{MCC}=\\frac{ct-\\sum_i a_i p_i}{\\sqrt{(t^2-\\sum_i a_i^2)(t^2-\\sum_i p_i^2)}}",
+  "yardstick_kap": "\\kappa_w=1-\\frac{\\sum_{i,j} w_{ij}O_{ij}}{\\sum_{i,j}w_{ij}E_{ij}}",
+  "yardstick_conf_mat": "C_{ij}=\\sum_k w_k\\,[\\hat y_k=i\\land y_k=j]"
 }

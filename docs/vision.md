@@ -28,6 +28,8 @@ LPIPS and DISTS use paired layer maps in channel, height, width order and the ch
 
 The image PSNR variant can reduce selected tensor axes or pool the full tensor. Planar SSIM uses reflection padding and can return the full local score map, which helps locate regions that change between inputs. Supply clipping bounds or an explicit intensity range when comparing different frames or image sets. [Tensor PSNR](reference.md#peak_signal_noise_ratio) · [Planar SSIM](reference.md#structural_similarity_index_measure)
 
+For volumes, supply shape `(batch, channels, depth, height, width)`. SSIM and MS-SSIM accept a scalar window or one setting per spatial axis in depth, height, width order. The MS-SSIM scales pool along all three spatial axes. Use the same axes and intensity range for both tensors. [Volumetric SSIM](reference.md#structural_similarity_index_measure) · [MS-SSIM](reference.md#multiscale_structural_similarity_index_measure)
+
 `vmaf_from_features` reads a libvmaf model JSON and applies its RBF regressor directly in Rust. Arrange the extracted values in `model_dict.feature_names` order. In Python, pass the model text read from disk. In R, combine the lines with `paste(readLines(path), collapse = "\n")`. Use the matching libvmaf feature extractor settings for all frames. [VMAF feature inference](reference.md#vmaf_from_features) · [Official vmaf_v0.6.1 model](https://github.com/Netflix/vmaf/blob/v3.0.0/model/vmaf_v0.6.1.json)
 
 ## Aligned video

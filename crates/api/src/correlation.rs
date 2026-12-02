@@ -2,12 +2,17 @@ use crate::{Options, Value};
 use rustscore_core::correlation::{self, KendallVariant};
 use rustscore_core::{MetricError, Result};
 
+mod scipy;
+
 pub fn evaluate(
     name: &str,
     y_true: &Value,
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
+    if matches!(name, "evaluate_pearsonr" | "evaluate_spearmanr") {
+        return scipy::evaluate(name, y_true, y_pred, options);
+    }
     let variant = if name == "kendall_rank_corrcoef" {
         match options.text("variant", "b")? {
             "a" => KendallVariant::A,

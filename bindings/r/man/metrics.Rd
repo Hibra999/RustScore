@@ -521,6 +521,19 @@
 \alias{yardstick_huber_loss}
 \alias{yardstick_mase}
 \alias{yardstick_rsq_trad}
+\alias{sklearn_silhouette_samples}
+\alias{sklearn_silhouette_score}
+\alias{sklearn_davies_bouldin_score}
+\alias{evaluate_pearsonr}
+\alias{evaluate_spearmanr}
+\alias{yardstick_accuracy}
+\alias{yardstick_bal_accuracy}
+\alias{yardstick_precision}
+\alias{yardstick_recall}
+\alias{yardstick_f_meas}
+\alias{yardstick_mcc}
+\alias{yardstick_kap}
+\alias{yardstick_conf_mat}
 \title{Model evaluation metrics}
 \description{Evaluate machine-learning models using metrics implemented in Rust.}
 \usage{
@@ -1342,6 +1355,24 @@ yardstick_msd(truth, estimate, na_rm=TRUE, case_weights=NULL)
 yardstick_huber_loss(truth, estimate, delta=1.0, na_rm=TRUE, case_weights=NULL)
 yardstick_mase(truth, estimate, m=1, mae_train=NULL, na_rm=TRUE, case_weights=NULL)
 yardstick_rsq_trad(truth, estimate, na_rm=TRUE, case_weights=NULL)
+sklearn_silhouette_samples(x, labels, metric="euclidean", squared=NULL)
+sklearn_silhouette_score(x, labels, metric="euclidean", squared=NULL)
+sklearn_davies_bouldin_score(x, labels)
+evaluate_pearsonr(y_true, y_pred, return_pvalue=FALSE)
+evaluate_spearmanr(y_true, y_pred, return_pvalue=FALSE)
+yardstick_accuracy(truth, estimate, na_rm=TRUE, case_weights=NULL, labels=NULL)
+yardstick_bal_accuracy(truth, estimate, estimator=NULL, event_level="first",
+  na_rm=TRUE, case_weights=NULL, labels=NULL)
+yardstick_precision(truth, estimate, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+yardstick_recall(truth, estimate, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+yardstick_f_meas(truth, estimate, beta=1.0, estimator=NULL, event_level="first",
+  na_rm=TRUE, case_weights=NULL, labels=NULL)
+yardstick_mcc(truth, estimate, na_rm=TRUE, case_weights=NULL, labels=NULL)
+yardstick_kap(truth, estimate, weighting="none", na_rm=TRUE, case_weights=NULL,
+  labels=NULL)
+yardstick_conf_mat(truth, estimate, case_weights=NULL, labels=NULL)
 }
 \arguments{
   \item{y_true}{Observed values or reference partition, mask, or image.}
@@ -1525,6 +1556,7 @@ yardstick_rsq_trad(truth, estimate, na_rm=TRUE, case_weights=NULL)
   \item{return_full_image}{Metric-specific option described in the online reference.}
   \item{return_index}{Metric-specific option described in the online reference.}
   \item{return_per_class}{Metric-specific option described in the online reference.}
+  \item{return_pvalue}{Metric-specific option described in the online reference.}
   \item{return_rmse_map}{Metric-specific option described in the online reference.}
   \item{return_sentence_level_score}{Metric-specific option described in the online reference.}
   \item{return_sq_and_rq}{Metric-specific option described in the online reference.}
@@ -1572,6 +1604,7 @@ yardstick_rsq_trad(truth, estimate, na_rm=TRUE, case_weights=NULL)
   \item{use_effective_order}{Metric-specific option described in the online reference.}
   \item{variant}{Metric-specific option described in the online reference.}
   \item{weight_type}{Metric-specific option described in the online reference.}
+  \item{weighting}{Metric-specific option described in the online reference.}
   \item{weights}{Metric-specific option described in the online reference.}
   \item{western_lang}{Metric-specific option described in the online reference.}
   \item{whitespace}{Metric-specific option described in the online reference.}

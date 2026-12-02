@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0
+
+- Added classification scores and confusion tables with yardstick case weights and factor levels.
+- Added scikit-learn variants of Silhouette and Davies–Bouldin.
+- Added Evaluate Pearson and Spearman correlations with p-values and volumetric SSIM and MS-SSIM.
+
 ## 0.13.0
 
 - Added dense pairwise distances, kernels, and nearest-row indexes, plus scikit-learn normalized mutual information.

@@ -1820,3 +1820,55 @@ yardstick_mase <- function(truth, estimate, m=1, mae_train=NULL, na_rm=TRUE, cas
 yardstick_rsq_trad <- function(truth, estimate, na_rm=TRUE, case_weights=NULL) {
   score_metric("regression", "yardstick_rsq_trad", truth, estimate, list(na_rm = na_rm, case_weights = case_weights))
 }
+
+sklearn_silhouette_samples <- function(x, labels, metric="euclidean", squared=NULL) {
+  score_metric("clustering", "sklearn_silhouette_samples", x, labels, list(metric = metric, squared = squared))
+}
+
+sklearn_silhouette_score <- function(x, labels, metric="euclidean", squared=NULL) {
+  score_metric("clustering", "sklearn_silhouette_score", x, labels, list(metric = metric, squared = squared))
+}
+
+sklearn_davies_bouldin_score <- function(x, labels) {
+  score_metric("clustering", "sklearn_davies_bouldin_score", x, labels, list())
+}
+
+evaluate_pearsonr <- function(y_true, y_pred, return_pvalue=FALSE) {
+  score_metric("regression", "evaluate_pearsonr", y_true, y_pred, list(return_pvalue = return_pvalue))
+}
+
+evaluate_spearmanr <- function(y_true, y_pred, return_pvalue=FALSE) {
+  score_metric("regression", "evaluate_spearmanr", y_true, y_pred, list(return_pvalue = return_pvalue))
+}
+
+yardstick_accuracy <- function(truth, estimate, na_rm=TRUE, case_weights=NULL, labels=NULL) {
+  score_metric("classification", "yardstick_accuracy", truth, estimate, list(na_rm = na_rm, case_weights = case_weights, labels = labels), factor_levels = TRUE)
+}
+
+yardstick_bal_accuracy <- function(truth, estimate, estimator=NULL, event_level="first", na_rm=TRUE, case_weights=NULL, labels=NULL) {
+  score_metric("classification", "yardstick_bal_accuracy", truth, estimate, list(estimator = estimator, event_level = event_level, na_rm = na_rm, case_weights = case_weights, labels = labels), factor_levels = TRUE)
+}
+
+yardstick_precision <- function(truth, estimate, estimator=NULL, event_level="first", na_rm=TRUE, case_weights=NULL, labels=NULL) {
+  score_metric("classification", "yardstick_precision", truth, estimate, list(estimator = estimator, event_level = event_level, na_rm = na_rm, case_weights = case_weights, labels = labels), factor_levels = TRUE)
+}
+
+yardstick_recall <- function(truth, estimate, estimator=NULL, event_level="first", na_rm=TRUE, case_weights=NULL, labels=NULL) {
+  score_metric("classification", "yardstick_recall", truth, estimate, list(estimator = estimator, event_level = event_level, na_rm = na_rm, case_weights = case_weights, labels = labels), factor_levels = TRUE)
+}
+
+yardstick_f_meas <- function(truth, estimate, beta=1.0, estimator=NULL, event_level="first", na_rm=TRUE, case_weights=NULL, labels=NULL) {
+  score_metric("classification", "yardstick_f_meas", truth, estimate, list(beta = beta, estimator = estimator, event_level = event_level, na_rm = na_rm, case_weights = case_weights, labels = labels), factor_levels = TRUE)
+}
+
+yardstick_mcc <- function(truth, estimate, na_rm=TRUE, case_weights=NULL, labels=NULL) {
+  score_metric("classification", "yardstick_mcc", truth, estimate, list(na_rm = na_rm, case_weights = case_weights, labels = labels), factor_levels = TRUE)
+}
+
+yardstick_kap <- function(truth, estimate, weighting="none", na_rm=TRUE, case_weights=NULL, labels=NULL) {
+  score_metric("classification", "yardstick_kap", truth, estimate, list(weighting = weighting, na_rm = na_rm, case_weights = case_weights, labels = labels), factor_levels = TRUE)
+}
+
+yardstick_conf_mat <- function(truth, estimate, case_weights=NULL, labels=NULL) {
+  score_metric("classification", "yardstick_conf_mat", truth, estimate, list(case_weights = case_weights, labels = labels), nested = TRUE, factor_levels = TRUE)
+}

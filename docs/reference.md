@@ -1,6 +1,6 @@
 # Metric reference
 
-RustScore exposes 433 definitions in Python and R.
+RustScore exposes 446 definitions in Python and R.
 
 Run `import rustscore` before using the Python examples.
 
@@ -1875,6 +1875,50 @@ rustscore::yardstick_rsq_trad(truth = truth, estimate = estimate)
 ```
 
 Expected result is `-0.36`.
+
+### evaluate_pearsonr
+
+Convert vectors through Evaluate's float32 storage before calculating Pearson correlation. Set return_pvalue=True to return [correlation, p-value] using the exact beta null distribution. Two nonconstant samples give p-value one. Constant data or nonfinite inputs return NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>r</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>y</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msqrt><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>y</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>p</mi><mo>&#x0003D;</mo><msub><mi>I</mi><mrow><mn>1</mn><mo>&#x02212;</mo><msup><mi>r</mi><mn>2</mn></msup></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>N</mi><mo>&#x02212;</mo><mn>2</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`evaluate_pearsonr(y_true, y_pred, *, return_pvalue=False)`
+
+```python
+y_true = [1, 2, 3]
+y_pred = [1, 3, 2]
+rustscore.evaluate_pearsonr(y_true=y_true, y_pred=y_pred, return_pvalue=True)
+```
+
+```r
+y_true <- c(1, 2, 3)
+y_pred <- c(1, 3, 2)
+rustscore::evaluate_pearsonr(y_true = y_true, y_pred = y_pred, return_pvalue = TRUE)
+```
+
+Expected result is `[0.5, 0.66666667]`.
+
+### evaluate_spearmanr
+
+Convert vectors through Evaluate's float32 storage, rank each independently and assign average ranks to ties. Calculate Pearson correlation of ranks. Set return_pvalue=True to return [correlation, p-value] with the usual Student t approximation. For two observations the p-value is NaN. Infinities participate in ranking and NaNs propagate.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mo>rank</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mo>rank</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>p</mi><mo>&#x0003D;</mo><msub><mi>I</mi><mrow><mn>1</mn><mo>&#x02212;</mo><msup><mi>&#x003C1;</mi><mn>2</mn></msup></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>N</mi><mo>&#x02212;</mo><mn>2</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`evaluate_spearmanr(y_true, y_pred, *, return_pvalue=False)`
+
+```python
+y_true = [1, 2, 3]
+y_pred = [1, 3, 2]
+rustscore.evaluate_spearmanr(y_true=y_true, y_pred=y_pred, return_pvalue=True)
+```
+
+```r
+y_true <- c(1, 2, 3)
+y_pred <- c(1, 3, 2)
+rustscore::evaluate_spearmanr(y_true = y_true, y_pred = y_pred, return_pvalue = TRUE)
+```
+
+Expected result is `[0.5, 0.66666667]`.
 
 ## Classification
 
@@ -5722,6 +5766,182 @@ rustscore::sklearn_log_loss(y_true = y_true, y_proba = y_proba, normalize = FALS
 
 Expected result is `3.4183028`.
 
+### yardstick_accuracy
+
+Take the fraction of matching labels. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Accuracy</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mspace width="0.167em" /><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">]</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+
+`yardstick_accuracy(truth, estimate, *, na_rm=True, case_weights=None, labels=None)`
+
+```python
+truth = [0, 0, 1, 1]
+estimate = [0, 0, 0, 1]
+rustscore.yardstick_accuracy(truth=truth, estimate=estimate)
+```
+
+```r
+truth <- c(0, 0, 1, 1)
+estimate <- c(0, 0, 0, 1)
+rustscore::yardstick_accuracy(truth = truth, estimate = estimate)
+```
+
+Expected result is `0.75`.
+
+### yardstick_bal_accuracy
+
+Average sensitivity and specificity. Use the binary event at the first level by default. A second event level is optional. Multiclass supports macro, micro, and macro_weighted, which uses actual support. Undefined class results are omitted when averaging. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>BA</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mo>TPR</mo><mo>&#x0002B;</mo><mo>TNR</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></math></div>
+
+`yardstick_bal_accuracy(truth, estimate, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+```python
+truth = [0, 0, 1, 1]
+estimate = [0, 0, 0, 1]
+rustscore.yardstick_bal_accuracy(truth=truth, estimate=estimate)
+```
+
+```r
+truth <- c(0, 0, 1, 1)
+estimate <- c(0, 0, 0, 1)
+rustscore::yardstick_bal_accuracy(truth = truth, estimate = estimate)
+```
+
+Expected result is `0.75`.
+
+### yardstick_precision
+
+Divide true positives by predictions of the event. Use the binary event at the first level by default. A second event level is optional. Multiclass supports macro, micro, and macro_weighted, which uses actual support. Undefined class results are omitted when averaging. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Precision</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
+
+`yardstick_precision(truth, estimate, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+```python
+truth = [0, 0, 1, 1]
+estimate = [0, 0, 0, 1]
+rustscore.yardstick_precision(truth=truth, estimate=estimate)
+```
+
+```r
+truth <- c(0, 0, 1, 1)
+estimate <- c(0, 0, 0, 1)
+rustscore::yardstick_precision(truth = truth, estimate = estimate)
+```
+
+Expected result is `0.66666667`.
+
+### yardstick_recall
+
+Divide true positives by actual observations of the event. Use the binary event at the first level by default. A second event level is optional. Multiclass supports macro, micro, and macro_weighted, which uses actual support. Undefined class results are omitted when averaging. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Recall</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`yardstick_recall(truth, estimate, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+```python
+truth = [0, 0, 1, 1]
+estimate = [0, 0, 0, 1]
+rustscore.yardstick_recall(truth=truth, estimate=estimate)
+```
+
+```r
+truth <- c(0, 0, 1, 1)
+estimate <- c(0, 0, 0, 1)
+rustscore::yardstick_recall(truth = truth, estimate = estimate)
+```
+
+Expected result is `1`.
+
+### yardstick_f_meas
+
+Combine precision and recall with beta. An undefined precision or recall gives NaN for that class. Use the binary event at the first level by default. A second event level is optional. Multiclass supports macro, micro, and macro_weighted, which uses actual support. Undefined class results are omitted when averaging. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mfrac><mrow><mi>P</mi><mi>R</mi></mrow><mrow><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mi>P</mi><mo>&#x0002B;</mo><mi>R</mi></mrow></mfrac></mrow></math></div>
+
+`yardstick_f_meas(truth, estimate, *, beta=1.0, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+```python
+truth = [0, 0, 1, 1]
+estimate = [0, 0, 0, 1]
+rustscore.yardstick_f_meas(truth=truth, estimate=estimate)
+```
+
+```r
+truth <- c(0, 0, 1, 1)
+estimate <- c(0, 0, 0, 1)
+rustscore::yardstick_f_meas(truth = truth, estimate = estimate)
+```
+
+Expected result is `0.8`.
+
+### yardstick_mcc
+
+Compare observed agreement with agreement expected from the class marginals. Degenerate marginals return NaN. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>MCC</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mi>t</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>a</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
+
+`yardstick_mcc(truth, estimate, *, na_rm=True, case_weights=None, labels=None)`
+
+```python
+truth = [0, 0, 1, 1]
+estimate = [0, 0, 0, 1]
+rustscore.yardstick_mcc(truth=truth, estimate=estimate)
+```
+
+```r
+truth <- c(0, 0, 1, 1)
+estimate <- c(0, 0, 0, 1)
+rustscore::yardstick_mcc(truth = truth, estimate = estimate)
+```
+
+Expected result is `0.57735027`.
+
+### yardstick_kap
+
+Scale weighted disagreement by chance disagreement. Use none, linear, or quadratic weighting over the given label order. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003BA;</mi><mi>w</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>O</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></mfrac></mrow></math></div>
+
+`yardstick_kap(truth, estimate, *, weighting='none', na_rm=True, case_weights=None, labels=None)`
+
+```python
+truth = [0, 0, 1, 1]
+estimate = [0, 0, 0, 1]
+rustscore.yardstick_kap(truth=truth, estimate=estimate)
+```
+
+```r
+truth <- c(0, 0, 1, 1)
+estimate <- c(0, 0, 0, 1)
+rustscore::yardstick_kap(truth = truth, estimate = estimate)
+```
+
+Expected result is `0.5`.
+
+### yardstick_conf_mat
+
+Return the ordered class labels and a matrix with predictions as rows and truth as columns. Missing pairs are omitted. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><msub><mi>w</mi><mi>k</mi></msub><mspace width="0.167em" /><mo stretchy="false">[</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>k</mi></msub><mo>&#x0003D;</mo><mi>i</mi><mo>&#x02227;</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>j</mi><mo stretchy="false">]</mo></mrow></math></div>
+
+`yardstick_conf_mat(truth, estimate, *, case_weights=None, labels=None)`
+
+```python
+truth = [0, 0, 1, 1]
+estimate = [0, 0, 0, 1]
+rustscore.yardstick_conf_mat(truth=truth, estimate=estimate)
+```
+
+```r
+truth <- c(0, 0, 1, 1)
+estimate <- c(0, 0, 0, 1)
+rustscore::yardstick_conf_mat(truth = truth, estimate = estimate)
+```
+
+Expected result is `[[0, 1], [[2, 1], [0, 1]]]`.
+
 ## Clustering
 
 ### adjusted_rand_index
@@ -6213,6 +6433,72 @@ rustscore::sklearn_normalized_mutual_info_score(labels_true = labels_true, label
 ```
 
 Expected result is `0.49209366`.
+
+### sklearn_silhouette_samples
+
+For each row, compare its mean within-cluster distance to the smallest mean distance to another cluster. Singletons score zero. Dense float64 inputs with euclidean/l2, sqeuclidean, manhattan/cityblock/l1, cosine, or precomputed distances. Set squared for euclidean or l2. Precomputed matrices can be asymmetric, with nonnegative values and diagonal entries within 100 machine epsilons of zero.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>a</mi><mi>i</mi></msub></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>b</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mo>min</mo><mrow><mi>C</mi><mo>&#x02260;</mo><msub><mi>C</mi><mi>i</mi></msub></mrow></msub><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mi>C</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x02208;</mo><mi>C</mi></mrow></munder><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`sklearn_silhouette_samples(x, labels, *, metric='euclidean', squared=None)`
+
+```python
+x = [[0, 2, 4], [1, 1e-15, 4], [3, 1, 0]]
+labels = [2, 2, 1]
+rustscore.sklearn_silhouette_samples(x=x, labels=labels, metric='precomputed')
+```
+
+```r
+x <- matrix(c(0, 2, 4, 1, 1e-15, 4, 3, 1, 0), nrow = 3, byrow = TRUE)
+labels <- c(2, 2, 1)
+rustscore::sklearn_silhouette_samples(x = x, labels = labels, metric = "precomputed")
+```
+
+Expected result is `[0.5, 0.75, 0]`.
+
+### sklearn_silhouette_score
+
+Average the silhouette coefficients across all rows. Dense float64 inputs with euclidean/l2, sqeuclidean, manhattan/cityblock/l1, cosine, or precomputed distances. Set squared for euclidean or l2. Precomputed matrices can be asymmetric, with nonnegative values and diagonal entries within 100 machine epsilons of zero.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Silhouette</mo><mo>&#x0003D;</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>s</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>s</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>a</mi><mi>i</mi></msub></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`sklearn_silhouette_score(x, labels, *, metric='euclidean', squared=None)`
+
+```python
+x = [[0], [2], [5]]
+labels = [0, 0, 1]
+rustscore.sklearn_silhouette_score(x=x, labels=labels)
+```
+
+```r
+x <- matrix(c(0, 2, 5), nrow = 3, byrow = TRUE)
+labels <- c(0, 0, 1)
+rustscore::sklearn_silhouette_score(x = x, labels = labels)
+```
+
+Expected result is `0.31111111`.
+
+### sklearn_davies_bouldin_score
+
+Average each cluster's largest scatter-to-separation ratio using Euclidean distances. Pairs with coincident centroids contribute zero. If all cluster scatters or all centroid distances are within 10⁻⁸ of zero, return zero.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>DB</mo><mo>&#x0003D;</mo><mfrac><mn>1</mn><mi>K</mi></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></munderover><msub><mo>max</mo><mrow><mstyle scriptlevel="1"><mtable><mtr><mtd><mi>j</mi><mo>&#x02260;</mo><mi>i</mi></mtd></mtr><mtr><mtd><msub><mi>&#x003BC;</mi><mi>j</mi></msub><mo>&#x02260;</mo><msub><mi>&#x003BC;</mi><mi>i</mi></msub></mtd></mtr></mtable></mstyle></mrow></msub><mfrac><mrow><msub><mi>S</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>S</mi><mi>j</mi></msub></mrow><mrow><mo>&#x02016;</mo><msub><mi>&#x003BC;</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>&#x003BC;</mi><mi>j</mi></msub><msub><mo>&#x02016;</mo><mn>2</mn></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>S</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mn>1</mn><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>x</mi><mo>&#x02208;</mo><msub><mi>C</mi><mi>i</mi></msub></mrow></munder><mo>&#x02016;</mo><mi>x</mi><mo>&#x02212;</mo><msub><mi>&#x003BC;</mi><mi>i</mi></msub><msub><mo>&#x02016;</mo><mn>2</mn></msub></mrow></math></div>
+
+`sklearn_davies_bouldin_score(x, labels)`
+
+```python
+x = [[-1], [1], [-2], [2], [4]]
+labels = [0, 0, 1, 1, 2]
+rustscore.sklearn_davies_bouldin_score(x=x, labels=labels)
+```
+
+```r
+x <- matrix(c(-1, 1, -2, 2, 4), nrow = 5, byrow = TRUE)
+labels <- c(0, 0, 1, 1, 2)
+rustscore::sklearn_davies_bouldin_score(x = x, labels = labels)
+```
+
+Expected result is `0.41666667`.
 
 ## Segmentation
 
@@ -6742,7 +7028,7 @@ Expected result is `200`.
 
 ### multiscale_structural_similarity_index_measure
 
-Combine cropped contrast-structure factors and final-scale SSIM after repeated 2-by-2 average pooling. Set normalize to none to disable the default ReLU.
+Raise the cropped contrast-structure factors and the final-scale SSIM to the corresponding betas and multiply. Each scale uses 2-by-2 average pooling for images or 2-by-2-by-2 pooling for NCDHW volumes. Volumetric sigma and kernel_size accept scalars or D, H, W triples. Use normalize='none' to disable the default ReLU or normalize='simple' to shift factors to the unit interval. RustScore uses float64 exponents. Volumetric support is available since 0.14.0.
 
 <div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mspace width="negativethinmathspace" /><mo>&#x02212;</mo><mspace width="negativethinmathspace" /><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">M</mi></mrow><mo>&#x0003D;</mo><msubsup><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">M</mi></mrow><mi>M</mi><mrow><msub><mi>&#x003B2;</mi><mi>M</mi></msub></mrow></msubsup><munderover><mo>&#x0220F;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>M</mi><mo>&#x02212;</mo><mn>1</mn></mrow></munderover><msubsup><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">S</mi></mrow><mi>j</mi><mrow><msub><mi>&#x003B2;</mi><mi>j</mi></msub></mrow></msubsup></mrow></math></div>
 
@@ -7080,7 +7366,7 @@ Expected result is `[13.9794, Infinity]`.
 
 ### structural_similarity_index_measure
 
-Compute SSIM on aligned HW, CHW, or NCHW images with reflected boundaries. Gaussian window sizes follow sigma; set gaussian_kernel=False for the uniform kernel sizes. Use a scalar or height-width pair for each window parameter. Pass data_range to set the intensity difference or give clipping bounds. By default the largest observed image range is used. Optionally return the full SSIM map or mean contrast over its valid interior. Volumetric SSIM remains open.
+Compute SSIM on aligned HW, CHW, NCHW, or NCDHW tensors with reflected boundaries. Pass scalar window parameters or spatial values in H, W or D, H, W order. Gaussian window sizes follow sigma. In volumetric Gaussian mode, the last-axis reflection follows kernel_size, so the spatial map can change width. Use gaussian_kernel=False for uniform windows. Pass data_range to set the intensity difference or give clipping bounds. Otherwise RustScore uses the largest observed range. Optionally return the full map or mean contrast over its interior. Volumetric support is available since 0.14.0.
 
 <div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">M</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><msub><mi>&#x003BC;</mi><mi>x</mi></msub><msub><mi>&#x003BC;</mi><mi>y</mi></msub><mo>&#x0002B;</mo><msub><mi>C</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><msub><mi>&#x003C3;</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>C</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo stretchy="false">&#x00028;</mo><msubsup><mi>&#x003BC;</mi><mi>x</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>&#x003BC;</mi><mi>y</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msub><mi>C</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msubsup><mi>&#x003C3;</mi><mi>x</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>&#x003C3;</mi><mi>y</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msub><mi>C</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 

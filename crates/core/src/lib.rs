@@ -41,6 +41,7 @@ pub mod segmentation_batch;
 pub mod shape;
 pub mod sklearn_regression;
 pub mod srmr;
+pub mod ssim_3d;
 pub mod stoi;
 pub mod survival;
 pub mod text;

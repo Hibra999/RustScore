@@ -49,6 +49,7 @@ mod segmentation_batch;
 mod shape;
 mod sklearn_regression;
 mod srmr;
+mod ssim_3d;
 mod stoi;
 mod survival;
 mod text;
@@ -386,6 +387,8 @@ pub fn evaluate(
                     | "spearman_corrcoef"
                     | "kendall_rank_corrcoef"
                     | "concordance_corrcoef"
+                    | "evaluate_pearsonr"
+                    | "evaluate_spearmanr"
             ) =>
         {
             correlation::evaluate(name, y_true, y_pred, options)

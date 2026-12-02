@@ -4,6 +4,7 @@ use crate::{MetricError, Result};
 use std::collections::BTreeMap;
 
 pub mod extra;
+pub mod sklearn;
 
 /// Combination of the true and predicted entropies for mutual information scores.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

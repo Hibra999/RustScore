@@ -7,6 +7,9 @@ pub fn evaluate(
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
+    if crate::ssim_3d::supports(name, y_true, y_pred) {
+        return crate::ssim_3d::evaluate(name, y_true, y_pred, options);
+    }
     if name == "peak_signal_noise_ratio" {
         return crate::image_psnr::evaluate(y_true, y_pred, options);
     }
