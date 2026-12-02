@@ -15,3 +15,9 @@ Specify a SMAPE convention when comparing libraries. The yardstick convention re
 For retrieval, pair each relevance label with its ranking score. Use `indexes` to assign documents to queries, and `top_k` where the metric supports a rank cutoff. Specify what to do with queries that have no relevant documents. [Retrieval precision](reference.md#retrieval_precision) · [Retrieval nDCG](reference.md#retrieval_normalized_dcg)
 
 Benchmark functions return metric names and their values in two corresponding lists. Set `task` to select the evaluation rule. For MultiRC, supply question IDs to evaluate each answer within its question. [GLUE](reference.md#glue_score) · [SuperGLUE](reference.md#super_glue_score) · [IndicGLUE](reference.md#indic_glue_score) · [XTREME-S](reference.md#xtreme_s_score)
+
+## Thresholds and reports
+
+In RustScore 0.6.0, `confusion_matrix_at_thresholds` evaluates score cutoffs from highest to lowest and includes every score equal to a cutoff. `det_curve` orders cutoffs from lowest to highest and reports false-positive and false-negative rates. Use the same positive label and weight convention for both calculations. [Threshold confusion counts](reference.md#confusion_matrix_at_thresholds) · [DET curve](reference.md#det_curve)
+
+DCG and nDCG take a matrix of true document relevance and a matching matrix of ranking scores. Both use one row per query. The default averages relevance across tied scores. The classification report returns row names and values, preserving class order and the values for macro and weighted averages. [nDCG](reference.md#ndcg_score) · [Classification report](reference.md#classification_report)

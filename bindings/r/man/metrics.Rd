@@ -277,6 +277,36 @@
 \alias{rsq_vec}
 \alias{gini_coef}
 \alias{gini_coef_vec}
+\alias{zero_one_loss}
+\alias{hinge_loss}
+\alias{multilabel_confusion_matrix}
+\alias{precision_recall_fscore_support}
+\alias{d2_log_loss_score}
+\alias{d2_brier_score}
+\alias{auc}
+\alias{dcg_score}
+\alias{ndcg_score}
+\alias{confusion_matrix_at_thresholds}
+\alias{det_curve}
+\alias{classification_report}
+\alias{continuous_ranked_probability_score}
+\alias{crps}
+\alias{critical_success_index}
+\alias{csi}
+\alias{jensen_shannon_divergence}
+\alias{jsd}
+\alias{kl_divergence}
+\alias{kld}
+\alias{minkowski_distance}
+\alias{normalized_root_mean_squared_error}
+\alias{nrmse}
+\alias{torchmetrics_relative_squared_error}
+\alias{weighted_mean_absolute_percentage_error}
+\alias{wmape}
+\alias{dunn_index}
+\alias{cluster_accuracy}
+\alias{consensus_score}
+\alias{expected_mutual_information}
 \title{Model evaluation metrics}
 \description{Evaluate machine-learning models using metrics implemented in Rust.}
 \usage{
@@ -692,6 +722,43 @@ rsq(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
 rsq_vec(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
 gini_coef(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
 gini_coef_vec(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
+zero_one_loss(y_true, y_pred, normalize=TRUE, sample_weight=NULL)
+hinge_loss(y_true, pred_decision, labels=NULL, sample_weight=NULL)
+multilabel_confusion_matrix(y_true, y_pred, labels=NULL, samplewise=FALSE,
+  sample_weight=NULL)
+precision_recall_fscore_support(y_true, y_pred, beta=1, labels=NULL, pos_label=1,
+  average=NULL, sample_weight=NULL, zero_division="warn")
+d2_log_loss_score(y_true, y_proba, sample_weight=NULL, labels=NULL)
+d2_brier_score(y_true, y_proba, sample_weight=NULL, pos_label=NULL, labels=NULL)
+auc(curve_x, curve_y)
+dcg_score(document_relevance, ranking_scores, k=NULL, ignore_ties=FALSE,
+  sample_weight=NULL, log_base=2.0)
+ndcg_score(document_relevance, ranking_scores, k=NULL, ignore_ties=FALSE,
+  sample_weight=NULL)
+confusion_matrix_at_thresholds(y_true, y_pred, pos_label=NULL, sample_weight=NULL)
+det_curve(y_true, y_pred, pos_label=NULL, sample_weight=NULL,
+  drop_intermediate=FALSE)
+classification_report(y_true, y_pred, labels=NULL, target_names=NULL,
+  sample_weight=NULL, zero_division="warn")
+continuous_ranked_probability_score(y_true, y_pred)
+crps(y_true, y_pred)
+critical_success_index(y_true, y_pred, threshold, keep_sequence_dim=NULL)
+csi(y_true, y_pred, threshold, keep_sequence_dim=NULL)
+jensen_shannon_divergence(y_true, y_pred, log_prob=FALSE, reduction="mean")
+jsd(y_true, y_pred, log_prob=FALSE, reduction="mean")
+kl_divergence(y_true, y_pred, log_prob=FALSE, reduction="mean")
+kld(y_true, y_pred, log_prob=FALSE, reduction="mean")
+minkowski_distance(y_true, y_pred, p)
+normalized_root_mean_squared_error(y_true, y_pred, normalization="mean",
+  num_outputs=1)
+nrmse(y_true, y_pred, normalization="mean", num_outputs=1)
+torchmetrics_relative_squared_error(y_true, y_pred, squared=TRUE)
+weighted_mean_absolute_percentage_error(y_true, y_pred)
+wmape(y_true, y_pred)
+dunn_index(data, labels, p=2)
+cluster_accuracy(y_true, y_pred, num_classes=NULL)
+consensus_score(a, b, similarity="jaccard")
+expected_mutual_information(contingency, n_samples)
 }
 \arguments{
   \item{y_true}{Observed values or reference partition, mask, or image.}
@@ -736,6 +803,7 @@ gini_coef_vec(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
   \item{degree}{Metric-specific option described in the online reference.}
   \item{delta}{Metric-specific option described in the online reference.}
   \item{dense_output}{Metric-specific option described in the online reference.}
+  \item{drop_intermediate}{Metric-specific option described in the online reference.}
   \item{dynamic_range}{Metric-specific option described in the online reference.}
   \item{empty_target_action}{Metric-specific option described in the online reference.}
   \item{eps}{Metric-specific option described in the online reference.}
@@ -755,6 +823,7 @@ gini_coef_vec(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
   \item{ignore_index}{Metric-specific option described in the online reference.}
   \item{ignore_numbers}{Metric-specific option described in the online reference.}
   \item{ignore_punctuation}{Metric-specific option described in the online reference.}
+  \item{ignore_ties}{Metric-specific option described in the online reference.}
   \item{include_background}{Metric-specific option described in the online reference.}
   \item{indexes}{Metric-specific option described in the online reference.}
   \item{iou_thresholds}{Metric-specific option described in the online reference.}
@@ -764,9 +833,12 @@ gini_coef_vec(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
   \item{k}{Metric-specific option described in the online reference.}
   \item{k1}{Metric-specific option described in the online reference.}
   \item{k2}{Metric-specific option described in the online reference.}
+  \item{keep_sequence_dim}{Metric-specific option described in the online reference.}
   \item{kernel_size}{Metric-specific option described in the online reference.}
   \item{label}{Metric-specific option described in the online reference.}
   \item{load_diag}{Metric-specific option described in the online reference.}
+  \item{log_base}{Metric-specific option described in the online reference.}
+  \item{log_prob}{Metric-specific option described in the online reference.}
   \item{lowercase}{Metric-specific option described in the online reference.}
   \item{max_detections}{Metric-specific option described in the online reference.}
   \item{max_fpr}{Metric-specific option described in the online reference.}
@@ -793,7 +865,10 @@ gini_coef_vec(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
   \item{no_answer_threshold}{Metric-specific option described in the online reference.}
   \item{no_punctuation}{Metric-specific option described in the online reference.}
   \item{norm_order}{Metric-specific option described in the online reference.}
+  \item{normalization}{Metric-specific option described in the online reference.}
   \item{normalize}{Metric-specific option described in the online reference.}
+  \item{num_classes}{Metric-specific option described in the online reference.}
+  \item{num_outputs}{Metric-specific option described in the online reference.}
   \item{p}{Metric-specific option described in the online reference.}
   \item{pairwise}{Metric-specific option described in the online reference.}
   \item{pan}{Metric-specific option described in the online reference.}
@@ -827,12 +902,14 @@ gini_coef_vec(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
   \item{sample}{Metric-specific option described in the online reference.}
   \item{sample_weight}{Metric-specific option described in the online reference.}
   \item{sample_weights}{Metric-specific option described in the online reference.}
+  \item{samplewise}{Metric-specific option described in the online reference.}
   \item{scale}{Metric-specific option described in the online reference.}
   \item{scale_by_half}{Metric-specific option described in the online reference.}
   \item{scale_invariant}{Metric-specific option described in the online reference.}
   \item{seed}{Metric-specific option described in the online reference.}
   \item{sigma}{Metric-specific option described in the online reference.}
   \item{sigma_n_sq}{Metric-specific option described in the online reference.}
+  \item{similarity}{Metric-specific option described in the online reference.}
   \item{smooth}{Metric-specific option described in the online reference.}
   \item{spacing}{Metric-specific option described in the online reference.}
   \item{splits}{Metric-specific option described in the online reference.}
@@ -841,6 +918,7 @@ gini_coef_vec(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
   \item{subset_size}{Metric-specific option described in the online reference.}
   \item{subsets}{Metric-specific option described in the online reference.}
   \item{substitution_cost}{Metric-specific option described in the online reference.}
+  \item{target_names}{Metric-specific option described in the online reference.}
   \item{task}{Metric-specific option described in the online reference.}
   \item{tau}{Metric-specific option described in the online reference.}
   \item{things}{Metric-specific option described in the online reference.}
@@ -855,18 +933,27 @@ gini_coef_vec(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
   \item{window_size}{Metric-specific option described in the online reference.}
   \item{zero_division}{Metric-specific option described in the online reference.}
   \item{zero_mean}{Metric-specific option described in the online reference.}
+  \item{a}{Metric input described in the online reference.}
+  \item{b}{Metric input described in the online reference.}
+  \item{curve_x}{Metric input described in the online reference.}
+  \item{curve_y}{Metric input described in the online reference.}
+  \item{data}{Metric input described in the online reference.}
+  \item{document_relevance}{Metric input described in the online reference.}
   \item{estimated_signal}{Metric input described in the online reference.}
   \item{generated_features}{Metric input described in the online reference.}
   \item{generated_texts}{Metric input described in the online reference.}
   \item{image}{Metric input described in the online reference.}
   \item{image_embeddings}{Metric input described in the online reference.}
   \item{matrix}{Metric input described in the online reference.}
+  \item{n_samples}{Metric input described in the online reference.}
+  \item{pred_decision}{Metric input described in the online reference.}
   \item{predicted_detections}{Metric input described in the online reference.}
   \item{predicted_embeddings}{Metric input described in the online reference.}
   \item{predicted_points}{Metric input described in the online reference.}
   \item{predicted_segments}{Metric input described in the online reference.}
   \item{predicted_vertices}{Metric input described in the online reference.}
   \item{prompt_embeddings}{Metric input described in the online reference.}
+  \item{ranking_scores}{Metric input described in the online reference.}
   \item{ratings}{Metric input described in the online reference.}
   \item{real_features}{Metric input described in the online reference.}
   \item{reference_detections}{Metric input described in the online reference.}
@@ -879,6 +966,7 @@ gini_coef_vec(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
   \item{scores}{Metric input described in the online reference.}
   \item{source_embeddings}{Metric input described in the online reference.}
   \item{target_embeddings}{Metric input described in the online reference.}
+  \item{y_proba}{Metric input described in the online reference.}
 }
 \value{A numeric score, vector, or matrix, depending on the metric and its options.}
 \details{See the \href{https://hibra999.github.io/RustScore/reference/}{online reference} for formulas and conventions.}

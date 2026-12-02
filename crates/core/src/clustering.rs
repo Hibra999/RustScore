@@ -3,6 +3,8 @@
 use crate::{MetricError, Result};
 use std::collections::BTreeMap;
 
+pub mod extra;
+
 /// Combination of the true and predicted entropies for mutual information scores.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum AverageMethod {
@@ -245,6 +247,20 @@ pub fn mutual_information(truth: &[i64], prediction: &[i64]) -> Result<f64> {
 
 /// Mutual information of a nonempty rectangular contingency matrix of integral counts.
 pub fn mutual_information_from_contingency(counts: &[Vec<usize>]) -> Result<f64> {
+    let (row_totals, column_totals, total) = dense_marginals(counts)?;
+    if total == 0 {
+        return Ok(0.0);
+    }
+    let mut information = 0.0;
+    for (row, row_total) in counts.iter().zip(row_totals) {
+        for (&count, &column_total) in row.iter().zip(&column_totals) {
+            information += information_term(total, row_total, column_total, count);
+        }
+    }
+    Ok(information.max(0.0))
+}
+
+fn dense_marginals(counts: &[Vec<usize>]) -> Result<(Vec<usize>, Vec<usize>, usize)> {
     let width = counts.first().map_or(0, Vec::len);
     if width == 0 || counts.iter().any(|row| row.len() != width) {
         return Err(MetricError::new(
@@ -268,16 +284,7 @@ pub fn mutual_information_from_contingency(counts: &[Vec<usize>]) -> Result<f64>
         total = checked_add(total, row_total)?;
         row_totals.push(row_total);
     }
-    if total == 0 {
-        return Ok(0.0);
-    }
-    let mut information = 0.0;
-    for (row, row_total) in counts.iter().zip(row_totals) {
-        for (&count, &column_total) in row.iter().zip(&column_totals) {
-            information += information_term(total, row_total, column_total, count);
-        }
-    }
-    Ok(information.max(0.0))
+    Ok((row_totals, column_totals, total))
 }
 
 /// Mutual information divided by a generalized mean of the label entropies.
@@ -333,6 +340,31 @@ fn expected_cell_information(samples: usize, left: usize, right: usize) -> f64 {
     total / mass
 }
 
+fn expected_information(
+    sample_count: usize,
+    truth_sizes: impl Iterator<Item = usize>,
+    prediction_sizes: impl Iterator<Item = usize>,
+) -> f64 {
+    fn frequencies(counts: impl Iterator<Item = usize>) -> BTreeMap<usize, usize> {
+        let mut sizes = BTreeMap::<usize, usize>::new();
+        for count in counts.filter(|&count| count > 0) {
+            *sizes.entry(count).or_default() += 1;
+        }
+        sizes
+    }
+    let truth_sizes = frequencies(truth_sizes);
+    let prediction_sizes = frequencies(prediction_sizes);
+    let mut expected = 0.0;
+    for (truth_size, truth_count) in truth_sizes {
+        for (&prediction_size, &prediction_count) in &prediction_sizes {
+            expected += truth_count as f64
+                * prediction_count as f64
+                * expected_cell_information(sample_count, truth_size, prediction_size);
+        }
+    }
+    expected
+}
+
 /// Mutual information adjusted for chance under fixed cluster sizes.
 pub fn adjusted_mutual_info_score(
     truth: &[i64],
@@ -372,22 +404,11 @@ pub fn adjusted_mutual_info_score_with_compatibility(
             average == AverageMethod::Min && compatibility == AmiCompatibility::Sklearn,
         ));
     }
-    let frequencies = |counts: &BTreeMap<i64, usize>| {
-        let mut sizes = BTreeMap::<usize, usize>::new();
-        for &count in counts.values() {
-            *sizes.entry(count).or_default() += 1;
-        }
-        sizes
-    };
-    let prediction_sizes = frequencies(&table.prediction);
-    let mut expected = 0.0;
-    for (truth_size, truth_count) in frequencies(&table.truth) {
-        for (&prediction_size, &prediction_count) in &prediction_sizes {
-            expected += truth_count as f64
-                * prediction_count as f64
-                * expected_cell_information(table.sample_count, truth_size, prediction_size);
-        }
-    }
+    let expected = expected_information(
+        table.sample_count,
+        table.truth.values().copied(),
+        table.prediction.values().copied(),
+    );
     let (truth_entropy, prediction_entropy) = table.entropies();
     let normalizer = average.combine(truth_entropy, prediction_entropy) - expected;
     let residual = table.information() - expected;
@@ -474,6 +495,10 @@ struct FeatureClusters {
 
 impl FeatureClusters {
     fn new(features: &[Vec<f64>], labels: &[i64]) -> Result<Self> {
+        Self::group(features, labels, false)
+    }
+
+    fn group(features: &[Vec<f64>], labels: &[i64], allow_all_singletons: bool) -> Result<Self> {
         let width = features.first().map_or(0, Vec::len);
         if width == 0 || features.len() != labels.len() {
             return Err(MetricError::new(
@@ -502,10 +527,12 @@ impl FeatureClusters {
                 id
             })
             .collect();
-        if members.len() < 2 || members.len() == features.len() {
-            return Err(MetricError::new(
-                "cluster count must be between 2 and sample count minus 1",
-            ));
+        if members.len() < 2 || (!allow_all_singletons && members.len() == features.len()) {
+            return Err(MetricError::new(if allow_all_singletons {
+                "Dunn index requires at least two clusters"
+            } else {
+                "cluster count must be between 2 and sample count minus 1"
+            }));
         }
         Ok(Self {
             members,

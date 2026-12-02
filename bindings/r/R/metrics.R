@@ -910,3 +910,105 @@ gini_coef <- function(y_true, y_pred, sample_weights=NULL, na_rm=TRUE) {
   score_metric("regression", "gini_coef", y_true, y_pred, list(sample_weights = sample_weights, na_rm = na_rm))
 }
 gini_coef_vec <- gini_coef
+
+zero_one_loss <- function(y_true, y_pred, normalize=TRUE, sample_weight=NULL) {
+  score_metric("classification", "zero_one_loss", y_true, y_pred, list(normalize = normalize, sample_weight = sample_weight))
+}
+
+hinge_loss <- function(y_true, pred_decision, labels=NULL, sample_weight=NULL) {
+  score_metric("classification", "hinge_loss", y_true, pred_decision, list(labels = labels, sample_weight = sample_weight))
+}
+
+multilabel_confusion_matrix <- function(y_true, y_pred, labels=NULL, samplewise=FALSE, sample_weight=NULL) {
+  score_metric("classification", "multilabel_confusion_matrix", y_true, y_pred, list(labels = labels, samplewise = samplewise, sample_weight = sample_weight), nested = TRUE)
+}
+
+precision_recall_fscore_support <- function(y_true, y_pred, beta=1, labels=NULL, pos_label=1, average=NULL, sample_weight=NULL, zero_division="warn") {
+  score_metric("classification", "precision_recall_fscore_support", y_true, y_pred, list(beta = beta, labels = labels, pos_label = pos_label, average = average, sample_weight = sample_weight, zero_division = zero_division), nested = TRUE)
+}
+
+d2_log_loss_score <- function(y_true, y_proba, sample_weight=NULL, labels=NULL) {
+  score_metric("classification", "d2_log_loss_score", y_true, y_proba, list(sample_weight = sample_weight, labels = labels))
+}
+
+d2_brier_score <- function(y_true, y_proba, sample_weight=NULL, pos_label=NULL, labels=NULL) {
+  score_metric("classification", "d2_brier_score", y_true, y_proba, list(sample_weight = sample_weight, pos_label = pos_label, labels = labels))
+}
+
+auc <- function(curve_x, curve_y) {
+  score_metric("ranking", "auc", curve_x, curve_y, list())
+}
+
+dcg_score <- function(document_relevance, ranking_scores, k=NULL, ignore_ties=FALSE, sample_weight=NULL, log_base=2.0) {
+  score_metric("ranking", "dcg_score", document_relevance, ranking_scores, list(k = k, ignore_ties = ignore_ties, sample_weight = sample_weight, log_base = log_base))
+}
+
+ndcg_score <- function(document_relevance, ranking_scores, k=NULL, ignore_ties=FALSE, sample_weight=NULL) {
+  score_metric("ranking", "ndcg_score", document_relevance, ranking_scores, list(k = k, ignore_ties = ignore_ties, sample_weight = sample_weight))
+}
+
+confusion_matrix_at_thresholds <- function(y_true, y_pred, pos_label=NULL, sample_weight=NULL) {
+  score_metric("ranking", "confusion_matrix_at_thresholds", y_true, y_pred, list(pos_label = pos_label, sample_weight = sample_weight), series = TRUE)
+}
+
+det_curve <- function(y_true, y_pred, pos_label=NULL, sample_weight=NULL, drop_intermediate=FALSE) {
+  score_metric("ranking", "det_curve", y_true, y_pred, list(pos_label = pos_label, sample_weight = sample_weight, drop_intermediate = drop_intermediate), series = TRUE)
+}
+
+classification_report <- function(y_true, y_pred, labels=NULL, target_names=NULL, sample_weight=NULL, zero_division="warn") {
+  score_metric("classification", "classification_report", y_true, y_pred, list(labels = labels, target_names = target_names, sample_weight = sample_weight, zero_division = zero_division), nested = TRUE)
+}
+
+continuous_ranked_probability_score <- function(y_true, y_pred) {
+  score_metric("regression", "continuous_ranked_probability_score", y_true, y_pred, list())
+}
+crps <- continuous_ranked_probability_score
+
+critical_success_index <- function(y_true, y_pred, threshold, keep_sequence_dim=NULL) {
+  score_metric("regression", "critical_success_index", y_true, y_pred, list(threshold = threshold, keep_sequence_dim = keep_sequence_dim))
+}
+csi <- critical_success_index
+
+jensen_shannon_divergence <- function(y_true, y_pred, log_prob=FALSE, reduction="mean") {
+  score_metric("regression", "jensen_shannon_divergence", y_true, y_pred, list(log_prob = log_prob, reduction = reduction))
+}
+jsd <- jensen_shannon_divergence
+
+kl_divergence <- function(y_true, y_pred, log_prob=FALSE, reduction="mean") {
+  score_metric("regression", "kl_divergence", y_true, y_pred, list(log_prob = log_prob, reduction = reduction))
+}
+kld <- kl_divergence
+
+minkowski_distance <- function(y_true, y_pred, p) {
+  score_metric("regression", "minkowski_distance", y_true, y_pred, list(p = p))
+}
+
+normalized_root_mean_squared_error <- function(y_true, y_pred, normalization="mean", num_outputs=1) {
+  score_metric("regression", "normalized_root_mean_squared_error", y_true, y_pred, list(normalization = normalization, num_outputs = num_outputs))
+}
+nrmse <- normalized_root_mean_squared_error
+
+torchmetrics_relative_squared_error <- function(y_true, y_pred, squared=TRUE) {
+  score_metric("regression", "torchmetrics_relative_squared_error", y_true, y_pred, list(squared = squared))
+}
+
+weighted_mean_absolute_percentage_error <- function(y_true, y_pred) {
+  score_metric("regression", "weighted_mean_absolute_percentage_error", y_true, y_pred, list())
+}
+wmape <- weighted_mean_absolute_percentage_error
+
+dunn_index <- function(data, labels, p=2) {
+  score_metric("clustering", "dunn_index", data, labels, list(p = p))
+}
+
+cluster_accuracy <- function(y_true, y_pred, num_classes=NULL) {
+  score_metric("clustering", "cluster_accuracy", y_true, y_pred, list(num_classes = num_classes))
+}
+
+consensus_score <- function(a, b, similarity="jaccard") {
+  score_metric("clustering", "consensus_score", a, b, list(similarity = similarity))
+}
+
+expected_mutual_information <- function(contingency, n_samples) {
+  score_metric("clustering", "expected_mutual_information", contingency, n_samples, list())
+}

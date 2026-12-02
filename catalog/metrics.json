@@ -12431,5 +12431,1412 @@
       },
       "expected": 0.8947368421052636
     }
+  },
+  {
+    "family": "classification",
+    "id": "zero_one_loss",
+    "since": "0.6.0",
+    "summary": "Zero-one loss for class labels or multilabel rows.",
+    "formula": "Count each mismatched observation once. With multilabel indicators, a row is correct when all label decisions match. With normalize, divide by total observation weight.",
+    "params": [
+      [
+        "normalize",
+        true
+      ],
+      [
+        "sample_weight",
+        null
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "sklearn": [
+        "zero_one_loss"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "options": {
+        "sample_weight": [
+          1,
+          0.5,
+          2
+        ],
+        "normalize": false
+      },
+      "expected": 2.5
+    }
+  },
+  {
+    "family": "classification",
+    "id": "hinge_loss",
+    "since": "0.6.0",
+    "summary": "Binary or multiclass hinge loss.",
+    "formula": "Average the positive part of one minus the decision margin. Use one signed decision per binary observation with the greater observed label as positive. For multiclass, supply one score per class in ascending label order. The Crammer–Singer margin subtracts the largest competing score from the target class score.",
+    "arguments": [
+      "y_true",
+      "pred_decision"
+    ],
+    "params": [
+      [
+        "labels",
+        null
+      ],
+      [
+        "sample_weight",
+        null
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "hinge_loss"
+      ]
+    },
+    "upstream_partial": {
+      "torchmetrics": [
+        "hinge_loss",
+        "binary_hinge_loss",
+        "multiclass_hinge_loss"
+      ]
+    },
+    "example": {
+      "y_true": [
+        2,
+        0,
+        1
+      ],
+      "y_pred": [
+        [
+          -0.3,
+          0.8,
+          0.7
+        ],
+        [
+          1,
+          0.1,
+          0
+        ],
+        [
+          0.4,
+          0.3,
+          0.7
+        ]
+      ],
+      "options": {
+        "labels": [
+          1,
+          2,
+          0
+        ],
+        "sample_weight": [
+          1,
+          2,
+          1
+        ]
+      },
+      "expected": 0.675
+    }
+  },
+  {
+    "family": "classification",
+    "id": "multilabel_confusion_matrix",
+    "since": "0.6.0",
+    "summary": "One-vs-rest confusion matrices or per-observation multilabel matrices.",
+    "formula": "Return one matrix [[TN, FP], [FN, TP]] for each observed class or multilabel column. Set labels to select or order class labels or zero-based indicator columns. Set samplewise for one matrix per indicator row.",
+    "params": [
+      [
+        "labels",
+        null
+      ],
+      [
+        "samplewise",
+        false
+      ],
+      [
+        "sample_weight",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "sklearn": [
+        "multilabel_confusion_matrix"
+      ],
+      "torchmetrics": [
+        "multilabel_confusion_matrix"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "options": {
+        "labels": [
+          1
+        ],
+        "samplewise": true,
+        "sample_weight": [
+          1,
+          0.5,
+          2
+        ]
+      },
+      "expected": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0.5,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "precision_recall_fscore_support",
+    "since": "0.6.0",
+    "summary": "Precision, recall, F-beta, and true-label support.",
+    "formula": "Return [precision, recall, F-beta, support] in the selected label order. With averaging, return three scalar scores and null support. Use weighted, macro, micro, binary, or samples averaging. Set zero_division to 0, 1, or NaN; warn uses 0.",
+    "params": [
+      [
+        "beta",
+        1
+      ],
+      [
+        "labels",
+        null
+      ],
+      [
+        "pos_label",
+        1
+      ],
+      [
+        "average",
+        null
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "zero_division",
+        "warn"
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "sklearn": [
+        "precision_recall_fscore_support"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1,
+        0
+      ],
+      "y_pred": [
+        0,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "options": {
+        "labels": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "sample_weight": [
+          1,
+          2,
+          1,
+          1,
+          3,
+          2
+        ]
+      },
+      "expected": [
+        [
+          0.2,
+          0.75,
+          1,
+          0
+        ],
+        [
+          0.5,
+          0.6,
+          0.3333333333333333,
+          0
+        ],
+        [
+          0.2857142857142857,
+          0.6666666666666666,
+          0.5,
+          0
+        ],
+        [
+          2,
+          5,
+          3,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "d2_log_loss_score",
+    "since": "0.6.0",
+    "summary": "Fraction of log loss explained by a probabilistic classifier.",
+    "formula": "Return one minus model log loss divided by the log loss from predicting the weighted class frequencies for every observation. Binary vectors give positive-class probabilities. Matrix columns follow ascending class order. With fewer than two probability rows, return NaN.",
+    "arguments": [
+      "y_true",
+      "y_proba"
+    ],
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "d2_log_loss_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "y_pred": [
+        0.2,
+        0.9,
+        0.6,
+        0.3
+      ],
+      "options": {
+        "sample_weight": [
+          1,
+          3,
+          1,
+          2
+        ]
+      },
+      "expected": 0.631115268491655
+    }
+  },
+  {
+    "family": "classification",
+    "id": "d2_brier_score",
+    "since": "0.6.0",
+    "summary": "Fraction of Brier score explained by a probabilistic classifier.",
+    "formula": "Return one minus Brier loss divided by the loss from predicting the weighted class frequencies for every observation. For a binary vector provide probabilities of pos_label. Matrix columns follow ascending class order. With fewer than two probability rows, return NaN.",
+    "arguments": [
+      "y_true",
+      "y_proba"
+    ],
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "pos_label",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "d2_brier_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "no",
+        "yes",
+        "yes",
+        "no"
+      ],
+      "y_pred": [
+        0.2,
+        0.9,
+        0.6,
+        0.3
+      ],
+      "options": {
+        "sample_weight": [
+          1,
+          3,
+          1,
+          2
+        ],
+        "pos_label": "yes"
+      },
+      "expected": 0.7608333333333334
+    }
+  },
+  {
+    "family": "ranking",
+    "id": "auc",
+    "since": "0.6.0",
+    "summary": "Integrate a curve using the trapezoid rule.",
+    "formula": "Compute the signed ordinate area from paired x and y coordinates. The x coordinates must be monotonically increasing or decreasing. The integration direction does not change the result. Repeated x coordinates add zero width.",
+    "params": [],
+    "upstream": {
+      "sklearn": [
+        "auc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        4,
+        2,
+        2,
+        0
+      ],
+      "y_pred": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "options": {},
+      "expected": 3
+    },
+    "arguments": [
+      "curve_x",
+      "curve_y"
+    ]
+  },
+  {
+    "family": "ranking",
+    "id": "dcg_score",
+    "since": "0.6.0",
+    "summary": "Compute discounted cumulative gain.",
+    "formula": "Use one query per matrix row and one document per column. Discount the relevance of documents in descending score order. Tied scores share mean relevance unless ignore_ties=True; use that option for distinct scores. Supply optional nonnegative query weights. Set log_base to a value greater than one.",
+    "params": [
+      [
+        "k",
+        null
+      ],
+      [
+        "ignore_ties",
+        false
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "log_base",
+        2.0
+      ]
+    ],
+    "upstream": {},
+    "example": {
+      "y_true": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "y_pred": [
+        [
+          0.2,
+          0.9,
+          0.9
+        ]
+      ],
+      "options": {
+        "k": 2
+      },
+      "expected": 2.446394630357186
+    },
+    "upstream_partial": {
+      "sklearn": [
+        "dcg_score"
+      ]
+    },
+    "arguments": [
+      "document_relevance",
+      "ranking_scores"
+    ]
+  },
+  {
+    "family": "ranking",
+    "id": "ndcg_score",
+    "since": "0.6.0",
+    "summary": "Compute normalized discounted cumulative gain.",
+    "formula": "Use one query per matrix row and one document per column. Discount the relevance of documents in descending score order. Tied scores share mean relevance unless ignore_ties=True; use that option for distinct scores. Supply optional nonnegative query weights. Divide by the ideal gain, using zero for an all-zero relevance row.",
+    "params": [
+      [
+        "k",
+        null
+      ],
+      [
+        "ignore_ties",
+        false
+      ],
+      [
+        "sample_weight",
+        null
+      ]
+    ],
+    "upstream": {},
+    "example": {
+      "y_true": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "y_pred": [
+        [
+          0.2,
+          0.9,
+          0.9
+        ]
+      ],
+      "options": {
+        "k": 2
+      },
+      "expected": 0.5740204777414663
+    },
+    "upstream_partial": {
+      "sklearn": [
+        "ndcg_score"
+      ]
+    },
+    "arguments": [
+      "document_relevance",
+      "ranking_scores"
+    ]
+  },
+  {
+    "family": "ranking",
+    "id": "confusion_matrix_at_thresholds",
+    "since": "0.6.0",
+    "summary": "Count each confusion-matrix cell at every score threshold.",
+    "formula": "Return five series in order: true negatives, false positives, false negatives, true positives, and thresholds, with thresholds from high to low. A score at least as large as the threshold predicts the positive class. Labels use event 1 by default for {0,1} or {-1,1}; pass pos_label for other encodings. Weights are finite and nonnegative.",
+    "params": [
+      [
+        "pos_label",
+        null
+      ],
+      [
+        "sample_weight",
+        null
+      ]
+    ],
+    "upstream": {},
+    "example": {
+      "y_true": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "options": {},
+      "expected": [
+        [
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          0.9,
+          0.8,
+          0.7,
+          0.1
+        ]
+      ]
+    },
+    "upstream_partial": {
+      "sklearn": [
+        "confusion_matrix_at_thresholds"
+      ]
+    },
+    "series": true
+  },
+  {
+    "family": "ranking",
+    "id": "det_curve",
+    "since": "0.6.0",
+    "summary": "Compute the detection error tradeoff curve.",
+    "formula": "Return three series in order: false positive rates, false negative rates, and thresholds. Trim repeated extremes and order thresholds from low to high. The threshold can be positive infinity. A score at least as large as the threshold predicts the positive class. Labels use event 1 by default for {0,1} or {-1,1}; pass pos_label for other encodings. Weights are finite and nonnegative.",
+    "params": [
+      [
+        "pos_label",
+        null
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "drop_intermediate",
+        false
+      ]
+    ],
+    "upstream": {},
+    "example": {
+      "y_true": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "options": {},
+      "expected": [
+        [
+          0.5,
+          0.5,
+          0
+        ],
+        [
+          0,
+          0.5,
+          0.5
+        ],
+        [
+          0.7,
+          0.8,
+          0.9
+        ]
+      ]
+    },
+    "upstream_partial": {
+      "sklearn": [
+        "det_curve"
+      ]
+    },
+    "series": true
+  },
+  {
+    "family": "classification",
+    "id": "classification_report",
+    "since": "0.6.0",
+    "summary": "Structured report of classification scores.",
+    "formula": "Return [row names, rows] with a precision, recall, F1 and support row for each selected class. Include accuracy or micro average, macro and weighted averages, and samples average for multilabel indicators. The accuracy row is scalar. Set target_names to name rows in label order.",
+    "params": [
+      [
+        "labels",
+        null
+      ],
+      [
+        "target_names",
+        null
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "zero_division",
+        "warn"
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "sklearn": [
+        "classification_report"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "y_pred": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "options": {
+        "target_names": [
+          "negative",
+          "positive"
+        ]
+      },
+      "expected": [
+        [
+          "negative",
+          "positive",
+          "accuracy",
+          "macro avg",
+          "weighted avg"
+        ],
+        [
+          [
+            0.6666666666666666,
+            1,
+            0.8,
+            2
+          ],
+          [
+            1,
+            0.5,
+            0.6666666666666666,
+            2
+          ],
+          0.75,
+          [
+            0.8333333333333334,
+            0.75,
+            0.7333333333333333,
+            4
+          ],
+          [
+            0.8333333333333334,
+            0.75,
+            0.7333333333333333,
+            4
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "continuous_ranked_probability_score",
+    "since": "0.6.0",
+    "summary": "Continuous ranked probability score for an ensemble forecast.",
+    "formula": "For each observation, subtract half the mean pairwise distance between ensemble members from their mean absolute deviation from the observed value. Average across observations. Forecasts are an observations-by-members matrix with at least two members.",
+    "params": [],
+    "aliases": [
+      "crps"
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "continuous_ranked_probability_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        2,
+        4
+      ],
+      "y_pred": [
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "options": {},
+      "expected": 1.1666666666666667
+    }
+  },
+  {
+    "family": "regression",
+    "id": "critical_success_index",
+    "since": "0.6.0",
+    "summary": "Intersection over union of thresholded events.",
+    "formula": "Mark values greater than or equal to threshold as events. Divide hits by hits plus misses plus false alarms, with zero returned for an empty union. keep_sequence_dim retains a zero-based axis and aggregates other axes. A vector input returns a scalar.",
+    "params": [
+      [
+        "threshold"
+      ],
+      [
+        "keep_sequence_dim",
+        null
+      ]
+    ],
+    "aliases": [
+      "csi"
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "critical_success_index"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          4,
+          4,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          0,
+          4,
+          5
+        ],
+        [
+          6,
+          1,
+          0
+        ]
+      ],
+      "options": {
+        "threshold": 4,
+        "keep_sequence_dim": 1
+      },
+      "expected": [
+        1,
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "jensen_shannon_divergence",
+    "since": "0.6.0",
+    "summary": "Symmetric divergence between corresponding pairs of distributions.",
+    "formula": "Average the two KL divergences to the equal mixture in natural-log units. Each input is an observations-by-categories matrix. Normalize probability rows when log_prob is false. With log_prob, pass natural logarithms of probabilities. Use reduction=none for one value per row.",
+    "params": [
+      [
+        "log_prob",
+        false
+      ],
+      [
+        "reduction",
+        "mean"
+      ]
+    ],
+    "aliases": [
+      "jsd"
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "jensen_shannon_divergence"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          6
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          4,
+          2,
+          2
+        ]
+      ],
+      "options": {
+        "reduction": "none"
+      },
+      "expected": [
+        0.04247475919884931,
+        0.2386928131105548
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "kl_divergence",
+    "since": "0.6.0",
+    "summary": "Directional Kullback–Leibler divergence in natural-log units.",
+    "formula": "Sum p log(p/q) over categories, with the reference as p and the prediction as q. Normalize each row of the input probability matrices unless log_prob is true. With log_prob, use exp(log p) times the difference of log probabilities, which can yield NaN for zero reference mass. reduction accepts mean, sum, and none.",
+    "params": [
+      [
+        "log_prob",
+        false
+      ],
+      [
+        "reduction",
+        "mean"
+      ]
+    ],
+    "aliases": [
+      "kld"
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "kl_divergence"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          6
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          4,
+          2,
+          2
+        ]
+      ],
+      "options": {},
+      "expected": 0.4986230058205343
+    }
+  },
+  {
+    "family": "regression",
+    "id": "minkowski_distance",
+    "since": "0.6.0",
+    "summary": "Minkowski distance across all elements of paired inputs.",
+    "formula": "Sum the p-th power of absolute differences and take the 1/p power. Inputs must have the same shape and p must be at least 1. Positive infinity follows the TorchMetrics power expression and returns 1.",
+    "params": [
+      [
+        "p"
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "minkowski_distance"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          4,
+          4,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          0,
+          4,
+          5
+        ],
+        [
+          6,
+          1,
+          0
+        ]
+      ],
+      "options": {
+        "p": 3
+      },
+      "expected": 3.9790572078963917
+    }
+  },
+  {
+    "family": "regression",
+    "id": "normalized_root_mean_squared_error",
+    "since": "0.6.0",
+    "summary": "Root mean squared error relative to a reference statistic.",
+    "formula": "Divide RMSE by the reference mean, range, population standard deviation, or L2 norm. num_outputs=1 flattens all elements. For per-column results, set num_outputs to the matrix column count. A zero denominator follows ordinary floating-point division.",
+    "params": [
+      [
+        "normalization",
+        "mean"
+      ],
+      [
+        "num_outputs",
+        1
+      ]
+    ],
+    "aliases": [
+      "nrmse"
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "normalized_root_mean_squared_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          -2
+        ],
+        [
+          8,
+          -5
+        ]
+      ],
+      "y_pred": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          10,
+          -4
+        ]
+      ],
+      "options": {
+        "normalization": "std",
+        "num_outputs": 2
+      },
+      "expected": [
+        0.4803844614152615,
+        0.37796447300922725
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "torchmetrics_relative_squared_error",
+    "since": "0.6.0",
+    "summary": "Relative squared error with TorchMetrics column reduction.",
+    "formula": "Divide each output column's squared residual sum by its centered reference sum of squares, floored at float64 epsilon. Set squared=False to take the square root of each column score. Average the resulting scores across columns.",
+    "params": [
+      [
+        "squared",
+        true
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "relative_squared_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          -2
+        ],
+        [
+          8,
+          -5
+        ]
+      ],
+      "y_pred": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          10,
+          -4
+        ]
+      ],
+      "options": {
+        "squared": false
+      },
+      "expected": 0.4291744672122443
+    }
+  },
+  {
+    "family": "regression",
+    "id": "weighted_mean_absolute_percentage_error",
+    "since": "0.6.0",
+    "summary": "Absolute prediction error relative to total absolute reference magnitude.",
+    "formula": "Divide total absolute prediction error by total absolute reference magnitude, floored at 1.17e-6. Aggregate all elements and report the ratio in units of one.",
+    "params": [],
+    "aliases": [
+      "wmape"
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "weighted_mean_absolute_percentage_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          -2
+        ],
+        [
+          8,
+          -5
+        ]
+      ],
+      "y_pred": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          10,
+          -4
+        ]
+      ],
+      "options": {},
+      "expected": 0.34782608695652173
+    }
+  },
+  {
+    "family": "clustering",
+    "id": "dunn_index",
+    "since": "0.6.0",
+    "arguments": [
+      "data",
+      "labels"
+    ],
+    "summary": "TorchMetrics Dunn index based on centroid separation and maximum cluster radius.",
+    "formula": "Divide the smallest distance between cluster centroids by the largest distance of any sample to its own centroid. Use the specified norm order p. At least two clusters are required. Zero radius gives positive infinity if centroid separation is positive and NaN if it is also zero.",
+    "params": [
+      [
+        "p",
+        2
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "dunn_index"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          0
+        ],
+        [
+          0.5,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0.5,
+          1
+        ]
+      ],
+      "y_pred": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "options": {},
+      "expected": 2
+    }
+  },
+  {
+    "family": "clustering",
+    "id": "cluster_accuracy",
+    "since": "0.6.0",
+    "summary": "Maximum fraction of labels that agree under one-to-one cluster assignment.",
+    "formula": "Use the Hungarian algorithm to maximize the sum of matched contingency counts, then divide by the number of samples. Unmatched clusters contribute zero. Pass num_classes for zero-based integer labels bounded by num_classes. The default infers each partition's cluster identifiers.",
+    "params": [
+      [
+        "num_classes",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "cluster_accuracy"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "options": {
+        "num_classes": 2
+      },
+      "expected": 0.5714285714285714
+    }
+  },
+  {
+    "family": "clustering",
+    "id": "consensus_score",
+    "since": "0.6.0",
+    "arguments": [
+      "a",
+      "b"
+    ],
+    "summary": "Consensus between two sets of biclusters based on optimal Jaccard matching.",
+    "formula": "Each bicluster set contains a row-indicator matrix and a column-indicator matrix. Find the assignment that maximizes the total Jaccard similarity of the selected Cartesian products. Divide by the size of the larger set. The supported similarity is jaccard.",
+    "params": [
+      [
+        "similarity",
+        "jaccard"
+      ]
+    ],
+    "upstream_partial": {
+      "sklearn": [
+        "consensus_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ]
+        ],
+        [
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            true
+          ]
+        ]
+      ],
+      "y_pred": [
+        [
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        [
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      ],
+      "options": {},
+      "expected": 0.75
+    }
+  },
+  {
+    "family": "clustering",
+    "id": "expected_mutual_information",
+    "since": "0.6.0",
+    "arguments": [
+      "contingency",
+      "n_samples"
+    ],
+    "summary": "Expected mutual information for random partitions with fixed cluster sizes.",
+    "formula": "Sum each mutual-information cell term over hypergeometric overlap counts using the contingency table's row and column marginals. The dense count table must sum to n_samples. The result is in nats.",
+    "params": [],
+    "upstream_partial": {
+      "sklearn": [
+        "expected_mutual_information"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "y_pred": 4,
+      "options": {},
+      "expected": 0.23104906018664842
+    }
   }
 ]

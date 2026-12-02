@@ -52,6 +52,20 @@ from ._metrics import (
     rsq_vec,
     gini_coef,
     gini_coef_vec,
+    continuous_ranked_probability_score,
+    crps,
+    critical_success_index,
+    csi,
+    jensen_shannon_divergence,
+    jsd,
+    kl_divergence,
+    kld,
+    minkowski_distance,
+    normalized_root_mean_squared_error,
+    nrmse,
+    torchmetrics_relative_squared_error,
+    weighted_mean_absolute_percentage_error,
+    wmape,
 )
 
-__all__ = ['mean_absolute_error', 'mean_squared_error', 'root_mean_squared_error', 'mean_bias_deviation', 'r_squared', 'adjusted_r_squared', 'mean_absolute_percentage_error', 'symmetric_mean_absolute_percentage_error', 'huber_loss', 'relative_squared_error', 'mean_squared_log_error', 'root_mean_squared_log_error', 'log_cosh_loss', 'explained_variance', 'median_absolute_error', 'max_error', 'mean_tweedie_deviance', 'mean_pinball_loss', 'pinball_loss', 'pearson_corrcoef', 'spearman_corrcoef', 'kendall_rank_corrcoef', 'concordance_corrcoef', 'relative_absolute_error', 'rae', 'rpd', 'rpd_vec', 'rpiq', 'rpiq_vec', 'rmse_relative', 'rmse_relative_vec', 'smape', 'smape_vec', 'd2_absolute_error_score', 'd2_pinball_score', 'd2_tweedie_score', 'mean_poisson_deviance', 'mean_gamma_deviance', 'mpe', 'mpe_vec', 'huber_loss_pseudo', 'huber_loss_pseudo_vec', 'poisson_log_loss', 'poisson_log_loss_vec', 'ccc', 'ccc_vec', 'iic', 'iic_vec', 'rsq', 'rsq_vec', 'gini_coef', 'gini_coef_vec']
+__all__ = ['mean_absolute_error', 'mean_squared_error', 'root_mean_squared_error', 'mean_bias_deviation', 'r_squared', 'adjusted_r_squared', 'mean_absolute_percentage_error', 'symmetric_mean_absolute_percentage_error', 'huber_loss', 'relative_squared_error', 'mean_squared_log_error', 'root_mean_squared_log_error', 'log_cosh_loss', 'explained_variance', 'median_absolute_error', 'max_error', 'mean_tweedie_deviance', 'mean_pinball_loss', 'pinball_loss', 'pearson_corrcoef', 'spearman_corrcoef', 'kendall_rank_corrcoef', 'concordance_corrcoef', 'relative_absolute_error', 'rae', 'rpd', 'rpd_vec', 'rpiq', 'rpiq_vec', 'rmse_relative', 'rmse_relative_vec', 'smape', 'smape_vec', 'd2_absolute_error_score', 'd2_pinball_score', 'd2_tweedie_score', 'mean_poisson_deviance', 'mean_gamma_deviance', 'mpe', 'mpe_vec', 'huber_loss_pseudo', 'huber_loss_pseudo_vec', 'poisson_log_loss', 'poisson_log_loss_vec', 'ccc', 'ccc_vec', 'iic', 'iic_vec', 'rsq', 'rsq_vec', 'gini_coef', 'gini_coef_vec', 'continuous_ranked_probability_score', 'crps', 'critical_success_index', 'csi', 'jensen_shannon_divergence', 'jsd', 'kl_divergence', 'kld', 'minkowski_distance', 'normalized_root_mean_squared_error', 'nrmse', 'torchmetrics_relative_squared_error', 'weighted_mean_absolute_percentage_error', 'wmape']
