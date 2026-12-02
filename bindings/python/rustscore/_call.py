@@ -9,6 +9,11 @@ def _array_or_scalar(value):
 
 
 def score(family, metric_id, y_true, y_pred, **options):
+    if metric_id == "class_likelihood_ratios" and isinstance(options.get("replace_undefined_by"), dict):
+        replacement = options["replace_undefined_by"]
+        if replacement.keys() != {"LR+", "LR-"}:
+            raise ValueError("replace_undefined_by must provide LR+ and LR-")
+        options["replace_undefined_by"] = [replacement["LR+"], replacement["LR-"]]
     return _native.evaluate(
         family,
         metric_id,

@@ -23,6 +23,14 @@ impl AverageMethod {
     }
 }
 
+/// Select the AMI convention used when its corrected numerator or normalizer is zero.
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub enum AmiCompatibility {
+    #[default]
+    Legacy,
+    Sklearn,
+}
+
 /// Distance used to compare feature rows, or precomputed pairwise distances.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Distance {
@@ -81,16 +89,10 @@ impl Contingency {
     }
 
     fn entropies(&self) -> (f64, f64) {
-        let entropy = |counts: &BTreeMap<i64, usize>| {
-            counts
-                .values()
-                .map(|&count| {
-                    let probability = count as f64 / self.sample_count as f64;
-                    -probability * probability.ln()
-                })
-                .sum::<f64>()
-        };
-        (entropy(&self.truth), entropy(&self.prediction))
+        (
+            entropy_from_counts(self.truth.values().copied(), self.sample_count),
+            entropy_from_counts(self.prediction.values().copied(), self.sample_count),
+        )
     }
 
     fn homogeneity_completeness(&self) -> (f64, f64) {
@@ -121,6 +123,27 @@ fn pairs(count: usize) -> u128 {
     count as u128 * count.saturating_sub(1) as u128 / 2
 }
 
+fn entropy_from_counts(counts: impl Iterator<Item = usize>, total: usize) -> f64 {
+    counts
+        .map(|count| {
+            let probability = count as f64 / total as f64;
+            -probability * probability.ln()
+        })
+        .sum::<f64>()
+}
+
+/// Shannon entropy of labels, in nats. A zero-length labeling returns one, as in scikit-learn.
+pub fn entropy(labels: &[i64]) -> f64 {
+    if labels.is_empty() {
+        return 1.0;
+    }
+    let mut counts = BTreeMap::<i64, usize>::new();
+    for &label in labels {
+        *counts.entry(label).or_default() += 1;
+    }
+    entropy_from_counts(counts.into_values(), labels.len())
+}
+
 /// Counts by sorted true labels (rows) and sorted predicted labels (columns).
 pub fn contingency_matrix(truth: &[i64], prediction: &[i64]) -> Result<Vec<Vec<usize>>> {
     let table = Contingency::new(truth, prediction)?;
@@ -142,6 +165,21 @@ pub fn contingency_matrix(truth: &[i64], prediction: &[i64]) -> Result<Vec<Vec<u
         counts[rows[&actual]][cols[&predicted]] = count;
     }
     Ok(counts)
+}
+
+/// Dense contingency matrix with a nonnegative constant added to every cell.
+pub fn contingency_matrix_with_epsilon(
+    truth: &[i64],
+    prediction: &[i64],
+    eps: f64,
+) -> Result<Vec<Vec<f64>>> {
+    if !eps.is_finite() || eps < 0.0 {
+        return Err(MetricError::new("eps must be finite and nonnegative"));
+    }
+    Ok(contingency_matrix(truth, prediction)?
+        .into_iter()
+        .map(|row| row.into_iter().map(|count| count as f64 + eps).collect())
+        .collect())
 }
 
 /// Confusion matrix of ordered sample pairs, with different and same cluster decisions.
@@ -205,6 +243,43 @@ pub fn mutual_information(truth: &[i64], prediction: &[i64]) -> Result<f64> {
     Ok(Contingency::new(truth, prediction)?.information())
 }
 
+/// Mutual information of a nonempty rectangular contingency matrix of integral counts.
+pub fn mutual_information_from_contingency(counts: &[Vec<usize>]) -> Result<f64> {
+    let width = counts.first().map_or(0, Vec::len);
+    if width == 0 || counts.iter().any(|row| row.len() != width) {
+        return Err(MetricError::new(
+            "contingency must be a nonempty rectangular matrix",
+        ));
+    }
+    let checked_add = |left: usize, right: usize| {
+        left.checked_add(right).ok_or_else(|| {
+            MetricError::new("total contingency count exceeds the supported integer range")
+        })
+    };
+    let mut column_totals = vec![0; width];
+    let mut row_totals = Vec::with_capacity(counts.len());
+    let mut total = 0;
+    for row in counts {
+        let mut row_total = 0;
+        for (&count, column_total) in row.iter().zip(&mut column_totals) {
+            row_total = checked_add(row_total, count)?;
+            *column_total = checked_add(*column_total, count)?;
+        }
+        total = checked_add(total, row_total)?;
+        row_totals.push(row_total);
+    }
+    if total == 0 {
+        return Ok(0.0);
+    }
+    let mut information = 0.0;
+    for (row, row_total) in counts.iter().zip(row_totals) {
+        for (&count, &column_total) in row.iter().zip(&column_totals) {
+            information += information_term(total, row_total, column_total, count);
+        }
+    }
+    Ok(information.max(0.0))
+}
+
 /// Mutual information divided by a generalized mean of the label entropies.
 pub fn normalized_mutual_info_score(
     truth: &[i64],
@@ -264,15 +339,38 @@ pub fn adjusted_mutual_info_score(
     prediction: &[i64],
     average: AverageMethod,
 ) -> Result<f64> {
+    adjusted_mutual_info_score_with_compatibility(
+        truth,
+        prediction,
+        average,
+        AmiCompatibility::Legacy,
+    )
+}
+
+/// AMI with an explicit convention for correcting zero residual and normalization.
+/// The sklearn mode gives one for the minimum-entropy limit when one nontrivial
+/// partition consists entirely of singletons.
+pub fn adjusted_mutual_info_score_with_compatibility(
+    truth: &[i64],
+    prediction: &[i64],
+    average: AverageMethod,
+    compatibility: AmiCompatibility,
+) -> Result<f64> {
+    if truth.is_empty() && prediction.is_empty() && compatibility == AmiCompatibility::Sklearn {
+        return Ok(1.0);
+    }
     let table = Contingency::new(truth, prediction)?;
     if table.identical_partitions() {
         return Ok(1.0);
     }
-    if [table.truth.len(), table.prediction.len()]
-        .iter()
-        .any(|&count| count == 1 || count == table.sample_count)
-    {
+    let cluster_counts = [table.truth.len(), table.prediction.len()];
+    if cluster_counts.contains(&1) {
         return Ok(0.0);
+    }
+    if cluster_counts.contains(&table.sample_count) {
+        return Ok(f64::from(
+            average == AverageMethod::Min && compatibility == AmiCompatibility::Sklearn,
+        ));
     }
     let frequencies = |counts: &BTreeMap<i64, usize>| {
         let mut sizes = BTreeMap::<usize, usize>::new();
@@ -292,7 +390,19 @@ pub fn adjusted_mutual_info_score(
     }
     let (truth_entropy, prediction_entropy) = table.entropies();
     let normalizer = average.combine(truth_entropy, prediction_entropy) - expected;
-    Ok(((table.information() - expected) / normalizer.max(f64::EPSILON)).min(1.0))
+    let residual = table.information() - expected;
+    if compatibility == AmiCompatibility::Sklearn {
+        let epsilon_floor = |value: f64| {
+            if value < 0.0 {
+                value.min(-f64::EPSILON)
+            } else {
+                value.max(f64::EPSILON)
+            }
+        };
+        Ok(epsilon_floor(residual) / epsilon_floor(normalizer))
+    } else {
+        Ok((residual / normalizer.max(f64::EPSILON)).min(1.0))
+    }
 }
 
 /// Fraction of true-label entropy explained by the predicted clusters.
@@ -316,14 +426,44 @@ pub fn v_measure_score(truth: &[i64], prediction: &[i64], beta: f64) -> Result<f
     }
     let (homogeneity, completeness) =
         Contingency::new(truth, prediction)?.homogeneity_completeness();
+    Ok(v_measure(homogeneity, completeness, beta))
+}
+
+/// Compute homogeneity, completeness and V-measure from the same contingency table.
+pub fn homogeneity_completeness_v_measure(
+    truth: &[i64],
+    prediction: &[i64],
+    beta: f64,
+) -> Result<[f64; 3]> {
+    if !beta.is_finite() || beta < 0.0 {
+        return Err(MetricError::new("beta must be finite and nonnegative"));
+    }
+    if truth.is_empty() && prediction.is_empty() {
+        return Ok([1.0; 3]);
+    }
+    let (homogeneity, completeness) =
+        Contingency::new(truth, prediction)?.homogeneity_completeness();
+    if beta == 0.0 && homogeneity > 0.0 && completeness == 0.0 {
+        return Err(MetricError::new(
+            "V-measure denominator is zero for beta=0 and this partition",
+        ));
+    }
+    Ok([
+        homogeneity,
+        completeness,
+        v_measure(homogeneity, completeness, beta),
+    ])
+}
+
+fn v_measure(homogeneity: f64, completeness: f64, beta: f64) -> f64 {
     if homogeneity == 0.0 || completeness == 0.0 {
-        return Ok(0.0);
+        return 0.0;
     }
     let completeness_weight = beta / (1.0 + beta);
     let homogeneity_weight = 1.0 / (1.0 + beta);
-    Ok((homogeneity * completeness
+    (homogeneity * completeness
         / (completeness_weight * homogeneity + homogeneity_weight * completeness))
-        .min(1.0))
+        .min(1.0)
 }
 
 struct FeatureClusters {

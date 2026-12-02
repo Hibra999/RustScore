@@ -73,6 +73,8 @@ def mean_pinball_loss(y_true, y_pred, *, tau=0.5, sample_weights=None, method='m
     """Quantile pinball loss."""
     return _score('regression', 'mean_pinball_loss', y_true, y_pred, tau=tau, sample_weights=sample_weights, method=method, multioutput=multioutput)
 
+pinball_loss = mean_pinball_loss
+
 def accuracy_score(y_true, y_pred, *, normalize=True, sample_weights=None):
     """Fraction or count of correct predictions."""
     return _score('classification', 'accuracy_score', y_true, y_pred, normalize=normalize, sample_weights=sample_weights)
@@ -143,9 +145,9 @@ def completeness_score(y_true, y_pred):
     """Cluster completeness."""
     return _score('clustering', 'completeness_score', y_true, y_pred)
 
-def mutual_information(y_true, y_pred):
+def mutual_information(y_true, y_pred, *, contingency=None):
     """Mutual information in nats."""
-    return _score('clustering', 'mutual_information', y_true, y_pred)
+    return _score('clustering', 'mutual_information', y_true, y_pred, contingency=contingency)
 
 mutual_info_score = mutual_information
 
@@ -157,17 +159,17 @@ def rand_score(y_true, y_pred):
     """Rand index."""
     return _score('clustering', 'rand_score', y_true, y_pred)
 
-def adjusted_mutual_info_score(y_true, y_pred, *, average_method='arithmetic'):
+def adjusted_mutual_info_score(y_true, y_pred, *, average_method='arithmetic', compatibility='legacy'):
     """Adjusted mutual information."""
-    return _score('clustering', 'adjusted_mutual_info_score', y_true, y_pred, average_method=average_method)
+    return _score('clustering', 'adjusted_mutual_info_score', y_true, y_pred, average_method=average_method, compatibility=compatibility)
 
 def fowlkes_mallows_score(y_true, y_pred):
     """Fowlkes–Mallows score."""
     return _score('clustering', 'fowlkes_mallows_score', y_true, y_pred)
 
-def contingency_matrix(y_true, y_pred):
+def contingency_matrix(y_true, y_pred, *, eps=None):
     """Cluster contingency matrix."""
-    return _score('clustering', 'contingency_matrix', y_true, y_pred)
+    return _score('clustering', 'contingency_matrix', y_true, y_pred, eps=eps)
 
 def silhouette_score(x, labels, *, metric='euclidean'):
     """Mean silhouette coefficient."""
@@ -677,6 +679,306 @@ def translation_edit_rate(y_true, y_pred, *, lowercase=True, no_punctuation=Fals
     """Translation edit rate with block shifts."""
     return _score('text', 'translation_edit_rate', y_true, y_pred, lowercase=lowercase, no_punctuation=no_punctuation, return_sentence_level_score=return_sentence_level_score)
 
+def detection_prevalence(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None):
+    """Detection prevalence."""
+    return _score('classification', 'detection_prevalence', y_true, y_pred, estimator=estimator, event_level=event_level, na_rm=na_rm, case_weights=case_weights, labels=labels)
+
+detection_prevalence_vec = detection_prevalence
+
+def detection_rate(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None):
+    """Detection rate."""
+    return _score('classification', 'detection_rate', y_true, y_pred, estimator=estimator, event_level=event_level, na_rm=na_rm, case_weights=case_weights, labels=labels)
+
+detection_rate_vec = detection_rate
+
+def miss_rate(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None):
+    """False negative rate."""
+    return _score('classification', 'miss_rate', y_true, y_pred, estimator=estimator, event_level=event_level, na_rm=na_rm, case_weights=case_weights, labels=labels)
+
+miss_rate_vec = miss_rate
+
+def fall_out(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None):
+    """False positive rate."""
+    return _score('classification', 'fall_out', y_true, y_pred, estimator=estimator, event_level=event_level, na_rm=na_rm, case_weights=case_weights, labels=labels)
+
+fall_out_vec = fall_out
+
+def npv(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None, prevalence=None):
+    """Negative predictive value."""
+    return _score('classification', 'npv', y_true, y_pred, estimator=estimator, event_level=event_level, na_rm=na_rm, case_weights=case_weights, labels=labels, prevalence=prevalence)
+
+npv_vec = npv
+
+def ppv(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None, prevalence=None):
+    """Positive predictive value."""
+    return _score('classification', 'ppv', y_true, y_pred, estimator=estimator, event_level=event_level, na_rm=na_rm, case_weights=case_weights, labels=labels, prevalence=prevalence)
+
+ppv_vec = ppv
+
+def j_index(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None):
+    """Youden’s J statistic."""
+    return _score('classification', 'j_index', y_true, y_pred, estimator=estimator, event_level=event_level, na_rm=na_rm, case_weights=case_weights, labels=labels)
+
+j_index_vec = j_index
+
+def markedness(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None):
+    """Markedness."""
+    return _score('classification', 'markedness', y_true, y_pred, estimator=estimator, event_level=event_level, na_rm=na_rm, case_weights=case_weights, labels=labels)
+
+markedness_vec = markedness
+
+def sens(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None):
+    """Sensitivity for class labels."""
+    return _score('classification', 'sens', y_true, y_pred, estimator=estimator, event_level=event_level, na_rm=na_rm, case_weights=case_weights, labels=labels)
+
+sens_vec = sens
+
+def spec(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None):
+    """Specificity for class labels."""
+    return _score('classification', 'spec', y_true, y_pred, estimator=estimator, event_level=event_level, na_rm=na_rm, case_weights=case_weights, labels=labels)
+
+spec_vec = spec
+
+def sedi(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None):
+    """Symmetric extremal dependence index."""
+    return _score('classification', 'sedi', y_true, y_pred, estimator=estimator, event_level=event_level, na_rm=na_rm, case_weights=case_weights, labels=labels)
+
+sedi_vec = sedi
+
+def homogeneity_completeness_v_measure(y_true, y_pred, *, beta=1.0):
+    """Joint homogeneity, completeness and V-measure scores."""
+    return _score('clustering', 'homogeneity_completeness_v_measure', y_true, y_pred, beta=beta)
+
+def entropy(labels):
+    """Shannon entropy of cluster labels in nats."""
+    return _score('clustering', 'entropy', labels, None)
+
+def retrieval_precision(relevance, scores, *, top_k=None, adaptive_k=False, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean'):
+    """Precision at a retrieval cutoff."""
+    return _score('retrieval', 'retrieval_precision', relevance, scores, top_k=top_k, adaptive_k=adaptive_k, indexes=indexes, ignore_index=ignore_index, empty_target_action=empty_target_action, aggregation=aggregation)
+
+def retrieval_recall(relevance, scores, *, top_k=None, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean'):
+    """Recall at a retrieval cutoff."""
+    return _score('retrieval', 'retrieval_recall', relevance, scores, top_k=top_k, indexes=indexes, ignore_index=ignore_index, empty_target_action=empty_target_action, aggregation=aggregation)
+
+def retrieval_fall_out(relevance, scores, *, top_k=None, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean'):
+    """False positive rate at a retrieval cutoff."""
+    return _score('retrieval', 'retrieval_fall_out', relevance, scores, top_k=top_k, indexes=indexes, ignore_index=ignore_index, empty_target_action=empty_target_action, aggregation=aggregation)
+
+def retrieval_hit_rate(relevance, scores, *, top_k=None, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean'):
+    """Hit rate at a retrieval cutoff."""
+    return _score('retrieval', 'retrieval_hit_rate', relevance, scores, top_k=top_k, indexes=indexes, ignore_index=ignore_index, empty_target_action=empty_target_action, aggregation=aggregation)
+
+def retrieval_reciprocal_rank(relevance, scores, *, top_k=None, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean'):
+    """Reciprocal rank of the first retrieved relevant document."""
+    return _score('retrieval', 'retrieval_reciprocal_rank', relevance, scores, top_k=top_k, indexes=indexes, ignore_index=ignore_index, empty_target_action=empty_target_action, aggregation=aggregation)
+
+def retrieval_r_precision(relevance, scores, *, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean'):
+    """Precision at the total number of relevant documents."""
+    return _score('retrieval', 'retrieval_r_precision', relevance, scores, indexes=indexes, ignore_index=ignore_index, empty_target_action=empty_target_action, aggregation=aggregation)
+
+def retrieval_average_precision(relevance, scores, *, top_k=None, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean'):
+    """Average precision of relevant retrieved documents."""
+    return _score('retrieval', 'retrieval_average_precision', relevance, scores, top_k=top_k, indexes=indexes, ignore_index=ignore_index, empty_target_action=empty_target_action, aggregation=aggregation)
+
+def retrieval_normalized_dcg(relevance, scores, *, top_k=None, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean'):
+    """Normalized discounted cumulative gain for graded relevance."""
+    return _score('retrieval', 'retrieval_normalized_dcg', relevance, scores, top_k=top_k, indexes=indexes, ignore_index=ignore_index, empty_target_action=empty_target_action, aggregation=aggregation)
+
+def retrieval_auroc(relevance, scores, *, top_k=None, max_fpr=None, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean'):
+    """ROC area inside a retrieval cutoff."""
+    return _score('retrieval', 'retrieval_auroc', relevance, scores, top_k=top_k, max_fpr=max_fpr, indexes=indexes, ignore_index=ignore_index, empty_target_action=empty_target_action, aggregation=aggregation)
+
+def retrieval_precision_recall_curve(relevance, scores, *, max_k=None, adaptive_k=False, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean'):
+    """Precision and recall over retrieval cutoffs."""
+    return _score('retrieval', 'retrieval_precision_recall_curve', relevance, scores, max_k=max_k, adaptive_k=adaptive_k, indexes=indexes, ignore_index=ignore_index, empty_target_action=empty_target_action, aggregation=aggregation)
+
+def retrieval_recall_at_fixed_precision(relevance, scores, *, min_precision, max_k=None, adaptive_k=False, indexes=None, ignore_index=None, empty_target_action='neg', aggregation='mean'):
+    """Best retrieval recall at or above a minimum precision."""
+    return _score('retrieval', 'retrieval_recall_at_fixed_precision', relevance, scores, min_precision=min_precision, max_k=max_k, adaptive_k=adaptive_k, indexes=indexes, ignore_index=ignore_index, empty_target_action=empty_target_action, aggregation=aggregation)
+
+def pearson_corrcoef(y_true, y_pred):
+    """Measure linear correlation between paired observations."""
+    return _score('regression', 'pearson_corrcoef', y_true, y_pred)
+
+def spearman_corrcoef(y_true, y_pred):
+    """Measure rank correlation with average ranks for ties."""
+    return _score('regression', 'spearman_corrcoef', y_true, y_pred)
+
+def kendall_rank_corrcoef(y_true, y_pred, *, variant='b'):
+    """Measure ordinal association with Kendall tau."""
+    return _score('regression', 'kendall_rank_corrcoef', y_true, y_pred, variant=variant)
+
+def concordance_corrcoef(y_true, y_pred, *, sample=True):
+    """Measure Lin's concordance coefficient."""
+    return _score('regression', 'concordance_corrcoef', y_true, y_pred, sample=sample)
+
+def glue_score(y_true, y_pred, *, task):
+    """Compute the glue task scores."""
+    return _score('benchmark', 'glue_score', y_true, y_pred, task=task)
+
+def super_glue_score(y_true, y_pred, *, task, question_ids=None):
+    """Compute the super glue task scores."""
+    return _score('benchmark', 'super_glue_score', y_true, y_pred, task=task, question_ids=question_ids)
+
+def indic_glue_score(y_true, y_pred, *, task):
+    """Compute the indic glue task scores."""
+    return _score('benchmark', 'indic_glue_score', y_true, y_pred, task=task)
+
+def xtreme_s_score(y_true, y_pred, *, task):
+    """Compute the xtreme s task scores."""
+    return _score('benchmark', 'xtreme_s_score', y_true, y_pred, task=task)
+
+def relative_absolute_error(y_true, y_pred, *, sample_weights=None):
+    """Absolute error relative to the mean-reference predictor."""
+    return _score('regression', 'relative_absolute_error', y_true, y_pred, sample_weights=sample_weights)
+
+rae = relative_absolute_error
+
+def rpd(y_true, y_pred, *, sample_weights=None):
+    """Ratio of performance to deviation."""
+    return _score('regression', 'rpd', y_true, y_pred, sample_weights=sample_weights)
+
+rpd_vec = rpd
+
+def rpiq(y_true, y_pred, *, sample_weights=None):
+    """Ratio of performance to interquartile range."""
+    return _score('regression', 'rpiq', y_true, y_pred, sample_weights=sample_weights)
+
+rpiq_vec = rpiq
+
+def rmse_relative(y_true, y_pred, *, sample_weights=None):
+    """Root mean squared error relative to the reference range."""
+    return _score('regression', 'rmse_relative', y_true, y_pred, sample_weights=sample_weights)
+
+rmse_relative_vec = rmse_relative
+
+def smape(y_true, y_pred, *, variant='yardstick', sample_weights=None, multioutput='uniform_average'):
+    """Symmetric mean absolute percentage error with a named convention."""
+    return _score('regression', 'smape', y_true, y_pred, variant=variant, sample_weights=sample_weights, multioutput=multioutput)
+
+smape_vec = smape
+
+def d2_absolute_error_score(y_true, y_pred, *, sample_weights=None, multioutput='uniform_average'):
+    """Fraction of absolute error explained against the median baseline."""
+    return _score('regression', 'd2_absolute_error_score', y_true, y_pred, sample_weights=sample_weights, multioutput=multioutput)
+
+def d2_pinball_score(y_true, y_pred, *, alpha=0.5, sample_weights=None, multioutput='uniform_average'):
+    """Fraction of quantile loss explained against a constant quantile."""
+    return _score('regression', 'd2_pinball_score', y_true, y_pred, alpha=alpha, sample_weights=sample_weights, multioutput=multioutput)
+
+def d2_tweedie_score(y_true, y_pred, *, power=0, sample_weights=None):
+    """Fraction of Tweedie deviance explained against the mean baseline."""
+    return _score('regression', 'd2_tweedie_score', y_true, y_pred, power=power, sample_weights=sample_weights)
+
+def mean_poisson_deviance(y_true, y_pred, *, sample_weights=None):
+    """Mean Tweedie deviance for Poisson observations."""
+    return _score('regression', 'mean_poisson_deviance', y_true, y_pred, sample_weights=sample_weights)
+
+def mean_gamma_deviance(y_true, y_pred, *, sample_weights=None):
+    """Mean Tweedie deviance with gamma power."""
+    return _score('regression', 'mean_gamma_deviance', y_true, y_pred, sample_weights=sample_weights)
+
+def mean_directional_accuracy(y_true, y_pred, *, reward=1, penalty=0):
+    """Mean directional accuracy of one-step forecasts."""
+    return _score('forecasting', 'mean_directional_accuracy', y_true, y_pred, reward=reward, penalty=penalty)
+
+mda = mean_directional_accuracy
+
+def mean_directional_value(y_true, y_pred):
+    """Mean change magnitude credited by forecast direction."""
+    return _score('forecasting', 'mean_directional_value', y_true, y_pred)
+
+mdv = mean_directional_value
+
+def mean_directional_percentage_value(y_true, y_pred):
+    """Mean percentage change value credited by forecast direction."""
+    return _score('forecasting', 'mean_directional_percentage_value', y_true, y_pred)
+
+mdpv = mean_directional_percentage_value
+
+def class_likelihood_ratios(y_true, y_pred, *, labels=None, sample_weight=None, replace_undefined_by=None):
+    """Binary positive and negative likelihood ratios."""
+    return _score('classification', 'class_likelihood_ratios', y_true, y_pred, labels=labels, sample_weight=sample_weight, replace_undefined_by=replace_undefined_by)
+
+def cramers_v(x, y, *, bias_correction=True, nan_strategy='replace', nan_replace_value=0):
+    """Cramér's V between two categorical variables."""
+    return _score('nominal', 'cramers_v', x, y, bias_correction=bias_correction, nan_strategy=nan_strategy, nan_replace_value=nan_replace_value)
+
+def cramers_v_matrix(matrix, *, bias_correction=True, nan_strategy='replace', nan_replace_value=0):
+    """Pairwise Cramér's V across categorical variables."""
+    return _score('nominal', 'cramers_v_matrix', matrix, None, bias_correction=bias_correction, nan_strategy=nan_strategy, nan_replace_value=nan_replace_value)
+
+def pearsons_contingency_coefficient(x, y, *, nan_strategy='replace', nan_replace_value=0):
+    """Pearson's contingency coefficient between two categorical variables."""
+    return _score('nominal', 'pearsons_contingency_coefficient', x, y, nan_strategy=nan_strategy, nan_replace_value=nan_replace_value)
+
+def pearsons_contingency_coefficient_matrix(matrix, *, nan_strategy='replace', nan_replace_value=0):
+    """Pairwise Pearson contingency coefficients across categorical variables."""
+    return _score('nominal', 'pearsons_contingency_coefficient_matrix', matrix, None, nan_strategy=nan_strategy, nan_replace_value=nan_replace_value)
+
+def theils_u(x, y, *, nan_strategy='replace', nan_replace_value=0):
+    """Theil's uncertainty coefficient U(X given Y)."""
+    return _score('nominal', 'theils_u', x, y, nan_strategy=nan_strategy, nan_replace_value=nan_replace_value)
+
+def theils_u_matrix(matrix, *, nan_strategy='replace', nan_replace_value=0):
+    """Pairwise directional Theil uncertainty coefficients."""
+    return _score('nominal', 'theils_u_matrix', matrix, None, nan_strategy=nan_strategy, nan_replace_value=nan_replace_value)
+
+def tschuprows_t(x, y, *, bias_correction=True, nan_strategy='replace', nan_replace_value=0):
+    """Tschuprow's T between two categorical variables."""
+    return _score('nominal', 'tschuprows_t', x, y, bias_correction=bias_correction, nan_strategy=nan_strategy, nan_replace_value=nan_replace_value)
+
+def tschuprows_t_matrix(matrix, *, bias_correction=True, nan_strategy='replace', nan_replace_value=0):
+    """Pairwise Tschuprow's T across categorical variables."""
+    return _score('nominal', 'tschuprows_t_matrix', matrix, None, bias_correction=bias_correction, nan_strategy=nan_strategy, nan_replace_value=nan_replace_value)
+
+def fleiss_kappa(ratings, *, mode='counts'):
+    """Fleiss' kappa for agreement among raters assigning nominal categories."""
+    return _score('nominal', 'fleiss_kappa', ratings, None, mode=mode)
+
+def mpe(y_true, y_pred, *, sample_weights=None, na_rm=True):
+    """Mean signed percentage error."""
+    return _score('regression', 'mpe', y_true, y_pred, sample_weights=sample_weights, na_rm=na_rm)
+
+mpe_vec = mpe
+
+def huber_loss_pseudo(y_true, y_pred, *, delta=1.0, sample_weights=None, na_rm=True):
+    """Smooth approximation to the Huber loss."""
+    return _score('regression', 'huber_loss_pseudo', y_true, y_pred, delta=delta, sample_weights=sample_weights, na_rm=na_rm)
+
+huber_loss_pseudo_vec = huber_loss_pseudo
+
+def poisson_log_loss(y_true, y_pred, *, sample_weights=None, na_rm=True):
+    """Mean negative Poisson log likelihood."""
+    return _score('regression', 'poisson_log_loss', y_true, y_pred, sample_weights=sample_weights, na_rm=na_rm)
+
+poisson_log_loss_vec = poisson_log_loss
+
+def ccc(y_true, y_pred, *, bias=False, sample_weights=None, na_rm=True):
+    """Lin's concordance correlation coefficient with yardstick case weights."""
+    return _score('regression', 'ccc', y_true, y_pred, bias=bias, sample_weights=sample_weights, na_rm=na_rm)
+
+ccc_vec = ccc
+
+def iic(y_true, y_pred, *, sample_weights=None, na_rm=True):
+    """Index of ideality of correlation."""
+    return _score('regression', 'iic', y_true, y_pred, sample_weights=sample_weights, na_rm=na_rm)
+
+iic_vec = iic
+
+def rsq(y_true, y_pred, *, sample_weights=None, na_rm=True):
+    """Squared Pearson correlation for numeric predictions."""
+    return _score('regression', 'rsq', y_true, y_pred, sample_weights=sample_weights, na_rm=na_rm)
+
+rsq_vec = rsq
+
+def gini_coef(y_true, y_pred, *, sample_weights=None, na_rm=True):
+    """Normalized Gini coefficient for ranked numeric predictions."""
+    return _score('regression', 'gini_coef', y_true, y_pred, sample_weights=sample_weights, na_rm=na_rm)
+
+gini_coef_vec = gini_coef
+
 __all__ = [
     'mean_absolute_error',
     'mean_squared_error',
@@ -696,6 +998,7 @@ __all__ = [
     'max_error',
     'mean_tweedie_deviance',
     'mean_pinball_loss',
+    'pinball_loss',
     'accuracy_score',
     'precision_score',
     'recall_score',
@@ -867,4 +1170,92 @@ __all__ = [
     'squad',
     'squad_v2',
     'translation_edit_rate',
+    'detection_prevalence',
+    'detection_prevalence_vec',
+    'detection_rate',
+    'detection_rate_vec',
+    'miss_rate',
+    'miss_rate_vec',
+    'fall_out',
+    'fall_out_vec',
+    'npv',
+    'npv_vec',
+    'ppv',
+    'ppv_vec',
+    'j_index',
+    'j_index_vec',
+    'markedness',
+    'markedness_vec',
+    'sens',
+    'sens_vec',
+    'spec',
+    'spec_vec',
+    'sedi',
+    'sedi_vec',
+    'homogeneity_completeness_v_measure',
+    'entropy',
+    'retrieval_precision',
+    'retrieval_recall',
+    'retrieval_fall_out',
+    'retrieval_hit_rate',
+    'retrieval_reciprocal_rank',
+    'retrieval_r_precision',
+    'retrieval_average_precision',
+    'retrieval_normalized_dcg',
+    'retrieval_auroc',
+    'retrieval_precision_recall_curve',
+    'retrieval_recall_at_fixed_precision',
+    'pearson_corrcoef',
+    'spearman_corrcoef',
+    'kendall_rank_corrcoef',
+    'concordance_corrcoef',
+    'glue_score',
+    'super_glue_score',
+    'indic_glue_score',
+    'xtreme_s_score',
+    'relative_absolute_error',
+    'rae',
+    'rpd',
+    'rpd_vec',
+    'rpiq',
+    'rpiq_vec',
+    'rmse_relative',
+    'rmse_relative_vec',
+    'smape',
+    'smape_vec',
+    'd2_absolute_error_score',
+    'd2_pinball_score',
+    'd2_tweedie_score',
+    'mean_poisson_deviance',
+    'mean_gamma_deviance',
+    'mean_directional_accuracy',
+    'mda',
+    'mean_directional_value',
+    'mdv',
+    'mean_directional_percentage_value',
+    'mdpv',
+    'class_likelihood_ratios',
+    'cramers_v',
+    'cramers_v_matrix',
+    'pearsons_contingency_coefficient',
+    'pearsons_contingency_coefficient_matrix',
+    'theils_u',
+    'theils_u_matrix',
+    'tschuprows_t',
+    'tschuprows_t_matrix',
+    'fleiss_kappa',
+    'mpe',
+    'mpe_vec',
+    'huber_loss_pseudo',
+    'huber_loss_pseudo_vec',
+    'poisson_log_loss',
+    'poisson_log_loss_vec',
+    'ccc',
+    'ccc_vec',
+    'iic',
+    'iic_vec',
+    'rsq',
+    'rsq_vec',
+    'gini_coef',
+    'gini_coef_vec',
 ]

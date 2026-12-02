@@ -17,6 +17,7 @@
 \alias{max_error}
 \alias{mean_tweedie_deviance}
 \alias{mean_pinball_loss}
+\alias{pinball_loss}
 \alias{accuracy_score}
 \alias{precision_score}
 \alias{recall_score}
@@ -188,6 +189,94 @@
 \alias{squad}
 \alias{squad_v2}
 \alias{translation_edit_rate}
+\alias{detection_prevalence}
+\alias{detection_prevalence_vec}
+\alias{detection_rate}
+\alias{detection_rate_vec}
+\alias{miss_rate}
+\alias{miss_rate_vec}
+\alias{fall_out}
+\alias{fall_out_vec}
+\alias{npv}
+\alias{npv_vec}
+\alias{ppv}
+\alias{ppv_vec}
+\alias{j_index}
+\alias{j_index_vec}
+\alias{markedness}
+\alias{markedness_vec}
+\alias{sens}
+\alias{sens_vec}
+\alias{spec}
+\alias{spec_vec}
+\alias{sedi}
+\alias{sedi_vec}
+\alias{homogeneity_completeness_v_measure}
+\alias{entropy}
+\alias{retrieval_precision}
+\alias{retrieval_recall}
+\alias{retrieval_fall_out}
+\alias{retrieval_hit_rate}
+\alias{retrieval_reciprocal_rank}
+\alias{retrieval_r_precision}
+\alias{retrieval_average_precision}
+\alias{retrieval_normalized_dcg}
+\alias{retrieval_auroc}
+\alias{retrieval_precision_recall_curve}
+\alias{retrieval_recall_at_fixed_precision}
+\alias{pearson_corrcoef}
+\alias{spearman_corrcoef}
+\alias{kendall_rank_corrcoef}
+\alias{concordance_corrcoef}
+\alias{glue_score}
+\alias{super_glue_score}
+\alias{indic_glue_score}
+\alias{xtreme_s_score}
+\alias{relative_absolute_error}
+\alias{rae}
+\alias{rpd}
+\alias{rpd_vec}
+\alias{rpiq}
+\alias{rpiq_vec}
+\alias{rmse_relative}
+\alias{rmse_relative_vec}
+\alias{smape}
+\alias{smape_vec}
+\alias{d2_absolute_error_score}
+\alias{d2_pinball_score}
+\alias{d2_tweedie_score}
+\alias{mean_poisson_deviance}
+\alias{mean_gamma_deviance}
+\alias{mean_directional_accuracy}
+\alias{mda}
+\alias{mean_directional_value}
+\alias{mdv}
+\alias{mean_directional_percentage_value}
+\alias{mdpv}
+\alias{class_likelihood_ratios}
+\alias{cramers_v}
+\alias{cramers_v_matrix}
+\alias{pearsons_contingency_coefficient}
+\alias{pearsons_contingency_coefficient_matrix}
+\alias{theils_u}
+\alias{theils_u_matrix}
+\alias{tschuprows_t}
+\alias{tschuprows_t_matrix}
+\alias{fleiss_kappa}
+\alias{mpe}
+\alias{mpe_vec}
+\alias{huber_loss_pseudo}
+\alias{huber_loss_pseudo_vec}
+\alias{poisson_log_loss}
+\alias{poisson_log_loss_vec}
+\alias{ccc}
+\alias{ccc_vec}
+\alias{iic}
+\alias{iic_vec}
+\alias{rsq}
+\alias{rsq_vec}
+\alias{gini_coef}
+\alias{gini_coef_vec}
 \title{Model evaluation metrics}
 \description{Evaluate machine-learning models using metrics implemented in Rust.}
 \usage{
@@ -225,6 +314,8 @@ mean_tweedie_deviance(y_true, y_pred, p=0, sample_weights=NULL, method="mean",
   multioutput="uniform_average", epsilon=1e-10, safe_log=TRUE)
 mean_pinball_loss(y_true, y_pred, tau=0.5, sample_weights=NULL, method="mean",
   multioutput="uniform_average")
+pinball_loss(y_true, y_pred, tau=0.5, sample_weights=NULL, method="mean",
+  multioutput="uniform_average")
 accuracy_score(y_true, y_pred, normalize=TRUE, sample_weights=NULL)
 precision_score(y_true, y_pred, average=NULL, pos_label=NULL, zero_division=0,
   sample_weights=NULL)
@@ -249,13 +340,14 @@ adjusted_rand_score(y_true, y_pred)
 normalized_mutual_info_score(y_true, y_pred, average_method="geometric")
 homogeneity_score(y_true, y_pred)
 completeness_score(y_true, y_pred)
-mutual_information(y_true, y_pred)
-mutual_info_score(y_true, y_pred)
+mutual_information(y_true, y_pred, contingency=NULL)
+mutual_info_score(y_true, y_pred, contingency=NULL)
 v_measure_score(y_true, y_pred, beta=1)
 rand_score(y_true, y_pred)
-adjusted_mutual_info_score(y_true, y_pred, average_method="arithmetic")
+adjusted_mutual_info_score(y_true, y_pred, average_method="arithmetic",
+  compatibility="legacy")
 fowlkes_mallows_score(y_true, y_pred)
-contingency_matrix(y_true, y_pred)
+contingency_matrix(y_true, y_pred, eps=NULL)
 silhouette_score(x, labels, metric="euclidean")
 calinski_harabasz_index(x, labels)
 calinski_harabasz_score(x, labels)
@@ -470,6 +562,136 @@ squad(y_true, y_pred)
 squad_v2(y_true, y_pred, no_answer_probabilities, no_answer_threshold=1)
 translation_edit_rate(y_true, y_pred, lowercase=TRUE, no_punctuation=FALSE,
   return_sentence_level_score=FALSE)
+detection_prevalence(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+detection_prevalence_vec(y_true, y_pred, estimator=NULL, event_level="first",
+  na_rm=TRUE, case_weights=NULL, labels=NULL)
+detection_rate(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+detection_rate_vec(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+miss_rate(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+miss_rate_vec(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+fall_out(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+fall_out_vec(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+npv(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL, prevalence=NULL)
+npv_vec(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL, prevalence=NULL)
+ppv(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL, prevalence=NULL)
+ppv_vec(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL, prevalence=NULL)
+j_index(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+j_index_vec(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+markedness(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+markedness_vec(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+sens(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+sens_vec(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+spec(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+spec_vec(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+sedi(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+sedi_vec(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE,
+  case_weights=NULL, labels=NULL)
+homogeneity_completeness_v_measure(y_true, y_pred, beta=1.0)
+entropy(labels)
+retrieval_precision(relevance, scores, top_k=NULL, adaptive_k=FALSE, indexes=NULL,
+  ignore_index=NULL, empty_target_action="neg", aggregation="mean")
+retrieval_recall(relevance, scores, top_k=NULL, indexes=NULL, ignore_index=NULL,
+  empty_target_action="neg", aggregation="mean")
+retrieval_fall_out(relevance, scores, top_k=NULL, indexes=NULL, ignore_index=NULL,
+  empty_target_action="neg", aggregation="mean")
+retrieval_hit_rate(relevance, scores, top_k=NULL, indexes=NULL, ignore_index=NULL,
+  empty_target_action="neg", aggregation="mean")
+retrieval_reciprocal_rank(relevance, scores, top_k=NULL, indexes=NULL,
+  ignore_index=NULL, empty_target_action="neg", aggregation="mean")
+retrieval_r_precision(relevance, scores, indexes=NULL, ignore_index=NULL,
+  empty_target_action="neg", aggregation="mean")
+retrieval_average_precision(relevance, scores, top_k=NULL, indexes=NULL,
+  ignore_index=NULL, empty_target_action="neg", aggregation="mean")
+retrieval_normalized_dcg(relevance, scores, top_k=NULL, indexes=NULL,
+  ignore_index=NULL, empty_target_action="neg", aggregation="mean")
+retrieval_auroc(relevance, scores, top_k=NULL, max_fpr=NULL, indexes=NULL,
+  ignore_index=NULL, empty_target_action="neg", aggregation="mean")
+retrieval_precision_recall_curve(relevance, scores, max_k=NULL, adaptive_k=FALSE,
+  indexes=NULL, ignore_index=NULL, empty_target_action="neg", aggregation="mean")
+retrieval_recall_at_fixed_precision(relevance, scores, min_precision, max_k=NULL,
+  adaptive_k=FALSE, indexes=NULL, ignore_index=NULL, empty_target_action="neg",
+  aggregation="mean")
+pearson_corrcoef(y_true, y_pred)
+spearman_corrcoef(y_true, y_pred)
+kendall_rank_corrcoef(y_true, y_pred, variant="b")
+concordance_corrcoef(y_true, y_pred, sample=TRUE)
+glue_score(y_true, y_pred, task)
+super_glue_score(y_true, y_pred, task, question_ids=NULL)
+indic_glue_score(y_true, y_pred, task)
+xtreme_s_score(y_true, y_pred, task)
+relative_absolute_error(y_true, y_pred, sample_weights=NULL)
+rae(y_true, y_pred, sample_weights=NULL)
+rpd(y_true, y_pred, sample_weights=NULL)
+rpd_vec(y_true, y_pred, sample_weights=NULL)
+rpiq(y_true, y_pred, sample_weights=NULL)
+rpiq_vec(y_true, y_pred, sample_weights=NULL)
+rmse_relative(y_true, y_pred, sample_weights=NULL)
+rmse_relative_vec(y_true, y_pred, sample_weights=NULL)
+smape(y_true, y_pred, variant="yardstick", sample_weights=NULL,
+  multioutput="uniform_average")
+smape_vec(y_true, y_pred, variant="yardstick", sample_weights=NULL,
+  multioutput="uniform_average")
+d2_absolute_error_score(y_true, y_pred, sample_weights=NULL,
+  multioutput="uniform_average")
+d2_pinball_score(y_true, y_pred, alpha=0.5, sample_weights=NULL,
+  multioutput="uniform_average")
+d2_tweedie_score(y_true, y_pred, power=0, sample_weights=NULL)
+mean_poisson_deviance(y_true, y_pred, sample_weights=NULL)
+mean_gamma_deviance(y_true, y_pred, sample_weights=NULL)
+mean_directional_accuracy(y_true, y_pred, reward=1, penalty=0)
+mda(y_true, y_pred, reward=1, penalty=0)
+mean_directional_value(y_true, y_pred)
+mdv(y_true, y_pred)
+mean_directional_percentage_value(y_true, y_pred)
+mdpv(y_true, y_pred)
+class_likelihood_ratios(y_true, y_pred, labels=NULL, sample_weight=NULL,
+  replace_undefined_by=NULL)
+cramers_v(x, y, bias_correction=TRUE, nan_strategy="replace", nan_replace_value=0)
+cramers_v_matrix(matrix, bias_correction=TRUE, nan_strategy="replace",
+  nan_replace_value=0)
+pearsons_contingency_coefficient(x, y, nan_strategy="replace", nan_replace_value=0)
+pearsons_contingency_coefficient_matrix(matrix, nan_strategy="replace",
+  nan_replace_value=0)
+theils_u(x, y, nan_strategy="replace", nan_replace_value=0)
+theils_u_matrix(matrix, nan_strategy="replace", nan_replace_value=0)
+tschuprows_t(x, y, bias_correction=TRUE, nan_strategy="replace", nan_replace_value=0)
+tschuprows_t_matrix(matrix, bias_correction=TRUE, nan_strategy="replace",
+  nan_replace_value=0)
+fleiss_kappa(ratings, mode="counts")
+mpe(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
+mpe_vec(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
+huber_loss_pseudo(y_true, y_pred, delta=1.0, sample_weights=NULL, na_rm=TRUE)
+huber_loss_pseudo_vec(y_true, y_pred, delta=1.0, sample_weights=NULL, na_rm=TRUE)
+poisson_log_loss(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
+poisson_log_loss_vec(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
+ccc(y_true, y_pred, bias=FALSE, sample_weights=NULL, na_rm=TRUE)
+ccc_vec(y_true, y_pred, bias=FALSE, sample_weights=NULL, na_rm=TRUE)
+iic(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
+iic_vec(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
+rsq(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
+rsq_vec(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
+gini_coef(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
+gini_coef_vec(y_true, y_pred, sample_weights=NULL, na_rm=TRUE)
 }
 \arguments{
   \item{y_true}{Observed values or reference partition, mask, or image.}
@@ -487,7 +709,9 @@ translation_edit_rate(y_true, y_pred, lowercase=TRUE, no_punctuation=FALSE,
   \item{passed}{Count of successful attempts for each task.}
   \item{attempts}{Count of all attempts for each task.}
   \item{accumulate}{Metric-specific option described in the online reference.}
+  \item{adaptive_k}{Metric-specific option described in the online reference.}
   \item{adjusted}{Metric-specific option described in the online reference.}
+  \item{aggregation}{Metric-specific option described in the online reference.}
   \item{allow_unknown_preds_category}{Metric-specific option described in the online reference.}
   \item{alpha}{Metric-specific option described in the online reference.}
   \item{approximate}{Metric-specific option described in the online reference.}
@@ -496,6 +720,8 @@ translation_edit_rate(y_true, y_pred, lowercase=TRUE, no_punctuation=FALSE,
   \item{baseline}{Metric-specific option described in the online reference.}
   \item{beta}{Metric-specific option described in the online reference.}
   \item{betas}{Metric-specific option described in the online reference.}
+  \item{bias}{Metric-specific option described in the online reference.}
+  \item{bias_correction}{Metric-specific option described in the online reference.}
   \item{block_size}{Metric-specific option described in the online reference.}
   \item{case_weights}{Metric-specific option described in the online reference.}
   \item{censoring_truth}{Metric-specific option described in the online reference.}
@@ -503,14 +729,20 @@ translation_edit_rate(y_true, y_pred, lowercase=TRUE, no_punctuation=FALSE,
   \item{channel_axis}{Metric-specific option described in the online reference.}
   \item{coef}{Metric-specific option described in the online reference.}
   \item{coef0}{Metric-specific option described in the online reference.}
+  \item{compatibility}{Metric-specific option described in the online reference.}
+  \item{contingency}{Metric-specific option described in the online reference.}
   \item{cosine_distance_eps}{Metric-specific option described in the online reference.}
   \item{data_range}{Metric-specific option described in the online reference.}
   \item{degree}{Metric-specific option described in the online reference.}
   \item{delta}{Metric-specific option described in the online reference.}
   \item{dense_output}{Metric-specific option described in the online reference.}
   \item{dynamic_range}{Metric-specific option described in the online reference.}
+  \item{empty_target_action}{Metric-specific option described in the online reference.}
+  \item{eps}{Metric-specific option described in the online reference.}
   \item{epsilon}{Metric-specific option described in the online reference.}
   \item{estimate_quantile_levels}{Metric-specific option described in the online reference.}
+  \item{estimator}{Metric-specific option described in the online reference.}
+  \item{event_level}{Metric-specific option described in the online reference.}
   \item{filter_length}{Metric-specific option described in the online reference.}
   \item{from_logits}{Metric-specific option described in the online reference.}
   \item{fs}{Metric-specific option described in the online reference.}
@@ -524,6 +756,7 @@ translation_edit_rate(y_true, y_pred, lowercase=TRUE, no_punctuation=FALSE,
   \item{ignore_numbers}{Metric-specific option described in the online reference.}
   \item{ignore_punctuation}{Metric-specific option described in the online reference.}
   \item{include_background}{Metric-specific option described in the online reference.}
+  \item{indexes}{Metric-specific option described in the online reference.}
   \item{iou_thresholds}{Metric-specific option described in the online reference.}
   \item{is_binary}{Metric-specific option described in the online reference.}
   \item{is_multiclass}{Metric-specific option described in the online reference.}
@@ -536,9 +769,13 @@ translation_edit_rate(y_true, y_pred, lowercase=TRUE, no_punctuation=FALSE,
   \item{load_diag}{Metric-specific option described in the online reference.}
   \item{lowercase}{Metric-specific option described in the online reference.}
   \item{max_detections}{Metric-specific option described in the online reference.}
+  \item{max_fpr}{Metric-specific option described in the online reference.}
+  \item{max_k}{Metric-specific option described in the online reference.}
   \item{method}{Metric-specific option described in the online reference.}
   \item{metric}{Metric-specific option described in the online reference.}
+  \item{min_precision}{Metric-specific option described in the online reference.}
   \item{missing_values}{Metric-specific option described in the online reference.}
+  \item{mode}{Metric-specific option described in the online reference.}
   \item{mouth_map}{Metric-specific option described in the online reference.}
   \item{multichannel}{Metric-specific option described in the online reference.}
   \item{multioutput}{Metric-specific option described in the online reference.}
@@ -550,6 +787,8 @@ translation_edit_rate(y_true, y_pred, lowercase=TRUE, no_punctuation=FALSE,
   \item{n_gram}{Metric-specific option described in the online reference.}
   \item{n_word_order}{Metric-specific option described in the online reference.}
   \item{na_rm}{Metric-specific option described in the online reference.}
+  \item{nan_replace_value}{Metric-specific option described in the online reference.}
+  \item{nan_strategy}{Metric-specific option described in the online reference.}
   \item{no_answer_probabilities}{Metric-specific option described in the online reference.}
   \item{no_answer_threshold}{Metric-specific option described in the online reference.}
   \item{no_punctuation}{Metric-specific option described in the online reference.}
@@ -559,26 +798,34 @@ translation_edit_rate(y_true, y_pred, lowercase=TRUE, no_punctuation=FALSE,
   \item{pairwise}{Metric-specific option described in the online reference.}
   \item{pan}{Metric-specific option described in the online reference.}
   \item{pan_lr}{Metric-specific option described in the online reference.}
+  \item{penalty}{Metric-specific option described in the online reference.}
   \item{per_class}{Metric-specific option described in the online reference.}
   \item{percentile}{Metric-specific option described in the online reference.}
   \item{periodicity}{Metric-specific option described in the online reference.}
   \item{pooling}{Metric-specific option described in the online reference.}
   \item{pos_label}{Metric-specific option described in the online reference.}
+  \item{power}{Metric-specific option described in the online reference.}
   \item{prediction_weights}{Metric-specific option described in the online reference.}
+  \item{prevalence}{Metric-specific option described in the online reference.}
   \item{quantile_estimate_nas}{Metric-specific option described in the online reference.}
   \item{quantile_levels}{Metric-specific option described in the online reference.}
+  \item{question_ids}{Metric-specific option described in the online reference.}
   \item{ratio}{Metric-specific option described in the online reference.}
   \item{rec_thresholds}{Metric-specific option described in the online reference.}
   \item{reduction}{Metric-specific option described in the online reference.}
   \item{reference_weights}{Metric-specific option described in the online reference.}
   \item{relative}{Metric-specific option described in the online reference.}
+  \item{replace_undefined_by}{Metric-specific option described in the online reference.}
   \item{return_index}{Metric-specific option described in the online reference.}
   \item{return_per_class}{Metric-specific option described in the online reference.}
   \item{return_rmse_map}{Metric-specific option described in the online reference.}
   \item{return_sentence_level_score}{Metric-specific option described in the online reference.}
   \item{return_sq_and_rq}{Metric-specific option described in the online reference.}
+  \item{reward}{Metric-specific option described in the online reference.}
   \item{rouge_keys}{Metric-specific option described in the online reference.}
   \item{safe_log}{Metric-specific option described in the online reference.}
+  \item{sample}{Metric-specific option described in the online reference.}
+  \item{sample_weight}{Metric-specific option described in the online reference.}
   \item{sample_weights}{Metric-specific option described in the online reference.}
   \item{scale}{Metric-specific option described in the online reference.}
   \item{scale_by_half}{Metric-specific option described in the online reference.}
@@ -594,11 +841,14 @@ translation_edit_rate(y_true, y_pred, lowercase=TRUE, no_punctuation=FALSE,
   \item{subset_size}{Metric-specific option described in the online reference.}
   \item{subsets}{Metric-specific option described in the online reference.}
   \item{substitution_cost}{Metric-specific option described in the online reference.}
+  \item{task}{Metric-specific option described in the online reference.}
   \item{tau}{Metric-specific option described in the online reference.}
   \item{things}{Metric-specific option described in the online reference.}
   \item{threshold}{Metric-specific option described in the online reference.}
   \item{times}{Metric-specific option described in the online reference.}
+  \item{top_k}{Metric-specific option described in the online reference.}
   \item{training}{Metric-specific option described in the online reference.}
+  \item{variant}{Metric-specific option described in the online reference.}
   \item{weight_type}{Metric-specific option described in the online reference.}
   \item{weights}{Metric-specific option described in the online reference.}
   \item{whitespace}{Metric-specific option described in the online reference.}
@@ -610,12 +860,14 @@ translation_edit_rate(y_true, y_pred, lowercase=TRUE, no_punctuation=FALSE,
   \item{generated_texts}{Metric input described in the online reference.}
   \item{image}{Metric input described in the online reference.}
   \item{image_embeddings}{Metric input described in the online reference.}
+  \item{matrix}{Metric input described in the online reference.}
   \item{predicted_detections}{Metric input described in the online reference.}
   \item{predicted_embeddings}{Metric input described in the online reference.}
   \item{predicted_points}{Metric input described in the online reference.}
   \item{predicted_segments}{Metric input described in the online reference.}
   \item{predicted_vertices}{Metric input described in the online reference.}
   \item{prompt_embeddings}{Metric input described in the online reference.}
+  \item{ratings}{Metric input described in the online reference.}
   \item{real_features}{Metric input described in the online reference.}
   \item{reference_detections}{Metric input described in the online reference.}
   \item{reference_embeddings}{Metric input described in the online reference.}
@@ -623,6 +875,7 @@ translation_edit_rate(y_true, y_pred, lowercase=TRUE, no_punctuation=FALSE,
   \item{reference_segments}{Metric input described in the online reference.}
   \item{reference_signal}{Metric input described in the online reference.}
   \item{reference_vertices}{Metric input described in the online reference.}
+  \item{relevance}{Metric input described in the online reference.}
   \item{scores}{Metric input described in the online reference.}
   \item{source_embeddings}{Metric input described in the online reference.}
   \item{target_embeddings}{Metric input described in the online reference.}

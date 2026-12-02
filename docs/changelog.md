@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+- Added classification rates, likelihood ratios, nominal association, and additional clustering scores.
+- Added regression deviance, correlation, dispersion, agreement, and directional forecasting metrics.
+- Added query-based retrieval scores and task-level reports for GLUE, SuperGLUE, IndicGLUE, and XTREME-S.
+- Preserved earlier clustering defaults and documented the options for scikit-learn compatibility.
+
 ## 0.4.0
 
 - Added edit distance, word and character error rates, information scores, exact match, BLEU, chrF, ROUGE, translation edit rate, and SQuAD evaluation.

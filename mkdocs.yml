@@ -10,6 +10,7 @@ nav:
   - Metric reference: reference.md
   - Vision and video: vision.md
   - Text and audio: language-audio.md
+  - Tabular and retrieval: tabular-retrieval.md
   - Coverage: coverage.md
   - Benchmarks: benchmarks.md
   - Roadmap: roadmap.md

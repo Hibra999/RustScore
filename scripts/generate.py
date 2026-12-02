@@ -29,6 +29,9 @@ FAMILIES = {
     "audio": "Audio comparison",
     "generation": "Generation evaluation",
     "multimodal": "Multimodal evaluation",
+    "retrieval": "Information retrieval",
+    "benchmark": "Benchmark suites",
+    "nominal": "Nominal association",
 }
 FEATURE_METRICS = {"silhouette_score", "silhouette_samples", "calinski_harabasz_index", "davies_bouldin_index"}
 CODE = chr(96)
@@ -101,6 +104,8 @@ def r_api():
             result_format = ", series = TRUE"
         if row.get("nested"):
             result_format = ", nested = TRUE"
+        if row.get("factor_levels"):
+            result_format += ", factor_levels = TRUE"
         lines.extend([
             f"{name} <- function({signature(row, r_literal)}) {{",
             f'  score_metric("{row["family"]}", "{name}", {args}, list({options}){result_format})',
@@ -298,7 +303,7 @@ def coverage():
                     target = counterpart.get("since", "0.0.0")
                 elif (counterpart := partial.get((name, entry["id"]))):
                     state = f'Partial · {CODE}{counterpart["id"]}{CODE}'
-                    target = counterpart["since"]
+                    target = counterpart.get("since", "0.0.0")
                 lines.append(f'| {CODE}{entry["id"]}{CODE} | {family} | {target} | {state} |')
     return "\n".join(lines) + "\n"
 

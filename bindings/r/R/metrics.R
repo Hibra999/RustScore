@@ -71,6 +71,7 @@ mean_tweedie_deviance <- function(y_true, y_pred, p=0, sample_weights=NULL, meth
 mean_pinball_loss <- function(y_true, y_pred, tau=0.5, sample_weights=NULL, method="mean", multioutput="uniform_average") {
   score_metric("regression", "mean_pinball_loss", y_true, y_pred, list(tau = tau, sample_weights = sample_weights, method = method, multioutput = multioutput))
 }
+pinball_loss <- mean_pinball_loss
 
 accuracy_score <- function(y_true, y_pred, normalize=TRUE, sample_weights=NULL) {
   score_metric("classification", "accuracy_score", y_true, y_pred, list(normalize = normalize, sample_weights = sample_weights))
@@ -141,8 +142,8 @@ completeness_score <- function(y_true, y_pred) {
   score_metric("clustering", "completeness_score", y_true, y_pred, list())
 }
 
-mutual_information <- function(y_true, y_pred) {
-  score_metric("clustering", "mutual_information", y_true, y_pred, list())
+mutual_information <- function(y_true, y_pred, contingency=NULL) {
+  score_metric("clustering", "mutual_information", y_true, y_pred, list(contingency = contingency))
 }
 mutual_info_score <- mutual_information
 
@@ -154,16 +155,16 @@ rand_score <- function(y_true, y_pred) {
   score_metric("clustering", "rand_score", y_true, y_pred, list())
 }
 
-adjusted_mutual_info_score <- function(y_true, y_pred, average_method="arithmetic") {
-  score_metric("clustering", "adjusted_mutual_info_score", y_true, y_pred, list(average_method = average_method))
+adjusted_mutual_info_score <- function(y_true, y_pred, average_method="arithmetic", compatibility="legacy") {
+  score_metric("clustering", "adjusted_mutual_info_score", y_true, y_pred, list(average_method = average_method, compatibility = compatibility))
 }
 
 fowlkes_mallows_score <- function(y_true, y_pred) {
   score_metric("clustering", "fowlkes_mallows_score", y_true, y_pred, list())
 }
 
-contingency_matrix <- function(y_true, y_pred) {
-  score_metric("clustering", "contingency_matrix", y_true, y_pred, list())
+contingency_matrix <- function(y_true, y_pred, eps=NULL) {
+  score_metric("clustering", "contingency_matrix", y_true, y_pred, list(eps = eps))
 }
 
 silhouette_score <- function(x, labels, metric="euclidean") {
@@ -635,3 +636,277 @@ squad_v2 <- function(y_true, y_pred, no_answer_probabilities, no_answer_threshol
 translation_edit_rate <- function(y_true, y_pred, lowercase=TRUE, no_punctuation=FALSE, return_sentence_level_score=FALSE) {
   score_metric("text", "translation_edit_rate", y_true, y_pred, list(lowercase = lowercase, no_punctuation = no_punctuation, return_sentence_level_score = return_sentence_level_score), nested = TRUE)
 }
+
+detection_prevalence <- function(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE, case_weights=NULL, labels=NULL) {
+  score_metric("classification", "detection_prevalence", y_true, y_pred, list(estimator = estimator, event_level = event_level, na_rm = na_rm, case_weights = case_weights, labels = labels), factor_levels = TRUE)
+}
+detection_prevalence_vec <- detection_prevalence
+
+detection_rate <- function(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE, case_weights=NULL, labels=NULL) {
+  score_metric("classification", "detection_rate", y_true, y_pred, list(estimator = estimator, event_level = event_level, na_rm = na_rm, case_weights = case_weights, labels = labels), factor_levels = TRUE)
+}
+detection_rate_vec <- detection_rate
+
+miss_rate <- function(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE, case_weights=NULL, labels=NULL) {
+  score_metric("classification", "miss_rate", y_true, y_pred, list(estimator = estimator, event_level = event_level, na_rm = na_rm, case_weights = case_weights, labels = labels), factor_levels = TRUE)
+}
+miss_rate_vec <- miss_rate
+
+fall_out <- function(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE, case_weights=NULL, labels=NULL) {
+  score_metric("classification", "fall_out", y_true, y_pred, list(estimator = estimator, event_level = event_level, na_rm = na_rm, case_weights = case_weights, labels = labels), factor_levels = TRUE)
+}
+fall_out_vec <- fall_out
+
+npv <- function(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE, case_weights=NULL, labels=NULL, prevalence=NULL) {
+  score_metric("classification", "npv", y_true, y_pred, list(estimator = estimator, event_level = event_level, na_rm = na_rm, case_weights = case_weights, labels = labels, prevalence = prevalence), factor_levels = TRUE)
+}
+npv_vec <- npv
+
+ppv <- function(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE, case_weights=NULL, labels=NULL, prevalence=NULL) {
+  score_metric("classification", "ppv", y_true, y_pred, list(estimator = estimator, event_level = event_level, na_rm = na_rm, case_weights = case_weights, labels = labels, prevalence = prevalence), factor_levels = TRUE)
+}
+ppv_vec <- ppv
+
+j_index <- function(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE, case_weights=NULL, labels=NULL) {
+  score_metric("classification", "j_index", y_true, y_pred, list(estimator = estimator, event_level = event_level, na_rm = na_rm, case_weights = case_weights, labels = labels), factor_levels = TRUE)
+}
+j_index_vec <- j_index
+
+markedness <- function(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE, case_weights=NULL, labels=NULL) {
+  score_metric("classification", "markedness", y_true, y_pred, list(estimator = estimator, event_level = event_level, na_rm = na_rm, case_weights = case_weights, labels = labels), factor_levels = TRUE)
+}
+markedness_vec <- markedness
+
+sens <- function(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE, case_weights=NULL, labels=NULL) {
+  score_metric("classification", "sens", y_true, y_pred, list(estimator = estimator, event_level = event_level, na_rm = na_rm, case_weights = case_weights, labels = labels), factor_levels = TRUE)
+}
+sens_vec <- sens
+
+spec <- function(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE, case_weights=NULL, labels=NULL) {
+  score_metric("classification", "spec", y_true, y_pred, list(estimator = estimator, event_level = event_level, na_rm = na_rm, case_weights = case_weights, labels = labels), factor_levels = TRUE)
+}
+spec_vec <- spec
+
+sedi <- function(y_true, y_pred, estimator=NULL, event_level="first", na_rm=TRUE, case_weights=NULL, labels=NULL) {
+  score_metric("classification", "sedi", y_true, y_pred, list(estimator = estimator, event_level = event_level, na_rm = na_rm, case_weights = case_weights, labels = labels), factor_levels = TRUE)
+}
+sedi_vec <- sedi
+
+homogeneity_completeness_v_measure <- function(y_true, y_pred, beta=1.0) {
+  score_metric("clustering", "homogeneity_completeness_v_measure", y_true, y_pred, list(beta = beta))
+}
+
+entropy <- function(labels) {
+  score_metric("clustering", "entropy", labels, NULL, list())
+}
+
+retrieval_precision <- function(relevance, scores, top_k=NULL, adaptive_k=FALSE, indexes=NULL, ignore_index=NULL, empty_target_action="neg", aggregation="mean") {
+  score_metric("retrieval", "retrieval_precision", relevance, scores, list(top_k = top_k, adaptive_k = adaptive_k, indexes = indexes, ignore_index = ignore_index, empty_target_action = empty_target_action, aggregation = aggregation))
+}
+
+retrieval_recall <- function(relevance, scores, top_k=NULL, indexes=NULL, ignore_index=NULL, empty_target_action="neg", aggregation="mean") {
+  score_metric("retrieval", "retrieval_recall", relevance, scores, list(top_k = top_k, indexes = indexes, ignore_index = ignore_index, empty_target_action = empty_target_action, aggregation = aggregation))
+}
+
+retrieval_fall_out <- function(relevance, scores, top_k=NULL, indexes=NULL, ignore_index=NULL, empty_target_action="neg", aggregation="mean") {
+  score_metric("retrieval", "retrieval_fall_out", relevance, scores, list(top_k = top_k, indexes = indexes, ignore_index = ignore_index, empty_target_action = empty_target_action, aggregation = aggregation))
+}
+
+retrieval_hit_rate <- function(relevance, scores, top_k=NULL, indexes=NULL, ignore_index=NULL, empty_target_action="neg", aggregation="mean") {
+  score_metric("retrieval", "retrieval_hit_rate", relevance, scores, list(top_k = top_k, indexes = indexes, ignore_index = ignore_index, empty_target_action = empty_target_action, aggregation = aggregation))
+}
+
+retrieval_reciprocal_rank <- function(relevance, scores, top_k=NULL, indexes=NULL, ignore_index=NULL, empty_target_action="neg", aggregation="mean") {
+  score_metric("retrieval", "retrieval_reciprocal_rank", relevance, scores, list(top_k = top_k, indexes = indexes, ignore_index = ignore_index, empty_target_action = empty_target_action, aggregation = aggregation))
+}
+
+retrieval_r_precision <- function(relevance, scores, indexes=NULL, ignore_index=NULL, empty_target_action="neg", aggregation="mean") {
+  score_metric("retrieval", "retrieval_r_precision", relevance, scores, list(indexes = indexes, ignore_index = ignore_index, empty_target_action = empty_target_action, aggregation = aggregation))
+}
+
+retrieval_average_precision <- function(relevance, scores, top_k=NULL, indexes=NULL, ignore_index=NULL, empty_target_action="neg", aggregation="mean") {
+  score_metric("retrieval", "retrieval_average_precision", relevance, scores, list(top_k = top_k, indexes = indexes, ignore_index = ignore_index, empty_target_action = empty_target_action, aggregation = aggregation))
+}
+
+retrieval_normalized_dcg <- function(relevance, scores, top_k=NULL, indexes=NULL, ignore_index=NULL, empty_target_action="neg", aggregation="mean") {
+  score_metric("retrieval", "retrieval_normalized_dcg", relevance, scores, list(top_k = top_k, indexes = indexes, ignore_index = ignore_index, empty_target_action = empty_target_action, aggregation = aggregation))
+}
+
+retrieval_auroc <- function(relevance, scores, top_k=NULL, max_fpr=NULL, indexes=NULL, ignore_index=NULL, empty_target_action="neg", aggregation="mean") {
+  score_metric("retrieval", "retrieval_auroc", relevance, scores, list(top_k = top_k, max_fpr = max_fpr, indexes = indexes, ignore_index = ignore_index, empty_target_action = empty_target_action, aggregation = aggregation))
+}
+
+retrieval_precision_recall_curve <- function(relevance, scores, max_k=NULL, adaptive_k=FALSE, indexes=NULL, ignore_index=NULL, empty_target_action="neg", aggregation="mean") {
+  score_metric("retrieval", "retrieval_precision_recall_curve", relevance, scores, list(max_k = max_k, adaptive_k = adaptive_k, indexes = indexes, ignore_index = ignore_index, empty_target_action = empty_target_action, aggregation = aggregation), series = TRUE)
+}
+
+retrieval_recall_at_fixed_precision <- function(relevance, scores, min_precision, max_k=NULL, adaptive_k=FALSE, indexes=NULL, ignore_index=NULL, empty_target_action="neg", aggregation="mean") {
+  score_metric("retrieval", "retrieval_recall_at_fixed_precision", relevance, scores, list(min_precision = min_precision, max_k = max_k, adaptive_k = adaptive_k, indexes = indexes, ignore_index = ignore_index, empty_target_action = empty_target_action, aggregation = aggregation))
+}
+
+pearson_corrcoef <- function(y_true, y_pred) {
+  score_metric("regression", "pearson_corrcoef", y_true, y_pred, list())
+}
+
+spearman_corrcoef <- function(y_true, y_pred) {
+  score_metric("regression", "spearman_corrcoef", y_true, y_pred, list())
+}
+
+kendall_rank_corrcoef <- function(y_true, y_pred, variant="b") {
+  score_metric("regression", "kendall_rank_corrcoef", y_true, y_pred, list(variant = variant))
+}
+
+concordance_corrcoef <- function(y_true, y_pred, sample=TRUE) {
+  score_metric("regression", "concordance_corrcoef", y_true, y_pred, list(sample = sample))
+}
+
+glue_score <- function(y_true, y_pred, task) {
+  score_metric("benchmark", "glue_score", y_true, y_pred, list(task = task), nested = TRUE)
+}
+
+super_glue_score <- function(y_true, y_pred, task, question_ids=NULL) {
+  score_metric("benchmark", "super_glue_score", y_true, y_pred, list(task = task, question_ids = question_ids), nested = TRUE)
+}
+
+indic_glue_score <- function(y_true, y_pred, task) {
+  score_metric("benchmark", "indic_glue_score", y_true, y_pred, list(task = task), nested = TRUE)
+}
+
+xtreme_s_score <- function(y_true, y_pred, task) {
+  score_metric("benchmark", "xtreme_s_score", y_true, y_pred, list(task = task), nested = TRUE)
+}
+
+relative_absolute_error <- function(y_true, y_pred, sample_weights=NULL) {
+  score_metric("regression", "relative_absolute_error", y_true, y_pred, list(sample_weights = sample_weights))
+}
+rae <- relative_absolute_error
+
+rpd <- function(y_true, y_pred, sample_weights=NULL) {
+  score_metric("regression", "rpd", y_true, y_pred, list(sample_weights = sample_weights))
+}
+rpd_vec <- rpd
+
+rpiq <- function(y_true, y_pred, sample_weights=NULL) {
+  score_metric("regression", "rpiq", y_true, y_pred, list(sample_weights = sample_weights))
+}
+rpiq_vec <- rpiq
+
+rmse_relative <- function(y_true, y_pred, sample_weights=NULL) {
+  score_metric("regression", "rmse_relative", y_true, y_pred, list(sample_weights = sample_weights))
+}
+rmse_relative_vec <- rmse_relative
+
+smape <- function(y_true, y_pred, variant="yardstick", sample_weights=NULL, multioutput="uniform_average") {
+  score_metric("regression", "smape", y_true, y_pred, list(variant = variant, sample_weights = sample_weights, multioutput = multioutput))
+}
+smape_vec <- smape
+
+d2_absolute_error_score <- function(y_true, y_pred, sample_weights=NULL, multioutput="uniform_average") {
+  score_metric("regression", "d2_absolute_error_score", y_true, y_pred, list(sample_weights = sample_weights, multioutput = multioutput))
+}
+
+d2_pinball_score <- function(y_true, y_pred, alpha=0.5, sample_weights=NULL, multioutput="uniform_average") {
+  score_metric("regression", "d2_pinball_score", y_true, y_pred, list(alpha = alpha, sample_weights = sample_weights, multioutput = multioutput))
+}
+
+d2_tweedie_score <- function(y_true, y_pred, power=0, sample_weights=NULL) {
+  score_metric("regression", "d2_tweedie_score", y_true, y_pred, list(power = power, sample_weights = sample_weights))
+}
+
+mean_poisson_deviance <- function(y_true, y_pred, sample_weights=NULL) {
+  score_metric("regression", "mean_poisson_deviance", y_true, y_pred, list(sample_weights = sample_weights))
+}
+
+mean_gamma_deviance <- function(y_true, y_pred, sample_weights=NULL) {
+  score_metric("regression", "mean_gamma_deviance", y_true, y_pred, list(sample_weights = sample_weights))
+}
+
+mean_directional_accuracy <- function(y_true, y_pred, reward=1, penalty=0) {
+  score_metric("forecasting", "mean_directional_accuracy", y_true, y_pred, list(reward = reward, penalty = penalty))
+}
+mda <- mean_directional_accuracy
+
+mean_directional_value <- function(y_true, y_pred) {
+  score_metric("forecasting", "mean_directional_value", y_true, y_pred, list())
+}
+mdv <- mean_directional_value
+
+mean_directional_percentage_value <- function(y_true, y_pred) {
+  score_metric("forecasting", "mean_directional_percentage_value", y_true, y_pred, list())
+}
+mdpv <- mean_directional_percentage_value
+
+class_likelihood_ratios <- function(y_true, y_pred, labels=NULL, sample_weight=NULL, replace_undefined_by=NULL) {
+  score_metric("classification", "class_likelihood_ratios", y_true, y_pred, list(labels = labels, sample_weight = sample_weight, replace_undefined_by = replace_undefined_by))
+}
+
+cramers_v <- function(x, y, bias_correction=TRUE, nan_strategy="replace", nan_replace_value=0) {
+  score_metric("nominal", "cramers_v", x, y, list(bias_correction = bias_correction, nan_strategy = nan_strategy, nan_replace_value = nan_replace_value))
+}
+
+cramers_v_matrix <- function(matrix, bias_correction=TRUE, nan_strategy="replace", nan_replace_value=0) {
+  score_metric("nominal", "cramers_v_matrix", matrix, NULL, list(bias_correction = bias_correction, nan_strategy = nan_strategy, nan_replace_value = nan_replace_value))
+}
+
+pearsons_contingency_coefficient <- function(x, y, nan_strategy="replace", nan_replace_value=0) {
+  score_metric("nominal", "pearsons_contingency_coefficient", x, y, list(nan_strategy = nan_strategy, nan_replace_value = nan_replace_value))
+}
+
+pearsons_contingency_coefficient_matrix <- function(matrix, nan_strategy="replace", nan_replace_value=0) {
+  score_metric("nominal", "pearsons_contingency_coefficient_matrix", matrix, NULL, list(nan_strategy = nan_strategy, nan_replace_value = nan_replace_value))
+}
+
+theils_u <- function(x, y, nan_strategy="replace", nan_replace_value=0) {
+  score_metric("nominal", "theils_u", x, y, list(nan_strategy = nan_strategy, nan_replace_value = nan_replace_value))
+}
+
+theils_u_matrix <- function(matrix, nan_strategy="replace", nan_replace_value=0) {
+  score_metric("nominal", "theils_u_matrix", matrix, NULL, list(nan_strategy = nan_strategy, nan_replace_value = nan_replace_value))
+}
+
+tschuprows_t <- function(x, y, bias_correction=TRUE, nan_strategy="replace", nan_replace_value=0) {
+  score_metric("nominal", "tschuprows_t", x, y, list(bias_correction = bias_correction, nan_strategy = nan_strategy, nan_replace_value = nan_replace_value))
+}
+
+tschuprows_t_matrix <- function(matrix, bias_correction=TRUE, nan_strategy="replace", nan_replace_value=0) {
+  score_metric("nominal", "tschuprows_t_matrix", matrix, NULL, list(bias_correction = bias_correction, nan_strategy = nan_strategy, nan_replace_value = nan_replace_value))
+}
+
+fleiss_kappa <- function(ratings, mode="counts") {
+  score_metric("nominal", "fleiss_kappa", ratings, NULL, list(mode = mode))
+}
+
+mpe <- function(y_true, y_pred, sample_weights=NULL, na_rm=TRUE) {
+  score_metric("regression", "mpe", y_true, y_pred, list(sample_weights = sample_weights, na_rm = na_rm))
+}
+mpe_vec <- mpe
+
+huber_loss_pseudo <- function(y_true, y_pred, delta=1.0, sample_weights=NULL, na_rm=TRUE) {
+  score_metric("regression", "huber_loss_pseudo", y_true, y_pred, list(delta = delta, sample_weights = sample_weights, na_rm = na_rm))
+}
+huber_loss_pseudo_vec <- huber_loss_pseudo
+
+poisson_log_loss <- function(y_true, y_pred, sample_weights=NULL, na_rm=TRUE) {
+  score_metric("regression", "poisson_log_loss", y_true, y_pred, list(sample_weights = sample_weights, na_rm = na_rm))
+}
+poisson_log_loss_vec <- poisson_log_loss
+
+ccc <- function(y_true, y_pred, bias=FALSE, sample_weights=NULL, na_rm=TRUE) {
+  score_metric("regression", "ccc", y_true, y_pred, list(bias = bias, sample_weights = sample_weights, na_rm = na_rm))
+}
+ccc_vec <- ccc
+
+iic <- function(y_true, y_pred, sample_weights=NULL, na_rm=TRUE) {
+  score_metric("regression", "iic", y_true, y_pred, list(sample_weights = sample_weights, na_rm = na_rm))
+}
+iic_vec <- iic
+
+rsq <- function(y_true, y_pred, sample_weights=NULL, na_rm=TRUE) {
+  score_metric("regression", "rsq", y_true, y_pred, list(sample_weights = sample_weights, na_rm = na_rm))
+}
+rsq_vec <- rsq
+
+gini_coef <- function(y_true, y_pred, sample_weights=NULL, na_rm=TRUE) {
+  score_metric("regression", "gini_coef", y_true, y_pred, list(sample_weights = sample_weights, na_rm = na_rm))
+}
+gini_coef_vec <- gini_coef

@@ -2,18 +2,25 @@
 
 pub mod audio;
 pub mod classification;
+pub mod classification_likelihood;
+pub mod classification_rates;
 pub mod clustering;
 pub mod coco;
+pub mod correlation;
 pub mod detection;
+pub mod directional;
 pub mod fairness;
 pub mod forecasting;
 pub mod generation;
 pub mod image;
 pub mod image_distribution;
+pub mod nominal;
 pub mod pairwise;
 pub mod panoptic;
 pub mod probability;
 pub mod regression;
+pub mod regression_extra;
+pub mod retrieval;
 pub mod sdr;
 pub mod segmentation;
 pub mod shape;
@@ -24,6 +31,7 @@ pub mod text_overlap;
 pub mod text_ter;
 pub mod video;
 pub mod vision;
+pub mod yardstick_numeric;
 
 use std::fmt;
 
