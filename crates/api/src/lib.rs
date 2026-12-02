@@ -20,6 +20,7 @@ mod detection;
 mod directional;
 mod evaluate_compat;
 mod fairness;
+mod fairness_torch;
 mod forecasting;
 mod generation;
 mod image;
@@ -32,6 +33,7 @@ mod pairwise;
 mod pairwise_torch;
 mod panoptic;
 mod probability;
+mod probability_dispatch;
 mod probability_operating;
 mod probability_torch;
 mod ranking_extra;
@@ -41,7 +43,9 @@ mod retrieval;
 mod rl_reliability;
 mod sdr;
 mod segmentation;
+mod segmentation_batch;
 mod shape;
+mod sklearn_regression;
 mod stoi;
 mod survival;
 mod text;
@@ -289,6 +293,12 @@ pub fn evaluate(
         "classification" | "regression" if evaluate_compat::supports_name(name) => {
             evaluate_compat::evaluate(name, y_true, y_pred, options)
         }
+        "classification" if probability_dispatch::supports_name(name) => {
+            probability_dispatch::evaluate(name, y_true, y_pred, options)
+        }
+        "classification" if fairness_torch::supports_name(name) => {
+            fairness_torch::evaluate(name, y_true, y_pred, options)
+        }
         "classification" if probability_operating::supports_name(name) => {
             probability_operating::evaluate(name, y_true, y_pred, options)
         }
@@ -392,9 +402,15 @@ pub fn evaluate(
         "regression" if yardstick_numeric::supports_name(name) => {
             yardstick_numeric::evaluate(name, y_true, y_pred, options)
         }
+        "regression" if sklearn_regression::supports_name(name) => {
+            sklearn_regression::evaluate(name, y_true, y_pred, options)
+        }
         "regression" => regression::evaluate(name, y_true, y_pred, options),
         "retrieval" => retrieval::evaluate(name, y_true, y_pred, options),
         "reinforcement_learning" => rl_reliability::evaluate(name, y_true, y_pred, options),
+        "segmentation" if segmentation_batch::supports_name(name) => {
+            segmentation_batch::evaluate(name, y_true, y_pred, options)
+        }
         "segmentation" => segmentation::evaluate(name, y_true, y_pred, options),
         "shape" => shape::evaluate(name, y_true, y_pred, options),
         "survival" => survival::evaluate(name, y_true, y_pred, options),

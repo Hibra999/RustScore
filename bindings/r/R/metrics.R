@@ -772,8 +772,8 @@ indic_glue_score <- function(y_true, y_pred, task) {
   score_metric("benchmark", "indic_glue_score", y_true, y_pred, list(task = task), nested = TRUE)
 }
 
-xtreme_s_score <- function(y_true, y_pred, task) {
-  score_metric("benchmark", "xtreme_s_score", y_true, y_pred, list(task = task), nested = TRUE)
+xtreme_s_score <- function(y_true, y_pred, task, concatenate_texts=FALSE, smooth_method="exp", smooth_value=NULL, force=FALSE, lowercase=FALSE, tokenize=NULL, use_effective_order=FALSE) {
+  score_metric("benchmark", "xtreme_s_score", y_true, y_pred, list(task = task, concatenate_texts = concatenate_texts, smooth_method = smooth_method, smooth_value = smooth_value, force = force, lowercase = lowercase, tokenize = tokenize, use_effective_order = use_effective_order), nested = TRUE)
 }
 
 relative_absolute_error <- function(y_true, y_pred, sample_weights=NULL) {
@@ -1557,4 +1557,116 @@ seqeval <- function(references, predictions, suffix=FALSE, scheme=NULL, mode=NUL
 
 meteor <- function(references, predictions, alpha=0.9, beta=3, gamma=0.5, stem_pairs=NULL, synonym_pairs=NULL) {
   score_metric("text", "meteor", references, predictions, list(alpha = alpha, beta = beta, gamma = gamma, stem_pairs = stem_pairs, synonym_pairs = synonym_pairs))
+}
+
+binary_groups_stat_rates <- function(y_true, y_pred, groups, num_groups, threshold=0.5, ignore_index=NULL) {
+  score_metric("classification", "binary_groups_stat_rates", y_true, y_pred, list(groups = groups, num_groups = num_groups, threshold = threshold, ignore_index = ignore_index), nested = TRUE)
+}
+
+binary_fairness <- function(y_true, y_pred, groups, task="all", threshold=0.5, ignore_index=NULL) {
+  score_metric("classification", "binary_fairness", y_true, y_pred, list(groups = groups, task = task, threshold = threshold, ignore_index = ignore_index), nested = TRUE)
+}
+
+auroc <- function(y_true, y_pred, task, thresholds=NULL, num_classes=NULL, num_labels=NULL, average="macro", max_fpr=NULL, ignore_index=NULL) {
+  score_metric("classification", "auroc", y_true, y_pred, list(task = task, thresholds = thresholds, num_classes = num_classes, num_labels = num_labels, average = average, max_fpr = max_fpr, ignore_index = ignore_index), nested = TRUE)
+}
+
+average_precision <- function(y_true, y_pred, task, thresholds=NULL, num_classes=NULL, num_labels=NULL, average="macro", ignore_index=NULL) {
+  score_metric("classification", "average_precision", y_true, y_pred, list(task = task, thresholds = thresholds, num_classes = num_classes, num_labels = num_labels, average = average, ignore_index = ignore_index), nested = TRUE)
+}
+
+roc <- function(y_true, y_pred, task, thresholds=NULL, num_classes=NULL, num_labels=NULL, average=NULL, ignore_index=NULL) {
+  score_metric("classification", "roc", y_true, y_pred, list(task = task, thresholds = thresholds, num_classes = num_classes, num_labels = num_labels, average = average, ignore_index = ignore_index), nested = TRUE)
+}
+
+torch_precision_recall_curve <- function(y_true, y_pred, task, thresholds=NULL, num_classes=NULL, num_labels=NULL, average=NULL, ignore_index=NULL) {
+  score_metric("classification", "torch_precision_recall_curve", y_true, y_pred, list(task = task, thresholds = thresholds, num_classes = num_classes, num_labels = num_labels, average = average, ignore_index = ignore_index), nested = TRUE)
+}
+
+calibration_error <- function(y_true, y_pred, task, n_bins=15, norm="l1", num_classes=NULL, ignore_index=NULL) {
+  score_metric("classification", "calibration_error", y_true, y_pred, list(task = task, n_bins = n_bins, norm = norm, num_classes = num_classes, ignore_index = ignore_index))
+}
+
+eer <- function(y_true, y_pred, task, thresholds=NULL, num_classes=NULL, num_labels=NULL, average=NULL, ignore_index=NULL) {
+  score_metric("classification", "eer", y_true, y_pred, list(task = task, thresholds = thresholds, num_classes = num_classes, num_labels = num_labels, average = average, ignore_index = ignore_index), nested = TRUE)
+}
+
+logauc <- function(y_true, y_pred, task, thresholds=NULL, num_classes=NULL, num_labels=NULL, fpr_range=list(0.001, 0.1), average=NULL, ignore_index=NULL) {
+  score_metric("classification", "logauc", y_true, y_pred, list(task = task, thresholds = thresholds, num_classes = num_classes, num_labels = num_labels, fpr_range = fpr_range, average = average, ignore_index = ignore_index), nested = TRUE)
+}
+
+precision_at_fixed_recall <- function(y_true, y_pred, task, min_recall, thresholds=NULL, num_classes=NULL, num_labels=NULL, ignore_index=NULL) {
+  score_metric("classification", "precision_at_fixed_recall", y_true, y_pred, list(task = task, min_recall = min_recall, thresholds = thresholds, num_classes = num_classes, num_labels = num_labels, ignore_index = ignore_index), nested = TRUE)
+}
+
+recall_at_fixed_precision <- function(y_true, y_pred, task, min_precision, thresholds=NULL, num_classes=NULL, num_labels=NULL, ignore_index=NULL) {
+  score_metric("classification", "recall_at_fixed_precision", y_true, y_pred, list(task = task, min_precision = min_precision, thresholds = thresholds, num_classes = num_classes, num_labels = num_labels, ignore_index = ignore_index), nested = TRUE)
+}
+
+sensitivity_at_specificity <- function(y_true, y_pred, task, min_specificity, thresholds=NULL, num_classes=NULL, num_labels=NULL, ignore_index=NULL) {
+  score_metric("classification", "sensitivity_at_specificity", y_true, y_pred, list(task = task, min_specificity = min_specificity, thresholds = thresholds, num_classes = num_classes, num_labels = num_labels, ignore_index = ignore_index), nested = TRUE)
+}
+
+specificity_at_sensitivity <- function(y_true, y_pred, task, min_sensitivity, thresholds=NULL, num_classes=NULL, num_labels=NULL, ignore_index=NULL) {
+  score_metric("classification", "specificity_at_sensitivity", y_true, y_pred, list(task = task, min_sensitivity = min_sensitivity, thresholds = thresholds, num_classes = num_classes, num_labels = num_labels, ignore_index = ignore_index), nested = TRUE)
+}
+
+torchmetrics_dice_score <- function(reference_masks, predicted_masks, num_classes, include_background=TRUE, average="macro", input_format="one-hot", aggregation_level="samplewise") {
+  score_metric("segmentation", "torchmetrics_dice_score", reference_masks, predicted_masks, list(num_classes = num_classes, include_background = include_background, average = average, input_format = input_format, aggregation_level = aggregation_level), nested = TRUE)
+}
+
+torchmetrics_generalized_dice_score <- function(reference_masks, predicted_masks, num_classes, include_background=TRUE, per_class=FALSE, weight_type="square", input_format="one-hot") {
+  score_metric("segmentation", "torchmetrics_generalized_dice_score", reference_masks, predicted_masks, list(num_classes = num_classes, include_background = include_background, per_class = per_class, weight_type = weight_type, input_format = input_format), nested = TRUE)
+}
+
+torchmetrics_mean_iou <- function(reference_masks, predicted_masks, num_classes=NULL, include_background=TRUE, per_class=FALSE, input_format="one-hot") {
+  score_metric("segmentation", "torchmetrics_mean_iou", reference_masks, predicted_masks, list(num_classes = num_classes, include_background = include_background, per_class = per_class, input_format = input_format), nested = TRUE)
+}
+
+sklearn_mean_absolute_error <- function(y_true, y_pred, sample_weight=NULL, multioutput="uniform_average") {
+  score_metric("regression", "sklearn_mean_absolute_error", y_true, y_pred, list(sample_weight = sample_weight, multioutput = multioutput))
+}
+
+sklearn_mean_squared_error <- function(y_true, y_pred, sample_weight=NULL, multioutput="uniform_average") {
+  score_metric("regression", "sklearn_mean_squared_error", y_true, y_pred, list(sample_weight = sample_weight, multioutput = multioutput))
+}
+
+sklearn_root_mean_squared_error <- function(y_true, y_pred, sample_weight=NULL, multioutput="uniform_average") {
+  score_metric("regression", "sklearn_root_mean_squared_error", y_true, y_pred, list(sample_weight = sample_weight, multioutput = multioutput))
+}
+
+sklearn_mean_absolute_percentage_error <- function(y_true, y_pred, sample_weight=NULL, multioutput="uniform_average") {
+  score_metric("regression", "sklearn_mean_absolute_percentage_error", y_true, y_pred, list(sample_weight = sample_weight, multioutput = multioutput))
+}
+
+sklearn_mean_squared_log_error <- function(y_true, y_pred, sample_weight=NULL, multioutput="uniform_average") {
+  score_metric("regression", "sklearn_mean_squared_log_error", y_true, y_pred, list(sample_weight = sample_weight, multioutput = multioutput))
+}
+
+sklearn_root_mean_squared_log_error <- function(y_true, y_pred, sample_weight=NULL, multioutput="uniform_average") {
+  score_metric("regression", "sklearn_root_mean_squared_log_error", y_true, y_pred, list(sample_weight = sample_weight, multioutput = multioutput))
+}
+
+sklearn_median_absolute_error <- function(y_true, y_pred, sample_weight=NULL, multioutput="uniform_average") {
+  score_metric("regression", "sklearn_median_absolute_error", y_true, y_pred, list(sample_weight = sample_weight, multioutput = multioutput))
+}
+
+sklearn_r2_score <- function(y_true, y_pred, sample_weight=NULL, multioutput="uniform_average", force_finite=TRUE) {
+  score_metric("regression", "sklearn_r2_score", y_true, y_pred, list(sample_weight = sample_weight, multioutput = multioutput, force_finite = force_finite))
+}
+
+sklearn_explained_variance_score <- function(y_true, y_pred, sample_weight=NULL, multioutput="uniform_average", force_finite=TRUE) {
+  score_metric("regression", "sklearn_explained_variance_score", y_true, y_pred, list(sample_weight = sample_weight, multioutput = multioutput, force_finite = force_finite))
+}
+
+sklearn_mean_tweedie_deviance <- function(y_true, y_pred, sample_weight=NULL, power=0) {
+  score_metric("regression", "sklearn_mean_tweedie_deviance", y_true, y_pred, list(sample_weight = sample_weight, power = power))
+}
+
+sklearn_max_error <- function(y_true, y_pred) {
+  score_metric("regression", "sklearn_max_error", y_true, y_pred, list())
+}
+
+sklearn_mean_pinball_loss <- function(y_true, y_pred, sample_weight=NULL, alpha=0.5, multioutput="uniform_average") {
+  score_metric("regression", "sklearn_mean_pinball_loss", y_true, y_pred, list(sample_weight = sample_weight, alpha = alpha, multioutput = multioutput))
 }

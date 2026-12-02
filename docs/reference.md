@@ -1,6 +1,6 @@
 # Metric reference
 
-RustScore exposes 368 definitions in Python and R.
+RustScore exposes 396 definitions in Python and R.
 
 Run `import rustscore` before using the Python examples.
 
@@ -1365,6 +1365,296 @@ rustscore::evaluate_mse(y_true = y_true, y_pred = y_pred, squared = FALSE)
 ```
 
 Expected result is `2`.
+
+### sklearn_mean_absolute_error
+
+Average absolute residuals within each output, with optional sample weights. Report the uniform mean by default, one result per output with raw_values, or a weighted mean using numeric multioutput weights.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
+
+`sklearn_mean_absolute_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
+
+```python
+y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
+y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
+sample_weight = [0, 2, 1, 4]
+multioutput = [1, 3]
+rustscore.sklearn_mean_absolute_error(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, multioutput=multioutput)
+```
+
+```r
+y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
+y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
+sample_weight <- c(0, 2, 1, 4)
+multioutput <- c(1, 3)
+rustscore::sklearn_mean_absolute_error(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, multioutput = multioutput)
+```
+
+Expected result is `1.4821429`.
+
+### sklearn_mean_squared_error
+
+Average squared residuals within each output, then apply multioutput. Use raw_values to inspect each output or pass numeric output weights for a weighted average.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
+
+`sklearn_mean_squared_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
+
+```python
+y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
+y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
+sample_weight = [0, 2, 1, 4]
+rustscore.sklearn_mean_squared_error(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, multioutput='raw_values')
+```
+
+```r
+y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
+y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
+sample_weight <- c(0, 2, 1, 4)
+rustscore::sklearn_mean_squared_error(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, multioutput = "raw_values")
+```
+
+Expected result is `[11.714286, 1.1607143]`.
+
+### sklearn_root_mean_squared_error
+
+Compute RMSE independently for each output, then aggregate using multioutput. The default averages the output RMSEs.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>reduce</mo><mi>j</mi></msub><msqrt><mrow><msub><mo>mean</mo><mi>w</mi></msub><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow></msqrt></mrow></math></div>
+
+`sklearn_root_mean_squared_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
+
+```python
+y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
+y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
+sample_weight = [0, 2, 1, 4]
+rustscore.sklearn_root_mean_squared_error(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight)
+```
+
+```r
+y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
+y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
+sample_weight <- c(0, 2, 1, 4)
+rustscore::sklearn_root_mean_squared_error(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight)
+```
+
+Expected result is `2.2499892`.
+
+### sklearn_mean_absolute_percentage_error
+
+Divide each absolute residual by the larger of the absolute reference and float64 epsilon. Average within outputs, then reduce according to multioutput. Report ratios in units of one.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002C;</mo><msub><mi>&#x003F5;</mi><mrow><mn>64</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`sklearn_mean_absolute_percentage_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
+
+```python
+y_true = [0, -2, 3]
+y_pred = [1, -1, 2]
+rustscore.sklearn_mean_absolute_percentage_error(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, -2, 3)
+y_pred <- c(1, -1, 2)
+rustscore::sklearn_mean_absolute_percentage_error(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `1.5011999e+15`.
+
+### sklearn_mean_squared_log_error
+
+Apply log1p to each target and prediction and then compute mean squared error by output. Every input must be greater than −1.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mo stretchy="false">[</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow></math></div>
+
+`sklearn_mean_squared_log_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
+
+```python
+y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
+y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
+sample_weight = [0, 2, 1, 4]
+multioutput = [1, 3]
+rustscore.sklearn_mean_squared_log_error(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, multioutput=multioutput)
+```
+
+```r
+y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
+y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
+sample_weight <- c(0, 2, 1, 4)
+multioutput <- c(1, 3)
+rustscore::sklearn_mean_squared_log_error(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, multioutput = multioutput)
+```
+
+Expected result is `0.23667003`.
+
+### sklearn_root_mean_squared_log_error
+
+Apply log1p to every target and prediction, compute RMSLE independently by output, then apply multioutput. Every input must be greater than −1.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>reduce</mo><mi>j</mi></msub><msqrt><mrow><msub><mo>mean</mo><mi>w</mi></msub><mo stretchy="false">[</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
+
+`sklearn_root_mean_squared_log_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
+
+```python
+y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
+y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
+sample_weight = [0, 2, 1, 4]
+multioutput = [1, 3]
+rustscore.sklearn_root_mean_squared_log_error(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, multioutput=multioutput)
+```
+
+```r
+y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
+y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
+sample_weight <- c(0, 2, 1, 4)
+multioutput <- c(1, 3)
+rustscore::sklearn_root_mean_squared_log_error(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, multioutput = multioutput)
+```
+
+Expected result is `0.48621309`.
+
+### sklearn_median_absolute_error
+
+Take the median absolute residual in each output and then apply multioutput. With sample weights, use the averaged inverse weighted CDF at the median.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mi>Q</mi><mrow><mn>0.5</mn><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`sklearn_median_absolute_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
+
+```python
+y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
+y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
+sample_weight = [0, 2, 1, 4]
+rustscore.sklearn_median_absolute_error(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, multioutput='raw_values')
+```
+
+```r
+y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
+y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
+sample_weight <- c(0, 2, 1, 4)
+rustscore::sklearn_median_absolute_error(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, multioutput = "raw_values")
+```
+
+Expected result is `[4, 1]`.
+
+### sklearn_r2_score
+
+Compare each output's squared error with its mean-reference baseline. With force_finite=True, constant references score one when errors are zero and zero otherwise. With force_finite=False, the standard ratio can yield NaN or negative infinity. Variance weighting uses reference variance and falls back to equal weighting when all reference variances vanish. Fewer than two rows return scalar NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>R</mi><mi>j</mi><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi>w</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+
+`sklearn_r2_score(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average', force_finite=True)`
+
+```python
+y_true = [[4, 0, 1], [4, 1, 1], [4, 2, 1]]
+y_pred = [[4, 0.5, 2], [4, 1, 2], [4, 3, 2]]
+sample_weight = [1, 2, 3]
+rustscore.sklearn_r2_score(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, multioutput='raw_values', force_finite=False)
+```
+
+```r
+y_true <- matrix(c(4, 0, 1, 4, 1, 1, 4, 2, 1), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(4, 0.5, 2, 4, 1, 2, 4, 3, 2), nrow = 3, byrow = TRUE)
+sample_weight <- c(1, 2, 3)
+rustscore::sklearn_r2_score(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, multioutput = "raw_values", force_finite = FALSE)
+```
+
+Expected result is `[NaN, 0.025, -Infinity]`.
+
+### sklearn_explained_variance_score
+
+Subtract the ratio of residual variance to reference variance from one. With force_finite=True, constant references score one for constant residuals and zero otherwise. Variance weighting uses reference variance and falls back to equal weighting when all reference variances vanish.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">V</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>Var</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>Var</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`sklearn_explained_variance_score(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average', force_finite=True)`
+
+```python
+y_true = [[4, 0, 1], [4, 1, 1], [4, 2, 1]]
+y_pred = [[4, 0.5, 2], [4, 1, 2], [4, 3, 2]]
+sample_weight = [1, 2, 3]
+rustscore.sklearn_explained_variance_score(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, multioutput='raw_values')
+```
+
+```r
+y_true <- matrix(c(4, 0, 1, 4, 1, 1, 4, 2, 1), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(4, 0.5, 2, 4, 1, 2, 4, 3, 2), nrow = 3, byrow = TRUE)
+sample_weight <- c(1, 2, 3)
+rustscore::sklearn_explained_variance_score(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, multioutput = "raw_values")
+```
+
+Expected result is `[1, 0.6375, 1]`.
+
+### sklearn_mean_tweedie_deviance
+
+For power zero use mean squared error, for one use Poisson deviance, and for two use Gamma deviance. Nonzero powers require positive predictions. Powers from one require nonnegative reference values, becoming strictly positive from power two. Powers strictly between zero and one are undefined.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mn>2</mn><mspace width="0.167em" /><msub><mo>mean</mo><mi>w</mi></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mfrac><mrow><msup><mi>y</mi><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><mi>y</mi><msup><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msup><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0003C;</mo><mi>p</mi><mo>&#x0003C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`sklearn_mean_tweedie_deviance(y_true, y_pred, *, sample_weight=None, power=0)`
+
+```python
+y_true = [0, 2, 4]
+y_pred = [1, 3, 2]
+sample_weight = [1, 2, 3]
+rustscore.sklearn_mean_tweedie_deviance(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, power=1.5)
+```
+
+```r
+y_true <- c(0, 2, 4)
+y_pred <- c(1, 3, 2)
+sample_weight <- c(1, 2, 3)
+rustscore::sklearn_mean_tweedie_deviance(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, power = 1.5)
+```
+
+Expected result is `1.2297137`.
+
+### sklearn_max_error
+
+Return the greatest absolute difference between corresponding targets and predictions. Accept a vector or a single-column matrix.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>max</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
+
+`sklearn_max_error(y_true, y_pred)`
+
+```python
+y_true = [1, 2, 9]
+y_pred = [2, 3, 5]
+rustscore.sklearn_max_error(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(1, 2, 9)
+y_pred <- c(2, 3, 5)
+rustscore::sklearn_max_error(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `4`.
+
+### sklearn_mean_pinball_loss
+
+Weight positive residuals by alpha and negative absolute residuals by one minus alpha. Alpha must be in [0, 1]. Average across observations with sample weights, then reduce across outputs using multioutput.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mi>&#x003B1;</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mo>max</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003B1;</mi><msub><mi>e</mi><mi>j</mi></msub><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003B1;</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>e</mi><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub></mrow></math></div>
+
+`sklearn_mean_pinball_loss(y_true, y_pred, *, sample_weight=None, alpha=0.5, multioutput='uniform_average')`
+
+```python
+y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
+y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
+sample_weight = [0, 2, 1, 4]
+rustscore.sklearn_mean_pinball_loss(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, alpha=0.35, multioutput='raw_values')
+```
+
+```r
+y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
+y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
+sample_weight <- c(0, 2, 1, 4)
+rustscore::sklearn_mean_pinball_loss(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, alpha = 0.35, multioutput = "raw_values")
+```
+
+Expected result is `[2.0428571, 0.34642857]`.
 
 ## Classification
 
@@ -4654,6 +4944,300 @@ rustscore::gain_capture(y_true = y_true, y_pred = y_pred, estimator = "macro_wei
 
 Expected result is `0.17714286`.
 
+### binary_groups_stat_rates
+
+Return [group names, rate rows] where each row contains TP, FP, TN, and FN as fractions of the group’s observations. Supply one group ID per batch element. Output group numbers index the observed groups in ascending ID order. An entirely ignored group has NaN rates.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi mathvariant="bold">r</mi><mi>g</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002C;</mo><mi>F</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002C;</mo><mi>T</mi><msub><mi>N</mi><mi>g</mi></msub><mo>&#x0002C;</mo><mi>F</mi><msub><mi>N</mi><mi>g</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>T</mi><msub><mi>N</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>g</mi></msub></mrow></mfrac></mrow></math></div>
+
+`binary_groups_stat_rates(y_true, y_pred, *, groups, num_groups, threshold=0.5, ignore_index=None)`
+
+```python
+y_true = [1, 1, 0, 1]
+y_pred = [0, 1, 1, 1]
+groups = [2, 0, 2, 0]
+rustscore.binary_groups_stat_rates(y_true=y_true, y_pred=y_pred, groups=groups, num_groups=3)
+```
+
+```r
+y_true <- c(1, 1, 0, 1)
+y_pred <- c(0, 1, 1, 1)
+groups <- c(2, 0, 2, 0)
+rustscore::binary_groups_stat_rates(y_true = y_true, y_pred = y_pred, groups = groups, num_groups = 3)
+```
+
+Expected result is `[[group_0, group_1], [[1, 0, 0, 0], [0, 0.5, 0, 0.5]]]`.
+
+### binary_fairness
+
+Return [comparison names, ratios] with the lowest rate divided by the highest. Demographic parity compares predicted-positive rates. Equal opportunity compares true-positive rates. Set task to demographic_parity, equal_opportunity, or all. Demographic parity alone accepts null targets. Comparison indices follow the ascending order of the observed group IDs.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>min</mo><mi>g</mi></msub><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>P</mi><mi>g</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msub><mi>n</mi><mi>g</mi></msub></mrow><mrow><msub><mo>max</mo><mi>g</mi></msub><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>P</mi><mi>g</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msub><mi>n</mi><mi>g</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">O</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>min</mo><mi>g</mi></msub><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>g</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>max</mo><mi>g</mi></msub><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>g</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`binary_fairness(y_true, y_pred, *, groups, task='all', threshold=0.5, ignore_index=None)`
+
+```python
+y_true = [1, 1, 0, 1]
+y_pred = [0, 1, 1, 1]
+groups = [2, 0, 2, 0]
+rustscore.binary_fairness(y_true=y_true, y_pred=y_pred, groups=groups)
+```
+
+```r
+y_true <- c(1, 1, 0, 1)
+y_pred <- c(0, 1, 1, 1)
+groups <- c(2, 0, 2, 0)
+rustscore::binary_fairness(y_true = y_true, y_pred = y_pred, groups = groups)
+```
+
+Expected result is `[[DP_1_0, EO_1_0], [0.5, 0]]`.
+
+### auroc
+
+Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Binary max_fpr gives standardized partial AUROC. Reduce class-wise scores with macro, weighted, or none. Multilabel also supports micro. Thresholds accept exact data cutoffs, an integer count, or a list of values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow></math></div>
+
+`auroc(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, average='macro', max_fpr=None, ignore_index=None)`
+
+```python
+y_true = [[1, 0], [0, 1], [1, 1]]
+y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+rustscore.auroc(y_true=y_true, y_pred=y_pred, task='multilabel', num_labels=2, average='micro')
+```
+
+```r
+y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+rustscore::auroc(y_true = y_true, y_pred = y_pred, task = "multilabel", num_labels = 2, average = "micro")
+```
+
+Expected result is `0.625`.
+
+### average_precision
+
+Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Compute area from recall increments times precision. Reduce class-wise scores with macro, weighted, or none. Multilabel also supports micro. Thresholds accept exact data cutoffs, an integer count, or a list of values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mrow><mi>j</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>P</mi><mi>j</mi></msub></mrow></math></div>
+
+`average_precision(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, average='macro', ignore_index=None)`
+
+```python
+y_true = [0, 1, 2, 1]
+y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+rustscore.average_precision(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=3, average='weighted')
+```
+
+```r
+y_true <- c(0, 1, 2, 1)
+y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+rustscore::average_precision(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 3, average = "weighted")
+```
+
+Expected result is `0.625`.
+
+### roc
+
+Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return [FPR, TPR, thresholds] with one curve for binary and one per class or label by default. Multiclass also supports micro and macro curves. Thresholds accept exact data cutoffs, an integer count, or a list of values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`roc(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, average=None, ignore_index=None)`
+
+```python
+y_true = [0, 0, 1, 1]
+y_pred = [0.1, 0.4, 0.35, 0.8]
+rustscore.roc(y_true=y_true, y_pred=y_pred, task='binary', thresholds=3)
+```
+
+```r
+y_true <- c(0, 0, 1, 1)
+y_pred <- c(0.1, 0.4, 0.35, 0.8)
+rustscore::roc(y_true = y_true, y_pred = y_pred, task = "binary", thresholds = 3)
+```
+
+Expected result is `[[0, 0, 1], [0, 0.5, 1], [1, 0.5, 0]]`.
+
+### torch_precision_recall_curve
+
+Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return [precision, recall, thresholds] with one curve for binary and one per class or label by default. Multiclass also supports micro and macro curves. Thresholds accept exact data cutoffs, an integer count, or a list of values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`torch_precision_recall_curve(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, average=None, ignore_index=None)`
+
+```python
+y_true = [[1, 0], [0, 1], [1, 1]]
+y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+rustscore.torch_precision_recall_curve(y_true=y_true, y_pred=y_pred, task='multilabel', num_labels=2, average='micro')
+```
+
+```r
+y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+rustscore::torch_precision_recall_curve(y_true = y_true, y_pred = y_pred, task = "multilabel", num_labels = 2, average = "micro")
+```
+
+Expected result is `[[[0.66666667, 0.5, 1, 1], [0.66666667, 0.5, 1, 1]], [[1, 0.5, 0.5, 0], [1, 0.5, 0.5, 0]], [[0.35, 0.4, 0.8], [0.2, 0.3, 0.9]]]`.
+
+### calibration_error
+
+Select binary or multiclass with task and supply num_classes for multiclass. Use equal-width confidence bins and an l1, l2, or max norm. Binary uses the positive-class probability and multiclass uses top-class confidence. When ignore_index masks every target, l1 returns NaN and l2 and max return zero.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mfrac><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo stretchy="false">&#x0007C;</mo><msub><mover><mi>c</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msqrt><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><mfrac><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo stretchy="false">&#x00028;</mo><msub><mover><mi>c</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
+
+`calibration_error(y_true, y_pred, *, task, n_bins=15, norm='l1', num_classes=None, ignore_index=None)`
+
+```python
+y_true = [0, 1, 2, 1]
+y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+rustscore.calibration_error(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=3, n_bins=2, norm='l2')
+```
+
+```r
+y_true <- c(0, 1, 2, 1)
+y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+rustscore::calibration_error(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 3, n_bins = 2, norm = "l2")
+```
+
+Expected result is `0.30138569`.
+
+The absolute tolerance for this example is `5e-09`.
+
+### eer
+
+Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Choose the first point where the absolute gap between false-positive and false-negative rates is minimal. Multiclass supports micro and macro ROC interpolation. Thresholds accept exact data cutoffs, an integer count, or a list of values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo>&#x02208;</mo><mi>\arg</mi><msub><mo>min</mo><mi>t</mi></msub><mo stretchy="false">&#x0007C;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
+
+`eer(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, average=None, ignore_index=None)`
+
+```python
+y_true = [0, 0, 1, 1]
+y_pred = [0.1, 0.4, 0.35, 0.8]
+rustscore.eer(y_true=y_true, y_pred=y_pred, task='binary', thresholds=3)
+```
+
+```r
+y_true <- c(0, 0, 1, 1)
+y_pred <- c(0.1, 0.4, 0.35, 0.8)
+rustscore::eer(y_true = y_true, y_pred = y_pred, task = "binary", thresholds = 3)
+```
+
+Expected result is `0.25`.
+
+### logauc
+
+Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Integrate true-positive rates over the log10 FPR interval. By default, return one score per class or label. Set average to macro to pool them. Thresholds accept exact data cutoffs, an integer count, or a list of values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x0222B;</mo><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>a</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>b</mi></mrow></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mn>10</mn><mi>u</mi></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`logauc(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, fpr_range=[0.001, 0.1], average=None, ignore_index=None)`
+
+```python
+y_true = [[1, 0], [0, 1], [1, 1]]
+y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+rustscore.logauc(y_true=y_true, y_pred=y_pred, task='multilabel', num_labels=2)
+```
+
+```r
+y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+rustscore::logauc(y_true = y_true, y_pred = y_pred, task = "multilabel", num_labels = 2)
+```
+
+Expected result is `[0.5, 0.5]`.
+
+### precision_at_fixed_recall
+
+Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return the largest precision satisfying min_recall and its threshold. Binary returns two numbers and other tasks return two vectors. Thresholds accept exact data cutoffs, an integer count, or a list of values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>r</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`precision_at_fixed_recall(y_true, y_pred, *, task, min_recall, thresholds=None, num_classes=None, num_labels=None, ignore_index=None)`
+
+```python
+y_true = [0, 0, 1, 1]
+y_pred = [0.1, 0.4, 0.35, 0.8]
+rustscore.precision_at_fixed_recall(y_true=y_true, y_pred=y_pred, task='binary', min_recall=0.75)
+```
+
+```r
+y_true <- c(0, 0, 1, 1)
+y_pred <- c(0.1, 0.4, 0.35, 0.8)
+rustscore::precision_at_fixed_recall(y_true = y_true, y_pred = y_pred, task = "binary", min_recall = 0.75)
+```
+
+Expected result is `[0.66666667, 0.35]`.
+
+The absolute tolerance for this example is `2e-08`.
+
+### recall_at_fixed_precision
+
+Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return the largest recall satisfying min_precision and its threshold. Binary returns two numbers and other tasks return two vectors. Thresholds accept exact data cutoffs, an integer count, or a list of values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>p</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`recall_at_fixed_precision(y_true, y_pred, *, task, min_precision, thresholds=None, num_classes=None, num_labels=None, ignore_index=None)`
+
+```python
+y_true = [0, 1, 2, 1]
+y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+rustscore.recall_at_fixed_precision(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=3, min_precision=0.9)
+```
+
+```r
+y_true <- c(0, 1, 2, 1)
+y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+rustscore::recall_at_fixed_precision(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 3, min_precision = 0.9)
+```
+
+Expected result is `[[1, 0, 0], [0.6, NaN, NaN]]`.
+
+### sensitivity_at_specificity
+
+Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return the largest sensitivity satisfying min_specificity and its threshold. Binary returns two numbers and other tasks return two vectors. Thresholds accept exact data cutoffs, an integer count, or a list of values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`sensitivity_at_specificity(y_true, y_pred, *, task, min_specificity, thresholds=None, num_classes=None, num_labels=None, ignore_index=None)`
+
+```python
+y_true = [[1, 0], [0, 1], [1, 1]]
+y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+rustscore.sensitivity_at_specificity(y_true=y_true, y_pred=y_pred, task='multilabel', num_labels=2, min_specificity=0.75)
+```
+
+```r
+y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+rustscore::sensitivity_at_specificity(y_true = y_true, y_pred = y_pred, task = "multilabel", num_labels = 2, min_specificity = 0.75)
+```
+
+Expected result is `[[0.5, 0.5], [0.8, 0.9]]`.
+
+### specificity_at_sensitivity
+
+Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return the largest specificity satisfying min_sensitivity and its threshold. Binary returns two numbers and other tasks return two vectors. Thresholds accept exact data cutoffs, an integer count, or a list of values.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+`specificity_at_sensitivity(y_true, y_pred, *, task, min_sensitivity, thresholds=None, num_classes=None, num_labels=None, ignore_index=None)`
+
+```python
+y_true = [0, 0, 1, 1]
+y_pred = [0.1, 0.4, 0.35, 0.8]
+rustscore.specificity_at_sensitivity(y_true=y_true, y_pred=y_pred, task='binary', min_sensitivity=0.75)
+```
+
+```r
+y_true <- c(0, 0, 1, 1)
+y_pred <- c(0.1, 0.4, 0.35, 0.8)
+rustscore::specificity_at_sensitivity(y_true = y_true, y_pred = y_pred, task = "binary", min_sensitivity = 0.75)
+```
+
+Expected result is `[0.5, 0.35]`.
+
 ## Clustering
 
 ### adjusted_rand_index
@@ -5325,6 +5909,72 @@ rustscore::generalized_dice_score(y_true = y_true, y_pred = y_pred, n_classes = 
 ```
 
 Expected result is `0.6875`.
+
+### torchmetrics_dice_score
+
+Use a batch axis followed by spatial axes for index masks. Channel masks place a binary class axis immediately after the batch. Input format mixed accepts one of each. Background is class zero and can be excluded. Micro pools counts; macro averages defined classes; weighted uses their reference supports. Select global to pool samples before reduction. Undefined Dice is NaN. Output keeps the sample axis, including a single result for global aggregation.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mi>c</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><msub><mi>I</mi><mi>c</mi></msub></mrow><mrow><msub><mi>T</mi><mi>c</mi></msub><mo>&#x0002B;</mo><msub><mi>P</mi><mi>c</mi></msub></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_dice_score(reference_masks, predicted_masks, *, num_classes, include_background=True, average='macro', input_format='one-hot', aggregation_level='samplewise')`
+
+```python
+reference_masks = [[[0, 1, 1]]]
+predicted_masks = [[[0, 0, 1]]]
+rustscore.torchmetrics_dice_score(reference_masks=reference_masks, predicted_masks=predicted_masks, num_classes=2, input_format='index')
+```
+
+```r
+reference_masks <- list(list(list(0, 1, 1)))
+predicted_masks <- list(list(list(0, 0, 1)))
+rustscore::torchmetrics_dice_score(reference_masks = reference_masks, predicted_masks = predicted_masks, num_classes = 2, input_format = "index")
+```
+
+Expected result is `[0.66666667]`.
+
+### torchmetrics_generalized_dice_score
+
+Give index masks or tensors with a binary class axis immediately after the batch. Linear weights are one, simple weights are the inverse reference volume, and square weights are the inverse square. For missing reference classes the pinned TorchMetrics replacement is based on the batch's maximum finite weights. Undefined weighted quotients return zero. Set per_class to keep the class axis.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>G</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><mn>2</mn><msub><mi>w</mi><mi>c</mi></msub><msub><mi>I</mi><mi>c</mi></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><msub><mi>w</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>T</mi><mi>c</mi></msub><mo>&#x0002B;</mo><msub><mi>P</mi><mi>c</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_generalized_dice_score(reference_masks, predicted_masks, *, num_classes, include_background=True, per_class=False, weight_type='square', input_format='one-hot')`
+
+```python
+reference_masks = [[[0, 1, 1]]]
+predicted_masks = [[[0, 0, 1]]]
+rustscore.torchmetrics_generalized_dice_score(reference_masks=reference_masks, predicted_masks=predicted_masks, num_classes=2, input_format='index')
+```
+
+```r
+reference_masks <- list(list(list(0, 1, 1)))
+predicted_masks <- list(list(list(0, 0, 1)))
+rustscore::torchmetrics_generalized_dice_score(reference_masks = reference_masks, predicted_masks = predicted_masks, num_classes = 2, input_format = "index")
+```
+
+Expected result is `[0.66666667]`.
+
+### torchmetrics_mean_iou
+
+Divide each class intersection by its union and average present classes per sample. With per_class enabled, absent classes return −1. A sample with no selected class union has a NaN mean. Index masks require num_classes. For index mode a vector or matrix is treated as a single mask. Supply a batch and a class channel axis for one-hot mode.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">U</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mi>S</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>c</mi><mo>&#x02208;</mo><mi>S</mi></mrow></munder><mfrac><mrow><msub><mi>I</mi><mi>c</mi></msub></mrow><mrow><msub><mi>T</mi><mi>c</mi></msub><mo>&#x0002B;</mo><msub><mi>P</mi><mi>c</mi></msub><mo>&#x02212;</mo><msub><mi>I</mi><mi>c</mi></msub></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_mean_iou(reference_masks, predicted_masks, *, num_classes=None, include_background=True, per_class=False, input_format='one-hot')`
+
+```python
+reference_masks = [[0, 1, 1]]
+predicted_masks = [[0, 0, 1]]
+rustscore.torchmetrics_mean_iou(reference_masks=reference_masks, predicted_masks=predicted_masks, num_classes=2, input_format='index')
+```
+
+```r
+reference_masks <- matrix(c(0, 1, 1), nrow = 1, byrow = TRUE)
+predicted_masks <- matrix(c(0, 0, 1), nrow = 1, byrow = TRUE)
+rustscore::torchmetrics_mean_iou(reference_masks = reference_masks, predicted_masks = predicted_masks, num_classes = 2, input_format = "index")
+```
+
+Expected result is `[0.5]`.
 
 ## Image comparison
 
@@ -8118,9 +8768,9 @@ Expected result is `[[exact_match, f1_m, f1_a], [0, 0.33333333, 0.66666667]]`.
 
 ### indic_glue_score
 
-Select an IndicGLUE label classification task. WikiNER reports accuracy and binary F1 with positive label one. Other supported tasks report accuracy. Scores return as two parallel lists for names and values. Cross-lingual retrieval for CVIT-MKB-CLSR remains open.
+Select an IndicGLUE task. WikiNER reports accuracy and binary F1 with positive label one. Other label tasks report accuracy. For cvit-mkb-clsr, supply paired float32 embedding matrices in rows. Each matrix is centered separately and cosine distances rank the reference embeddings for each prediction. Precision@10 is the fraction of queries whose paired reference is among the ten closest. Equal distances are ordered by reference row index and zero-norm distances rank last. Output contains parallel lists of score names and values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">y</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">]</mo></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">y</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">]</mo></mrow><mrow><mi>N</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace linebreak="newline" /><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">@</mi><mn>10</mn></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">[</mo><msub><mo>rank</mo><mrow><mi>cos</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mn>10</mn><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">]</mo></mrow></mrow></math></div>
 
 `indic_glue_score(y_true, y_pred, *, task)`
 
@@ -8140,11 +8790,11 @@ Expected result is `[[accuracy, f1], [0.66666667, 0.66666667]]`.
 
 ### xtreme_s_score
 
-Select fleurs-lang_id for language classification accuracy, or minds14 for macro F1 and accuracy. This interface accepts reference and prediction labels in the same order. Output contains two parallel lists for names and values. Speech recognition and translation tasks remain open.
+Select fleurs-lang_id for language classification accuracy or minds14 for macro F1 and accuracy. The fleurs-asr, mls, voxpopuli and babel tasks return WER and CER using JiWER 4 sentence boundaries and whitespace handling. Set concatenate_texts=True to apply the corpus silence convention, which counts insertions when all reference segments are empty. The covost2 task accepts one reference string per prediction and returns 0–100 BLEU with SacreBLEU smoothing. Options are exp, none, floor or add-k for smooth_method and 13a, none or char for tokenize. force is accepted for compatibility with SacreBLEU warning settings. Output contains parallel lists of score names and values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">y</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">]</mo></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">y</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">]</mo></mrow><mrow><mi>N</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace linebreak="newline" /><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>S</mi><mi>w</mi></msub><mo>&#x0002B;</mo><msub><mi>D</mi><mi>w</mi></msub><mo>&#x0002B;</mo><msub><mi>I</mi><mi>w</mi></msub></mrow><mrow><msub><mi>N</mi><mi>w</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>S</mi><mi>c</mi></msub><mo>&#x0002B;</mo><msub><mi>D</mi><mi>c</mi></msub><mo>&#x0002B;</mo><msub><mi>I</mi><mi>c</mi></msub></mrow><mrow><msub><mi>N</mi><mi>c</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace linebreak="newline" /><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">U</mi></mrow><mo>&#x0003D;</mo><mn>100</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">P</mi></mrow><mi>exp</mi><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>k</mi></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></msubsup><mi>log</mi><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></mrow></math></div>
 
-`xtreme_s_score(y_true, y_pred, *, task)`
+`xtreme_s_score(y_true, y_pred, *, task, concatenate_texts=False, smooth_method='exp', smooth_value=None, force=False, lowercase=False, tokenize=None, use_effective_order=False)`
 
 ```python
 y_true = [0, 1, 2]

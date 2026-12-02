@@ -4,6 +4,7 @@ use crate::{MetricError, Result};
 use std::collections::HashMap;
 use std::hash::Hash;
 
+pub mod benchmark_tasks;
 pub mod meteor;
 pub mod sequence;
 pub mod translation;

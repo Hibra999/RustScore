@@ -259,7 +259,7 @@ pub fn smape(
     Ok(scores)
 }
 
-fn averaged_weighted_quantile(values: &mut [(f64, f64)], alpha: f64) -> f64 {
+pub(crate) fn averaged_weighted_quantile(values: &mut [(f64, f64)], alpha: f64) -> f64 {
     values.sort_by(|a, b| a.0.total_cmp(&b.0));
     let total = values.iter().map(|&(_, weight)| weight).sum::<f64>();
     let target = (alpha * total).max(f64::from_bits(1));

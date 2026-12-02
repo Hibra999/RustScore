@@ -573,8 +573,8 @@ fn calibration(input: &Input, task: Task, bins: usize, norm: CalibrationNorm) ->
     }
     Ok(match norm {
         CalibrationNorm::Max => loss,
-        _ if total == 0.0 => f64::NAN,
         CalibrationNorm::L2 => loss.sqrt(),
+        CalibrationNorm::L1 if total == 0.0 => f64::NAN,
         CalibrationNorm::L1 => loss,
     })
 }
@@ -660,6 +660,49 @@ pub fn evaluate(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn fully_masked_calibration_preserves_norm_specific_results() {
+        let target = Tensor {
+            shape: &[2],
+            data: &[-1, -1],
+        };
+        let prediction = Tensor {
+            shape: &[2],
+            data: &[0.3, 0.8],
+        };
+        let settings = Options {
+            ignore_index: Some(-1),
+            norm: CalibrationNorm::L2,
+            ..Default::default()
+        };
+        let Output::Scalar(value) = evaluate(
+            Task::Binary,
+            Metric::Calibration,
+            target,
+            prediction,
+            settings,
+        )
+        .unwrap() else {
+            panic!("binary calibration returns one score");
+        };
+        assert_eq!(value, 0.0);
+        let settings = Options {
+            norm: CalibrationNorm::L1,
+            ..settings
+        };
+        let Output::Scalar(value) = evaluate(
+            Task::Binary,
+            Metric::Calibration,
+            target,
+            prediction,
+            settings,
+        )
+        .unwrap() else {
+            panic!("binary calibration returns one score");
+        };
+        assert!(value.is_nan());
+    }
 
     fn close(value: f64, expected: f64) {
         assert!((value - expected).abs() < 1e-12, "{value} != {expected}");

@@ -122,7 +122,13 @@ def r_api():
 def r_manual():
     aliases = [r"\alias{" + name + "}" for row in METRICS for name in names(row)]
     usage = [
-        textwrap.fill(f"{name}({signature(row, r_literal)})", width=85, subsequent_indent="  ")
+        textwrap.fill(
+            f"{name}({signature(row, r_literal)})",
+            width=85,
+            subsequent_indent="  ",
+            break_long_words=False,
+            break_on_hyphens=False,
+        )
         for row in METRICS for name in names(row)
     ]
     descriptions = {

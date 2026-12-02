@@ -10793,7 +10793,7 @@
     "id": "indic_glue_score",
     "since": "0.5.0",
     "summary": "Compute the indic glue task scores.",
-    "formula": "Select an IndicGLUE label classification task. WikiNER reports accuracy and binary F1 with positive label one. Other supported tasks report accuracy. Scores return as two parallel lists for names and values. Cross-lingual retrieval for CVIT-MKB-CLSR remains open.",
+    "formula": "Select an IndicGLUE task. WikiNER reports accuracy and binary F1 with positive label one. Other label tasks report accuracy. For cvit-mkb-clsr, supply paired float32 embedding matrices in rows. Each matrix is centered separately and cosine distances rank the reference embeddings for each prediction. Precision@10 is the fraction of queries whose paired reference is among the ten closest. Equal distances are ordered by reference row index and zero-norm distances rank last. Output contains parallel lists of score names and values.",
     "params": [
       [
         "task"
@@ -10818,7 +10818,8 @@
     },
     "upstream_partial": {
       "evaluate": [
-        "metrics/indic_glue"
+        "metrics/indic_glue",
+        "metrics/indic_glue/cvit-mkb-clsr"
       ]
     },
     "example": {
@@ -10852,22 +10853,55 @@
     "id": "xtreme_s_score",
     "since": "0.5.0",
     "summary": "Compute the xtreme s task scores.",
-    "formula": "Select fleurs-lang_id for language classification accuracy, or minds14 for macro F1 and accuracy. This interface accepts reference and prediction labels in the same order. Output contains two parallel lists for names and values. Speech recognition and translation tasks remain open.",
+    "formula": "Select fleurs-lang_id for language classification accuracy or minds14 for macro F1 and accuracy. The fleurs-asr, mls, voxpopuli and babel tasks return WER and CER using JiWER 4 sentence boundaries and whitespace handling. Set concatenate_texts=True to apply the corpus silence convention, which counts insertions when all reference segments are empty. The covost2 task accepts one reference string per prediction and returns 0–100 BLEU with SacreBLEU smoothing. Options are exp, none, floor or add-k for smooth_method and 13a, none or char for tokenize. force is accepted for compatibility with SacreBLEU warning settings. Output contains parallel lists of score names and values.",
     "params": [
       [
         "task"
+      ],
+      [
+        "concatenate_texts",
+        false
+      ],
+      [
+        "smooth_method",
+        "exp"
+      ],
+      [
+        "smooth_value",
+        null
+      ],
+      [
+        "force",
+        false
+      ],
+      [
+        "lowercase",
+        false
+      ],
+      [
+        "tokenize",
+        null
+      ],
+      [
+        "use_effective_order",
+        false
       ]
     ],
     "nested": true,
     "upstream": {
       "evaluate": [
         "metrics/xtreme_s/fleurs-lang_id",
-        "metrics/xtreme_s/minds14"
+        "metrics/xtreme_s/minds14",
+        "metrics/xtreme_s/fleurs-asr",
+        "metrics/xtreme_s/mls",
+        "metrics/xtreme_s/voxpopuli",
+        "metrics/xtreme_s/babel"
       ]
     },
     "upstream_partial": {
       "evaluate": [
-        "metrics/xtreme_s"
+        "metrics/xtreme_s",
+        "metrics/xtreme_s/covost2"
       ]
     },
     "example": {
@@ -22382,6 +22416,1935 @@
         ]
       },
       "expected": 0.9375
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_groups_stat_rates",
+    "since": "0.11.0",
+    "summary": "Confusion rates for each observed group.",
+    "formula": "Return [group names, rate rows] where each row contains TP, FP, TN, and FN as fractions of the group’s observations. Supply one group ID per batch element. Output group numbers index the observed groups in ascending ID order. An entirely ignored group has NaN rates.",
+    "params": [
+      [
+        "groups"
+      ],
+      [
+        "num_groups"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "binary_groups_stat_rates"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "options": {
+        "groups": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "num_groups": 3
+      },
+      "expected": [
+        [
+          "group_0",
+          "group_1"
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.5,
+            0,
+            0.5
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "binary_fairness",
+    "since": "0.11.0",
+    "summary": "Binary demographic-parity and equal-opportunity ratios.",
+    "formula": "Return [comparison names, ratios] with the lowest rate divided by the highest. Demographic parity compares predicted-positive rates. Equal opportunity compares true-positive rates. Set task to demographic_parity, equal_opportunity, or all. Demographic parity alone accepts null targets. Comparison indices follow the ascending order of the observed group IDs.",
+    "params": [
+      [
+        "groups"
+      ],
+      [
+        "task",
+        "all"
+      ],
+      [
+        "threshold",
+        0.5
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {},
+    "upstream_partial": {
+      "torchmetrics": [
+        "binary_fairness"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "options": {
+        "groups": [
+          2,
+          0,
+          2,
+          0
+        ]
+      },
+      "expected": [
+        [
+          "DP_1_0",
+          "EO_1_0"
+        ],
+        [
+          0.5,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "auroc",
+    "since": "0.11.0",
+    "summary": "Area under the ROC curve by classification task.",
+    "formula": "Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Binary max_fpr gives standardized partial AUROC. Reduce class-wise scores with macro, weighted, or none. Multilabel also supports micro. Thresholds accept exact data cutoffs, an integer count, or a list of values.",
+    "params": [
+      [
+        "task"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "num_labels",
+        null
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "max_fpr",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "auroc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          0.8,
+          0.3
+        ],
+        [
+          0.4,
+          0.9
+        ],
+        [
+          0.35,
+          0.2
+        ]
+      ],
+      "options": {
+        "task": "multilabel",
+        "num_labels": 2,
+        "average": "micro"
+      },
+      "expected": 0.625
+    }
+  },
+  {
+    "family": "classification",
+    "id": "average_precision",
+    "since": "0.11.0",
+    "summary": "Average precision by classification task.",
+    "formula": "Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Compute area from recall increments times precision. Reduce class-wise scores with macro, weighted, or none. Multilabel also supports micro. Thresholds accept exact data cutoffs, an integer count, or a list of values.",
+    "params": [
+      [
+        "task"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "num_labels",
+        null
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "average_precision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "y_pred": [
+        [
+          0.6,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.4,
+          0.3
+        ],
+        [
+          0.1,
+          0.7,
+          0.2
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "task": "multiclass",
+        "num_classes": 3,
+        "average": "weighted"
+      },
+      "expected": 0.625
+    }
+  },
+  {
+    "family": "classification",
+    "id": "roc",
+    "since": "0.11.0",
+    "summary": "ROC curve by classification task.",
+    "formula": "Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return [FPR, TPR, thresholds] with one curve for binary and one per class or label by default. Multiclass also supports micro and macro curves. Thresholds accept exact data cutoffs, an integer count, or a list of values.",
+    "params": [
+      [
+        "task"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "num_labels",
+        null
+      ],
+      [
+        "average",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "roc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.4,
+        0.35,
+        0.8
+      ],
+      "options": {
+        "task": "binary",
+        "thresholds": 3
+      },
+      "expected": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0.5,
+          1
+        ],
+        [
+          1,
+          0.5,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "torch_precision_recall_curve",
+    "since": "0.11.0",
+    "summary": "TorchMetrics precision-recall curve by classification task.",
+    "formula": "Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return [precision, recall, thresholds] with one curve for binary and one per class or label by default. Multiclass also supports micro and macro curves. Thresholds accept exact data cutoffs, an integer count, or a list of values.",
+    "params": [
+      [
+        "task"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "num_labels",
+        null
+      ],
+      [
+        "average",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "precision_recall_curve"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          0.8,
+          0.3
+        ],
+        [
+          0.4,
+          0.9
+        ],
+        [
+          0.35,
+          0.2
+        ]
+      ],
+      "options": {
+        "task": "multilabel",
+        "num_labels": 2,
+        "average": "micro"
+      },
+      "expected": [
+        [
+          [
+            0.6666666666666666,
+            0.5,
+            1,
+            1
+          ],
+          [
+            0.6666666666666666,
+            0.5,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0.5,
+            0.5,
+            0
+          ],
+          [
+            1,
+            0.5,
+            0.5,
+            0
+          ]
+        ],
+        [
+          [
+            0.35,
+            0.4,
+            0.8
+          ],
+          [
+            0.2,
+            0.3,
+            0.9
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "calibration_error",
+    "since": "0.11.0",
+    "summary": "Calibration error by classification task.",
+    "formula": "Select binary or multiclass with task and supply num_classes for multiclass. Use equal-width confidence bins and an l1, l2, or max norm. Binary uses the positive-class probability and multiclass uses top-class confidence. When ignore_index masks every target, l1 returns NaN and l2 and max return zero.",
+    "params": [
+      [
+        "task"
+      ],
+      [
+        "n_bins",
+        15
+      ],
+      [
+        "norm",
+        "l1"
+      ],
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "upstream": {
+      "torchmetrics": [
+        "calibration_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "y_pred": [
+        [
+          0.6,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.4,
+          0.3
+        ],
+        [
+          0.1,
+          0.7,
+          0.2
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "task": "multiclass",
+        "num_classes": 3,
+        "n_bins": 2,
+        "norm": "l2"
+      },
+      "expected": 0.3013856886670854,
+      "abs_tol": 5e-09
+    }
+  },
+  {
+    "family": "classification",
+    "id": "eer",
+    "since": "0.11.0",
+    "summary": "Equal error rate by classification task.",
+    "formula": "Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Choose the first point where the absolute gap between false-positive and false-negative rates is minimal. Multiclass supports micro and macro ROC interpolation. Thresholds accept exact data cutoffs, an integer count, or a list of values.",
+    "params": [
+      [
+        "task"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "num_labels",
+        null
+      ],
+      [
+        "average",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "eer"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.4,
+        0.35,
+        0.8
+      ],
+      "options": {
+        "task": "binary",
+        "thresholds": 3
+      },
+      "expected": 0.25
+    }
+  },
+  {
+    "family": "classification",
+    "id": "logauc",
+    "since": "0.11.0",
+    "summary": "Logarithmic ROC area by classification task.",
+    "formula": "Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Integrate true-positive rates over the log10 FPR interval. By default, return one score per class or label. Set average to macro to pool them. Thresholds accept exact data cutoffs, an integer count, or a list of values.",
+    "params": [
+      [
+        "task"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "num_labels",
+        null
+      ],
+      [
+        "fpr_range",
+        [
+          0.001,
+          0.1
+        ]
+      ],
+      [
+        "average",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "logauc"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          0.8,
+          0.3
+        ],
+        [
+          0.4,
+          0.9
+        ],
+        [
+          0.35,
+          0.2
+        ]
+      ],
+      "options": {
+        "task": "multilabel",
+        "num_labels": 2
+      },
+      "expected": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "precision_at_fixed_recall",
+    "since": "0.11.0",
+    "summary": "Precision at a minimum recall by classification task.",
+    "formula": "Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return the largest precision satisfying min_recall and its threshold. Binary returns two numbers and other tasks return two vectors. Thresholds accept exact data cutoffs, an integer count, or a list of values.",
+    "params": [
+      [
+        "task"
+      ],
+      [
+        "min_recall"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "num_labels",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "precision_at_fixed_recall"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.4,
+        0.35,
+        0.8
+      ],
+      "options": {
+        "task": "binary",
+        "min_recall": 0.75
+      },
+      "expected": [
+        0.6666666666666666,
+        0.35
+      ],
+      "abs_tol": 2e-08
+    }
+  },
+  {
+    "family": "classification",
+    "id": "recall_at_fixed_precision",
+    "since": "0.11.0",
+    "summary": "Recall at a minimum precision by classification task.",
+    "formula": "Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return the largest recall satisfying min_precision and its threshold. Binary returns two numbers and other tasks return two vectors. Thresholds accept exact data cutoffs, an integer count, or a list of values.",
+    "params": [
+      [
+        "task"
+      ],
+      [
+        "min_precision"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "num_labels",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "recall_at_fixed_precision"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "y_pred": [
+        [
+          0.6,
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          0.4,
+          0.3
+        ],
+        [
+          0.1,
+          0.7,
+          0.2
+        ],
+        [
+          0.2,
+          0.6,
+          0.2
+        ]
+      ],
+      "options": {
+        "task": "multiclass",
+        "num_classes": 3,
+        "min_precision": 0.9
+      },
+      "expected": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0.6,
+          "NaN",
+          "NaN"
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "sensitivity_at_specificity",
+    "since": "0.11.0",
+    "summary": "Sensitivity at a minimum specificity by classification task.",
+    "formula": "Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return the largest sensitivity satisfying min_specificity and its threshold. Binary returns two numbers and other tasks return two vectors. Thresholds accept exact data cutoffs, an integer count, or a list of values.",
+    "params": [
+      [
+        "task"
+      ],
+      [
+        "min_specificity"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "num_labels",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "sensitivity_at_specificity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          0.8,
+          0.3
+        ],
+        [
+          0.4,
+          0.9
+        ],
+        [
+          0.35,
+          0.2
+        ]
+      ],
+      "options": {
+        "task": "multilabel",
+        "num_labels": 2,
+        "min_specificity": 0.75
+      },
+      "expected": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.8,
+          0.9
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "specificity_at_sensitivity",
+    "since": "0.11.0",
+    "summary": "Specificity at a minimum sensitivity by classification task.",
+    "formula": "Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return the largest specificity satisfying min_sensitivity and its threshold. Binary returns two numbers and other tasks return two vectors. Thresholds accept exact data cutoffs, an integer count, or a list of values.",
+    "params": [
+      [
+        "task"
+      ],
+      [
+        "min_sensitivity"
+      ],
+      [
+        "thresholds",
+        null
+      ],
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "num_labels",
+        null
+      ],
+      [
+        "ignore_index",
+        null
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "specificity_at_sensitivity"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y_pred": [
+        0.1,
+        0.4,
+        0.35,
+        0.8
+      ],
+      "options": {
+        "task": "binary",
+        "min_sensitivity": 0.75
+      },
+      "expected": [
+        0.5,
+        0.35
+      ]
+    }
+  },
+  {
+    "family": "segmentation",
+    "id": "torchmetrics_dice_score",
+    "since": "0.11.0",
+    "summary": "Compute Dice over batches of binary class channels or index masks.",
+    "formula": "Use a batch axis followed by spatial axes for index masks. Channel masks place a binary class axis immediately after the batch. Input format mixed accepts one of each. Background is class zero and can be excluded. Micro pools counts; macro averages defined classes; weighted uses their reference supports. Select global to pool samples before reduction. Undefined Dice is NaN. Output keeps the sample axis, including a single result for global aggregation.",
+    "arguments": [
+      "reference_masks",
+      "predicted_masks"
+    ],
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "include_background",
+        true
+      ],
+      [
+        "average",
+        "macro"
+      ],
+      [
+        "input_format",
+        "one-hot"
+      ],
+      [
+        "aggregation_level",
+        "samplewise"
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "dice_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      ],
+      "y_pred": [
+        [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      ],
+      "options": {
+        "num_classes": 2,
+        "input_format": "index"
+      },
+      "expected": [
+        0.6666666666666666
+      ]
+    }
+  },
+  {
+    "family": "segmentation",
+    "id": "torchmetrics_generalized_dice_score",
+    "since": "0.11.0",
+    "summary": "Compute class-volume-weighted Dice for each sample in a mask batch.",
+    "formula": "Give index masks or tensors with a binary class axis immediately after the batch. Linear weights are one, simple weights are the inverse reference volume, and square weights are the inverse square. For missing reference classes the pinned TorchMetrics replacement is based on the batch's maximum finite weights. Undefined weighted quotients return zero. Set per_class to keep the class axis.",
+    "arguments": [
+      "reference_masks",
+      "predicted_masks"
+    ],
+    "params": [
+      [
+        "num_classes"
+      ],
+      [
+        "include_background",
+        true
+      ],
+      [
+        "per_class",
+        false
+      ],
+      [
+        "weight_type",
+        "square"
+      ],
+      [
+        "input_format",
+        "one-hot"
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "generalized_dice_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      ],
+      "y_pred": [
+        [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      ],
+      "options": {
+        "num_classes": 2,
+        "input_format": "index"
+      },
+      "expected": [
+        0.6666666666666666
+      ]
+    }
+  },
+  {
+    "family": "segmentation",
+    "id": "torchmetrics_mean_iou",
+    "since": "0.11.0",
+    "summary": "Compute multiclass mean IoU for each item in a batch.",
+    "formula": "Divide each class intersection by its union and average present classes per sample. With per_class enabled, absent classes return −1. A sample with no selected class union has a NaN mean. Index masks require num_classes. For index mode a vector or matrix is treated as a single mask. Supply a batch and a class channel axis for one-hot mode.",
+    "arguments": [
+      "reference_masks",
+      "predicted_masks"
+    ],
+    "params": [
+      [
+        "num_classes",
+        null
+      ],
+      [
+        "include_background",
+        true
+      ],
+      [
+        "per_class",
+        false
+      ],
+      [
+        "input_format",
+        "one-hot"
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "mean_iou"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "num_classes": 2,
+        "input_format": "index"
+      },
+      "expected": [
+        0.5
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "sklearn_mean_absolute_error",
+    "since": "0.11.0",
+    "summary": "Mean absolute error by output.",
+    "formula": "Average absolute residuals within each output, with optional sample weights. Report the uniform mean by default, one result per output with raw_values, or a weighted mean using numeric multioutput weights.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "multioutput",
+        "uniform_average"
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "mean_absolute_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          -0.5
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          -0.25
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "options": {
+        "sample_weight": [
+          0,
+          2,
+          1,
+          4
+        ],
+        "multioutput": [
+          1,
+          3
+        ]
+      },
+      "expected": 1.4821428571428572
+    }
+  },
+  {
+    "family": "regression",
+    "id": "sklearn_mean_squared_error",
+    "since": "0.11.0",
+    "summary": "Mean squared error by output.",
+    "formula": "Average squared residuals within each output, then apply multioutput. Use raw_values to inspect each output or pass numeric output weights for a weighted average.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "multioutput",
+        "uniform_average"
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "mean_squared_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          -0.5
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          -0.25
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "options": {
+        "sample_weight": [
+          0,
+          2,
+          1,
+          4
+        ],
+        "multioutput": "raw_values"
+      },
+      "expected": [
+        11.714285714285714,
+        1.1607142857142858
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "sklearn_root_mean_squared_error",
+    "since": "0.11.0",
+    "summary": "Root mean squared error with output-first roots.",
+    "formula": "Compute RMSE independently for each output, then aggregate using multioutput. The default averages the output RMSEs.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "multioutput",
+        "uniform_average"
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "root_mean_squared_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          -0.5
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          -0.25
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "options": {
+        "sample_weight": [
+          0,
+          2,
+          1,
+          4
+        ]
+      },
+      "expected": 2.2499891904229328
+    }
+  },
+  {
+    "family": "regression",
+    "id": "sklearn_mean_absolute_percentage_error",
+    "since": "0.11.0",
+    "summary": "Relative absolute percentage error with a float64 denominator floor.",
+    "formula": "Divide each absolute residual by the larger of the absolute reference and float64 epsilon. Average within outputs, then reduce according to multioutput. Report ratios in units of one.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "multioutput",
+        "uniform_average"
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "mean_absolute_percentage_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        -2,
+        3
+      ],
+      "y_pred": [
+        1,
+        -1,
+        2
+      ],
+      "options": {},
+      "expected": 1501199875790165.2
+    }
+  },
+  {
+    "family": "regression",
+    "id": "sklearn_mean_squared_log_error",
+    "since": "0.11.0",
+    "summary": "Mean squared error of log1p-transformed values.",
+    "formula": "Apply log1p to each target and prediction and then compute mean squared error by output. Every input must be greater than −1.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "multioutput",
+        "uniform_average"
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "mean_squared_log_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          -0.5
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          -0.25
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "options": {
+        "sample_weight": [
+          0,
+          2,
+          1,
+          4
+        ],
+        "multioutput": [
+          1,
+          3
+        ]
+      },
+      "expected": 0.2366700328909329
+    }
+  },
+  {
+    "family": "regression",
+    "id": "sklearn_root_mean_squared_log_error",
+    "since": "0.11.0",
+    "summary": "Root mean squared logarithmic error with output-first roots.",
+    "formula": "Apply log1p to every target and prediction, compute RMSLE independently by output, then apply multioutput. Every input must be greater than −1.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "multioutput",
+        "uniform_average"
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "root_mean_squared_log_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          -0.5
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          -0.25
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "options": {
+        "sample_weight": [
+          0,
+          2,
+          1,
+          4
+        ],
+        "multioutput": [
+          1,
+          3
+        ]
+      },
+      "expected": 0.4862130897757074
+    }
+  },
+  {
+    "family": "regression",
+    "id": "sklearn_median_absolute_error",
+    "since": "0.11.0",
+    "summary": "Median absolute error by output.",
+    "formula": "Take the median absolute residual in each output and then apply multioutput. With sample weights, use the averaged inverse weighted CDF at the median.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "multioutput",
+        "uniform_average"
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "median_absolute_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          -0.5
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          -0.25
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "options": {
+        "sample_weight": [
+          0,
+          2,
+          1,
+          4
+        ],
+        "multioutput": "raw_values"
+      },
+      "expected": [
+        4,
+        1
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "sklearn_r2_score",
+    "since": "0.11.0",
+    "summary": "Coefficient of determination with scikit-learn finite-score behavior.",
+    "formula": "Compare each output's squared error with its mean-reference baseline. With force_finite=True, constant references score one when errors are zero and zero otherwise. With force_finite=False, the standard ratio can yield NaN or negative infinity. Variance weighting uses reference variance and falls back to equal weighting when all reference variances vanish. Fewer than two rows return scalar NaN.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "multioutput",
+        "uniform_average"
+      ],
+      [
+        "force_finite",
+        true
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "r2_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          4,
+          0,
+          1
+        ],
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          4,
+          2,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          4,
+          0.5,
+          2
+        ],
+        [
+          4,
+          1,
+          2
+        ],
+        [
+          4,
+          3,
+          2
+        ]
+      ],
+      "options": {
+        "sample_weight": [
+          1,
+          2,
+          3
+        ],
+        "multioutput": "raw_values",
+        "force_finite": false
+      },
+      "expected": [
+        "NaN",
+        0.02499999999999991,
+        "-Infinity"
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "sklearn_explained_variance_score",
+    "since": "0.11.0",
+    "summary": "Explained variance with scikit-learn finite-score behavior.",
+    "formula": "Subtract the ratio of residual variance to reference variance from one. With force_finite=True, constant references score one for constant residuals and zero otherwise. Variance weighting uses reference variance and falls back to equal weighting when all reference variances vanish.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "multioutput",
+        "uniform_average"
+      ],
+      [
+        "force_finite",
+        true
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "explained_variance_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          4,
+          0,
+          1
+        ],
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          4,
+          2,
+          1
+        ]
+      ],
+      "y_pred": [
+        [
+          4,
+          0.5,
+          2
+        ],
+        [
+          4,
+          1,
+          2
+        ],
+        [
+          4,
+          3,
+          2
+        ]
+      ],
+      "options": {
+        "sample_weight": [
+          1,
+          2,
+          3
+        ],
+        "multioutput": "raw_values"
+      },
+      "expected": [
+        1,
+        0.6375,
+        1
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "sklearn_mean_tweedie_deviance",
+    "since": "0.11.0",
+    "summary": "Mean unit Tweedie deviance for one output.",
+    "formula": "For power zero use mean squared error, for one use Poisson deviance, and for two use Gamma deviance. Nonzero powers require positive predictions. Powers from one require nonnegative reference values, becoming strictly positive from power two. Powers strictly between zero and one are undefined.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "power",
+        0
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "mean_tweedie_deviance"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        2,
+        4
+      ],
+      "y_pred": [
+        1,
+        3,
+        2
+      ],
+      "options": {
+        "sample_weight": [
+          1,
+          2,
+          3
+        ],
+        "power": 1.5
+      },
+      "expected": 1.2297136691744888
+    }
+  },
+  {
+    "family": "regression",
+    "id": "sklearn_max_error",
+    "since": "0.11.0",
+    "summary": "Maximum absolute residual for a single output.",
+    "formula": "Return the greatest absolute difference between corresponding targets and predictions. Accept a vector or a single-column matrix.",
+    "params": [],
+    "upstream": {
+      "sklearn": [
+        "max_error"
+      ]
+    },
+    "example": {
+      "y_true": [
+        1,
+        2,
+        9
+      ],
+      "y_pred": [
+        2,
+        3,
+        5
+      ],
+      "options": {},
+      "expected": 4
+    }
+  },
+  {
+    "family": "regression",
+    "id": "sklearn_mean_pinball_loss",
+    "since": "0.11.0",
+    "summary": "Mean pinball loss at a specified quantile.",
+    "formula": "Weight positive residuals by alpha and negative absolute residuals by one minus alpha. Alpha must be in [0, 1]. Average across observations with sample weights, then reduce across outputs using multioutput.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "alpha",
+        0.5
+      ],
+      [
+        "multioutput",
+        "uniform_average"
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "mean_pinball_loss"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          -0.5
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          -0.25
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "options": {
+        "sample_weight": [
+          0,
+          2,
+          1,
+          4
+        ],
+        "alpha": 0.35,
+        "multioutput": "raw_values"
+      },
+      "expected": [
+        2.042857142857143,
+        0.3464285714285714
+      ]
     }
   }
 ]

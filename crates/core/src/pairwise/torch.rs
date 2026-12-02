@@ -26,7 +26,7 @@ pub enum Output {
     Reduced(Vec<f64>),
 }
 
-fn unit_rows(rows: &Rows) -> Vec<Vec<f64>> {
+pub(crate) fn unit_rows(rows: &Rows) -> Vec<Vec<f64>> {
     rows.iter()
         .map(|row| {
             let scale = row.iter().map(|value| value.abs()).fold(0.0, f64::max);

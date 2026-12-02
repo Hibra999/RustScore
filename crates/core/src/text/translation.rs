@@ -55,7 +55,7 @@ fn normalized(text: &str) -> String {
         .join(" ")
 }
 
-fn tokenize(text: &str, tokenization: Tokenization) -> String {
+pub(super) fn tokenize(text: &str, tokenization: Tokenization) -> String {
     match tokenization {
         Tokenization::Whitespace => normalized(text),
         Tokenization::Character => {
