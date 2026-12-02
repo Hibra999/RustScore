@@ -23,15 +23,18 @@ mod forecasting;
 mod generation;
 mod image;
 mod image_distribution;
+mod image_perceptual;
 mod nominal;
 mod pairwise;
 mod pairwise_torch;
 mod panoptic;
 mod probability;
+mod probability_torch;
 mod ranking_extra;
 mod regression;
 mod regression_extra;
 mod retrieval;
+mod rl_reliability;
 mod sdr;
 mod segmentation;
 mod shape;
@@ -277,6 +280,9 @@ pub fn evaluate(
         }
         "audio" => audio::evaluate(name, y_true, y_pred, options),
         "benchmark" => benchmark::evaluate(name, y_true, y_pred, options),
+        "classification" if probability_torch::supports_name(name) => {
+            probability_torch::evaluate(name, y_true, y_pred, options)
+        }
         "classification" if classification_torch::supports_name(name) => {
             classification_torch::evaluate(name, y_true, y_pred, options)
         }
@@ -373,6 +379,7 @@ pub fn evaluate(
         }
         "regression" => regression::evaluate(name, y_true, y_pred, options),
         "retrieval" => retrieval::evaluate(name, y_true, y_pred, options),
+        "reinforcement_learning" => rl_reliability::evaluate(name, y_true, y_pred, options),
         "segmentation" => segmentation::evaluate(name, y_true, y_pred, options),
         "shape" => shape::evaluate(name, y_true, y_pred, options),
         "survival" => survival::evaluate(name, y_true, y_pred, options),

@@ -18,6 +18,10 @@ from ._metrics import (
     squad,
     squad_v2,
     translation_edit_rate,
+    google_bleu,
+    sari,
+    sacre_bleu_score,
+    nist_mt,
 )
 
-__all__ = ['edit_distance', 'word_error_rate', 'wer', 'char_error_rate', 'cer', 'match_error_rate', 'mer', 'word_information_preserved', 'wip', 'word_information_lost', 'wil', 'exact_match', 'bleu_score', 'chrf_score', 'rouge_score', 'squad', 'squad_v2', 'translation_edit_rate']
+__all__ = ['edit_distance', 'word_error_rate', 'wer', 'char_error_rate', 'cer', 'match_error_rate', 'mer', 'word_information_preserved', 'wip', 'word_information_lost', 'wil', 'exact_match', 'bleu_score', 'chrf_score', 'rouge_score', 'squad', 'squad_v2', 'translation_edit_rate', 'google_bleu', 'sari', 'sacre_bleu_score', 'nist_mt']
