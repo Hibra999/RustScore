@@ -8570,7 +8570,7 @@
       "estimated_signal"
     ],
     "summary": "Classical short-time objective intelligibility.",
-    "formula": "Resample the aligned waveforms to 10 kHz, remove silent reference frames, and compare 30-frame third-octave envelopes after normalization and clipping. Waveform time is the final axis. Signals with fewer than 30 analysis frames return 1e-5, as in this example. This release implements classical STOI. Extended STOI is pending.",
+    "formula": "Resample the aligned waveforms to 10 kHz, remove silent reference frames, and compare 30-frame third-octave envelopes after normalization and clipping. Waveform time is the final axis. Signals with fewer than 30 analysis frames return 1e-5. The extended normalization is available as extended_short_time_objective_intelligibility.",
     "params": [
       [
         "fs"
@@ -24345,6 +24345,1257 @@
         2.042857142857143,
         0.3464285714285714
       ]
+    }
+  },
+  {
+    "family": "audio",
+    "id": "extended_short_time_objective_intelligibility",
+    "since": "0.12.0",
+    "summary": "Extended short-time objective intelligibility with deterministic normalization.",
+    "formula": "Resample aligned waveforms to 10 kHz and remove silent reference frames. In each 30-frame third-octave segment, center and normalize each frequency band across time, then each frame across bands. Average the inner products of normalized frames. A zero-norm row or column contributes zero under the deterministic policy. Pystoi adds random jitter at machine-epsilon scale, which can change scores on degenerate windows. Fewer than 30 analysis frames return 1e-5. Waveform time is the final axis.",
+    "arguments": [
+      "reference_signal",
+      "estimated_signal"
+    ],
+    "params": [
+      [
+        "fs"
+      ],
+      [
+        "reduction",
+        "none"
+      ]
+    ],
+    "aliases": [
+      "estoi"
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "short_time_objective_intelligibility"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        0.5,
+        -0.4,
+        0.3,
+        0
+      ],
+      "y_pred": [
+        0,
+        0.4,
+        -0.3,
+        0.2,
+        0
+      ],
+      "options": {
+        "fs": 10000
+      },
+      "expected": 1e-05
+    }
+  },
+  {
+    "family": "audio",
+    "id": "dnsmos_p835_postprocess",
+    "since": "0.12.0",
+    "summary": "DNSMOS calibration and averaging from explicit per-window model scores.",
+    "formula": "Apply the standard or personalized TorchMetrics calibration polynomial to each raw P.835 signal, background, and overall score. Average the calibrated scores across windows and include the mean of the P.808 scores unchanged. Return [P.808, signal, background, overall]. P.835 must have the P.808 shape followed by a final axis of length three. The last P.808 axis indexes windows and preceding axes index independent utterances. This entry point takes model outputs. Waveform preprocessing and model inference belong to the full DNSMOS metric.",
+    "arguments": [
+      "p808_scores",
+      "p835_scores"
+    ],
+    "params": [
+      [
+        "personalized",
+        false
+      ]
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "deep_noise_suppression_mean_opinion_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        2,
+        3.5,
+        4
+      ],
+      "y_pred": [
+        [
+          2.2,
+          1.1,
+          2.6
+        ],
+        [
+          3.8,
+          4.2,
+          3.1
+        ],
+        [
+          4.6,
+          2.3,
+          4.4
+        ]
+      ],
+      "options": {},
+      "expected": [
+        3.1666666666666665,
+        3.1869238315999997,
+        2.620985306933333,
+        2.9955588007
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "sklearn_precision_score",
+    "since": "0.12.0",
+    "summary": "Precision with scikit-learn defaults.",
+    "formula": "Divide true positives by predicted positives. Binary mode selects pos_label, default 1. Choose binary, micro, macro, weighted, samples, or null for per-label results. Use zero, one, NaN, or warn for an undefined ratio.",
+    "params": [
+      [
+        "labels",
+        null
+      ],
+      [
+        "pos_label",
+        1
+      ],
+      [
+        "average",
+        "binary"
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "zero_division",
+        "warn"
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "sklearn": [
+        "precision_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "options": {},
+      "expected": 0.6666666666666666
+    }
+  },
+  {
+    "family": "classification",
+    "id": "sklearn_recall_score",
+    "since": "0.12.0",
+    "summary": "Recall with scikit-learn defaults.",
+    "formula": "Divide true positives by actual positives. Binary mode selects pos_label, default 1. Choose binary, micro, macro, weighted, samples, or null for per-label results. Use zero, one, NaN, or warn for an undefined ratio.",
+    "params": [
+      [
+        "labels",
+        null
+      ],
+      [
+        "pos_label",
+        1
+      ],
+      [
+        "average",
+        "binary"
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "zero_division",
+        "warn"
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "sklearn": [
+        "recall_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "options": {
+        "pos_label": 0,
+        "sample_weight": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": 0.8
+    }
+  },
+  {
+    "family": "classification",
+    "id": "sklearn_f1_score",
+    "since": "0.12.0",
+    "summary": "F1 score with scikit-learn defaults.",
+    "formula": "Compute the harmonic mean of precision and recall from confusion counts. Choose binary, micro, macro, weighted, samples, or null for per-label results. Use zero, one, NaN, or warn for an undefined ratio.",
+    "params": [
+      [
+        "labels",
+        null
+      ],
+      [
+        "pos_label",
+        1
+      ],
+      [
+        "average",
+        "binary"
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "zero_division",
+        "warn"
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "sklearn": [
+        "f1_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "options": {
+        "sample_weight": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": 0.7777777777777778
+    }
+  },
+  {
+    "family": "classification",
+    "id": "sklearn_fbeta_score",
+    "since": "0.12.0",
+    "summary": "F-beta score with scikit-learn defaults.",
+    "formula": "Weight recall relative to precision by beta squared. Beta zero gives precision and infinity gives recall. Choose binary, micro, macro, weighted, samples, or null for per-label results. Use zero, one, NaN, or warn for an undefined ratio.",
+    "params": [
+      [
+        "beta"
+      ],
+      [
+        "labels",
+        null
+      ],
+      [
+        "pos_label",
+        1
+      ],
+      [
+        "average",
+        "binary"
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "zero_division",
+        "warn"
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "sklearn": [
+        "fbeta_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "options": {
+        "beta": 2,
+        "sample_weight": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": 0.7291666666666666
+    }
+  },
+  {
+    "family": "classification",
+    "id": "sklearn_jaccard_score",
+    "since": "0.12.0",
+    "summary": "Jaccard similarity with scikit-learn defaults.",
+    "formula": "Divide intersecting positive labels by the union of true and predicted positives. Choose binary, micro, macro, weighted, samples, or null for per-label results. Use zero, one, or warn for an undefined ratio.",
+    "params": [
+      [
+        "labels",
+        null
+      ],
+      [
+        "pos_label",
+        1
+      ],
+      [
+        "average",
+        "binary"
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "zero_division",
+        "warn"
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "sklearn": [
+        "jaccard_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "average": "samples",
+        "sample_weight": [
+          2,
+          1,
+          1
+        ]
+      },
+      "expected": 0.4583333333333333
+    }
+  },
+  {
+    "family": "classification",
+    "id": "sklearn_balanced_accuracy_score",
+    "since": "0.12.0",
+    "summary": "Balanced accuracy with scikit-learn defaults.",
+    "formula": "Average per-class recall over the classes with defined recall. Set adjusted to remove the uniform chance baseline.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "adjusted",
+        false
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "balanced_accuracy_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "options": {
+        "sample_weight": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "adjusted": true
+      },
+      "expected": 0.5
+    }
+  },
+  {
+    "family": "classification",
+    "id": "sklearn_hamming_loss",
+    "since": "0.12.0",
+    "summary": "Hamming loss with scikit-learn defaults.",
+    "formula": "Average the fraction of mismatched labels. Multilabel rows contribute one comparison per indicator column.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ]
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "sklearn": [
+        "hamming_loss"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "y_pred": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "options": {
+        "sample_weight": [
+          2,
+          1,
+          1
+        ]
+      },
+      "expected": 0.4166666666666667
+    }
+  },
+  {
+    "family": "classification",
+    "id": "sklearn_cohen_kappa_score",
+    "since": "0.12.0",
+    "summary": "Cohen’s kappa with scikit-learn defaults.",
+    "formula": "Compare observed and expected disagreement with optional linear or quadratic weights. Use replace_undefined_by for zero expected disagreement; its default is NaN.",
+    "params": [
+      [
+        "labels",
+        null
+      ],
+      [
+        "weights",
+        null
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "replace_undefined_by",
+        null
+      ]
+    ],
+    "arguments": [
+      "y1",
+      "y2"
+    ],
+    "upstream": {
+      "sklearn": [
+        "cohen_kappa_score"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "y_pred": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "options": {
+        "weights": "quadratic"
+      },
+      "expected": 0.2857142857142857
+    }
+  },
+  {
+    "family": "classification",
+    "id": "sklearn_matthews_corrcoef",
+    "since": "0.12.0",
+    "summary": "Matthews correlation coefficient with scikit-learn defaults.",
+    "formula": "Compute the coefficient from class marginals. Either constant margin gives zero.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "matthews_corrcoef"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "y_pred": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "options": {
+        "sample_weight": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": 0.472455591261534
+    }
+  },
+  {
+    "family": "classification",
+    "id": "sklearn_confusion_matrix",
+    "since": "0.12.0",
+    "summary": "Confusion matrix with scikit-learn defaults.",
+    "formula": "Use actual labels as rows and predictions as columns. Labels select and order the output classes. With normalize, divide by the actual class, predicted class, or the total.",
+    "params": [
+      [
+        "labels",
+        null
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "normalize",
+        null
+      ]
+    ],
+    "upstream": {
+      "sklearn": [
+        "confusion_matrix"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "y_pred": [
+        2,
+        2,
+        1,
+        2
+      ],
+      "options": {
+        "labels": [
+          2,
+          1
+        ],
+        "sample_weight": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "normalize": "true"
+      },
+      "expected": [
+        [
+          0.5714285714285714,
+          0.42857142857142855
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "family": "classification",
+    "id": "sklearn_log_loss",
+    "since": "0.12.0",
+    "summary": "Float64 log loss with scikit-learn defaults.",
+    "formula": "Clip probabilities at float64 machine precision and sum negative natural log probabilities for the true labels. Normalize by total sample weight by default. Provide y_proba in ascending class order.",
+    "params": [
+      [
+        "normalize",
+        true
+      ],
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "labels",
+        null
+      ]
+    ],
+    "arguments": [
+      "y_true",
+      "y_proba"
+    ],
+    "upstream": {},
+    "upstream_partial": {
+      "sklearn": [
+        "log_loss"
+      ]
+    },
+    "example": {
+      "y_true": [
+        "b",
+        "a",
+        "b"
+      ],
+      "y_pred": [
+        0.8,
+        0.2,
+        0.4
+      ],
+      "options": {
+        "normalize": false,
+        "labels": [
+          "b",
+          "a"
+        ],
+        "sample_weight": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 3.418302849565094
+    }
+  },
+  {
+    "family": "detection",
+    "id": "torchmetrics_intersection_over_union",
+    "since": "0.12.0",
+    "summary": "Labeled detection intersection over union.",
+    "formula": "Each image is a list of rows holding four box coordinates and an integer class label. Supply aligned image lists. Positive-area boxes accept xyxy, xywh, or cxcywh. Use respect_labels to keep only matches between equal labels. An optional iou_threshold filters pair scores. The result is the mean over eligible pairs, or zero when none qualify. With class_metrics=True, receive parallel lists of score names and values, including per-class means grouped by the reference label. Empty prediction images contribute zero entries. Per-class reports require reference labels when an image has predictions.",
+    "arguments": [
+      "reference_detections",
+      "predicted_detections"
+    ],
+    "params": [
+      [
+        "box_format",
+        "xyxy"
+      ],
+      [
+        "iou_threshold",
+        null
+      ],
+      [
+        "class_metrics",
+        false
+      ],
+      [
+        "respect_labels",
+        true
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "intersection_over_union"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          [
+            0,
+            0,
+            2,
+            2,
+            7
+          ]
+        ]
+      ],
+      "y_pred": [
+        [
+          [
+            1,
+            1,
+            3,
+            3,
+            7
+          ],
+          [
+            0,
+            0,
+            2,
+            2,
+            8
+          ]
+        ]
+      ],
+      "options": {
+        "class_metrics": true
+      },
+      "expected": [
+        [
+          "iou",
+          "iou/cl_7",
+          "iou/cl_8"
+        ],
+        [
+          0.14285714285714285,
+          0.14285714285714285,
+          0.0
+        ]
+      ]
+    }
+  },
+  {
+    "family": "detection",
+    "id": "torchmetrics_generalized_intersection_over_union",
+    "since": "0.12.0",
+    "summary": "Labeled detection generalized intersection over union.",
+    "formula": "Each image is a list of rows holding four box coordinates and an integer class label. Supply aligned image lists. Positive-area boxes accept xyxy, xywh, or cxcywh. Use respect_labels to keep only matches between equal labels. An optional iou_threshold filters pair scores. The result is the mean over eligible pairs, or zero when none qualify. With class_metrics=True, receive parallel lists of score names and values, including per-class means grouped by the reference label. Empty prediction images contribute zero entries. Per-class reports require reference labels when an image has predictions.",
+    "arguments": [
+      "reference_detections",
+      "predicted_detections"
+    ],
+    "params": [
+      [
+        "box_format",
+        "xyxy"
+      ],
+      [
+        "iou_threshold",
+        null
+      ],
+      [
+        "class_metrics",
+        false
+      ],
+      [
+        "respect_labels",
+        true
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "generalized_intersection_over_union"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          [
+            0,
+            0,
+            2,
+            2,
+            7
+          ]
+        ]
+      ],
+      "y_pred": [
+        [
+          [
+            1,
+            1,
+            3,
+            3,
+            7
+          ],
+          [
+            0,
+            0,
+            2,
+            2,
+            8
+          ]
+        ]
+      ],
+      "options": {
+        "class_metrics": true
+      },
+      "expected": [
+        [
+          "giou",
+          "giou/cl_7",
+          "giou/cl_8"
+        ],
+        [
+          -0.07936507936507936,
+          -0.07936507936507936,
+          0.0
+        ]
+      ]
+    }
+  },
+  {
+    "family": "detection",
+    "id": "torchmetrics_distance_intersection_over_union",
+    "since": "0.12.0",
+    "summary": "Labeled detection distance intersection over union.",
+    "formula": "Each image is a list of rows holding four box coordinates and an integer class label. Supply aligned image lists. Positive-area boxes accept xyxy, xywh, or cxcywh. Use respect_labels to keep only matches between equal labels. An optional iou_threshold filters pair scores. The result is the mean over eligible pairs, or zero when none qualify. With class_metrics=True, receive parallel lists of score names and values, including per-class means grouped by the reference label. Empty prediction images contribute zero entries. Per-class reports require reference labels when an image has predictions.",
+    "arguments": [
+      "reference_detections",
+      "predicted_detections"
+    ],
+    "params": [
+      [
+        "box_format",
+        "xyxy"
+      ],
+      [
+        "iou_threshold",
+        null
+      ],
+      [
+        "class_metrics",
+        false
+      ],
+      [
+        "respect_labels",
+        true
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "distance_intersection_over_union"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          [
+            0,
+            0,
+            2,
+            2,
+            7
+          ]
+        ]
+      ],
+      "y_pred": [
+        [
+          [
+            1,
+            1,
+            3,
+            3,
+            7
+          ],
+          [
+            0,
+            0,
+            2,
+            2,
+            8
+          ]
+        ]
+      ],
+      "options": {
+        "class_metrics": true
+      },
+      "expected": [
+        [
+          "diou",
+          "diou/cl_7",
+          "diou/cl_8"
+        ],
+        [
+          0.031746031746031744,
+          0.031746031746031744,
+          0.0
+        ]
+      ]
+    }
+  },
+  {
+    "family": "detection",
+    "id": "torchmetrics_complete_intersection_over_union",
+    "since": "0.12.0",
+    "summary": "Labeled detection complete intersection over union.",
+    "formula": "Each image is a list of rows holding four box coordinates and an integer class label. Supply aligned image lists. Positive-area boxes accept xyxy, xywh, or cxcywh. Use respect_labels to keep only matches between equal labels. An optional iou_threshold filters pair scores. The result is the mean over eligible pairs, or zero when none qualify. With class_metrics=True, receive parallel lists of score names and values, including per-class means grouped by the reference label. Empty prediction images contribute zero entries. Per-class reports require reference labels when an image has predictions.",
+    "arguments": [
+      "reference_detections",
+      "predicted_detections"
+    ],
+    "params": [
+      [
+        "box_format",
+        "xyxy"
+      ],
+      [
+        "iou_threshold",
+        null
+      ],
+      [
+        "class_metrics",
+        false
+      ],
+      [
+        "respect_labels",
+        true
+      ]
+    ],
+    "nested": true,
+    "upstream": {
+      "torchmetrics": [
+        "complete_intersection_over_union"
+      ]
+    },
+    "example": {
+      "y_true": [
+        [
+          [
+            0,
+            0,
+            2,
+            2,
+            7
+          ]
+        ]
+      ],
+      "y_pred": [
+        [
+          [
+            1,
+            1,
+            3,
+            3,
+            7
+          ],
+          [
+            0,
+            0,
+            2,
+            2,
+            8
+          ]
+        ]
+      ],
+      "options": {
+        "class_metrics": true
+      },
+      "expected": [
+        [
+          "ciou",
+          "ciou/cl_7",
+          "ciou/cl_8"
+        ],
+        [
+          0.031746031746031744,
+          0.031746031746031744,
+          0.0
+        ]
+      ]
+    }
+  },
+  {
+    "family": "regression",
+    "id": "evaluate_mape",
+    "since": "0.12.0",
+    "summary": "Evaluate-compatible mean absolute percentage error.",
+    "formula": "Convert inputs through Evaluate's float32 storage. Divide each absolute error by the maximum of the absolute target and float64 machine epsilon. Return a relative fraction. Use sample_weight for observation weights. The multioutput option accepts raw_values, uniform_average, or an array of output weights on multi-output data.",
+    "params": [
+      [
+        "sample_weight",
+        null
+      ],
+      [
+        "multioutput",
+        "uniform_average"
+      ]
+    ],
+    "upstream": {
+      "evaluate": [
+        "metrics/mape",
+        "metrics/mape/multilist"
+      ]
+    },
+    "example": {
+      "y_true": [
+        3,
+        -0.5,
+        2,
+        7
+      ],
+      "y_pred": [
+        2.5,
+        0,
+        2,
+        8
+      ],
+      "options": {},
+      "expected": 0.3273809523809524
+    }
+  },
+  {
+    "family": "regression",
+    "id": "evaluate_r_squared",
+    "since": "0.12.0",
+    "summary": "Evaluate-compatible coefficient of determination rounded to three decimal places.",
+    "formula": "Convert paired vectors through Evaluate's float32 storage. Subtract residual sum of squares divided by total target sum of squares from one. Round to three decimal places. Constant reference vectors yield NaN for a perfect fit or negative infinity otherwise.",
+    "params": [],
+    "upstream": {
+      "evaluate": [
+        "metrics/r_squared"
+      ]
+    },
+    "example": {
+      "y_true": [
+        0.9,
+        2.1,
+        3.2,
+        3.8
+      ],
+      "y_pred": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "options": {},
+      "expected": 0.98
+    }
+  },
+  {
+    "family": "audio",
+    "id": "speech_reverberation_modulation_energy_ratio",
+    "since": "0.12.0",
+    "summary": "Speech-to-reverberation modulation energy ratio from a time-domain gammatone filterbank.",
+    "formula": "Apply four second-order gammatone sections to each acoustic channel, then take its Hilbert envelope and filter it into eight modulation bands. Average squared windowed modulation amplitudes across 256 ms frames with a 64 ms hop. The first four bands form the numerator. The denominator includes higher bands selected by the acoustic channels containing 90% of modulation energy. Set norm=True for 30 dB energy normalization. The default max_cf is 128 Hz with norm=False and 30 Hz with norm=True, following the executable reference. The time-domain path uses fast=False. Waveform time is the final axis. A single waveform returns a one-element score vector.",
+    "arguments": [
+      "waveform",
+      "fs"
+    ],
+    "params": [
+      [
+        "n_cochlear_filters",
+        23
+      ],
+      [
+        "low_freq",
+        125
+      ],
+      [
+        "min_cf",
+        4
+      ],
+      [
+        "max_cf",
+        null
+      ],
+      [
+        "norm",
+        false
+      ],
+      [
+        "fast",
+        false
+      ]
+    ],
+    "aliases": [
+      "srmr"
+    ],
+    "upstream_partial": {
+      "torchmetrics": [
+        "speech_reverberation_modulation_energy_ratio"
+      ]
+    },
+    "example": {
+      "y_true": [
+        -0.24454365079365079,
+        -0.2261904761904762,
+        -0.2078373015873016,
+        -0.18948412698412698,
+        -0.17113095238095238,
+        -0.1527777777777778,
+        -0.13442460317460317,
+        -0.11607142857142858,
+        -0.09771825396825397,
+        -0.07936507936507936,
+        -0.06101190476190476,
+        -0.04265873015873016,
+        -0.024305555555555556,
+        -0.005952380952380952,
+        0.01240079365079365,
+        0.030753968253968252,
+        0.049107142857142856,
+        0.06746031746031746,
+        0.08581349206349206,
+        0.10416666666666667,
+        0.12251984126984126,
+        0.14087301587301587,
+        0.15922619047619047,
+        0.1775793650793651,
+        0.19593253968253968,
+        0.21428571428571427,
+        0.2326388888888889,
+        -0.24950396825396826,
+        -0.23115079365079366,
+        -0.21279761904761904,
+        -0.19444444444444445,
+        -0.17609126984126985,
+        -0.15773809523809523,
+        -0.13938492063492064,
+        -0.12103174603174603,
+        -0.10267857142857142,
+        -0.08432539682539683,
+        -0.06597222222222222,
+        -0.047619047619047616,
+        -0.029265873015873016,
+        -0.010912698412698412,
+        0.00744047619047619,
+        0.025793650793650792,
+        0.0441468253968254,
+        0.0625,
+        0.08085317460317461,
+        0.0992063492063492,
+        0.11755952380952381
+      ],
+      "y_pred": 125,
+      "options": {
+        "n_cochlear_filters": 4,
+        "low_freq": 15,
+        "min_cf": 2,
+        "max_cf": 16
+      },
+      "expected": [
+        0.5891053566465577
+      ],
+      "abs_tol": 1e-08
     }
   }
 ]

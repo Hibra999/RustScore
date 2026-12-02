@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0
+
+- Added labeled box-overlap reports for IoU, GIoU, DIoU, and CIoU across images.
+- Added scikit-learn classification and regression variants and Evaluate regression scores.
+- Added extended STOI, time-domain SRMR, and DNSMOS calibration from model outputs.
+
 ## 0.11.0
 
 - Added batch Dice, generalized Dice, and mean IoU with class-index and one-hot masks.

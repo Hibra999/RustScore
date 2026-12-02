@@ -1,6 +1,6 @@
 # Metric reference
 
-RustScore exposes 396 definitions in Python and R.
+RustScore exposes 416 definitions in Python and R.
 
 Run `import rustscore` before using the Python examples.
 
@@ -1655,6 +1655,50 @@ rustscore::sklearn_mean_pinball_loss(y_true = y_true, y_pred = y_pred, sample_we
 ```
 
 Expected result is `[2.0428571, 0.34642857]`.
+
+### evaluate_mape
+
+Convert inputs through Evaluate's float32 storage. Divide each absolute error by the maximum of the absolute target and float64 machine epsilon. Return a relative fraction. Use sample_weight for observation weights. The multioutput option accepts raw_values, uniform_average, or an array of output weights on multi-output data.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mfrac><mrow><mo>&#x0007C;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0007C;</mo></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><mo>&#x0007C;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0007C;</mo><mo>&#x0002C;</mo><msub><mi>&#x003B5;</mi><mrow><mn>64</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+
+`evaluate_mape(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
+
+```python
+y_true = [3, -0.5, 2, 7]
+y_pred = [2.5, 0, 2, 8]
+rustscore.evaluate_mape(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(3, -0.5, 2, 7)
+y_pred <- c(2.5, 0, 2, 8)
+rustscore::evaluate_mape(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.32738095`.
+
+### evaluate_r_squared
+
+Convert paired vectors through Evaluate's float32 storage. Subtract residual sum of squares divided by total target sum of squares from one. Round to three decimal places. Constant reference vectors yield NaN for a perfect fit or negative infinity otherwise.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>&#x0003D;</mo><msub><mo>round</mo><mn>3</mn></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+
+`evaluate_r_squared(y_true, y_pred)`
+
+```python
+y_true = [0.9, 2.1, 3.2, 3.8]
+y_pred = [1, 2, 3, 4]
+rustscore.evaluate_r_squared(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0.9, 2.1, 3.2, 3.8)
+y_pred <- c(1, 2, 3, 4)
+rustscore::evaluate_r_squared(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.98`.
 
 ## Classification
 
@@ -5238,6 +5282,270 @@ rustscore::specificity_at_sensitivity(y_true = y_true, y_pred = y_pred, task = "
 
 Expected result is `[0.5, 0.35]`.
 
+### sklearn_precision_score
+
+Divide true positives by predicted positives. Binary mode selects pos_label, default 1. Choose binary, micro, macro, weighted, samples, or null for per-label results. Use zero, one, NaN, or warn for an undefined ratio.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
+
+`sklearn_precision_score(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn')`
+
+```python
+y_true = [0, 1, 1, 0, 1]
+y_pred = [1, 1, 0, 0, 1]
+rustscore.sklearn_precision_score(y_true=y_true, y_pred=y_pred)
+```
+
+```r
+y_true <- c(0, 1, 1, 0, 1)
+y_pred <- c(1, 1, 0, 0, 1)
+rustscore::sklearn_precision_score(y_true = y_true, y_pred = y_pred)
+```
+
+Expected result is `0.66666667`.
+
+### sklearn_recall_score
+
+Divide true positives by actual positives. Binary mode selects pos_label, default 1. Choose binary, micro, macro, weighted, samples, or null for per-label results. Use zero, one, NaN, or warn for an undefined ratio.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`sklearn_recall_score(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn')`
+
+```python
+y_true = [0, 1, 1, 0, 1]
+y_pred = [1, 1, 0, 0, 1]
+sample_weight = [1, 2, 3, 4, 5]
+rustscore.sklearn_recall_score(y_true=y_true, y_pred=y_pred, pos_label=0, sample_weight=sample_weight)
+```
+
+```r
+y_true <- c(0, 1, 1, 0, 1)
+y_pred <- c(1, 1, 0, 0, 1)
+sample_weight <- c(1, 2, 3, 4, 5)
+rustscore::sklearn_recall_score(y_true = y_true, y_pred = y_pred, pos_label = 0, sample_weight = sample_weight)
+```
+
+Expected result is `0.8`.
+
+### sklearn_f1_score
+
+Compute the harmonic mean of precision and recall from confusion counts. Choose binary, micro, macro, weighted, samples, or null for per-label results. Use zero, one, NaN, or warn for an undefined ratio.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`sklearn_f1_score(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn')`
+
+```python
+y_true = [0, 1, 1, 0, 1]
+y_pred = [1, 1, 0, 0, 1]
+sample_weight = [1, 2, 3, 4, 5]
+rustscore.sklearn_f1_score(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight)
+```
+
+```r
+y_true <- c(0, 1, 1, 0, 1)
+y_pred <- c(1, 1, 0, 0, 1)
+sample_weight <- c(1, 2, 3, 4, 5)
+rustscore::sklearn_f1_score(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight)
+```
+
+Expected result is `0.77777778`.
+
+### sklearn_fbeta_score
+
+Weight recall relative to precision by beta squared. Beta zero gives precision and infinity gives recall. Choose binary, micro, macro, weighted, samples, or null for per-label results. Use zero, one, NaN, or warn for an undefined ratio.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mi>F</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
+
+`sklearn_fbeta_score(y_true, y_pred, *, beta, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn')`
+
+```python
+y_true = [0, 1, 1, 0, 1]
+y_pred = [1, 1, 0, 0, 1]
+sample_weight = [1, 2, 3, 4, 5]
+rustscore.sklearn_fbeta_score(y_true=y_true, y_pred=y_pred, beta=2, sample_weight=sample_weight)
+```
+
+```r
+y_true <- c(0, 1, 1, 0, 1)
+y_pred <- c(1, 1, 0, 0, 1)
+sample_weight <- c(1, 2, 3, 4, 5)
+rustscore::sklearn_fbeta_score(y_true = y_true, y_pred = y_pred, beta = 2, sample_weight = sample_weight)
+```
+
+Expected result is `0.72916667`.
+
+### sklearn_jaccard_score
+
+Divide intersecting positive labels by the union of true and predicted positives. Choose binary, micro, macro, weighted, samples, or null for per-label results. Use zero, one, or warn for an undefined ratio.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
+
+`sklearn_jaccard_score(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn')`
+
+```python
+y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+sample_weight = [2, 1, 1]
+rustscore.sklearn_jaccard_score(y_true=y_true, y_pred=y_pred, average='samples', sample_weight=sample_weight)
+```
+
+```r
+y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+sample_weight <- c(2, 1, 1)
+rustscore::sklearn_jaccard_score(y_true = y_true, y_pred = y_pred, average = "samples", sample_weight = sample_weight)
+```
+
+Expected result is `0.45833333`.
+
+### sklearn_balanced_accuracy_score
+
+Average per-class recall over the classes with defined recall. Set adjusted to remove the uniform chance baseline.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">A</mi></mrow><mo>&#x0003D;</mo><mfrac><mn>1</mn><mi>K</mi></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></munderover><msub><mi>R</mi><mi>k</mi></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">A</mi></mrow><mrow><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">j</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">A</mi></mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>K</mi></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>K</mi></mrow></mfrac></mrow></math></div>
+
+`sklearn_balanced_accuracy_score(y_true, y_pred, *, sample_weight=None, adjusted=False)`
+
+```python
+y_true = [0, 1, 1, 0, 1]
+y_pred = [1, 1, 0, 0, 1]
+sample_weight = [1, 2, 3, 4, 5]
+rustscore.sklearn_balanced_accuracy_score(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, adjusted=True)
+```
+
+```r
+y_true <- c(0, 1, 1, 0, 1)
+y_pred <- c(1, 1, 0, 0, 1)
+sample_weight <- c(1, 2, 3, 4, 5)
+rustscore::sklearn_balanced_accuracy_score(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, adjusted = TRUE)
+```
+
+Expected result is `0.5`.
+
+### sklearn_hamming_loss
+
+Average the fraction of mismatched labels. Multilabel rows contribute one comparison per indicator column.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mi>&#x00048;</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><msub><mo>&#x02211;</mo><mi>j</mi></msub><mn mathvariant="bold">1</mn><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02260;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x0007D;</mo></mrow><mrow><mi>C</mi><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+
+`sklearn_hamming_loss(y_true, y_pred, *, sample_weight=None)`
+
+```python
+y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+sample_weight = [2, 1, 1]
+rustscore.sklearn_hamming_loss(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight)
+```
+
+```r
+y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+sample_weight <- c(2, 1, 1)
+rustscore::sklearn_hamming_loss(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight)
+```
+
+Expected result is `0.41666667`.
+
+### sklearn_cohen_kappa_score
+
+Compare observed and expected disagreement with optional linear or quadratic weights. Use replace_undefined_by for zero expected disagreement; its default is NaN.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>j</mi></msub><mo>&#x0002F;</mo><mi>s</mi></mrow></mfrac></mrow></math></div>
+
+`sklearn_cohen_kappa_score(y1, y2, *, labels=None, weights=None, sample_weight=None, replace_undefined_by=None)`
+
+```python
+y1 = [0, 1, 2, 2, 1]
+y2 = [0, 2, 2, 0, 1]
+rustscore.sklearn_cohen_kappa_score(y1=y1, y2=y2, weights='quadratic')
+```
+
+```r
+y1 <- c(0, 1, 2, 2, 1)
+y2 <- c(0, 2, 2, 0, 1)
+rustscore::sklearn_cohen_kappa_score(y1 = y1, y2 = y2, weights = "quadratic")
+```
+
+Expected result is `0.28571429`.
+
+### sklearn_matthews_corrcoef
+
+Compute the coefficient from class marginals. Either constant margin gives zero.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mi>s</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>t</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
+
+`sklearn_matthews_corrcoef(y_true, y_pred, *, sample_weight=None)`
+
+```python
+y_true = [0, 1, 1, 0, 1]
+y_pred = [1, 1, 0, 0, 1]
+sample_weight = [1, 2, 3, 4, 5]
+rustscore.sklearn_matthews_corrcoef(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight)
+```
+
+```r
+y_true <- c(0, 1, 1, 0, 1)
+y_pred <- c(1, 1, 0, 0, 1)
+sample_weight <- c(1, 2, 3, 4, 5)
+rustscore::sklearn_matthews_corrcoef(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight)
+```
+
+Expected result is `0.47245559`.
+
+### sklearn_confusion_matrix
+
+Use actual labels as rows and predictions as columns. Labels select and order the output classes. With normalize, divide by the actual class, predicted class, or the total.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><msub><mi>w</mi><mi>k</mi></msub><mn mathvariant="bold">1</mn><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>i</mi><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>k</mi></msub><mo>&#x0003D;</mo><mi>j</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
+
+`sklearn_confusion_matrix(y_true, y_pred, *, labels=None, sample_weight=None, normalize=None)`
+
+```python
+y_true = [0, 1, 2, 2]
+y_pred = [2, 2, 1, 2]
+labels = [2, 1]
+sample_weight = [1, 2, 3, 4]
+rustscore.sklearn_confusion_matrix(y_true=y_true, y_pred=y_pred, labels=labels, sample_weight=sample_weight, normalize='true')
+```
+
+```r
+y_true <- c(0, 1, 2, 2)
+y_pred <- c(2, 2, 1, 2)
+labels <- c(2, 1)
+sample_weight <- c(1, 2, 3, 4)
+rustscore::sklearn_confusion_matrix(y_true = y_true, y_pred = y_pred, labels = labels, sample_weight = sample_weight, normalize = "true")
+```
+
+Expected result is `[[0.57142857, 0.42857143], [1, 0]]`.
+
+### sklearn_log_loss
+
+Clip probabilities at float64 machine precision and sum negative natural log probabilities for the true labels. Normalize by total sample weight by default. Provide y_proba in ascending class order.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mi>log</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><msub><mo>&#x02211;</mo><mi>c</mi></msub><msub><mi>y</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mi>log</mi><msub><mi>p</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
+
+`sklearn_log_loss(y_true, y_proba, *, normalize=True, sample_weight=None, labels=None)`
+
+```python
+y_true = ['b', 'a', 'b']
+y_proba = [0.8, 0.2, 0.4]
+labels = ['b', 'a']
+sample_weight = [1, 2, 3]
+rustscore.sklearn_log_loss(y_true=y_true, y_proba=y_proba, normalize=False, labels=labels, sample_weight=sample_weight)
+```
+
+```r
+y_true <- c("b", "a", "b")
+y_proba <- c(0.8, 0.2, 0.4)
+labels <- c("b", "a")
+sample_weight <- c(1, 2, 3)
+rustscore::sklearn_log_loss(y_true = y_true, y_proba = y_proba, normalize = FALSE, labels = labels, sample_weight = sample_weight)
+```
+
+Expected result is `3.4183028`.
+
 ## Clustering
 
 ### adjusted_rand_index
@@ -6757,6 +7065,94 @@ rustscore::modified_panoptic_quality(reference_segments = reference_segments, pr
 ```
 
 Expected result is `0.76666667`.
+
+### torchmetrics_intersection_over_union
+
+Each image is a list of rows holding four box coordinates and an integer class label. Supply aligned image lists. Positive-area boxes accept xyxy, xywh, or cxcywh. Use respect_labels to keep only matches between equal labels. An optional iou_threshold filters pair scores. The result is the mean over eligible pairs, or zero when none qualify. With class_metrics=True, receive parallel lists of score names and values, including per-class means grouped by the reference label. Empty prediction images contribute zero entries. Per-class reports require reference labels when an image has predictions.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>IoU</mo><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mi>A</mi><mo>&#x02229;</mo><mi>B</mi><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mi>A</mi><mo>&#x0222A;</mo><mi>B</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_intersection_over_union(reference_detections, predicted_detections, *, box_format='xyxy', iou_threshold=None, class_metrics=False, respect_labels=True)`
+
+```python
+reference_detections = [[[0, 0, 2, 2, 7]]]
+predicted_detections = [[[1, 1, 3, 3, 7], [0, 0, 2, 2, 8]]]
+rustscore.torchmetrics_intersection_over_union(reference_detections=reference_detections, predicted_detections=predicted_detections, class_metrics=True)
+```
+
+```r
+reference_detections <- list(list(list(0, 0, 2, 2, 7)))
+predicted_detections <- list(list(list(1, 1, 3, 3, 7), list(0, 0, 2, 2, 8)))
+rustscore::torchmetrics_intersection_over_union(reference_detections = reference_detections, predicted_detections = predicted_detections, class_metrics = TRUE)
+```
+
+Expected result is `[[iou, iou/cl_7, iou/cl_8], [0.14285714, 0.14285714, 0]]`.
+
+### torchmetrics_generalized_intersection_over_union
+
+Each image is a list of rows holding four box coordinates and an integer class label. Supply aligned image lists. Positive-area boxes accept xyxy, xywh, or cxcywh. Use respect_labels to keep only matches between equal labels. An optional iou_threshold filters pair scores. The result is the mean over eligible pairs, or zero when none qualify. With class_metrics=True, receive parallel lists of score names and values, including per-class means grouped by the reference label. Empty prediction images contribute zero entries. Per-class reports require reference labels when an image has predictions.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>GIoU</mo><mo>&#x0003D;</mo><mo>IoU</mo><mo>&#x02212;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mi>C</mi><mi>&#x029F5;</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x0222A;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mi>C</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_generalized_intersection_over_union(reference_detections, predicted_detections, *, box_format='xyxy', iou_threshold=None, class_metrics=False, respect_labels=True)`
+
+```python
+reference_detections = [[[0, 0, 2, 2, 7]]]
+predicted_detections = [[[1, 1, 3, 3, 7], [0, 0, 2, 2, 8]]]
+rustscore.torchmetrics_generalized_intersection_over_union(reference_detections=reference_detections, predicted_detections=predicted_detections, class_metrics=True)
+```
+
+```r
+reference_detections <- list(list(list(0, 0, 2, 2, 7)))
+predicted_detections <- list(list(list(1, 1, 3, 3, 7), list(0, 0, 2, 2, 8)))
+rustscore::torchmetrics_generalized_intersection_over_union(reference_detections = reference_detections, predicted_detections = predicted_detections, class_metrics = TRUE)
+```
+
+Expected result is `[[giou, giou/cl_7, giou/cl_8], [-0.079365079, -0.079365079, 0]]`.
+
+### torchmetrics_distance_intersection_over_union
+
+Each image is a list of rows holding four box coordinates and an integer class label. Supply aligned image lists. Positive-area boxes accept xyxy, xywh, or cxcywh. Use respect_labels to keep only matches between equal labels. An optional iou_threshold filters pair scores. The result is the mean over eligible pairs, or zero when none qualify. With class_metrics=True, receive parallel lists of score names and values, including per-class means grouped by the reference label. Empty prediction images contribute zero entries. Per-class reports require reference labels when an image has predictions.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>DIoU</mo><mo>&#x0003D;</mo><mo>IoU</mo><mo>&#x02212;</mo><mfrac><mrow><mo fence="false" stretchy="false">&#x02016;</mo><msub><mi>c</mi><mi>A</mi></msub><mo>&#x02212;</mo><msub><mi>c</mi><mi>B</mi></msub><msubsup><mo fence="false" stretchy="false">&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup></mrow><mrow><msubsup><mi>d</mi><mi>C</mi><mn>2</mn></msubsup></mrow></mfrac></mrow></math></div>
+
+`torchmetrics_distance_intersection_over_union(reference_detections, predicted_detections, *, box_format='xyxy', iou_threshold=None, class_metrics=False, respect_labels=True)`
+
+```python
+reference_detections = [[[0, 0, 2, 2, 7]]]
+predicted_detections = [[[1, 1, 3, 3, 7], [0, 0, 2, 2, 8]]]
+rustscore.torchmetrics_distance_intersection_over_union(reference_detections=reference_detections, predicted_detections=predicted_detections, class_metrics=True)
+```
+
+```r
+reference_detections <- list(list(list(0, 0, 2, 2, 7)))
+predicted_detections <- list(list(list(1, 1, 3, 3, 7), list(0, 0, 2, 2, 8)))
+rustscore::torchmetrics_distance_intersection_over_union(reference_detections = reference_detections, predicted_detections = predicted_detections, class_metrics = TRUE)
+```
+
+Expected result is `[[diou, diou/cl_7, diou/cl_8], [0.031746032, 0.031746032, 0]]`.
+
+### torchmetrics_complete_intersection_over_union
+
+Each image is a list of rows holding four box coordinates and an integer class label. Supply aligned image lists. Positive-area boxes accept xyxy, xywh, or cxcywh. Use respect_labels to keep only matches between equal labels. An optional iou_threshold filters pair scores. The result is the mean over eligible pairs, or zero when none qualify. With class_metrics=True, receive parallel lists of score names and values, including per-class means grouped by the reference label. Empty prediction images contribute zero entries. Per-class reports require reference labels when an image has predictions.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>CIoU</mo><mo>&#x0003D;</mo><mo>DIoU</mo><mo>&#x02212;</mo><mfrac><mrow><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mo>IoU</mo><mo>&#x0002B;</mo><mi>v</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>v</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>4</mn></mrow><mrow><msup><mi>&#x003C0;</mi><mn>2</mn></msup></mrow></mfrac><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>arctan</mi><mfrac><mrow><msub><mi>w</mi><mi>A</mi></msub></mrow><mrow><msub><mi>h</mi><mi>A</mi></msub></mrow></mfrac><mo>&#x02212;</mo><mi>arctan</mi><mfrac><mrow><msub><mi>w</mi><mi>B</mi></msub></mrow><mrow><msub><mi>h</mi><mi>B</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup></mrow></math></div>
+
+`torchmetrics_complete_intersection_over_union(reference_detections, predicted_detections, *, box_format='xyxy', iou_threshold=None, class_metrics=False, respect_labels=True)`
+
+```python
+reference_detections = [[[0, 0, 2, 2, 7]]]
+predicted_detections = [[[1, 1, 3, 3, 7], [0, 0, 2, 2, 8]]]
+rustscore.torchmetrics_complete_intersection_over_union(reference_detections=reference_detections, predicted_detections=predicted_detections, class_metrics=True)
+```
+
+```r
+reference_detections <- list(list(list(0, 0, 2, 2, 7)))
+predicted_detections <- list(list(list(1, 1, 3, 3, 7), list(0, 0, 2, 2, 8)))
+rustscore::torchmetrics_complete_intersection_over_union(reference_detections = reference_detections, predicted_detections = predicted_detections, class_metrics = TRUE)
+```
+
+Expected result is `[[ciou, ciou/cl_7, ciou/cl_8], [0.031746032, 0.031746032, 0]]`.
 
 ## Shape comparison
 
@@ -8290,7 +8686,7 @@ Expected result is `-8.2871464`.
 
 ### short_time_objective_intelligibility
 
-Resample the aligned waveforms to 10 kHz, remove silent reference frames, and compare 30-frame third-octave envelopes after normalization and clipping. Waveform time is the final axis. Signals with fewer than 30 analysis frames return 1e-5, as in this example. This release implements classical STOI. Extended STOI is pending.
+Resample the aligned waveforms to 10 kHz, remove silent reference frames, and compare 30-frame third-octave envelopes after normalization and clipping. Waveform time is the final axis. Signals with fewer than 30 analysis frames return 1e-5. The extended normalization is available as extended_short_time_objective_intelligibility.
 
 <div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">I</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>J</mi><mi>M</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>J</mi></munderover><munderover><mo>&#x02211;</mo><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>M</mi></munderover><mo>corr</mo><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>j</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub><mo>&#x0002C;</mo><msub><mover><mi>y</mi><mo>&#x0007E;</mo></mover><mrow><mi>j</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
@@ -8311,6 +8707,78 @@ rustscore::short_time_objective_intelligibility(reference_signal = reference_sig
 ```
 
 Expected result is `1e-05`.
+
+### extended_short_time_objective_intelligibility
+
+Resample aligned waveforms to 10 kHz and remove silent reference frames. In each 30-frame third-octave segment, center and normalize each frequency band across time, then each frame across bands. Average the inner products of normalized frames. A zero-norm row or column contributes zero under the deterministic policy. Pystoi adds random jitter at machine-epsilon scale, which can change scores on degenerate windows. Fewer than 30 analysis frames return 1e-5. Waveform time is the final axis.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">I</mi></mrow><mo>&#x0003D;</mo><mfrac><mn>1</mn><mrow><mi>J</mi><mi>T</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>J</mi></mrow></munderover><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>T</mi></mrow></munderover><mi>&#x027E8;</mi><msub><mover><mrow><mi>X</mi></mrow><mo stretchy="false">&#x0007E;</mo></mover><mrow><mi>j</mi><mi>t</mi></mrow></msub><mo>&#x0002C;</mo><msub><mover><mrow><mi>Y</mi></mrow><mo stretchy="false">&#x0007E;</mo></mover><mrow><mi>j</mi><mi>t</mi></mrow></msub><mi>&#x027E9;</mi><mo>&#x0002C;</mo><mspace width="1em" /><mi>T</mi><mo>&#x0003D;</mo><mn>30</mn></mrow></math></div>
+
+`extended_short_time_objective_intelligibility(reference_signal, estimated_signal, *, fs, reduction='none')`
+
+Aliases include `estoi`.
+
+```python
+reference_signal = [0, 0.5, -0.4, 0.3, 0]
+estimated_signal = [0, 0.4, -0.3, 0.2, 0]
+rustscore.extended_short_time_objective_intelligibility(reference_signal=reference_signal, estimated_signal=estimated_signal, fs=10000)
+```
+
+```r
+reference_signal <- c(0, 0.5, -0.4, 0.3, 0)
+estimated_signal <- c(0, 0.4, -0.3, 0.2, 0)
+rustscore::extended_short_time_objective_intelligibility(reference_signal = reference_signal, estimated_signal = estimated_signal, fs = 10000)
+```
+
+Expected result is `1e-05`.
+
+### dnsmos_p835_postprocess
+
+Apply the standard or personalized TorchMetrics calibration polynomial to each raw P.835 signal, background, and overall score. Average the calibrated scores across windows and include the mean of the P.808 scores unchanged. Return [P.808, signal, background, overall]. P.835 must have the P.808 shape followed by a final axis of length three. The last P.808 axis indexes windows and preceding axes index independent utterances. This entry point takes model outputs. Waveform preprocessing and model inference belong to the full DNSMOS metric.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>s</mi><mi>c</mi></msub><mo>&#x0003D;</mo><mfrac><mn>1</mn><mi>W</mi></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>W</mi></mrow></munderover><msub><mi>f</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>f</mi><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">.808</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>x</mi></mrow></math></div>
+
+`dnsmos_p835_postprocess(p808_scores, p835_scores, *, personalized=False)`
+
+```python
+p808_scores = [2, 3.5, 4]
+p835_scores = [[2.2, 1.1, 2.6], [3.8, 4.2, 3.1], [4.6, 2.3, 4.4]]
+rustscore.dnsmos_p835_postprocess(p808_scores=p808_scores, p835_scores=p835_scores)
+```
+
+```r
+p808_scores <- c(2, 3.5, 4)
+p835_scores <- matrix(c(2.2, 1.1, 2.6, 3.8, 4.2, 3.1, 4.6, 2.3, 4.4), nrow = 3, byrow = TRUE)
+rustscore::dnsmos_p835_postprocess(p808_scores = p808_scores, p835_scores = p835_scores)
+```
+
+Expected result is `[3.1666667, 3.1869238, 2.6209853, 2.9955588]`.
+
+### speech_reverberation_modulation_energy_ratio
+
+Apply four second-order gammatone sections to each acoustic channel, then take its Hilbert envelope and filter it into eight modulation bands. Average squared windowed modulation amplitudes across 256 ms frames with a 64 ms hop. The first four bands form the numerator. The denominator includes higher bands selected by the acoustic channels containing 90% of modulation energy. Set norm=True for 30 dB energy normalization. The default max_cf is 128 Hz with norm=False and 30 Hz with norm=True, following the executable reference. The time-domain path uses fast=False. Waveform time is the final axis. A single waveform returns a one-element score vector.
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><msubsup><mo>&#x02211;</mo><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mn>4</mn></mrow></msubsup><msub><mover><mi>E</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi>c</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><msubsup><mo>&#x02211;</mo><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>5</mn></mrow><mrow><msup><mi>m</mi><mo>&#x0002A;</mo></msup></mrow></msubsup><msub><mover><mi>E</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi>c</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub></mrow></mfrac></mrow></math></div>
+
+`speech_reverberation_modulation_energy_ratio(waveform, fs, *, n_cochlear_filters=23, low_freq=125, min_cf=4, max_cf=None, norm=False, fast=False)`
+
+Aliases include `srmr`.
+
+```python
+waveform = [-0.24454365079365079, -0.2261904761904762, -0.2078373015873016, -0.18948412698412698, -0.17113095238095238, -0.1527777777777778, -0.13442460317460317, -0.11607142857142858, -0.09771825396825397, -0.07936507936507936, -0.06101190476190476, -0.04265873015873016, -0.024305555555555556, -0.005952380952380952, 0.01240079365079365, 0.030753968253968252, 0.049107142857142856, 0.06746031746031746, 0.08581349206349206, 0.10416666666666667, 0.12251984126984126, 0.14087301587301587, 0.15922619047619047, 0.1775793650793651, 0.19593253968253968, 0.21428571428571427, 0.2326388888888889, -0.24950396825396826, -0.23115079365079366, -0.21279761904761904, -0.19444444444444445, -0.17609126984126985, -0.15773809523809523, -0.13938492063492064, -0.12103174603174603, -0.10267857142857142, -0.08432539682539683, -0.06597222222222222, -0.047619047619047616, -0.029265873015873016, -0.010912698412698412, 0.00744047619047619, 0.025793650793650792, 0.0441468253968254, 0.0625, 0.08085317460317461, 0.0992063492063492, 0.11755952380952381]
+fs = 125
+rustscore.speech_reverberation_modulation_energy_ratio(waveform=waveform, fs=fs, n_cochlear_filters=4, low_freq=15, min_cf=2, max_cf=16)
+```
+
+```r
+waveform <- c(-0.24454365079365079, -0.2261904761904762, -0.2078373015873016, -0.18948412698412698, -0.17113095238095238, -0.1527777777777778, -0.13442460317460317, -0.11607142857142858, -0.09771825396825397, -0.07936507936507936, -0.06101190476190476, -0.04265873015873016, -0.024305555555555556, -0.005952380952380952, 0.01240079365079365, 0.030753968253968252, 0.049107142857142856, 0.06746031746031746, 0.08581349206349206, 0.10416666666666667, 0.12251984126984126, 0.14087301587301587, 0.15922619047619047, 0.1775793650793651, 0.19593253968253968, 0.21428571428571427, 0.2326388888888889, -0.24950396825396826, -0.23115079365079366, -0.21279761904761904, -0.19444444444444445, -0.17609126984126985, -0.15773809523809523, -0.13938492063492064, -0.12103174603174603, -0.10267857142857142, -0.08432539682539683, -0.06597222222222222, -0.047619047619047616, -0.029265873015873016, -0.010912698412698412, 0.00744047619047619, 0.025793650793650792, 0.0441468253968254, 0.0625, 0.08085317460317461, 0.0992063492063492, 0.11755952380952381)
+fs <- 125
+rustscore::speech_reverberation_modulation_energy_ratio(waveform = waveform, fs = fs, n_cochlear_filters = 4, low_freq = 15, min_cf = 2, max_cf = 16)
+```
+
+Expected result is `[0.58910536]`.
+
+The absolute tolerance for this example is `1e-08`.
 
 ## Generation evaluation
 

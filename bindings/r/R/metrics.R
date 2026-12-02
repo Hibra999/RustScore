@@ -1670,3 +1670,85 @@ sklearn_max_error <- function(y_true, y_pred) {
 sklearn_mean_pinball_loss <- function(y_true, y_pred, sample_weight=NULL, alpha=0.5, multioutput="uniform_average") {
   score_metric("regression", "sklearn_mean_pinball_loss", y_true, y_pred, list(sample_weight = sample_weight, alpha = alpha, multioutput = multioutput))
 }
+
+extended_short_time_objective_intelligibility <- function(reference_signal, estimated_signal, fs, reduction="none") {
+  score_metric("audio", "extended_short_time_objective_intelligibility", reference_signal, estimated_signal, list(fs = fs, reduction = reduction))
+}
+estoi <- extended_short_time_objective_intelligibility
+
+dnsmos_p835_postprocess <- function(p808_scores, p835_scores, personalized=FALSE) {
+  score_metric("audio", "dnsmos_p835_postprocess", p808_scores, p835_scores, list(personalized = personalized))
+}
+
+sklearn_precision_score <- function(y_true, y_pred, labels=NULL, pos_label=1, average="binary", sample_weight=NULL, zero_division="warn") {
+  score_metric("classification", "sklearn_precision_score", y_true, y_pred, list(labels = labels, pos_label = pos_label, average = average, sample_weight = sample_weight, zero_division = zero_division))
+}
+
+sklearn_recall_score <- function(y_true, y_pred, labels=NULL, pos_label=1, average="binary", sample_weight=NULL, zero_division="warn") {
+  score_metric("classification", "sklearn_recall_score", y_true, y_pred, list(labels = labels, pos_label = pos_label, average = average, sample_weight = sample_weight, zero_division = zero_division))
+}
+
+sklearn_f1_score <- function(y_true, y_pred, labels=NULL, pos_label=1, average="binary", sample_weight=NULL, zero_division="warn") {
+  score_metric("classification", "sklearn_f1_score", y_true, y_pred, list(labels = labels, pos_label = pos_label, average = average, sample_weight = sample_weight, zero_division = zero_division))
+}
+
+sklearn_fbeta_score <- function(y_true, y_pred, beta, labels=NULL, pos_label=1, average="binary", sample_weight=NULL, zero_division="warn") {
+  score_metric("classification", "sklearn_fbeta_score", y_true, y_pred, list(beta = beta, labels = labels, pos_label = pos_label, average = average, sample_weight = sample_weight, zero_division = zero_division))
+}
+
+sklearn_jaccard_score <- function(y_true, y_pred, labels=NULL, pos_label=1, average="binary", sample_weight=NULL, zero_division="warn") {
+  score_metric("classification", "sklearn_jaccard_score", y_true, y_pred, list(labels = labels, pos_label = pos_label, average = average, sample_weight = sample_weight, zero_division = zero_division))
+}
+
+sklearn_balanced_accuracy_score <- function(y_true, y_pred, sample_weight=NULL, adjusted=FALSE) {
+  score_metric("classification", "sklearn_balanced_accuracy_score", y_true, y_pred, list(sample_weight = sample_weight, adjusted = adjusted))
+}
+
+sklearn_hamming_loss <- function(y_true, y_pred, sample_weight=NULL) {
+  score_metric("classification", "sklearn_hamming_loss", y_true, y_pred, list(sample_weight = sample_weight))
+}
+
+sklearn_cohen_kappa_score <- function(y1, y2, labels=NULL, weights=NULL, sample_weight=NULL, replace_undefined_by=NULL) {
+  score_metric("classification", "sklearn_cohen_kappa_score", y1, y2, list(labels = labels, weights = weights, sample_weight = sample_weight, replace_undefined_by = replace_undefined_by))
+}
+
+sklearn_matthews_corrcoef <- function(y_true, y_pred, sample_weight=NULL) {
+  score_metric("classification", "sklearn_matthews_corrcoef", y_true, y_pred, list(sample_weight = sample_weight))
+}
+
+sklearn_confusion_matrix <- function(y_true, y_pred, labels=NULL, sample_weight=NULL, normalize=NULL) {
+  score_metric("classification", "sklearn_confusion_matrix", y_true, y_pred, list(labels = labels, sample_weight = sample_weight, normalize = normalize))
+}
+
+sklearn_log_loss <- function(y_true, y_proba, normalize=TRUE, sample_weight=NULL, labels=NULL) {
+  score_metric("classification", "sklearn_log_loss", y_true, y_proba, list(normalize = normalize, sample_weight = sample_weight, labels = labels))
+}
+
+torchmetrics_intersection_over_union <- function(reference_detections, predicted_detections, box_format="xyxy", iou_threshold=NULL, class_metrics=FALSE, respect_labels=TRUE) {
+  score_metric("detection", "torchmetrics_intersection_over_union", reference_detections, predicted_detections, list(box_format = box_format, iou_threshold = iou_threshold, class_metrics = class_metrics, respect_labels = respect_labels), nested = TRUE)
+}
+
+torchmetrics_generalized_intersection_over_union <- function(reference_detections, predicted_detections, box_format="xyxy", iou_threshold=NULL, class_metrics=FALSE, respect_labels=TRUE) {
+  score_metric("detection", "torchmetrics_generalized_intersection_over_union", reference_detections, predicted_detections, list(box_format = box_format, iou_threshold = iou_threshold, class_metrics = class_metrics, respect_labels = respect_labels), nested = TRUE)
+}
+
+torchmetrics_distance_intersection_over_union <- function(reference_detections, predicted_detections, box_format="xyxy", iou_threshold=NULL, class_metrics=FALSE, respect_labels=TRUE) {
+  score_metric("detection", "torchmetrics_distance_intersection_over_union", reference_detections, predicted_detections, list(box_format = box_format, iou_threshold = iou_threshold, class_metrics = class_metrics, respect_labels = respect_labels), nested = TRUE)
+}
+
+torchmetrics_complete_intersection_over_union <- function(reference_detections, predicted_detections, box_format="xyxy", iou_threshold=NULL, class_metrics=FALSE, respect_labels=TRUE) {
+  score_metric("detection", "torchmetrics_complete_intersection_over_union", reference_detections, predicted_detections, list(box_format = box_format, iou_threshold = iou_threshold, class_metrics = class_metrics, respect_labels = respect_labels), nested = TRUE)
+}
+
+evaluate_mape <- function(y_true, y_pred, sample_weight=NULL, multioutput="uniform_average") {
+  score_metric("regression", "evaluate_mape", y_true, y_pred, list(sample_weight = sample_weight, multioutput = multioutput))
+}
+
+evaluate_r_squared <- function(y_true, y_pred) {
+  score_metric("regression", "evaluate_r_squared", y_true, y_pred, list())
+}
+
+speech_reverberation_modulation_energy_ratio <- function(waveform, fs, n_cochlear_filters=23, low_freq=125, min_cf=4, max_cf=NULL, norm=FALSE, fast=FALSE) {
+  score_metric("audio", "speech_reverberation_modulation_energy_ratio", waveform, fs, list(n_cochlear_filters = n_cochlear_filters, low_freq = low_freq, min_cf = min_cf, max_cf = max_cf, norm = norm, fast = fast))
+}
+srmr <- speech_reverberation_modulation_energy_ratio

@@ -6,6 +6,9 @@ use rustscore_core::{
 };
 use std::collections::BTreeSet;
 
+#[path = "classification_sklearn.rs"]
+mod sklearn;
+
 pub fn supports_name(name: &str) -> bool {
     matches!(
         name,
@@ -14,7 +17,7 @@ pub fn supports_name(name: &str) -> bool {
             | "multilabel_confusion_matrix"
             | "precision_recall_fscore_support"
             | "classification_report"
-    )
+    ) || sklearn::supports_name(name)
 }
 
 pub(super) fn weights(options: &Options<'_>) -> Result<Option<Vec<f64>>> {
@@ -176,25 +179,16 @@ fn report(
     ]))
 }
 
-fn prf(
-    data: &PairData,
-    labels: Option<&[i64]>,
-    weights: Option<&[f64]>,
-    options: &Options<'_>,
-) -> Result<Value> {
-    let average = match options.text("average", "none")? {
+fn evaluation_average(data: &PairData, average: &str, positive: &Value) -> Result<Average> {
+    Ok(match average {
         "none" => Average::PerClass,
         "micro" => Average::Micro,
         "macro" => Average::Macro,
         "weighted" => Average::Weighted,
         "samples" => Average::Samples,
         "binary" => {
-            let pos = match options.get("pos_label") {
-                Value::Null => &Value::Integer(1),
-                value => value,
-            };
             let event = match data {
-                PairData::Labels(_, _, encoding) => encoding.encode(pos).unwrap_or(-1),
+                PairData::Labels(_, _, encoding) => encoding.encode(positive).unwrap_or(-1),
                 PairData::Indicators(..) => -1,
             };
             Average::Binary(event)
@@ -204,7 +198,20 @@ fn prf(
                 "average must be none, binary, micro, macro, weighted, or samples",
             ))
         }
+    })
+}
+
+fn prf(
+    data: &PairData,
+    labels: Option<&[i64]>,
+    weights: Option<&[f64]>,
+    options: &Options<'_>,
+) -> Result<Value> {
+    let positive = match options.get("pos_label") {
+        Value::Null => &Value::Integer(1),
+        value => value,
     };
+    let average = evaluation_average(data, options.text("average", "none")?, positive)?;
     let beta = match options.get("beta") {
         Value::Float(value) if *value == f64::INFINITY => *value,
         _ => options.number("beta", 1.0)?,
@@ -276,6 +283,9 @@ pub fn evaluate(
     y_pred: &Value,
     options: &Options<'_>,
 ) -> Result<Value> {
+    if sklearn::supports_name(name) {
+        return sklearn::evaluate(name, y_true, y_pred, options);
+    }
     let weights = weights(options)?;
     let labels = match options.get("labels") {
         Value::Null => None,

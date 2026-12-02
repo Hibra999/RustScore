@@ -482,6 +482,28 @@
 \alias{sklearn_mean_tweedie_deviance}
 \alias{sklearn_max_error}
 \alias{sklearn_mean_pinball_loss}
+\alias{extended_short_time_objective_intelligibility}
+\alias{estoi}
+\alias{dnsmos_p835_postprocess}
+\alias{sklearn_precision_score}
+\alias{sklearn_recall_score}
+\alias{sklearn_f1_score}
+\alias{sklearn_fbeta_score}
+\alias{sklearn_jaccard_score}
+\alias{sklearn_balanced_accuracy_score}
+\alias{sklearn_hamming_loss}
+\alias{sklearn_cohen_kappa_score}
+\alias{sklearn_matthews_corrcoef}
+\alias{sklearn_confusion_matrix}
+\alias{sklearn_log_loss}
+\alias{torchmetrics_intersection_over_union}
+\alias{torchmetrics_generalized_intersection_over_union}
+\alias{torchmetrics_distance_intersection_over_union}
+\alias{torchmetrics_complete_intersection_over_union}
+\alias{evaluate_mape}
+\alias{evaluate_r_squared}
+\alias{speech_reverberation_modulation_energy_ratio}
+\alias{srmr}
 \title{Model evaluation metrics}
 \description{Evaluate machine-learning models using metrics implemented in Rust.}
 \usage{
@@ -1242,6 +1264,45 @@ sklearn_mean_tweedie_deviance(y_true, y_pred, sample_weight=NULL, power=0)
 sklearn_max_error(y_true, y_pred)
 sklearn_mean_pinball_loss(y_true, y_pred, sample_weight=NULL, alpha=0.5,
   multioutput="uniform_average")
+extended_short_time_objective_intelligibility(reference_signal, estimated_signal, fs,
+  reduction="none")
+estoi(reference_signal, estimated_signal, fs, reduction="none")
+dnsmos_p835_postprocess(p808_scores, p835_scores, personalized=FALSE)
+sklearn_precision_score(y_true, y_pred, labels=NULL, pos_label=1, average="binary",
+  sample_weight=NULL, zero_division="warn")
+sklearn_recall_score(y_true, y_pred, labels=NULL, pos_label=1, average="binary",
+  sample_weight=NULL, zero_division="warn")
+sklearn_f1_score(y_true, y_pred, labels=NULL, pos_label=1, average="binary",
+  sample_weight=NULL, zero_division="warn")
+sklearn_fbeta_score(y_true, y_pred, beta, labels=NULL, pos_label=1, average="binary",
+  sample_weight=NULL, zero_division="warn")
+sklearn_jaccard_score(y_true, y_pred, labels=NULL, pos_label=1, average="binary",
+  sample_weight=NULL, zero_division="warn")
+sklearn_balanced_accuracy_score(y_true, y_pred, sample_weight=NULL, adjusted=FALSE)
+sklearn_hamming_loss(y_true, y_pred, sample_weight=NULL)
+sklearn_cohen_kappa_score(y1, y2, labels=NULL, weights=NULL, sample_weight=NULL,
+  replace_undefined_by=NULL)
+sklearn_matthews_corrcoef(y_true, y_pred, sample_weight=NULL)
+sklearn_confusion_matrix(y_true, y_pred, labels=NULL, sample_weight=NULL,
+  normalize=NULL)
+sklearn_log_loss(y_true, y_proba, normalize=TRUE, sample_weight=NULL, labels=NULL)
+torchmetrics_intersection_over_union(reference_detections, predicted_detections,
+  box_format="xyxy", iou_threshold=NULL, class_metrics=FALSE, respect_labels=TRUE)
+torchmetrics_generalized_intersection_over_union(reference_detections,
+  predicted_detections, box_format="xyxy", iou_threshold=NULL, class_metrics=FALSE,
+  respect_labels=TRUE)
+torchmetrics_distance_intersection_over_union(reference_detections,
+  predicted_detections, box_format="xyxy", iou_threshold=NULL, class_metrics=FALSE,
+  respect_labels=TRUE)
+torchmetrics_complete_intersection_over_union(reference_detections,
+  predicted_detections, box_format="xyxy", iou_threshold=NULL, class_metrics=FALSE,
+  respect_labels=TRUE)
+evaluate_mape(y_true, y_pred, sample_weight=NULL, multioutput="uniform_average")
+evaluate_r_squared(y_true, y_pred)
+speech_reverberation_modulation_energy_ratio(waveform, fs, n_cochlear_filters=23,
+  low_freq=125, min_cf=4, max_cf=NULL, norm=FALSE, fast=FALSE)
+srmr(waveform, fs, n_cochlear_filters=23, low_freq=125, min_cf=4, max_cf=NULL,
+  norm=FALSE, fast=FALSE)
 }
 \arguments{
   \item{y_true}{Observed values or reference partition, mask, or image.}
@@ -1277,10 +1338,12 @@ sklearn_mean_pinball_loss(y_true, y_pred, sample_weight=NULL, alpha=0.5,
   \item{bias}{Metric-specific option described in the online reference.}
   \item{bias_correction}{Metric-specific option described in the online reference.}
   \item{block_size}{Metric-specific option described in the online reference.}
+  \item{box_format}{Metric-specific option described in the online reference.}
   \item{case_weights}{Metric-specific option described in the online reference.}
   \item{censoring_truth}{Metric-specific option described in the online reference.}
   \item{censoring_weights}{Metric-specific option described in the online reference.}
   \item{channel_axis}{Metric-specific option described in the online reference.}
+  \item{class_metrics}{Metric-specific option described in the online reference.}
   \item{coef}{Metric-specific option described in the online reference.}
   \item{coef0}{Metric-specific option described in the online reference.}
   \item{coefficients}{Metric-specific option described in the online reference.}
@@ -1306,6 +1369,7 @@ sklearn_mean_pinball_loss(y_true, y_pred, sample_weight=NULL, alpha=0.5,
   \item{eval_points}{Metric-specific option described in the online reference.}
   \item{event_level}{Metric-specific option described in the online reference.}
   \item{exponent}{Metric-specific option described in the online reference.}
+  \item{fast}{Metric-specific option described in the online reference.}
   \item{filter_length}{Metric-specific option described in the online reference.}
   \item{force}{Metric-specific option described in the online reference.}
   \item{force_finite}{Metric-specific option described in the online reference.}
@@ -1326,6 +1390,7 @@ sklearn_mean_pinball_loss(y_true, y_pred, sample_weight=NULL, alpha=0.5,
   \item{include_background}{Metric-specific option described in the online reference.}
   \item{indexes}{Metric-specific option described in the online reference.}
   \item{input_format}{Metric-specific option described in the online reference.}
+  \item{iou_threshold}{Metric-specific option described in the online reference.}
   \item{iou_thresholds}{Metric-specific option described in the online reference.}
   \item{is_binary}{Metric-specific option described in the online reference.}
   \item{is_multiclass}{Metric-specific option described in the online reference.}
@@ -1340,14 +1405,17 @@ sklearn_mean_pinball_loss(y_true, y_pred, sample_weight=NULL, alpha=0.5,
   \item{load_diag}{Metric-specific option described in the online reference.}
   \item{log_base}{Metric-specific option described in the online reference.}
   \item{log_prob}{Metric-specific option described in the online reference.}
+  \item{low_freq}{Metric-specific option described in the online reference.}
   \item{lower_discard}{Metric-specific option described in the online reference.}
   \item{lowercase}{Metric-specific option described in the online reference.}
+  \item{max_cf}{Metric-specific option described in the online reference.}
   \item{max_detections}{Metric-specific option described in the online reference.}
   \item{max_fpr}{Metric-specific option described in the online reference.}
   \item{max_k}{Metric-specific option described in the online reference.}
   \item{max_len}{Metric-specific option described in the online reference.}
   \item{method}{Metric-specific option described in the online reference.}
   \item{metric}{Metric-specific option described in the online reference.}
+  \item{min_cf}{Metric-specific option described in the online reference.}
   \item{min_len}{Metric-specific option described in the online reference.}
   \item{min_precision}{Metric-specific option described in the online reference.}
   \item{min_recall}{Metric-specific option described in the online reference.}
@@ -1364,6 +1432,7 @@ sklearn_mean_pinball_loss(y_true, y_pred, sample_weight=NULL, alpha=0.5,
   \item{n_bins}{Metric-specific option described in the online reference.}
   \item{n_char_order}{Metric-specific option described in the online reference.}
   \item{n_classes}{Metric-specific option described in the online reference.}
+  \item{n_cochlear_filters}{Metric-specific option described in the online reference.}
   \item{n_features}{Metric-specific option described in the online reference.}
   \item{n_gram}{Metric-specific option described in the online reference.}
   \item{n_word_order}{Metric-specific option described in the online reference.}
@@ -1389,6 +1458,7 @@ sklearn_mean_pinball_loss(y_true, y_pred, sample_weight=NULL, alpha=0.5,
   \item{per_class}{Metric-specific option described in the online reference.}
   \item{percentile}{Metric-specific option described in the online reference.}
   \item{periodicity}{Metric-specific option described in the online reference.}
+  \item{personalized}{Metric-specific option described in the online reference.}
   \item{pooling}{Metric-specific option described in the online reference.}
   \item{pos_label}{Metric-specific option described in the online reference.}
   \item{power}{Metric-specific option described in the online reference.}
@@ -1405,6 +1475,7 @@ sklearn_mean_pinball_loss(y_true, y_pred, sample_weight=NULL, alpha=0.5,
   \item{regressor_dataset}{Metric-specific option described in the online reference.}
   \item{relative}{Metric-specific option described in the online reference.}
   \item{replace_undefined_by}{Metric-specific option described in the online reference.}
+  \item{respect_labels}{Metric-specific option described in the online reference.}
   \item{return_contrast_sensitivity}{Metric-specific option described in the online reference.}
   \item{return_full_image}{Metric-specific option described in the online reference.}
   \item{return_index}{Metric-specific option described in the online reference.}
@@ -1481,6 +1552,8 @@ sklearn_mean_pinball_loss(y_true, y_pred, sample_weight=NULL, alpha=0.5,
   \item{lpips_distances}{Metric input described in the online reference.}
   \item{matrix}{Metric input described in the online reference.}
   \item{n_samples}{Metric input described in the online reference.}
+  \item{p808_scores}{Metric input described in the online reference.}
+  \item{p835_scores}{Metric input described in the online reference.}
   \item{pred_decision}{Metric input described in the online reference.}
   \item{predicted_detections}{Metric input described in the online reference.}
   \item{predicted_embeddings}{Metric input described in the online reference.}
@@ -1512,6 +1585,9 @@ sklearn_mean_pinball_loss(y_true, y_pred, sample_weight=NULL, alpha=0.5,
   \item{source_embeddings}{Metric input described in the online reference.}
   \item{target_embeddings}{Metric input described in the online reference.}
   \item{timesteps}{Metric input described in the online reference.}
+  \item{waveform}{Metric input described in the online reference.}
+  \item{y1}{Metric input described in the online reference.}
+  \item{y2}{Metric input described in the online reference.}
   \item{y_proba}{Metric input described in the online reference.}
 }
 \value{A numeric score, vector, or matrix, depending on the metric and its options.}

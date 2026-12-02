@@ -17,7 +17,9 @@ mod coco;
 mod comparison;
 mod correlation;
 mod detection;
+mod detection_batch;
 mod directional;
+mod dnsmos;
 mod evaluate_compat;
 mod fairness;
 mod fairness_torch;
@@ -46,6 +48,7 @@ mod segmentation;
 mod segmentation_batch;
 mod shape;
 mod sklearn_regression;
+mod srmr;
 mod stoi;
 mod survival;
 mod text;
@@ -288,6 +291,13 @@ pub fn evaluate(
         "audio" if name == "short_time_objective_intelligibility" => {
             stoi::evaluate(y_true, y_pred, options)
         }
+        "audio" if name == "extended_short_time_objective_intelligibility" => {
+            stoi::evaluate_extended(y_true, y_pred, options)
+        }
+        "audio" if name == "dnsmos_p835_postprocess" => dnsmos::evaluate(y_true, y_pred, options),
+        "audio" if name == "speech_reverberation_modulation_energy_ratio" => {
+            srmr::evaluate(y_true, y_pred, options)
+        }
         "audio" => audio::evaluate(name, y_true, y_pred, options),
         "benchmark" => benchmark::evaluate(name, y_true, y_pred, options),
         "classification" | "regression" if evaluate_compat::supports_name(name) => {
@@ -341,6 +351,9 @@ pub fn evaluate(
         }
         "clustering" => clustering::evaluate(name, y_true, y_pred, options),
         "comparison" => comparison::evaluate(name, y_true, y_pred, options),
+        "detection" if detection_batch::supports_name(name) => {
+            detection_batch::evaluate(name, y_true, y_pred, options)
+        }
         "detection" => detection::evaluate(name, y_true, y_pred, options),
         "fairness" => fairness::evaluate(name, y_true, y_pred, options),
         "forecasting"
