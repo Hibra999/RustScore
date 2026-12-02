@@ -83,6 +83,13 @@ class InstalledRustScore(unittest.TestCase):
             with self.subTest(function=function.__name__), self.assertRaises(ValueError):
                 function(truth, prediction, **options)
 
+    def test_pass_at_k_matches_small_combinations(self):
+        for attempts in range(1, 11):
+            for passed in range(attempts + 1):
+                for k in range(1, attempts + 1):
+                    expected = 1.0 - math.comb(attempts - passed, k) / math.comb(attempts, k)
+                    self.assert_result(rustscore.pass_at_k([passed], [attempts], k=k), expected)
+
     def test_multilabel_indicator_matrices(self):
         classification = rustscore.classification
         truth = [[True, False, True], [False, True, False]]

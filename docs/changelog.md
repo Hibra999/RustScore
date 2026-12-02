@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- Added edit distance, word and character error rates, information scores, exact match, BLEU, chrF, ROUGE, translation edit rate, and SQuAD evaluation.
+- Added SNR, scale-invariant and source-aggregated signal scores, filter-based SDR, and classical STOI.
+- Added perplexity, pass@k, distinct-n, and feature-based BERTScore and CLIP metrics.
+- Added documentation for text, audio, generation, and the conditions for reporting complete upstream coverage.
+
 ## 0.3.0
 
 - Added multiclass mean IoU and generalized Dice for index masks.

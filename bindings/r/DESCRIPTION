@@ -1,12 +1,12 @@
 Package: rustscore
 Title: Model Evaluation Metrics in Rust
-Version: 0.3.0
+Version: 0.4.0
 Authors@R: person("RustScore", "Maintainers", role = c("aut", "cre"),
     email = "Hibra999@users.noreply.github.com")
 Description: Model evaluation metrics for regression, classification,
     clustering, forecasting, fairness, survival analysis, segmentation,
-    image comparison, object detection, and video. Calculations use the
-    same Rust library as the RustScore Python package.
+    images, object detection, video, text, audio, and generation.
+    Calculations use the same Rust core as the RustScore Python package.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends: R (>= 4.4.0)
