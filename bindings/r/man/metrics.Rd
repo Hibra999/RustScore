@@ -307,6 +307,49 @@
 \alias{cluster_accuracy}
 \alias{consensus_score}
 \alias{expected_mutual_information}
+\alias{prediction_agreement}
+\alias{mcnemar_test}
+\alias{wilcoxon_signed_rank}
+\alias{pairwise_cosine_similarity}
+\alias{pairwise_euclidean_distance}
+\alias{pairwise_linear_similarity}
+\alias{pairwise_manhattan_distance}
+\alias{pairwise_minkowski_distance}
+\alias{binary_accuracy}
+\alias{binary_f1_score}
+\alias{binary_fbeta_score}
+\alias{binary_precision}
+\alias{binary_recall}
+\alias{binary_specificity}
+\alias{binary_hamming_distance}
+\alias{binary_jaccard_index}
+\alias{multiclass_accuracy}
+\alias{multiclass_f1_score}
+\alias{multiclass_fbeta_score}
+\alias{multiclass_precision}
+\alias{multiclass_recall}
+\alias{multiclass_specificity}
+\alias{multiclass_hamming_distance}
+\alias{multiclass_jaccard_index}
+\alias{multiclass_exact_match}
+\alias{multilabel_accuracy}
+\alias{multilabel_f1_score}
+\alias{multilabel_fbeta_score}
+\alias{multilabel_precision}
+\alias{multilabel_recall}
+\alias{multilabel_specificity}
+\alias{multilabel_hamming_distance}
+\alias{multilabel_jaccard_index}
+\alias{multilabel_exact_match}
+\alias{torchmetrics_mean_absolute_error}
+\alias{torchmetrics_mean_squared_error}
+\alias{torchmetrics_mean_squared_log_error}
+\alias{log_cosh_error}
+\alias{torchmetrics_mean_absolute_percentage_error}
+\alias{torchmetrics_cosine_similarity}
+\alias{torchmetrics_r2_score}
+\alias{torchmetrics_explained_variance}
+\alias{tweedie_deviance_score}
 \title{Model evaluation metrics}
 \description{Evaluate machine-learning models using metrics implemented in Rust.}
 \usage{
@@ -759,6 +802,76 @@ dunn_index(data, labels, p=2)
 cluster_accuracy(y_true, y_pred, num_classes=NULL)
 consensus_score(a, b, similarity="jaccard")
 expected_mutual_information(contingency, n_samples)
+prediction_agreement(prediction_a, prediction_b)
+mcnemar_test(prediction_a, prediction_b, references)
+wilcoxon_signed_rank(scores_a, scores_b)
+pairwise_cosine_similarity(x, y=NULL, reduction=NULL, zero_diagonal=NULL)
+pairwise_euclidean_distance(x, y=NULL, reduction=NULL, zero_diagonal=NULL)
+pairwise_linear_similarity(x, y=NULL, reduction=NULL, zero_diagonal=NULL)
+pairwise_manhattan_distance(x, y=NULL, reduction=NULL, zero_diagonal=NULL)
+pairwise_minkowski_distance(x, y=NULL, exponent=2, reduction=NULL,
+  zero_diagonal=NULL)
+binary_accuracy(y_true, y_pred, threshold=0.5, multidim_average="global",
+  ignore_index=NULL)
+binary_f1_score(y_true, y_pred, threshold=0.5, multidim_average="global",
+  ignore_index=NULL, zero_division=0)
+binary_fbeta_score(y_true, y_pred, beta, threshold=0.5, multidim_average="global",
+  ignore_index=NULL, zero_division=0)
+binary_precision(y_true, y_pred, threshold=0.5, multidim_average="global",
+  ignore_index=NULL, zero_division=0)
+binary_recall(y_true, y_pred, threshold=0.5, multidim_average="global",
+  ignore_index=NULL, zero_division=0)
+binary_specificity(y_true, y_pred, threshold=0.5, multidim_average="global",
+  ignore_index=NULL)
+binary_hamming_distance(y_true, y_pred, threshold=0.5, multidim_average="global",
+  ignore_index=NULL)
+binary_jaccard_index(y_true, y_pred, threshold=0.5, ignore_index=NULL,
+  zero_division=0)
+multiclass_accuracy(y_true, y_pred, num_classes=NULL, average="macro", top_k=1,
+  multidim_average="global", ignore_index=NULL)
+multiclass_f1_score(y_true, y_pred, num_classes, average="macro", top_k=1,
+  multidim_average="global", ignore_index=NULL, zero_division=0)
+multiclass_fbeta_score(y_true, y_pred, beta, num_classes, average="macro", top_k=1,
+  multidim_average="global", ignore_index=NULL, zero_division=0)
+multiclass_precision(y_true, y_pred, num_classes, average="macro", top_k=1,
+  multidim_average="global", ignore_index=NULL, zero_division=0)
+multiclass_recall(y_true, y_pred, num_classes, average="macro", top_k=1,
+  multidim_average="global", ignore_index=NULL, zero_division=0)
+multiclass_specificity(y_true, y_pred, num_classes, average="macro", top_k=1,
+  multidim_average="global", ignore_index=NULL)
+multiclass_hamming_distance(y_true, y_pred, num_classes, average="macro", top_k=1,
+  multidim_average="global", ignore_index=NULL)
+multiclass_jaccard_index(y_true, y_pred, num_classes, average="macro",
+  ignore_index=NULL, zero_division=0)
+multiclass_exact_match(y_true, y_pred, num_classes, multidim_average="global",
+  ignore_index=NULL)
+multilabel_accuracy(y_true, y_pred, num_labels, threshold=0.5, average="macro",
+  multidim_average="global", ignore_index=NULL)
+multilabel_f1_score(y_true, y_pred, num_labels, threshold=0.5, average="macro",
+  multidim_average="global", ignore_index=NULL, zero_division=0)
+multilabel_fbeta_score(y_true, y_pred, beta, num_labels, threshold=0.5,
+  average="macro", multidim_average="global", ignore_index=NULL, zero_division=0)
+multilabel_precision(y_true, y_pred, num_labels, threshold=0.5, average="macro",
+  multidim_average="global", ignore_index=NULL, zero_division=0)
+multilabel_recall(y_true, y_pred, num_labels, threshold=0.5, average="macro",
+  multidim_average="global", ignore_index=NULL, zero_division=0)
+multilabel_specificity(y_true, y_pred, num_labels, threshold=0.5, average="macro",
+  multidim_average="global", ignore_index=NULL)
+multilabel_hamming_distance(y_true, y_pred, num_labels, threshold=0.5,
+  average="macro", multidim_average="global", ignore_index=NULL)
+multilabel_jaccard_index(y_true, y_pred, num_labels, threshold=0.5, average="macro",
+  ignore_index=NULL, zero_division=0)
+multilabel_exact_match(y_true, y_pred, num_labels, threshold=0.5,
+  multidim_average="global", ignore_index=NULL)
+torchmetrics_mean_absolute_error(y_true, y_pred, num_outputs=1)
+torchmetrics_mean_squared_error(y_true, y_pred, squared=TRUE, num_outputs=1)
+torchmetrics_mean_squared_log_error(y_true, y_pred)
+log_cosh_error(y_true, y_pred)
+torchmetrics_mean_absolute_percentage_error(y_true, y_pred)
+torchmetrics_cosine_similarity(y_true, y_pred, reduction="sum")
+torchmetrics_r2_score(y_true, y_pred, adjusted=0, multioutput="uniform_average")
+torchmetrics_explained_variance(y_true, y_pred, multioutput="uniform_average")
+tweedie_deviance_score(y_true, y_pred, power=0.0)
 }
 \arguments{
   \item{y_true}{Observed values or reference partition, mask, or image.}
@@ -811,6 +924,7 @@ expected_mutual_information(contingency, n_samples)
   \item{estimate_quantile_levels}{Metric-specific option described in the online reference.}
   \item{estimator}{Metric-specific option described in the online reference.}
   \item{event_level}{Metric-specific option described in the online reference.}
+  \item{exponent}{Metric-specific option described in the online reference.}
   \item{filter_length}{Metric-specific option described in the online reference.}
   \item{from_logits}{Metric-specific option described in the online reference.}
   \item{fs}{Metric-specific option described in the online reference.}
@@ -850,6 +964,7 @@ expected_mutual_information(contingency, n_samples)
   \item{mode}{Metric-specific option described in the online reference.}
   \item{mouth_map}{Metric-specific option described in the online reference.}
   \item{multichannel}{Metric-specific option described in the online reference.}
+  \item{multidim_average}{Metric-specific option described in the online reference.}
   \item{multioutput}{Metric-specific option described in the online reference.}
   \item{n}{Metric-specific option described in the online reference.}
   \item{n_bins}{Metric-specific option described in the online reference.}
@@ -868,6 +983,7 @@ expected_mutual_information(contingency, n_samples)
   \item{normalization}{Metric-specific option described in the online reference.}
   \item{normalize}{Metric-specific option described in the online reference.}
   \item{num_classes}{Metric-specific option described in the online reference.}
+  \item{num_labels}{Metric-specific option described in the online reference.}
   \item{num_outputs}{Metric-specific option described in the online reference.}
   \item{p}{Metric-specific option described in the online reference.}
   \item{pairwise}{Metric-specific option described in the online reference.}
@@ -889,6 +1005,7 @@ expected_mutual_information(contingency, n_samples)
   \item{rec_thresholds}{Metric-specific option described in the online reference.}
   \item{reduction}{Metric-specific option described in the online reference.}
   \item{reference_weights}{Metric-specific option described in the online reference.}
+  \item{references}{Metric-specific option described in the online reference.}
   \item{relative}{Metric-specific option described in the online reference.}
   \item{replace_undefined_by}{Metric-specific option described in the online reference.}
   \item{return_index}{Metric-specific option described in the online reference.}
@@ -931,6 +1048,7 @@ expected_mutual_information(contingency, n_samples)
   \item{weights}{Metric-specific option described in the online reference.}
   \item{whitespace}{Metric-specific option described in the online reference.}
   \item{window_size}{Metric-specific option described in the online reference.}
+  \item{zero_diagonal}{Metric-specific option described in the online reference.}
   \item{zero_division}{Metric-specific option described in the online reference.}
   \item{zero_mean}{Metric-specific option described in the online reference.}
   \item{a}{Metric input described in the online reference.}
@@ -952,6 +1070,8 @@ expected_mutual_information(contingency, n_samples)
   \item{predicted_points}{Metric input described in the online reference.}
   \item{predicted_segments}{Metric input described in the online reference.}
   \item{predicted_vertices}{Metric input described in the online reference.}
+  \item{prediction_a}{Metric input described in the online reference.}
+  \item{prediction_b}{Metric input described in the online reference.}
   \item{prompt_embeddings}{Metric input described in the online reference.}
   \item{ranking_scores}{Metric input described in the online reference.}
   \item{ratings}{Metric input described in the online reference.}
@@ -964,6 +1084,8 @@ expected_mutual_information(contingency, n_samples)
   \item{reference_vertices}{Metric input described in the online reference.}
   \item{relevance}{Metric input described in the online reference.}
   \item{scores}{Metric input described in the online reference.}
+  \item{scores_a}{Metric input described in the online reference.}
+  \item{scores_b}{Metric input described in the online reference.}
   \item{source_embeddings}{Metric input described in the online reference.}
   \item{target_embeddings}{Metric input described in the online reference.}
   \item{y_proba}{Metric input described in the online reference.}

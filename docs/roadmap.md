@@ -9,6 +9,7 @@
 | 0.4.0 | Text, audio, and generation. |
 | 0.5.0 | Tabular metrics, nominal association, retrieval, and benchmark task scores. |
 | 0.6.0 | Classification reports, ranking curves, clustering scores, and regression distributions. |
+| 0.7.0 | TorchMetrics classification, regression, and pairwise variants, plus paired model comparisons. |
 | 1.0.0 | Verified coverage of the five frozen references and a stable Python and R API. |
 
 ## Coverage rules

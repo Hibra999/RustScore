@@ -10,9 +10,11 @@ mod classification_d2;
 mod classification_evaluation;
 mod classification_likelihood;
 pub mod classification_rates;
+mod classification_torch;
 mod clustering;
 mod clustering_extra;
 mod coco;
+mod comparison;
 mod correlation;
 mod detection;
 mod directional;
@@ -23,6 +25,7 @@ mod image;
 mod image_distribution;
 mod nominal;
 mod pairwise;
+mod pairwise_torch;
 mod panoptic;
 mod probability;
 mod ranking_extra;
@@ -38,6 +41,7 @@ mod text;
 mod text_overlap;
 mod text_ter;
 mod torch_regression;
+mod torch_regression_compat;
 mod video;
 mod vision;
 pub mod yardstick_numeric;
@@ -273,6 +277,9 @@ pub fn evaluate(
         }
         "audio" => audio::evaluate(name, y_true, y_pred, options),
         "benchmark" => benchmark::evaluate(name, y_true, y_pred, options),
+        "classification" if classification_torch::supports_name(name) => {
+            classification_torch::evaluate(name, y_true, y_pred, options)
+        }
         "classification" if classification_evaluation::supports_name(name) => {
             classification_evaluation::evaluate(name, y_true, y_pred, options)
         }
@@ -302,6 +309,7 @@ pub fn evaluate(
             clustering_extra::evaluate(name, y_true, y_pred, options)
         }
         "clustering" => clustering::evaluate(name, y_true, y_pred, options),
+        "comparison" => comparison::evaluate(name, y_true, y_pred, options),
         "detection" => detection::evaluate(name, y_true, y_pred, options),
         "fairness" => fairness::evaluate(name, y_true, y_pred, options),
         "forecasting"
@@ -319,6 +327,9 @@ pub fn evaluate(
         "image" => image::evaluate(name, y_true, y_pred, options),
         "multimodal" => generation::evaluate(name, y_true, y_pred, options),
         "nominal" => nominal::evaluate(name, y_true, y_pred, options),
+        "pairwise" if pairwise_torch::supports_name(name) => {
+            pairwise_torch::evaluate(name, y_true, y_pred, options)
+        }
         "pairwise" => pairwise::evaluate(name, y_true, y_pred, options),
         "ranking" if ranking_extra::supports_name(name) => {
             ranking_extra::evaluate(name, y_true, y_pred, options)
@@ -353,6 +364,9 @@ pub fn evaluate(
         }
         "regression" if torch_regression::supports_name(name) => {
             torch_regression::evaluate(name, y_true, y_pred, options)
+        }
+        "regression" if torch_regression_compat::supports_name(name) => {
+            torch_regression_compat::evaluate(name, y_true, y_pred, options)
         }
         "regression" if yardstick_numeric::supports_name(name) => {
             yardstick_numeric::evaluate(name, y_true, y_pred, options)

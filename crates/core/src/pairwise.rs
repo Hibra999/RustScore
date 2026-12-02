@@ -2,6 +2,8 @@
 
 use crate::{MetricError, Result};
 
+pub mod torch;
+
 type Rows = [Vec<f64>];
 
 struct Matrices<'a> {
