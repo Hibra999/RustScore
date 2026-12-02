@@ -3,6 +3,8 @@ use rustscore_core::classification::{self, Average, Score};
 use rustscore_core::{correlation, text_overlap, MetricError, Result};
 use std::collections::BTreeMap;
 
+mod task_extensions;
+
 pub fn evaluate(
     name: &str,
     y_true: &Value,
@@ -11,6 +13,10 @@ pub fn evaluate(
 ) -> Result<Value> {
     let task = options.get("task").text()?;
     match (name, task) {
+        ("indic_glue_score", "cvit-mkb-clsr") => return task_extensions::indic(y_true, y_pred),
+        ("xtreme_s_score", "fleurs-asr" | "mls" | "voxpopuli" | "babel" | "covost2") => {
+            return task_extensions::speech(task, y_true, y_pred, options);
+        }
         ("glue_score", "stsb") => {
             let truth = y_true.numbers()?;
             let predictions = y_pred.numbers()?;

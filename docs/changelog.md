@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0
+
+- Added batch Dice, generalized Dice, and mean IoU with class-index and one-hot masks.
+- Added task-based probability metrics, binary fairness reports, and scikit-learn regression variants.
+- Extended IndicGLUE and XTREME-S with image–text retrieval precision, ASR error rates, and CoVoST2 BLEU.
+
 ## 0.10.0
 
 - Added TorchMetrics classification counts, kappa, confusion matrices, and negative predictive value.

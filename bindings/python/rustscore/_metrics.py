@@ -825,9 +825,9 @@ def indic_glue_score(y_true, y_pred, *, task):
     """Compute the indic glue task scores."""
     return _score('benchmark', 'indic_glue_score', y_true, y_pred, task=task)
 
-def xtreme_s_score(y_true, y_pred, *, task):
+def xtreme_s_score(y_true, y_pred, *, task, concatenate_texts=False, smooth_method='exp', smooth_value=None, force=False, lowercase=False, tokenize=None, use_effective_order=False):
     """Compute the xtreme s task scores."""
-    return _score('benchmark', 'xtreme_s_score', y_true, y_pred, task=task)
+    return _score('benchmark', 'xtreme_s_score', y_true, y_pred, task=task, concatenate_texts=concatenate_texts, smooth_method=smooth_method, smooth_value=smooth_value, force=force, lowercase=lowercase, tokenize=tokenize, use_effective_order=use_effective_order)
 
 def relative_absolute_error(y_true, y_pred, *, sample_weights=None):
     """Absolute error relative to the mean-reference predictor."""
@@ -1645,6 +1645,118 @@ def meteor(references, predictions, *, alpha=0.9, beta=3, gamma=0.5, stem_pairs=
     """METEOR for tokenized text with explicit lexical mappings."""
     return _score('text', 'meteor', references, predictions, alpha=alpha, beta=beta, gamma=gamma, stem_pairs=stem_pairs, synonym_pairs=synonym_pairs)
 
+def binary_groups_stat_rates(y_true, y_pred, *, groups, num_groups, threshold=0.5, ignore_index=None):
+    """Confusion rates for each observed group."""
+    return _score('classification', 'binary_groups_stat_rates', y_true, y_pred, groups=groups, num_groups=num_groups, threshold=threshold, ignore_index=ignore_index)
+
+def binary_fairness(y_true, y_pred, *, groups, task='all', threshold=0.5, ignore_index=None):
+    """Binary demographic-parity and equal-opportunity ratios."""
+    return _score('classification', 'binary_fairness', y_true, y_pred, groups=groups, task=task, threshold=threshold, ignore_index=ignore_index)
+
+def auroc(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, average='macro', max_fpr=None, ignore_index=None):
+    """Area under the ROC curve by classification task."""
+    return _score('classification', 'auroc', y_true, y_pred, task=task, thresholds=thresholds, num_classes=num_classes, num_labels=num_labels, average=average, max_fpr=max_fpr, ignore_index=ignore_index)
+
+def average_precision(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, average='macro', ignore_index=None):
+    """Average precision by classification task."""
+    return _score('classification', 'average_precision', y_true, y_pred, task=task, thresholds=thresholds, num_classes=num_classes, num_labels=num_labels, average=average, ignore_index=ignore_index)
+
+def roc(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, average=None, ignore_index=None):
+    """ROC curve by classification task."""
+    return _score('classification', 'roc', y_true, y_pred, task=task, thresholds=thresholds, num_classes=num_classes, num_labels=num_labels, average=average, ignore_index=ignore_index)
+
+def torch_precision_recall_curve(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, average=None, ignore_index=None):
+    """TorchMetrics precision-recall curve by classification task."""
+    return _score('classification', 'torch_precision_recall_curve', y_true, y_pred, task=task, thresholds=thresholds, num_classes=num_classes, num_labels=num_labels, average=average, ignore_index=ignore_index)
+
+def calibration_error(y_true, y_pred, *, task, n_bins=15, norm='l1', num_classes=None, ignore_index=None):
+    """Calibration error by classification task."""
+    return _score('classification', 'calibration_error', y_true, y_pred, task=task, n_bins=n_bins, norm=norm, num_classes=num_classes, ignore_index=ignore_index)
+
+def eer(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, average=None, ignore_index=None):
+    """Equal error rate by classification task."""
+    return _score('classification', 'eer', y_true, y_pred, task=task, thresholds=thresholds, num_classes=num_classes, num_labels=num_labels, average=average, ignore_index=ignore_index)
+
+def logauc(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, fpr_range=[0.001, 0.1], average=None, ignore_index=None):
+    """Logarithmic ROC area by classification task."""
+    return _score('classification', 'logauc', y_true, y_pred, task=task, thresholds=thresholds, num_classes=num_classes, num_labels=num_labels, fpr_range=fpr_range, average=average, ignore_index=ignore_index)
+
+def precision_at_fixed_recall(y_true, y_pred, *, task, min_recall, thresholds=None, num_classes=None, num_labels=None, ignore_index=None):
+    """Precision at a minimum recall by classification task."""
+    return _score('classification', 'precision_at_fixed_recall', y_true, y_pred, task=task, min_recall=min_recall, thresholds=thresholds, num_classes=num_classes, num_labels=num_labels, ignore_index=ignore_index)
+
+def recall_at_fixed_precision(y_true, y_pred, *, task, min_precision, thresholds=None, num_classes=None, num_labels=None, ignore_index=None):
+    """Recall at a minimum precision by classification task."""
+    return _score('classification', 'recall_at_fixed_precision', y_true, y_pred, task=task, min_precision=min_precision, thresholds=thresholds, num_classes=num_classes, num_labels=num_labels, ignore_index=ignore_index)
+
+def sensitivity_at_specificity(y_true, y_pred, *, task, min_specificity, thresholds=None, num_classes=None, num_labels=None, ignore_index=None):
+    """Sensitivity at a minimum specificity by classification task."""
+    return _score('classification', 'sensitivity_at_specificity', y_true, y_pred, task=task, min_specificity=min_specificity, thresholds=thresholds, num_classes=num_classes, num_labels=num_labels, ignore_index=ignore_index)
+
+def specificity_at_sensitivity(y_true, y_pred, *, task, min_sensitivity, thresholds=None, num_classes=None, num_labels=None, ignore_index=None):
+    """Specificity at a minimum sensitivity by classification task."""
+    return _score('classification', 'specificity_at_sensitivity', y_true, y_pred, task=task, min_sensitivity=min_sensitivity, thresholds=thresholds, num_classes=num_classes, num_labels=num_labels, ignore_index=ignore_index)
+
+def torchmetrics_dice_score(reference_masks, predicted_masks, *, num_classes, include_background=True, average='macro', input_format='one-hot', aggregation_level='samplewise'):
+    """Compute Dice over batches of binary class channels or index masks."""
+    return _score('segmentation', 'torchmetrics_dice_score', reference_masks, predicted_masks, num_classes=num_classes, include_background=include_background, average=average, input_format=input_format, aggregation_level=aggregation_level)
+
+def torchmetrics_generalized_dice_score(reference_masks, predicted_masks, *, num_classes, include_background=True, per_class=False, weight_type='square', input_format='one-hot'):
+    """Compute class-volume-weighted Dice for each sample in a mask batch."""
+    return _score('segmentation', 'torchmetrics_generalized_dice_score', reference_masks, predicted_masks, num_classes=num_classes, include_background=include_background, per_class=per_class, weight_type=weight_type, input_format=input_format)
+
+def torchmetrics_mean_iou(reference_masks, predicted_masks, *, num_classes=None, include_background=True, per_class=False, input_format='one-hot'):
+    """Compute multiclass mean IoU for each item in a batch."""
+    return _score('segmentation', 'torchmetrics_mean_iou', reference_masks, predicted_masks, num_classes=num_classes, include_background=include_background, per_class=per_class, input_format=input_format)
+
+def sklearn_mean_absolute_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average'):
+    """Mean absolute error by output."""
+    return _score('regression', 'sklearn_mean_absolute_error', y_true, y_pred, sample_weight=sample_weight, multioutput=multioutput)
+
+def sklearn_mean_squared_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average'):
+    """Mean squared error by output."""
+    return _score('regression', 'sklearn_mean_squared_error', y_true, y_pred, sample_weight=sample_weight, multioutput=multioutput)
+
+def sklearn_root_mean_squared_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average'):
+    """Root mean squared error with output-first roots."""
+    return _score('regression', 'sklearn_root_mean_squared_error', y_true, y_pred, sample_weight=sample_weight, multioutput=multioutput)
+
+def sklearn_mean_absolute_percentage_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average'):
+    """Relative absolute percentage error with a float64 denominator floor."""
+    return _score('regression', 'sklearn_mean_absolute_percentage_error', y_true, y_pred, sample_weight=sample_weight, multioutput=multioutput)
+
+def sklearn_mean_squared_log_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average'):
+    """Mean squared error of log1p-transformed values."""
+    return _score('regression', 'sklearn_mean_squared_log_error', y_true, y_pred, sample_weight=sample_weight, multioutput=multioutput)
+
+def sklearn_root_mean_squared_log_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average'):
+    """Root mean squared logarithmic error with output-first roots."""
+    return _score('regression', 'sklearn_root_mean_squared_log_error', y_true, y_pred, sample_weight=sample_weight, multioutput=multioutput)
+
+def sklearn_median_absolute_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average'):
+    """Median absolute error by output."""
+    return _score('regression', 'sklearn_median_absolute_error', y_true, y_pred, sample_weight=sample_weight, multioutput=multioutput)
+
+def sklearn_r2_score(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average', force_finite=True):
+    """Coefficient of determination with scikit-learn finite-score behavior."""
+    return _score('regression', 'sklearn_r2_score', y_true, y_pred, sample_weight=sample_weight, multioutput=multioutput, force_finite=force_finite)
+
+def sklearn_explained_variance_score(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average', force_finite=True):
+    """Explained variance with scikit-learn finite-score behavior."""
+    return _score('regression', 'sklearn_explained_variance_score', y_true, y_pred, sample_weight=sample_weight, multioutput=multioutput, force_finite=force_finite)
+
+def sklearn_mean_tweedie_deviance(y_true, y_pred, *, sample_weight=None, power=0):
+    """Mean unit Tweedie deviance for one output."""
+    return _score('regression', 'sklearn_mean_tweedie_deviance', y_true, y_pred, sample_weight=sample_weight, power=power)
+
+def sklearn_max_error(y_true, y_pred):
+    """Maximum absolute residual for a single output."""
+    return _score('regression', 'sklearn_max_error', y_true, y_pred)
+
+def sklearn_mean_pinball_loss(y_true, y_pred, *, sample_weight=None, alpha=0.5, multioutput='uniform_average'):
+    """Mean pinball loss at a specified quantile."""
+    return _score('regression', 'sklearn_mean_pinball_loss', y_true, y_pred, sample_weight=sample_weight, alpha=alpha, multioutput=multioutput)
+
 __all__ = [
     'mean_absolute_error',
     'mean_squared_error',
@@ -2101,4 +2213,32 @@ __all__ = [
     'vmaf_from_features',
     'seqeval',
     'meteor',
+    'binary_groups_stat_rates',
+    'binary_fairness',
+    'auroc',
+    'average_precision',
+    'roc',
+    'torch_precision_recall_curve',
+    'calibration_error',
+    'eer',
+    'logauc',
+    'precision_at_fixed_recall',
+    'recall_at_fixed_precision',
+    'sensitivity_at_specificity',
+    'specificity_at_sensitivity',
+    'torchmetrics_dice_score',
+    'torchmetrics_generalized_dice_score',
+    'torchmetrics_mean_iou',
+    'sklearn_mean_absolute_error',
+    'sklearn_mean_squared_error',
+    'sklearn_root_mean_squared_error',
+    'sklearn_mean_absolute_percentage_error',
+    'sklearn_mean_squared_log_error',
+    'sklearn_root_mean_squared_log_error',
+    'sklearn_median_absolute_error',
+    'sklearn_r2_score',
+    'sklearn_explained_variance_score',
+    'sklearn_mean_tweedie_deviance',
+    'sklearn_max_error',
+    'sklearn_mean_pinball_loss',
 ]

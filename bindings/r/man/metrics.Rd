@@ -454,6 +454,34 @@
 \alias{vmaf_from_features}
 \alias{seqeval}
 \alias{meteor}
+\alias{binary_groups_stat_rates}
+\alias{binary_fairness}
+\alias{auroc}
+\alias{average_precision}
+\alias{roc}
+\alias{torch_precision_recall_curve}
+\alias{calibration_error}
+\alias{eer}
+\alias{logauc}
+\alias{precision_at_fixed_recall}
+\alias{recall_at_fixed_precision}
+\alias{sensitivity_at_specificity}
+\alias{specificity_at_sensitivity}
+\alias{torchmetrics_dice_score}
+\alias{torchmetrics_generalized_dice_score}
+\alias{torchmetrics_mean_iou}
+\alias{sklearn_mean_absolute_error}
+\alias{sklearn_mean_squared_error}
+\alias{sklearn_root_mean_squared_error}
+\alias{sklearn_mean_absolute_percentage_error}
+\alias{sklearn_mean_squared_log_error}
+\alias{sklearn_root_mean_squared_log_error}
+\alias{sklearn_median_absolute_error}
+\alias{sklearn_r2_score}
+\alias{sklearn_explained_variance_score}
+\alias{sklearn_mean_tweedie_deviance}
+\alias{sklearn_max_error}
+\alias{sklearn_mean_pinball_loss}
 \title{Model evaluation metrics}
 \description{Evaluate machine-learning models using metrics implemented in Rust.}
 \usage{
@@ -815,7 +843,9 @@ concordance_corrcoef(y_true, y_pred, sample=TRUE)
 glue_score(y_true, y_pred, task)
 super_glue_score(y_true, y_pred, task, question_ids=NULL)
 indic_glue_score(y_true, y_pred, task)
-xtreme_s_score(y_true, y_pred, task)
+xtreme_s_score(y_true, y_pred, task, concatenate_texts=FALSE, smooth_method="exp",
+  smooth_value=NULL, force=FALSE, lowercase=FALSE, tokenize=NULL,
+  use_effective_order=FALSE)
 relative_absolute_error(y_true, y_pred, sample_weights=NULL)
 rae(y_true, y_pred, sample_weights=NULL)
 rpd(y_true, y_pred, sample_weights=NULL)
@@ -1157,6 +1187,61 @@ seqeval(references, predictions, suffix=FALSE, scheme=NULL, mode=NULL,
   sample_weight=NULL, zero_division="warn")
 meteor(references, predictions, alpha=0.9, beta=3, gamma=0.5, stem_pairs=NULL,
   synonym_pairs=NULL)
+binary_groups_stat_rates(y_true, y_pred, groups, num_groups, threshold=0.5,
+  ignore_index=NULL)
+binary_fairness(y_true, y_pred, groups, task="all", threshold=0.5, ignore_index=NULL)
+auroc(y_true, y_pred, task, thresholds=NULL, num_classes=NULL, num_labels=NULL,
+  average="macro", max_fpr=NULL, ignore_index=NULL)
+average_precision(y_true, y_pred, task, thresholds=NULL, num_classes=NULL,
+  num_labels=NULL, average="macro", ignore_index=NULL)
+roc(y_true, y_pred, task, thresholds=NULL, num_classes=NULL, num_labels=NULL,
+  average=NULL, ignore_index=NULL)
+torch_precision_recall_curve(y_true, y_pred, task, thresholds=NULL, num_classes=NULL,
+  num_labels=NULL, average=NULL, ignore_index=NULL)
+calibration_error(y_true, y_pred, task, n_bins=15, norm="l1", num_classes=NULL,
+  ignore_index=NULL)
+eer(y_true, y_pred, task, thresholds=NULL, num_classes=NULL, num_labels=NULL,
+  average=NULL, ignore_index=NULL)
+logauc(y_true, y_pred, task, thresholds=NULL, num_classes=NULL, num_labels=NULL,
+  fpr_range=list(0.001, 0.1), average=NULL, ignore_index=NULL)
+precision_at_fixed_recall(y_true, y_pred, task, min_recall, thresholds=NULL,
+  num_classes=NULL, num_labels=NULL, ignore_index=NULL)
+recall_at_fixed_precision(y_true, y_pred, task, min_precision, thresholds=NULL,
+  num_classes=NULL, num_labels=NULL, ignore_index=NULL)
+sensitivity_at_specificity(y_true, y_pred, task, min_specificity, thresholds=NULL,
+  num_classes=NULL, num_labels=NULL, ignore_index=NULL)
+specificity_at_sensitivity(y_true, y_pred, task, min_sensitivity, thresholds=NULL,
+  num_classes=NULL, num_labels=NULL, ignore_index=NULL)
+torchmetrics_dice_score(reference_masks, predicted_masks, num_classes,
+  include_background=TRUE, average="macro", input_format="one-hot",
+  aggregation_level="samplewise")
+torchmetrics_generalized_dice_score(reference_masks, predicted_masks, num_classes,
+  include_background=TRUE, per_class=FALSE, weight_type="square",
+  input_format="one-hot")
+torchmetrics_mean_iou(reference_masks, predicted_masks, num_classes=NULL,
+  include_background=TRUE, per_class=FALSE, input_format="one-hot")
+sklearn_mean_absolute_error(y_true, y_pred, sample_weight=NULL,
+  multioutput="uniform_average")
+sklearn_mean_squared_error(y_true, y_pred, sample_weight=NULL,
+  multioutput="uniform_average")
+sklearn_root_mean_squared_error(y_true, y_pred, sample_weight=NULL,
+  multioutput="uniform_average")
+sklearn_mean_absolute_percentage_error(y_true, y_pred, sample_weight=NULL,
+  multioutput="uniform_average")
+sklearn_mean_squared_log_error(y_true, y_pred, sample_weight=NULL,
+  multioutput="uniform_average")
+sklearn_root_mean_squared_log_error(y_true, y_pred, sample_weight=NULL,
+  multioutput="uniform_average")
+sklearn_median_absolute_error(y_true, y_pred, sample_weight=NULL,
+  multioutput="uniform_average")
+sklearn_r2_score(y_true, y_pred, sample_weight=NULL, multioutput="uniform_average",
+  force_finite=TRUE)
+sklearn_explained_variance_score(y_true, y_pred, sample_weight=NULL,
+  multioutput="uniform_average", force_finite=TRUE)
+sklearn_mean_tweedie_deviance(y_true, y_pred, sample_weight=NULL, power=0)
+sklearn_max_error(y_true, y_pred)
+sklearn_mean_pinball_loss(y_true, y_pred, sample_weight=NULL, alpha=0.5,
+  multioutput="uniform_average")
 }
 \arguments{
   \item{y_true}{Observed values or reference partition, mask, or image.}
@@ -1177,6 +1262,7 @@ meteor(references, predictions, alpha=0.9, beta=3, gamma=0.5, stem_pairs=NULL,
   \item{adaptive_k}{Metric-specific option described in the online reference.}
   \item{adjusted}{Metric-specific option described in the online reference.}
   \item{aggregation}{Metric-specific option described in the online reference.}
+  \item{aggregation_level}{Metric-specific option described in the online reference.}
   \item{allow_unknown_preds_category}{Metric-specific option described in the online reference.}
   \item{alpha}{Metric-specific option described in the online reference.}
   \item{alpha_weights}{Metric-specific option described in the online reference.}
@@ -1199,6 +1285,7 @@ meteor(references, predictions, alpha=0.9, beta=3, gamma=0.5, stem_pairs=NULL,
   \item{coef0}{Metric-specific option described in the online reference.}
   \item{coefficients}{Metric-specific option described in the online reference.}
   \item{compatibility}{Metric-specific option described in the online reference.}
+  \item{concatenate_texts}{Metric-specific option described in the online reference.}
   \item{contingency}{Metric-specific option described in the online reference.}
   \item{cosine_distance_eps}{Metric-specific option described in the online reference.}
   \item{costs}{Metric-specific option described in the online reference.}
@@ -1220,6 +1307,8 @@ meteor(references, predictions, alpha=0.9, beta=3, gamma=0.5, stem_pairs=NULL,
   \item{event_level}{Metric-specific option described in the online reference.}
   \item{exponent}{Metric-specific option described in the online reference.}
   \item{filter_length}{Metric-specific option described in the online reference.}
+  \item{force}{Metric-specific option described in the online reference.}
+  \item{force_finite}{Metric-specific option described in the online reference.}
   \item{fpr_range}{Metric-specific option described in the online reference.}
   \item{freq_thresh}{Metric-specific option described in the online reference.}
   \item{from_logits}{Metric-specific option described in the online reference.}
@@ -1236,6 +1325,7 @@ meteor(references, predictions, alpha=0.9, beta=3, gamma=0.5, stem_pairs=NULL,
   \item{ignore_ties}{Metric-specific option described in the online reference.}
   \item{include_background}{Metric-specific option described in the online reference.}
   \item{indexes}{Metric-specific option described in the online reference.}
+  \item{input_format}{Metric-specific option described in the online reference.}
   \item{iou_thresholds}{Metric-specific option described in the online reference.}
   \item{is_binary}{Metric-specific option described in the online reference.}
   \item{is_multiclass}{Metric-specific option described in the online reference.}
@@ -1288,6 +1378,7 @@ meteor(references, predictions, alpha=0.9, beta=3, gamma=0.5, stem_pairs=NULL,
   \item{normalization}{Metric-specific option described in the online reference.}
   \item{normalize}{Metric-specific option described in the online reference.}
   \item{num_classes}{Metric-specific option described in the online reference.}
+  \item{num_groups}{Metric-specific option described in the online reference.}
   \item{num_labels}{Metric-specific option described in the online reference.}
   \item{num_outputs}{Metric-specific option described in the online reference.}
   \item{p}{Metric-specific option described in the online reference.}
@@ -1337,6 +1428,8 @@ meteor(references, predictions, alpha=0.9, beta=3, gamma=0.5, stem_pairs=NULL,
   \item{sigma_n_sq}{Metric-specific option described in the online reference.}
   \item{similarity}{Metric-specific option described in the online reference.}
   \item{smooth}{Metric-specific option described in the online reference.}
+  \item{smooth_method}{Metric-specific option described in the online reference.}
+  \item{smooth_value}{Metric-specific option described in the online reference.}
   \item{sources}{Metric-specific option described in the online reference.}
   \item{spacing}{Metric-specific option described in the online reference.}
   \item{splits}{Metric-specific option described in the online reference.}
@@ -1360,6 +1453,7 @@ meteor(references, predictions, alpha=0.9, beta=3, gamma=0.5, stem_pairs=NULL,
   \item{top_k}{Metric-specific option described in the online reference.}
   \item{training}{Metric-specific option described in the online reference.}
   \item{upper_discard}{Metric-specific option described in the online reference.}
+  \item{use_effective_order}{Metric-specific option described in the online reference.}
   \item{variant}{Metric-specific option described in the online reference.}
   \item{weight_type}{Metric-specific option described in the online reference.}
   \item{weights}{Metric-specific option described in the online reference.}
@@ -1391,6 +1485,7 @@ meteor(references, predictions, alpha=0.9, beta=3, gamma=0.5, stem_pairs=NULL,
   \item{predicted_detections}{Metric input described in the online reference.}
   \item{predicted_embeddings}{Metric input described in the online reference.}
   \item{predicted_layers}{Metric input described in the online reference.}
+  \item{predicted_masks}{Metric input described in the online reference.}
   \item{predicted_points}{Metric input described in the online reference.}
   \item{predicted_segments}{Metric input described in the online reference.}
   \item{predicted_vertices}{Metric input described in the online reference.}
@@ -1404,6 +1499,7 @@ meteor(references, predictions, alpha=0.9, beta=3, gamma=0.5, stem_pairs=NULL,
   \item{reference_detections}{Metric input described in the online reference.}
   \item{reference_embeddings}{Metric input described in the online reference.}
   \item{reference_layers}{Metric input described in the online reference.}
+  \item{reference_masks}{Metric input described in the online reference.}
   \item{reference_points}{Metric input described in the online reference.}
   \item{reference_segments}{Metric input described in the online reference.}
   \item{reference_signal}{Metric input described in the online reference.}
