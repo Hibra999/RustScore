@@ -8,23 +8,27 @@ Use `from rustscore import generation as rs` as shown below, or import a metric 
 
 Average the unbiased pass@k estimator over tasks. Supply independent test outcomes aggregated into one passed count and one attempt count per task. Every task needs at least k attempts. The calculation matches the estimator used by HumanEval and Evaluate code_eval. Run candidate tests in your evaluation system and pass only their counts to RustScore.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">@</mi></mrow><mi>k</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>M</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>M</mi></munderover><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>c</mi><mi>i</mi></msub></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo></mrow><mrow><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
-
 `pass_at_k(passed, attempts, *, k)`
 
-```python
-from rustscore import generation as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">@</mi></mrow><mi>k</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>M</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>M</mi></munderover><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>c</mi><mi>i</mi></msub></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo></mrow><mrow><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
 
-passed = [1, 3, 0]
-attempts = [5, 6, 8]
-rs.pass_at_k(passed=passed, attempts=attempts, k=2)
-```
+=== "Python"
 
-```r
-passed <- c(1, 3, 0)
-attempts <- c(5, 6, 8)
-rustscore::pass_at_k(passed = passed, attempts = attempts, k = 2)
-```
+    ```python
+    from rustscore import generation as rs
+
+    passed = [1, 3, 0]
+    attempts = [5, 6, 8]
+    rs.pass_at_k(passed, attempts, k=2)
+    ```
+
+=== "R"
+
+    ```r
+    passed <- c(1, 3, 0)
+    attempts <- c(5, 6, 8)
+    rustscore::pass_at_k(passed, attempts, k = 2)
+    ```
 
 Expected result is `0.4`.
 
@@ -32,23 +36,27 @@ Expected result is `0.4`.
 
 Exponentiate the mean negative log probability of the zero-based target tokens. Use a tokens-by-vocabulary matrix for one sequence or a batch with an initial sequence axis. Each target sequence has a matching logits row per token. Align logits with the next token before calling, and pass ignore_index to mask padding. Token pooling matches the TorchMetrics aggregation. Sequence pooling averages per-sequence perplexities, and none returns one score per sequence. Use the same checkpoint, tokenizer, sequence boundaries, and truncation to compare scores.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">L</mi></mrow><mo>&#x0003D;</mo><mi>exp</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mi>I</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x02208;</mo><mi>I</mi></mrow></msub><mi>log</mi><mi>p</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-
 `perplexity(target_tokens, logits, *, ignore_index=None, pooling='token')`
 
-```python
-from rustscore import generation as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">L</mi></mrow><mo>&#x0003D;</mo><mi>exp</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy="false">&#x0007C;</mo><mi>I</mi><mo stretchy="false">&#x0007C;</mo></mrow></mfrac><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x02208;</mo><mi>I</mi></mrow></msub><mi>log</mi><mi>p</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
-target_tokens = [[0, -100], [0, 1]]
-logits = [[[1000, 1000], [-99, 99]], [[0, 0], [0, 0]]]
-rs.perplexity(target_tokens=target_tokens, logits=logits, ignore_index=-100)
-```
+=== "Python"
 
-```r
-target_tokens <- matrix(c(0, -100, 0, 1), nrow = 2, byrow = TRUE)
-logits <- list(list(list(1000, 1000), list(-99, 99)), list(list(0, 0), list(0, 0)))
-rustscore::perplexity(target_tokens = target_tokens, logits = logits, ignore_index = -100)
-```
+    ```python
+    from rustscore import generation as rs
+
+    target_tokens = [[0, -100], [0, 1]]
+    logits = [[[1000, 1000], [-99, 99]], [[0, 0], [0, 0]]]
+    rs.perplexity(target_tokens, logits, ignore_index=-100)
+    ```
+
+=== "R"
+
+    ```r
+    target_tokens <- matrix(c(0, -100, 0, 1), nrow = 2, byrow = TRUE)
+    logits <- list(list(list(1000, 1000), list(-99, 99)), list(list(0, 0), list(0, 0)))
+    rustscore::perplexity(target_tokens, logits, ignore_index = -100)
+    ```
 
 Expected result is `2`.
 
@@ -56,21 +64,25 @@ Expected result is `2`.
 
 Divide the number of unique n-grams by the number of n-gram occurrences in the corpus. Token boundaries follow Unicode whitespace. Letter case and punctuation are retained. N-grams stay inside a text. The numerical zero indicates there were no n-grams at the requested order.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow><mi>n</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mrow><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">q</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>G</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>G</mi><mi>n</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></mfrac></mrow></math></div>
-
 `distinct_n(generated_texts, *, n=2)`
 
-```python
-from rustscore import generation as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow><mi>n</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mrow><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">q</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>G</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>G</mi><mi>n</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></mfrac></mrow></math></div>
 
-generated_texts = ['a b a b', 'b a']
-rs.distinct_n(generated_texts=generated_texts)
-```
+=== "Python"
 
-```r
-generated_texts <- c("a b a b", "b a")
-rustscore::distinct_n(generated_texts = generated_texts)
-```
+    ```python
+    from rustscore import generation as rs
+
+    generated_texts = ['a b a b', 'b a']
+    rs.distinct_n(generated_texts)
+    ```
+
+=== "R"
+
+    ```r
+    generated_texts <- c("a b a b", "b a")
+    rustscore::distinct_n(generated_texts)
+    ```
 
 Expected result is `0.5`.
 
@@ -78,24 +90,28 @@ Expected result is `0.5`.
 
 For each predicted token take its largest cosine similarity to an eligible reference token, then average for precision. Reverse the roles for recall and calculate the harmonic mean. Supply contextual embeddings from the same checkpoint, tokenizer, and hidden layer for both texts. For the standard English RoBERTa-large protocol use layer 17. Remove padding and special tokens before scoring. Weights replace uniform averaging and may carry corpus IDF. The result is [precision, recall, F1] before optional model-specific rescaling. An empty eligible token set gives three zeros.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><msub><mo>max</mo><mi>i</mi></msub><mi>cos</mi><mo stretchy="false">&#x00028;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>R</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>v</mi><mi>i</mi></msub><msub><mo>max</mo><mi>j</mi></msub><mi>cos</mi><mo stretchy="false">&#x00028;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>P</mi><mi>R</mi></mrow><mrow><mi>P</mi><mo>&#x0002B;</mo><mi>R</mi></mrow></mfrac></mrow></math></div>
-
 `bertscore_from_embeddings(reference_embeddings, predicted_embeddings, *, reference_weights=None, prediction_weights=None)`
 
-```python
-from rustscore import generation as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><msub><mo>max</mo><mi>i</mi></msub><mi>cos</mi><mo stretchy="false">&#x00028;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>R</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>v</mi><mi>i</mi></msub><msub><mo>max</mo><mi>j</mi></msub><mi>cos</mi><mo stretchy="false">&#x00028;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>P</mi><mi>R</mi></mrow><mrow><mi>P</mi><mo>&#x0002B;</mo><mi>R</mi></mrow></mfrac></mrow></math></div>
 
-reference_embeddings = [[1, 0], [0, 1]]
-predicted_embeddings = [[9, 0]]
-reference_weights = [1, 3]
-rs.bertscore_from_embeddings(reference_embeddings=reference_embeddings, predicted_embeddings=predicted_embeddings, reference_weights=reference_weights)
-```
+=== "Python"
 
-```r
-reference_embeddings <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
-predicted_embeddings <- matrix(c(9, 0), nrow = 1, byrow = TRUE)
-reference_weights <- c(1, 3)
-rustscore::bertscore_from_embeddings(reference_embeddings = reference_embeddings, predicted_embeddings = predicted_embeddings, reference_weights = reference_weights)
-```
+    ```python
+    from rustscore import generation as rs
+
+    reference_embeddings = [[1, 0], [0, 1]]
+    predicted_embeddings = [[9, 0]]
+    reference_weights = [1, 3]
+    rs.bertscore_from_embeddings(reference_embeddings, predicted_embeddings, reference_weights=reference_weights)
+    ```
+
+=== "R"
+
+    ```r
+    reference_embeddings <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+    predicted_embeddings <- matrix(c(9, 0), nrow = 1, byrow = TRUE)
+    reference_weights <- c(1, 3)
+    rustscore::bertscore_from_embeddings(reference_embeddings, predicted_embeddings, reference_weights = reference_weights)
+    ```
 
 Expected result is `[1, 0.25, 0.4]`.

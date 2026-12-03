@@ -8,23 +8,27 @@ Use `from rustscore import nominal as rs` as shown below, or import a metric dir
 
 Normalize Pearson's chi-square statistic by the sample count and the smaller dimension minus one, then take the square root. Bias correction applies Yates' correction to a 2 by 2 table and adjusts the statistic and its effective dimensions for finite samples. A constant variable yields NaN. One-dimensional labels may be integer codes, Booleans or text. Two-dimensional scores choose the first maximum along each row, and rows containing missing scores are treated as missing. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>&#x003D5;</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>V</mi><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msup><mi>&#x003D5;</mi><mn>2</mn></msup></mrow><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>c</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></msqrt></mrow></math></div>
-
 `cramers_v(x, y, *, bias_correction=True, nan_strategy='replace', nan_replace_value=0)`
 
-```python
-from rustscore import nominal as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>&#x003D5;</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>V</mi><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msup><mi>&#x003D5;</mi><mn>2</mn></msup></mrow><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>c</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></msqrt></mrow></math></div>
 
-x = [0, 0, 0, 0, 1, 1, 1, 1]
-y = [0, 0, 0, 0, 1, 1, 1, 1]
-rs.cramers_v(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- c(0, 0, 0, 0, 1, 1, 1, 1)
-y <- c(0, 0, 0, 0, 1, 1, 1, 1)
-rustscore::cramers_v(x = x, y = y)
-```
+    ```python
+    from rustscore import nominal as rs
+
+    x = [0, 0, 0, 0, 1, 1, 1, 1]
+    y = [0, 0, 0, 0, 1, 1, 1, 1]
+    rs.cramers_v(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- c(0, 0, 0, 0, 1, 1, 1, 1)
+    y <- c(0, 0, 0, 0, 1, 1, 1, 1)
+    rustscore::cramers_v(x, y)
+    ```
 
 Expected result is `0.69970232`.
 
@@ -32,21 +36,25 @@ Expected result is `0.69970232`.
 
 Rows are observations and columns are variables, with one on the diagonal. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement. Bias correction applies Yates' correction to a 2 by 2 table and adjusts the statistic and its effective dimensions for finite samples.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>V</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>A</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div>
-
 `cramers_v_matrix(matrix, *, bias_correction=True, nan_strategy='replace', nan_replace_value=0)`
 
-```python
-from rustscore import nominal as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>V</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>A</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div>
 
-matrix = [[0, 0], [0, 0], [0, 0], [0, 1], [1, 0], [1, 1], [1, 1], [1, 1]]
-rs.cramers_v_matrix(matrix=matrix, bias_correction=False)
-```
+=== "Python"
 
-```r
-matrix <- matrix(c(0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1), nrow = 8, byrow = TRUE)
-rustscore::cramers_v_matrix(matrix = matrix, bias_correction = FALSE)
-```
+    ```python
+    from rustscore import nominal as rs
+
+    matrix = [[0, 0], [0, 0], [0, 0], [0, 1], [1, 0], [1, 1], [1, 1], [1, 1]]
+    rs.cramers_v_matrix(matrix, bias_correction=False)
+    ```
+
+=== "R"
+
+    ```r
+    matrix <- matrix(c(0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1), nrow = 8, byrow = TRUE)
+    rustscore::cramers_v_matrix(matrix, bias_correction = FALSE)
+    ```
 
 Expected result is `[[1, 0.5], [0.5, 1]]`.
 
@@ -54,23 +62,27 @@ Expected result is `[[1, 0.5], [0.5, 1]]`.
 
 Divide chi-square by chi-square plus the sample count and take the square root. A constant observed variable yields zero. One-dimensional labels may be integer codes, Booleans or text. Two-dimensional scores choose the first maximum along each row, and rows containing missing scores are treated as missing. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup></mrow><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>n</mi></mrow></mfrac></mrow></msqrt></mrow></math></div>
-
 `pearsons_contingency_coefficient(x, y, *, nan_strategy='replace', nan_replace_value=0)`
 
-```python
-from rustscore import nominal as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup></mrow><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>n</mi></mrow></mfrac></mrow></msqrt></mrow></math></div>
 
-x = [0, 0, 0, 0, 1, 1, 1, 1]
-y = [0, 0, 0, 1, 0, 1, 1, 1]
-rs.pearsons_contingency_coefficient(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- c(0, 0, 0, 0, 1, 1, 1, 1)
-y <- c(0, 0, 0, 1, 0, 1, 1, 1)
-rustscore::pearsons_contingency_coefficient(x = x, y = y)
-```
+    ```python
+    from rustscore import nominal as rs
+
+    x = [0, 0, 0, 0, 1, 1, 1, 1]
+    y = [0, 0, 0, 1, 0, 1, 1, 1]
+    rs.pearsons_contingency_coefficient(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- c(0, 0, 0, 0, 1, 1, 1, 1)
+    y <- c(0, 0, 0, 1, 0, 1, 1, 1)
+    rustscore::pearsons_contingency_coefficient(x, y)
+    ```
 
 Expected result is `0.4472136`.
 
@@ -78,21 +90,25 @@ Expected result is `0.4472136`.
 
 Rows are observations and columns are variables, with one on the diagonal. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>C</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>A</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div>
-
 `pearsons_contingency_coefficient_matrix(matrix, *, nan_strategy='replace', nan_replace_value=0)`
 
-```python
-from rustscore import nominal as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>C</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>A</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div>
 
-matrix = [[0, 0], [0, 0], [0, 0], [0, 1], [1, 0], [1, 1], [1, 1], [1, 1]]
-rs.pearsons_contingency_coefficient_matrix(matrix=matrix)
-```
+=== "Python"
 
-```r
-matrix <- matrix(c(0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1), nrow = 8, byrow = TRUE)
-rustscore::pearsons_contingency_coefficient_matrix(matrix = matrix)
-```
+    ```python
+    from rustscore import nominal as rs
+
+    matrix = [[0, 0], [0, 0], [0, 0], [0, 1], [1, 0], [1, 1], [1, 1], [1, 1]]
+    rs.pearsons_contingency_coefficient_matrix(matrix)
+    ```
+
+=== "R"
+
+    ```r
+    matrix <- matrix(c(0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1), nrow = 8, byrow = TRUE)
+    rustscore::pearsons_contingency_coefficient_matrix(matrix)
+    ```
 
 Expected result is `[[1, 0.4472136], [0.4472136, 1]]`.
 
@@ -100,23 +116,27 @@ Expected result is `[[1, 0.4472136], [0.4472136, 1]]`.
 
 Divide mutual information by the entropy of x. The order of the variables can change the score. Zero entropy in x yields zero. One-dimensional labels may be integer codes, Booleans or text. Two-dimensional scores choose the first maximum along each row, and rows containing missing scores are treated as missing. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>U</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x02223;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mi>;</mi><mi>Y</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `theils_u(x, y, *, nan_strategy='replace', nan_replace_value=0)`
 
-```python
-from rustscore import nominal as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>U</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x02223;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mi>;</mi><mi>Y</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-x = [0, 0, 0, 0, 1, 1, 1, 1]
-y = [0, 0, 1, 1, 2, 2, 2, 2]
-rs.theils_u(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- c(0, 0, 0, 0, 1, 1, 1, 1)
-y <- c(0, 0, 1, 1, 2, 2, 2, 2)
-rustscore::theils_u(x = x, y = y)
-```
+    ```python
+    from rustscore import nominal as rs
+
+    x = [0, 0, 0, 0, 1, 1, 1, 1]
+    y = [0, 0, 1, 1, 2, 2, 2, 2]
+    rs.theils_u(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- c(0, 0, 0, 0, 1, 1, 1, 1)
+    y <- c(0, 0, 1, 1, 2, 2, 2, 2)
+    rustscore::theils_u(x, y)
+    ```
 
 Expected result is `1`.
 
@@ -124,21 +144,25 @@ Expected result is `1`.
 
 Entry (i, j) measures the fraction of the uncertainty in variable i explained by variable j. Rows are observations and columns are variables, with one on the diagonal. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mi>;</mi><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>A</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div>
-
 `theils_u_matrix(matrix, *, nan_strategy='replace', nan_replace_value=0)`
 
-```python
-from rustscore import nominal as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mi>;</mi><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>A</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div>
 
-matrix = [[0, 0], [0, 0], [0, 1], [0, 1], [1, 2], [1, 2], [1, 2], [1, 2]]
-rs.theils_u_matrix(matrix=matrix)
-```
+=== "Python"
 
-```r
-matrix <- matrix(c(0, 0, 0, 0, 0, 1, 0, 1, 1, 2, 1, 2, 1, 2, 1, 2), nrow = 8, byrow = TRUE)
-rustscore::theils_u_matrix(matrix = matrix)
-```
+    ```python
+    from rustscore import nominal as rs
+
+    matrix = [[0, 0], [0, 0], [0, 1], [0, 1], [1, 2], [1, 2], [1, 2], [1, 2]]
+    rs.theils_u_matrix(matrix)
+    ```
+
+=== "R"
+
+    ```r
+    matrix <- matrix(c(0, 0, 0, 0, 0, 1, 0, 1, 1, 2, 1, 2, 1, 2, 1, 2), nrow = 8, byrow = TRUE)
+    rustscore::theils_u_matrix(matrix)
+    ```
 
 Expected result is `[[1, 1], [0.66666667, 1]]`.
 
@@ -146,23 +170,27 @@ Expected result is `[[1, 1], [0.66666667, 1]]`.
 
 Normalize Pearson's chi-square statistic by the sample count and geometric mean of the table dimensions minus one, then take the square root. Bias correction applies Yates' correction to a 2 by 2 table and adjusts the statistic and its effective dimensions for finite samples. A constant variable yields NaN. One-dimensional labels may be integer codes, Booleans or text. Two-dimensional scores choose the first maximum along each row, and rows containing missing scores are treated as missing. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>&#x003D5;</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>T</mi><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msup><mi>&#x003D5;</mi><mn>2</mn></msup></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></msqrt></mrow></math></div>
-
 `tschuprows_t(x, y, *, bias_correction=True, nan_strategy='replace', nan_replace_value=0)`
 
-```python
-from rustscore import nominal as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>&#x003D5;</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>T</mi><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msup><mi>&#x003D5;</mi><mn>2</mn></msup></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></msqrt></mrow></math></div>
 
-x = [0, 0, 0, 0, 1, 1, 1, 1]
-y = [0, 0, 0, 0, 1, 1, 1, 1]
-rs.tschuprows_t(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- c(0, 0, 0, 0, 1, 1, 1, 1)
-y <- c(0, 0, 0, 0, 1, 1, 1, 1)
-rustscore::tschuprows_t(x = x, y = y)
-```
+    ```python
+    from rustscore import nominal as rs
+
+    x = [0, 0, 0, 0, 1, 1, 1, 1]
+    y = [0, 0, 0, 0, 1, 1, 1, 1]
+    rs.tschuprows_t(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- c(0, 0, 0, 0, 1, 1, 1, 1)
+    y <- c(0, 0, 0, 0, 1, 1, 1, 1)
+    rustscore::tschuprows_t(x, y)
+    ```
 
 Expected result is `0.69970232`.
 
@@ -170,21 +198,25 @@ Expected result is `0.69970232`.
 
 Rows are observations and columns are variables, with one on the diagonal. Missing categories are replaced by default or removed pairwise. For text labels, use a text replacement. Bias correction applies Yates' correction to a 2 by 2 table and adjusts the statistic and its effective dimensions for finite samples.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>T</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>A</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div>
-
 `tschuprows_t_matrix(matrix, *, bias_correction=True, nan_strategy='replace', nan_replace_value=0)`
 
-```python
-from rustscore import nominal as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>T</mi><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>A</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div>
 
-matrix = [[0, 0], [0, 0], [0, 0], [0, 1], [1, 0], [1, 1], [1, 1], [1, 1]]
-rs.tschuprows_t_matrix(matrix=matrix, bias_correction=False)
-```
+=== "Python"
 
-```r
-matrix <- matrix(c(0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1), nrow = 8, byrow = TRUE)
-rustscore::tschuprows_t_matrix(matrix = matrix, bias_correction = FALSE)
-```
+    ```python
+    from rustscore import nominal as rs
+
+    matrix = [[0, 0], [0, 0], [0, 0], [0, 1], [1, 0], [1, 1], [1, 1], [1, 1]]
+    rs.tschuprows_t_matrix(matrix, bias_correction=False)
+    ```
+
+=== "R"
+
+    ```r
+    matrix <- matrix(c(0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1), nrow = 8, byrow = TRUE)
+    rustscore::tschuprows_t_matrix(matrix, bias_correction = FALSE)
+    ```
 
 Expected result is `[[1, 0.5], [0.5, 1]]`.
 
@@ -192,20 +224,24 @@ Expected result is `[[1, 0.5], [0.5, 1]]`.
 
 Compare average observed and chance agreement using the maximum row total as the rater count and a 1e-5 stabilizer in the denominator. Counts are a sample-by-category table. In probs mode pass a sample-by-category-by-rater tensor and take the first maximum category for each rater. Fewer than two raters yields NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mi>P</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>N</mi></munderover><mfrac><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><msubsup><mi>n</mi><mrow><mi>i</mi><mi>c</mi></mrow><mn>2</mn></msubsup><mo>&#x02212;</mo><mi>r</mi></mrow><mrow><mi>r</mi><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>P</mi><mi>e</mi></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>c</mi></munder><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>n</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub></mrow><mrow><mi>N</mi><mi>r</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup><mo>&#x0002C;</mo><mspace width="1em" /><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mfrac><mrow><mover><mi>P</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><msub><mi>P</mi><mi>e</mi></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>P</mi><mi>e</mi></msub><mo>&#x0002B;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></mfrac></mrow></math></div>
-
 `fleiss_kappa(ratings, *, mode='counts')`
 
-```python
-from rustscore import nominal as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mi>P</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>N</mi></munderover><mfrac><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><msubsup><mi>n</mi><mrow><mi>i</mi><mi>c</mi></mrow><mn>2</mn></msubsup><mo>&#x02212;</mo><mi>r</mi></mrow><mrow><mi>r</mi><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>P</mi><mi>e</mi></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>c</mi></munder><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>n</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub></mrow><mrow><mi>N</mi><mi>r</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup><mo>&#x0002C;</mo><mspace width="1em" /><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mfrac><mrow><mover><mi>P</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><msub><mi>P</mi><mi>e</mi></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>P</mi><mi>e</mi></msub><mo>&#x0002B;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></mfrac></mrow></math></div>
 
-ratings = [[3, 0], [0, 3], [2, 1]]
-rs.fleiss_kappa(ratings=ratings)
-```
+=== "Python"
 
-```r
-ratings <- matrix(c(3, 0, 0, 3, 2, 1), nrow = 3, byrow = TRUE)
-rustscore::fleiss_kappa(ratings = ratings)
-```
+    ```python
+    from rustscore import nominal as rs
+
+    ratings = [[3, 0], [0, 3], [2, 1]]
+    rs.fleiss_kappa(ratings)
+    ```
+
+=== "R"
+
+    ```r
+    ratings <- matrix(c(3, 0, 0, 3, 2, 1), nrow = 3, byrow = TRUE)
+    rustscore::fleiss_kappa(ratings)
+    ```
 
 Expected result is `0.54998886`.

@@ -1,6 +1,8 @@
 # R binding
 
-Download the matching binary of the consolidated release for Windows or macOS. Linux users can build the source tarball with stable Rust, R development headers, and a C compiler. [R packages for 0.0.0](https://github.com/Hibra999/RustScore/releases/tag/v0.0.0-baseline.1)
+## Install
+
+Download a Windows or macOS binary from the [latest GitHub release](https://github.com/Hibra999/RustScore/releases/latest). Linux users can build the source tarball with stable Rust, R development headers, and a C compiler. [Original consolidated packages](https://github.com/Hibra999/RustScore/releases/tag/v0.0.0-baseline.1)
 
 Download the artifact to your working directory, then pass its filename to `install.packages()`.
 
@@ -16,7 +18,7 @@ The values in `y_true` are observations. The values in `y_pred` are the model’
 ```r
 y_true <- c(1, 2, 3)
 y_pred <- c(1, 2, 4)
-score <- rustscore::mean_absolute_error(y_true = y_true, y_pred = y_pred)
+score <- rustscore::mean_absolute_error(y_true, y_pred)
 print(score)
 ```
 

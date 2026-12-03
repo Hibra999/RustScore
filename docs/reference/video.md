@@ -8,23 +8,27 @@ Use `from rustscore import video as rs` as shown below, or import a metric direc
 
 Uses all samples across time for global pooling. With pooling='mean', averages individual frame PSNRs in decibels. An identical frame contributes positive infinity with mean pooling. Supply grayscale or channels-last clips in time order.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mrow><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mfrac><mrow><msup><mi>L</mi><mn>2</mn></msup></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
-
 `video_psnr(reference_clip, predicted_clip, *, data_range=1.0, pooling='global')`
 
-```python
-from rustscore import video as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mrow><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mfrac><mrow><msup><mi>L</mi><mn>2</mn></msup></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
 
-reference_clip = [[[0.0]], [[0.0]]]
-predicted_clip = [[[0.1]], [[0.2]]]
-rs.video_psnr(reference_clip=reference_clip, predicted_clip=predicted_clip)
-```
+=== "Python"
 
-```r
-reference_clip <- list(list(list(0.0)), list(list(0.0)))
-predicted_clip <- list(list(list(0.1)), list(list(0.2)))
-rustscore::video_psnr(reference_clip = reference_clip, predicted_clip = predicted_clip)
-```
+    ```python
+    from rustscore import video as rs
+
+    reference_clip = [[[0.0]], [[0.0]]]
+    predicted_clip = [[[0.1]], [[0.2]]]
+    rs.video_psnr(reference_clip, predicted_clip)
+    ```
+
+=== "R"
+
+    ```r
+    reference_clip <- list(list(list(0.0)), list(list(0.0)))
+    predicted_clip <- list(list(list(0.1)), list(list(0.2)))
+    rustscore::video_psnr(reference_clip, predicted_clip)
+    ```
 
 Expected result is `16.0206`.
 
@@ -32,23 +36,27 @@ Expected result is `16.0206`.
 
 Computes spatial SSIM for each corresponding frame, then averages across time. Colors use the final axis and share a single intensity range. Frame SSIM uses the RustScore Gaussian window with zero padding.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">M</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>T</mi></mrow></munderover><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">M</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0002C;</mo><msub><mi>Y</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `video_ssim(reference_clip, predicted_clip, *, data_range=1.0, window_size=11)`
 
-```python
-from rustscore import video as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">M</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>T</mi></mrow></munderover><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">M</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>t</mi></msub><mo>&#x0002C;</mo><msub><mi>Y</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-reference_clip = [[[0.5]]]
-predicted_clip = [[[0.4]]]
-rs.video_ssim(reference_clip=reference_clip, predicted_clip=predicted_clip, window_size=1)
-```
+=== "Python"
 
-```r
-reference_clip <- list(list(list(0.5)))
-predicted_clip <- list(list(list(0.4)))
-rustscore::video_ssim(reference_clip = reference_clip, predicted_clip = predicted_clip, window_size = 1)
-```
+    ```python
+    from rustscore import video as rs
+
+    reference_clip = [[[0.5]]]
+    predicted_clip = [[[0.4]]]
+    rs.video_ssim(reference_clip, predicted_clip, window_size=1)
+    ```
+
+=== "R"
+
+    ```r
+    reference_clip <- list(list(list(0.5)))
+    predicted_clip <- list(list(list(0.4)))
+    rustscore::video_ssim(reference_clip, predicted_clip, window_size = 1)
+    ```
 
 Expected result is `0.9756157`.
 
@@ -56,21 +64,25 @@ Expected result is `0.9756157`.
 
 Accepts finite per-frame scores from a single libvmaf run. Use the same VMAF model and version for each comparison. Decoding, feature extraction, model inference, and alternate pooling are upstream steps. For reference use libvmaf v3.0.0 and the default vmaf_v0.6.1 model.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">F</mi></mrow></mrow><mo accent="true">&#x02015;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>T</mi></mrow></munderover><msub><mi>s</mi><mi>t</mi></msub></mrow></math></div>
-
 `vmaf_mean(frame_scores)`
 
-```python
-from rustscore import video as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">F</mi></mrow></mrow><mo accent="true">&#x02015;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>T</mi></mrow></munderover><msub><mi>s</mi><mi>t</mi></msub></mrow></math></div>
 
-frame_scores = [90.0, 92.0, 94.0]
-rs.vmaf_mean(frame_scores=frame_scores)
-```
+=== "Python"
 
-```r
-frame_scores <- c(90.0, 92.0, 94.0)
-rustscore::vmaf_mean(frame_scores = frame_scores)
-```
+    ```python
+    from rustscore import video as rs
+
+    frame_scores = [90.0, 92.0, 94.0]
+    rs.vmaf_mean(frame_scores)
+    ```
+
+=== "R"
+
+    ```r
+    frame_scores <- c(90.0, 92.0, 94.0)
+    rustscore::vmaf_mean(frame_scores)
+    ```
 
 Expected result is `92`.
 
@@ -78,22 +90,26 @@ Expected result is `92`.
 
 Pass one frame per row, with columns in model_dict.feature_names order. Supply the published libvmaf model as a JSON string. RustScore applies the model's feature scaling, RBF support-vector regression, output rescaling, optional polynomial transform, and clipping. Set reduction='none' to keep the scores by frame. Use features produced with the same libvmaf revision and the extractor options specified by the model. The default vmaf_v0.6.1 model is a single RBF regressor. Model collections, piecewise transform knots, and extraction from raw frames remain open.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>c</mi><mi>j</mi></msub><mi>exp</mi><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>&#x003B3;</mi><mo>&#x02016;</mo><mi>z</mi><mo>&#x02212;</mo><msub><mi>v</mi><mi>j</mi></msub><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>&#x003C1;</mi><mo>&#x02212;</mo><msub><mi>b</mi><mn>0</mn></msub></mrow><mrow><msub><mi>a</mi><mn>0</mn></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>z</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>a</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>b</mi><mi>i</mi></msub></mrow></math></div>
-
 `vmaf_from_features(frame_features, *, model_json, enable_transform=False, enable_clip=True, reduction='mean')`
 
-```python
-from rustscore import video as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>c</mi><mi>j</mi></msub><mi>exp</mi><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>&#x003B3;</mi><mo>&#x02016;</mo><mi>z</mi><mo>&#x02212;</mo><msub><mi>v</mi><mi>j</mi></msub><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>&#x003C1;</mi><mo>&#x02212;</mo><msub><mi>b</mi><mn>0</mn></msub></mrow><mrow><msub><mi>a</mi><mn>0</mn></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>z</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>a</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>b</mi><mi>i</mi></msub></mrow></math></div>
 
-frame_features = [[0.5], [1]]
-model_json = '{"model_dict":{"model":"svm_type nu_svr\\nkernel_type rbf\\ngamma 1\\nrho 0\\ntotal_sv 1\\nSV\\n20 1:0\\n","feature_names":["feature"],"norm_type":"linear_rescale","slopes":[2,2],"intercepts":[0,-1],"score_transform":{"p1":2},"score_clip":[0,15]}}'
-rs.vmaf_from_features(frame_features=frame_features, model_json=model_json, enable_transform=True, reduction='none')
-```
+=== "Python"
 
-```r
-frame_features <- matrix(c(0.5, 1), nrow = 2, byrow = TRUE)
-model_json <- "{\"model_dict\":{\"model\":\"svm_type nu_svr\\nkernel_type rbf\\ngamma 1\\nrho 0\\ntotal_sv 1\\nSV\\n20 1:0\\n\",\"feature_names\":[\"feature\"],\"norm_type\":\"linear_rescale\",\"slopes\":[2,2],\"intercepts\":[0,-1],\"score_transform\":{\"p1\":2},\"score_clip\":[0,15]}}"
-rustscore::vmaf_from_features(frame_features = frame_features, model_json = model_json, enable_transform = TRUE, reduction = "none")
-```
+    ```python
+    from rustscore import video as rs
+
+    frame_features = [[0.5], [1]]
+    model_json = '{"model_dict":{"model":"svm_type nu_svr\\nkernel_type rbf\\ngamma 1\\nrho 0\\ntotal_sv 1\\nSV\\n20 1:0\\n","feature_names":["feature"],"norm_type":"linear_rescale","slopes":[2,2],"intercepts":[0,-1],"score_transform":{"p1":2},"score_clip":[0,15]}}'
+    rs.vmaf_from_features(frame_features, model_json=model_json, enable_transform=True, reduction='none')
+    ```
+
+=== "R"
+
+    ```r
+    frame_features <- matrix(c(0.5, 1), nrow = 2, byrow = TRUE)
+    model_json <- "{\"model_dict\":{\"model\":\"svm_type nu_svr\\nkernel_type rbf\\ngamma 1\\nrho 0\\ntotal_sv 1\\nSV\\n20 1:0\\n\",\"feature_names\":[\"feature\"],\"norm_type\":\"linear_rescale\",\"slopes\":[2,2],\"intercepts\":[0,-1],\"score_transform\":{\"p1\":2},\"score_clip\":[0,15]}}"
+    rustscore::vmaf_from_features(frame_features, model_json = model_json, enable_transform = TRUE, reduction = "none")
+    ```
 
 Expected result is `[15, 7.3575888]`.

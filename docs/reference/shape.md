@@ -8,23 +8,27 @@ Use `from rustscore import shape as rs` as shown below, or import a metric direc
 
 Center and normalize equally shaped point clouds, then fit an orthogonal transformation and a scale. Pass a points-by-coordinates matrix or a batch of matrices. Each point cloud must contain two distinct points. This interface returns only the disparity.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>min</mo><mrow><mi>s</mi><mo>&#x0002C;</mo><mi>Q</mi><mi>:</mi><msup><mi>Q</mi><mo>&#x022A4;</mo></msup><mi>Q</mi><mo>&#x0003D;</mo><mi>I</mi></mrow></msub><mo>&#x02016;</mo><mover><mi>A</mi><mo>&#x0005E;</mo></mover><mo>&#x02212;</mo><mi>s</mi><mover><mi>B</mi><mo>&#x0005E;</mo></mover><mi>Q</mi><msubsup><mo>&#x02016;</mo><mi>F</mi><mn>2</mn></msubsup></mrow></math></div>
-
 `procrustes_disparity(reference_points, predicted_points)`
 
-```python
-from rustscore import shape as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>min</mo><mrow><mi>s</mi><mo>&#x0002C;</mo><mi>Q</mi><mi>:</mi><msup><mi>Q</mi><mo>&#x022A4;</mo></msup><mi>Q</mi><mo>&#x0003D;</mo><mi>I</mi></mrow></msub><mo>&#x02016;</mo><mover><mi>A</mi><mo>&#x0005E;</mo></mover><mo>&#x02212;</mo><mi>s</mi><mover><mi>B</mi><mo>&#x0005E;</mo></mover><mi>Q</mi><msubsup><mo>&#x02016;</mo><mi>F</mi><mn>2</mn></msubsup></mrow></math></div>
 
-reference_points = [[0, 0], [2, 0], [1, 1]]
-predicted_points = [[0, 0], [2, 0], [1, 2]]
-rs.procrustes_disparity(reference_points=reference_points, predicted_points=predicted_points)
-```
+=== "Python"
 
-```r
-reference_points <- matrix(c(0, 0, 2, 0, 1, 1), nrow = 3, byrow = TRUE)
-predicted_points <- matrix(c(0, 0, 2, 0, 1, 2), nrow = 3, byrow = TRUE)
-rustscore::procrustes_disparity(reference_points = reference_points, predicted_points = predicted_points)
-```
+    ```python
+    from rustscore import shape as rs
+
+    reference_points = [[0, 0], [2, 0], [1, 1]]
+    predicted_points = [[0, 0], [2, 0], [1, 2]]
+    rs.procrustes_disparity(reference_points, predicted_points)
+    ```
+
+=== "R"
+
+    ```r
+    reference_points <- matrix(c(0, 0, 2, 0, 1, 1), nrow = 3, byrow = TRUE)
+    predicted_points <- matrix(c(0, 0, 2, 0, 1, 2), nrow = 3, byrow = TRUE)
+    rustscore::procrustes_disparity(reference_points, predicted_points)
+    ```
 
 Expected result is `0.10714286`.
 
@@ -32,22 +36,26 @@ Expected result is `0.10714286`.
 
 Accepts equally shaped batch × points × coordinates arrays. Center each cloud and divide by its Frobenius norm. Form the cross-product of the standardized reference and prediction and take its singular value decomposition. Sum the singular values to obtain the scale, and multiply the left and transposed right singular vectors to obtain the rotation. Transform the standardized prediction by multiplying it by the transposed rotation and by the scale. Return the squared residual for each sample. Set return_all=True to obtain disparities, a batch-by-one scale matrix and a batch of rotation matrices. Reflections are allowed. Rank-deficient inputs can have multiple valid rotations. Following TorchMetrics 1.9.0, even with return_all=False a zero-spread cloud or failed decomposition returns a triple with scalar zero disparity, a vector of ones and a single identity matrix.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>X</mi><mrow><mi mathvariant="sans-serif">T</mi></mrow></msup><mi>Y</mi><mo>&#x0003D;</mo><mi>U</mi><mi>&#x003A3;</mi><msup><mi>V</mi><mrow><mi mathvariant="sans-serif">T</mi></mrow></msup><mo>&#x0002C;</mo><mspace width="2em" /><mi>R</mi><mo>&#x0003D;</mo><mi>U</mi><msup><mi>V</mi><mrow><mi mathvariant="sans-serif">T</mi></mrow></msup><mo>&#x0002C;</mo><mspace width="2em" /><mi>s</mi><mo>&#x0003D;</mo><mo>tr</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003A3;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mi>D</mi><mo>&#x0003D;</mo><mo>&#x02016;</mo><mi>X</mi><mo>&#x02212;</mo><mi>s</mi><mi>Y</mi><msup><mi>R</mi><mrow><mi mathvariant="sans-serif">T</mi></mrow></msup><msubsup><mo>&#x02016;</mo><mi>F</mi><mn>2</mn></msubsup></mrow></math></div>
-
 `torchmetrics_procrustes_disparity(reference_points, predicted_points, *, return_all=False)`
 
-```python
-from rustscore import shape as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>X</mi><mrow><mi mathvariant="sans-serif">T</mi></mrow></msup><mi>Y</mi><mo>&#x0003D;</mo><mi>U</mi><mi>&#x003A3;</mi><msup><mi>V</mi><mrow><mi mathvariant="sans-serif">T</mi></mrow></msup><mo>&#x0002C;</mo><mspace width="2em" /><mi>R</mi><mo>&#x0003D;</mo><mi>U</mi><msup><mi>V</mi><mrow><mi mathvariant="sans-serif">T</mi></mrow></msup><mo>&#x0002C;</mo><mspace width="2em" /><mi>s</mi><mo>&#x0003D;</mo><mo>tr</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003A3;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mi>D</mi><mo>&#x0003D;</mo><mo>&#x02016;</mo><mi>X</mi><mo>&#x02212;</mo><mi>s</mi><mi>Y</mi><msup><mi>R</mi><mrow><mi mathvariant="sans-serif">T</mi></mrow></msup><msubsup><mo>&#x02016;</mo><mi>F</mi><mn>2</mn></msubsup></mrow></math></div>
 
-reference_points = [[[0, 0], [2, 0], [1, 1], [-1, 2]]]
-predicted_points = [[[-1, 3], [0, 5], [-0.2, 4], [-5, 3]]]
-rs.torchmetrics_procrustes_disparity(reference_points=reference_points, predicted_points=predicted_points, return_all=True)
-```
+=== "Python"
 
-```r
-reference_points <- list(list(list(0, 0), list(2, 0), list(1, 1), list(-1, 2)))
-predicted_points <- list(list(list(-1, 3), list(0, 5), list(-0.2, 4), list(-5, 3)))
-rustscore::torchmetrics_procrustes_disparity(reference_points = reference_points, predicted_points = predicted_points, return_all = TRUE)
-```
+    ```python
+    from rustscore import shape as rs
+
+    reference_points = [[[0, 0], [2, 0], [1, 1], [-1, 2]]]
+    predicted_points = [[[-1, 3], [0, 5], [-0.2, 4], [-5, 3]]]
+    rs.torchmetrics_procrustes_disparity(reference_points, predicted_points, return_all=True)
+    ```
+
+=== "R"
+
+    ```r
+    reference_points <- list(list(list(0, 0), list(2, 0), list(1, 1), list(-1, 2)))
+    predicted_points <- list(list(list(-1, 3), list(0, 5), list(-0.2, 4), list(-5, 3)))
+    rustscore::torchmetrics_procrustes_disparity(reference_points, predicted_points, return_all = TRUE)
+    ```
 
 Expected result is `[[0.1515019], [[0.92113957]], [[[0.59213544, 0.80583846], [-0.80583846, 0.59213544]]]]`.

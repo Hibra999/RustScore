@@ -6,7 +6,7 @@
 
 **Model evaluation metrics implemented in Rust, with native Python and R bindings.**
 
-[Documentation](https://hibra999.github.io/RustScore/) · [Releases](https://github.com/Hibra999/RustScore/releases) · [Benchmarks](https://hibra999.github.io/RustScore/benchmarks/) · [Guía en español](https://hibra999.github.io/RustScore/es/)
+[Documentation](https://hibra999.github.io/RustScore/) · [Metric reference](https://hibra999.github.io/RustScore/reference/) · [Benchmarks](https://hibra999.github.io/RustScore/benchmarks/) · [Releases](https://github.com/Hibra999/RustScore/releases)
 
 ## What RustScore does
 
@@ -26,10 +26,12 @@ Download source and platform packages from [GitHub](https://github.com/Hibra999/
 
 ## Evaluate predictions in Python
 
+Pass the observed labels first and the predicted labels second.
+
 ```python
 from rustscore import classification as rs
 
-rs.accuracy_score(y_true=[1, 0], y_pred=[1, 0])  # 1.0
+rs.accuracy_score([1, 0], [1, 0])  # 1.0
 ```
 
 Or import one metric directly:
@@ -37,7 +39,7 @@ Or import one metric directly:
 ```python
 from rustscore.classification import accuracy_score
 
-accuracy_score(y_true=[1, 0], y_pred=[1, 0])  # 1.0
+accuracy_score([1, 0], [1, 0])  # 1.0
 ```
 
 Existing imports from `rustscore` still work. See the [Python modules](https://hibra999.github.io/RustScore/python/#available-modules) for other tasks.
