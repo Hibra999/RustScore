@@ -191,3 +191,29 @@ jobs:
           name: python-source
           path: dist
       - uses: pypa/gh-action-pypi-publish@release/v1
+
+  verify-pypi:
+    needs: pypi
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.RUSTSCORE_SOURCE_REF }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Verify installation from PyPI
+        run: |
+          version="$(python scripts/check_version.py "$RUSTSCORE_RELEASE_TAG")"
+          python -m venv "$RUNNER_TEMP/rustscore-pypi"
+          venv_python="$RUNNER_TEMP/rustscore-pypi/bin/python"
+          "$venv_python" -I -m pip --isolated install --no-cache-dir \
+            --index-url https://pypi.org/simple --only-binary=RustScore "RustScore==$version"
+          "$venv_python" -I - <<'PY'
+          from rustscore import classification as rs
+          from rustscore.classification import accuracy_score
+
+          assert rs.accuracy_score([1, 0], [1, 0]) == 1.0
+          assert accuracy_score([1, 0], [1, 0]) == 1.0
+          PY

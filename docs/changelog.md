@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Made PyPI the default Python installation source and added a production install check after publishing.
+
 ## 0.0.0 (consolidated baseline)
 
 - Consolidated 484 metric definitions from the development releases into the active baseline.
