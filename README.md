@@ -16,12 +16,18 @@ Model evaluation depends on choices such as class averaging, mask spacing, and h
 
 ## Download
 
-Download source and platform packages from [GitHub](https://github.com/Hibra999/RustScore/releases/latest). The [original consolidated build](https://github.com/Hibra999/RustScore/releases/tag/v0.0.0-baseline.1) remains available.
+Install the Python package from [PyPI](https://pypi.org/project/RustScore/):
+
+```bash
+python -m pip install RustScore
+```
+
+For offline Python wheels, R packages, and source archives, use the [latest GitHub release](https://github.com/Hibra999/RustScore/releases/latest). The [original consolidated build](https://github.com/Hibra999/RustScore/releases/tag/v0.0.0-baseline.1) remains available.
 
 | Interface | Start here |
 | --- | --- |
 | Rust | Clone the repository and run `cargo test --locked -p rustscore-core`. |
-| Python | Run `python -m pip install RustScore` if available on [PyPI](https://pypi.org/project/RustScore/). For GitHub wheels, see the [Python binding guide](https://hibra999.github.io/RustScore/python/). |
+| Python | Follow the [Python quickstart](https://hibra999.github.io/RustScore/python/). |
 | R | Follow the [R binding guide](https://hibra999.github.io/RustScore/r/). |
 
 ## Evaluate predictions in Python
