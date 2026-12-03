@@ -1,0 +1,51 @@
+[project]
+site_name = "RustScore"
+site_description = "Model evaluation metrics implemented in Rust"
+site_url = "https://hibra999.github.io/RustScore/"
+repo_url = "https://github.com/Hibra999/RustScore"
+extra_css = ["assets/metrics.css"]
+extra_javascript = [{ path = "assets/reference-redirect.js", defer = true }]
+nav = [
+    { Overview = "index.md" },
+    { Bindings = ["python.md", "r.md"] },
+    { "Metric reference" = [
+        { "Module index" = "reference.md" },
+        "reference/regression.md",
+        "reference/classification.md",
+        "reference/clustering.md",
+        "reference/segmentation.md",
+        "reference/image.md",
+        "reference/detection.md",
+        "reference/shape.md",
+        "reference/pairwise.md",
+        "reference/forecasting.md",
+        "reference/fairness.md",
+        "reference/survival.md",
+        "reference/video.md",
+        "reference/text.md",
+        "reference/audio.md",
+        "reference/generation.md",
+        "reference/multimodal.md",
+        "reference/retrieval.md",
+        "reference/benchmark.md",
+        "reference/nominal.md",
+        "reference/ranking.md",
+        "reference/comparison.md",
+        "reference/reinforcement_learning.md",
+    ] },
+    { "Vision and video" = "vision.md" },
+    { "Text and audio" = "language-audio.md" },
+    { "Tabular and retrieval" = "tabular-retrieval.md" },
+    "coverage.md",
+    "benchmarks.md",
+    "roadmap.md",
+    "changelog.md",
+    { "Inicio en español" = "es.md" },
+]
+
+[project.theme]
+logo = "assets/rustscore.png"
+
+[project.markdown_extensions]
+attr_list = {}
+md_in_html = {}

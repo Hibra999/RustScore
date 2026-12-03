@@ -6,6 +6,7 @@
 - Added classification task dispatchers and binary or multiclass hinge loss.
 - Added TorchMetrics clustering and correlation variants and Procrustes scale and rotation.
 - Added Evaluate WER, CER, chrF, and exact label agreement.
+- Moved the documentation to Zensical and split the metric reference by Python module. Existing reference links and package-root imports remain supported.
 
 ## 0.15.0
 

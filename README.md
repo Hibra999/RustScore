@@ -16,13 +16,31 @@ Model evaluation depends on choices such as class averaging, mask spacing, and h
 
 ## Download
 
-Download the consolidated `0.0.0` source or platform package. The GitHub tag for this build is `v0.0.0-baseline.1`. [Download RustScore 0.0.0](https://github.com/Hibra999/RustScore/releases/tag/v0.0.0-baseline.1)
+Download source and platform packages from [GitHub](https://github.com/Hibra999/RustScore/releases/latest). The [original consolidated build](https://github.com/Hibra999/RustScore/releases/tag/v0.0.0-baseline.1) remains available.
 
 | Interface | Start here |
 | --- | --- |
 | Rust | Clone the repository and run `cargo test --locked -p rustscore-core`. |
-| Python | Follow the [Python binding guide](https://hibra999.github.io/RustScore/python/). |
+| Python | Run `python -m pip install RustScore` if available on [PyPI](https://pypi.org/project/RustScore/). For GitHub wheels, see the [Python binding guide](https://hibra999.github.io/RustScore/python/). |
 | R | Follow the [R binding guide](https://hibra999.github.io/RustScore/r/). |
+
+## Evaluate predictions in Python
+
+```python
+from rustscore import classification as rs
+
+rs.accuracy_score(y_true=[1, 0], y_pred=[1, 0])  # 1.0
+```
+
+Or import one metric directly:
+
+```python
+from rustscore.classification import accuracy_score
+
+accuracy_score(y_true=[1, 0], y_pred=[1, 0])  # 1.0
+```
+
+Existing imports from `rustscore` still work. See the [Python modules](https://hibra999.github.io/RustScore/python/#available-modules) for other tasks.
 
 ## Coverage and performance
 
@@ -39,7 +57,7 @@ Use stable Rust, CPython 3.11 or later, and R 4.4 or later. Regenerate the API b
     python tests/check_python.py
     python scripts/package_r.py
     R CMD check --no-manual dist/rustscore_0.0.0.tar.gz
-    python -m mkdocs build --strict
+    zensical build --clean --strict
 
 ## License
 
