@@ -1,5 +1,6 @@
 """Verify an installed RustScore wheel against the catalog and reference metrics."""
 
+import importlib
 import importlib.util
 import json
 import math
@@ -38,7 +39,7 @@ class InstalledRustScore(unittest.TestCase):
 
     def test_catalog_examples_and_aliases(self):
         for metric in json.loads(CATALOG.read_text(encoding="utf-8")):
-            family = getattr(rustscore, metric["family"])
+            family = importlib.import_module(f"rustscore.{metric['family']}")
             example = metric["example"]
             arguments = ("y_true", "y_pred")[:len(metric.get("arguments", (None, None)))]
             inputs = [example[key] for key in arguments]
@@ -51,6 +52,15 @@ class InstalledRustScore(unittest.TestCase):
                     top_level = getattr(rustscore, name)
                     self.assert_result(top_level(*inputs, **example["options"]),
                                        example["expected"], tolerance)
+
+    def test_documented_imports(self):
+        from rustscore import classification as rs
+        from rustscore.classification import accuracy_score
+        from rustscore.regression import mean_absolute_error
+
+        self.assertEqual(rs.accuracy_score(y_true=[1, 0], y_pred=[1, 0]), 1.0)
+        self.assertEqual(accuracy_score(y_true=[1, 0], y_pred=[1, 0]), 1.0)
+        self.assert_result(mean_absolute_error(y_true=[1, 2, 3], y_pred=[1, 2, 4]), 1 / 3)
 
     @unittest.skipUnless(importlib.util.find_spec("numpy"), "NumPy is not installed")
     def test_numpy_rectangular_noncontiguous_arrays(self):
