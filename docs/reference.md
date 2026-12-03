@@ -2,7 +2,34 @@
 
 # Metric reference
 
-RustScore exposes 484 definitions in Python and R. Each module page has formulas, signatures, and named-argument examples.
+RustScore documents 484 metric definitions for Python and R. Each entry has a signature, formula, and worked examples.
+
+## Python modules
+
+| Module | Focus | Definitions |
+| --- | --- | ---: |
+| [`rustscore.audio`](reference/audio.md){ #audio-comparison .reference-redirect } | Audio comparison | 10 |
+| [`rustscore.benchmark`](reference/benchmark.md){ #benchmark-suites .reference-redirect } | Benchmark suites | 4 |
+| [`rustscore.classification`](reference/classification.md){ #classification .reference-redirect } | Classification | 189 |
+| [`rustscore.clustering`](reference/clustering.md){ #clustering .reference-redirect } | Clustering | 36 |
+| [`rustscore.comparison`](reference/comparison.md){ #paired-model-comparisons .reference-redirect } | Paired model comparisons | 3 |
+| [`rustscore.detection`](reference/detection.md){ #object-detection .reference-redirect } | Object detection | 12 |
+| [`rustscore.fairness`](reference/fairness.md){ #fairness-metrics .reference-redirect } | Fairness metrics | 3 |
+| [`rustscore.forecasting`](reference/forecasting.md){ #forecasting .reference-redirect } | Forecasting | 5 |
+| [`rustscore.generation`](reference/generation.md){ #generation-evaluation .reference-redirect } | Generation evaluation | 4 |
+| [`rustscore.image`](reference/image.md){ #image-comparison .reference-redirect } | Image comparison | 26 |
+| [`rustscore.multimodal`](reference/multimodal.md){ #multimodal-evaluation .reference-redirect } | Multimodal evaluation | 3 |
+| [`rustscore.nominal`](reference/nominal.md){ #nominal-association .reference-redirect } | Nominal association | 9 |
+| [`rustscore.pairwise`](reference/pairwise.md){ #pairwise-distances-and-kernels .reference-redirect } | Pairwise distances and kernels | 26 |
+| [`rustscore.ranking`](reference/ranking.md){ #ranking-evaluation .reference-redirect } | Ranking evaluation | 5 |
+| [`rustscore.regression`](reference/regression.md){ #regression .reference-redirect } | Regression | 85 |
+| [`rustscore.reinforcement_learning`](reference/reinforcement_learning.md){ #reinforcement-learning-reliability .reference-redirect } | Reinforcement learning reliability | 2 |
+| [`rustscore.retrieval`](reference/retrieval.md){ #information-retrieval .reference-redirect } | Information retrieval | 11 |
+| [`rustscore.segmentation`](reference/segmentation.md){ #segmentation .reference-redirect } | Segmentation | 13 |
+| [`rustscore.shape`](reference/shape.md){ #shape-comparison .reference-redirect } | Shape comparison | 2 |
+| [`rustscore.survival`](reference/survival.md){ #survival-analysis .reference-redirect } | Survival analysis | 6 |
+| [`rustscore.text`](reference/text.md){ #text-evaluation .reference-redirect } | Text evaluation | 26 |
+| [`rustscore.video`](reference/video.md){ #video-comparison .reference-redirect } | Video comparison | 4 |
 
 ## Import metrics in Python
 
@@ -11,7 +38,7 @@ Import the module for the task you want to evaluate:
 ```python
 from rustscore import classification as rs
 
-rs.accuracy_score(y_true=[1, 0], y_pred=[1, 0])  # 1.0
+rs.accuracy_score([1, 0], [1, 0])  # 1.0
 ```
 
 Or import one metric directly:
@@ -19,12 +46,14 @@ Or import one metric directly:
 ```python
 from rustscore.classification import accuracy_score
 
-accuracy_score(y_true=[1, 0], y_pred=[1, 0])  # 1.0
+accuracy_score([1, 0], [1, 0])  # 1.0
 ```
 
 Imports from the package root, such as `from rustscore import accuracy_score`, still work.
 
 ## Input conventions
+
+Pass the required inputs in the order shown in the signature. Name options that configure the metric.
 
 - `y_true` holds observed values or ground truth labels, masks, or images.
 - `y_pred` holds the corresponding predictions, scores, or estimated images.
@@ -37,31 +66,6 @@ The equations describe the unweighted, single-output definition unless stated ot
 Classification labels are ordered numerically or lexicographically. Pass explicit labels when probability columns use another order. Binary classification scores default to the greater label as the positive class. Multilabel indicator matrices use rows for observations and columns for labels.
 
 Invalid shapes raise an error. Metrics that accept missing values describe how to pass them. Some definitions have an infinite result, such as PSNR for identical images. Mask spacing follows the input axis order. The channel axis and maximum-error index are zero-based in both bindings.
-
-## Python modules
-
-- [`rustscore.regression`](reference/regression.md){ #regression .reference-redirect } — Regression
-- [`rustscore.classification`](reference/classification.md){ #classification .reference-redirect } — Classification
-- [`rustscore.clustering`](reference/clustering.md){ #clustering .reference-redirect } — Clustering
-- [`rustscore.segmentation`](reference/segmentation.md){ #segmentation .reference-redirect } — Segmentation
-- [`rustscore.image`](reference/image.md){ #image-comparison .reference-redirect } — Image comparison
-- [`rustscore.detection`](reference/detection.md){ #object-detection .reference-redirect } — Object detection
-- [`rustscore.shape`](reference/shape.md){ #shape-comparison .reference-redirect } — Shape comparison
-- [`rustscore.pairwise`](reference/pairwise.md){ #pairwise-distances-and-kernels .reference-redirect } — Pairwise distances and kernels
-- [`rustscore.forecasting`](reference/forecasting.md){ #forecasting .reference-redirect } — Forecasting
-- [`rustscore.fairness`](reference/fairness.md){ #fairness-metrics .reference-redirect } — Fairness metrics
-- [`rustscore.survival`](reference/survival.md){ #survival-analysis .reference-redirect } — Survival analysis
-- [`rustscore.video`](reference/video.md){ #video-comparison .reference-redirect } — Video comparison
-- [`rustscore.text`](reference/text.md){ #text-evaluation .reference-redirect } — Text evaluation
-- [`rustscore.audio`](reference/audio.md){ #audio-comparison .reference-redirect } — Audio comparison
-- [`rustscore.generation`](reference/generation.md){ #generation-evaluation .reference-redirect } — Generation evaluation
-- [`rustscore.multimodal`](reference/multimodal.md){ #multimodal-evaluation .reference-redirect } — Multimodal evaluation
-- [`rustscore.retrieval`](reference/retrieval.md){ #information-retrieval .reference-redirect } — Information retrieval
-- [`rustscore.benchmark`](reference/benchmark.md){ #benchmark-suites .reference-redirect } — Benchmark suites
-- [`rustscore.nominal`](reference/nominal.md){ #nominal-association .reference-redirect } — Nominal association
-- [`rustscore.ranking`](reference/ranking.md){ #ranking-evaluation .reference-redirect } — Ranking evaluation
-- [`rustscore.comparison`](reference/comparison.md){ #paired-model-comparisons .reference-redirect } — Paired model comparisons
-- [`rustscore.reinforcement_learning`](reference/reinforcement_learning.md){ #reinforcement-learning-reliability .reference-redirect } — Reinforcement learning reliability
 
 ## All metrics { data-search-exclude }
 

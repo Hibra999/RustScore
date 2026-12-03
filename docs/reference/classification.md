@@ -8,23 +8,27 @@ Use `from rustscore import classification as rs` as shown below, or import a met
 
 Matches divided by the number of observations or total sample weight.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `accuracy_score(y_true, y_pred, *, normalize=True, sample_weights=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0, 1, 1, 1]
-rs.accuracy_score(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0, 1, 1, 1)
-rustscore::accuracy_score(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0, 1, 1, 1]
+    rs.accuracy_score(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0, 1, 1, 1)
+    rustscore::accuracy_score(y_true, y_pred)
+    ```
 
 Expected result is `0.75`.
 
@@ -32,23 +36,27 @@ Expected result is `0.75`.
 
 True positives / (true positives + false positives).
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></mfrac></mrow></math></div>
-
 `precision_score(y_true, y_pred, *, average=None, pos_label=None, zero_division=0, sample_weights=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0, 1, 1, 1]
-rs.precision_score(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0, 1, 1, 1)
-rustscore::precision_score(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0, 1, 1, 1]
+    rs.precision_score(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0, 1, 1, 1)
+    rustscore::precision_score(y_true, y_pred)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -56,23 +64,27 @@ Expected result is `0.66666667`.
 
 True positives / (true positives + false negatives).
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
-
 `recall_score(y_true, y_pred, *, average=None, pos_label=None, zero_division=0, sample_weights=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0, 1, 1, 1]
-rs.recall_score(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0, 1, 1, 1)
-rustscore::recall_score(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0, 1, 1, 1]
+    rs.recall_score(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0, 1, 1, 1)
+    rustscore::recall_score(y_true, y_pred)
+    ```
 
 Expected result is `1`.
 
@@ -80,23 +92,27 @@ Expected result is `1`.
 
 Unweighted average of recall over observed target classes.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mo>&#x0007C;</mo><msub><mi mathvariant="script">C</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mo>&#x0007C;</mo></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>c</mi><mo>&#x02208;</mo><msub><mi mathvariant="script">C</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub></mrow></munder><mfrac><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub></mrow><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mi>c</mi></msub></mrow></mfrac></mrow></math></div>
-
 `balanced_accuracy(y_true, y_pred, *, adjusted=False, sample_weights=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mo>&#x0007C;</mo><msub><mi mathvariant="script">C</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mo>&#x0007C;</mo></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>c</mi><mo>&#x02208;</mo><msub><mi mathvariant="script">C</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub></mrow></munder><mfrac><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub></mrow><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mi>c</mi></msub></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0, 1, 1, 1]
-rs.balanced_accuracy(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0, 1, 1, 1)
-rustscore::balanced_accuracy(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0, 1, 1, 1]
+    rs.balanced_accuracy(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0, 1, 1, 1)
+    rustscore::balanced_accuracy(y_true, y_pred)
+    ```
 
 Expected result is `0.75`.
 
@@ -104,23 +120,27 @@ Expected result is `0.75`.
 
 Correlation derived from the confusion matrix, with global or one-vs-rest averaging.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>K</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>c</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></munderover><mfrac><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mi>c</mi></msub><mo>&#x02212;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mi>c</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mi>c</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mi>c</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mi>c</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mi>c</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
-
 `matthews_correlation_coefficient(y_true, y_pred, *, average='macro', sample_weights=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>K</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>c</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></munderover><mfrac><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mi>c</mi></msub><mo>&#x02212;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mi>c</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mi>c</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mi>c</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mi>c</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mi>c</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mi>c</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0, 1, 1, 1]
-rs.matthews_correlation_coefficient(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0, 1, 1, 1)
-rustscore::matthews_correlation_coefficient(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0, 1, 1, 1]
+    rs.matthews_correlation_coefficient(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0, 1, 1, 1)
+    rustscore::matthews_correlation_coefficient(y_true, y_pred)
+    ```
 
 Expected result is `0.57735027`.
 
@@ -128,23 +148,27 @@ Expected result is `0.57735027`.
 
 Observed agreement corrected for chance agreement.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>p</mi><mi>o</mi></msub><mo>&#x02212;</mo><msub><mi>p</mi><mi>e</mi></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mi>e</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>p</mi><mi>o</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo>tr</mo><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>p</mi><mi>e</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>c</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></msubsup><msub><mi>C</mi><mrow><mi>c</mi><mo>&#x0002B;</mo></mrow></msub><msub><mi>C</mi><mrow><mo>&#x0002B;</mo><mi>c</mi></mrow></msub></mrow><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
-
 `cohens_kappa(y_true, y_pred, *, weights='unweighted', sample_weights=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>p</mi><mi>o</mi></msub><mo>&#x02212;</mo><msub><mi>p</mi><mi>e</mi></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mi>e</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>p</mi><mi>o</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo>tr</mo><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>p</mi><mi>e</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>c</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></msubsup><msub><mi>C</mi><mrow><mi>c</mi><mo>&#x0002B;</mo></mrow></msub><msub><mi>C</mi><mrow><mo>&#x0002B;</mo><mi>c</mi></mrow></msub></mrow><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0, 1, 1, 1]
-rs.cohens_kappa(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0, 1, 1, 1)
-rustscore::cohens_kappa(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0, 1, 1, 1]
+    rs.cohens_kappa(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0, 1, 1, 1)
+    rustscore::cohens_kappa(y_true, y_pred)
+    ```
 
 Expected result is `0.5`.
 
@@ -152,23 +176,27 @@ Expected result is `0.5`.
 
 Harmonic mean of precision and recall.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mn>2</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
-
 `f1_score(y_true, y_pred, *, average=None, pos_label=None, zero_division=0, sample_weights=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mn>2</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0, 1, 1, 1]
-rs.f1_score(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0, 1, 1, 1)
-rustscore::f1_score(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0, 1, 1, 1]
+    rs.f1_score(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0, 1, 1, 1)
+    rustscore::f1_score(y_true, y_pred)
+    ```
 
 Expected result is `0.8`.
 
@@ -176,23 +204,27 @@ Expected result is `0.8`.
 
 Counts by true class (rows) and predicted class (columns).
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>C</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><msubsup><mo stretchy="false">&#x00029;</mo><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></msubsup><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>C</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>a</mi><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0003D;</mo><mi>b</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `confusion_matrix(y_true, y_pred)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>C</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><msubsup><mo stretchy="false">&#x00029;</mo><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></msubsup><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>C</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>a</mi><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0003D;</mo><mi>b</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0, 1, 1, 1]
-rs.confusion_matrix(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0, 1, 1, 1)
-rustscore::confusion_matrix(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0, 1, 1, 1]
+    rs.confusion_matrix(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0, 1, 1, 1)
+    rustscore::confusion_matrix(y_true, y_pred)
+    ```
 
 Expected result is `[[1, 1], [0, 2]]`.
 
@@ -200,23 +232,27 @@ Expected result is `[[1, 1], [0, 2]]`.
 
 (1 + β²) × precision × recall / (β² × precision + recall).
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mspace width="0.167em" /><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></mfrac></mrow></math></div>
-
 `fbeta_score(y_true, y_pred, *, beta, average=None, pos_label=None, zero_division=0, sample_weights=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mspace width="0.167em" /><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0, 1, 1, 1]
-rs.fbeta_score(y_true=y_true, y_pred=y_pred, beta=1)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0, 1, 1, 1)
-rustscore::fbeta_score(y_true = y_true, y_pred = y_pred, beta = 1)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0, 1, 1, 1]
+    rs.fbeta_score(y_true, y_pred, beta=1)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0, 1, 1, 1)
+    rustscore::fbeta_score(y_true, y_pred, beta = 1)
+    ```
 
 Expected result is `0.8`.
 
@@ -224,23 +260,27 @@ Expected result is `0.8`.
 
 True positives / (true positives + false positives + false negatives).
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
-
 `jaccard_score(y_true, y_pred, *, average=None, pos_label=None, zero_division=0, sample_weights=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0, 1, 1, 1]
-rs.jaccard_score(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0, 1, 1, 1)
-rustscore::jaccard_score(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0, 1, 1, 1]
+    rs.jaccard_score(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0, 1, 1, 1)
+    rustscore::jaccard_score(y_true, y_pred)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -248,23 +288,27 @@ Expected result is `0.66666667`.
 
 Fraction of incorrect labels.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi><mi>L</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><munderover><mo>&#x02211;</mo><mrow><mi>&#x02113;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>L</mi></mrow></munderover><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>&#x02113;</mi></mrow></msub><mo>&#x02260;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>&#x02113;</mi></mrow></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `hamming_loss(y_true, y_pred)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi><mi>L</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><munderover><mo>&#x02211;</mo><mrow><mi>&#x02113;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>L</mi></mrow></munderover><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>&#x02113;</mi></mrow></msub><mo>&#x02260;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>&#x02113;</mi></mrow></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0, 1, 1, 1]
-rs.hamming_loss(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0, 1, 1, 1)
-rustscore::hamming_loss(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0, 1, 1, 1]
+    rs.hamming_loss(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0, 1, 1, 1)
+    rustscore::hamming_loss(y_true, y_pred)
+    ```
 
 Expected result is `0.25`.
 
@@ -272,23 +316,27 @@ Expected result is `0.25`.
 
 Negative mean log probability assigned to the observed class.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>log</mi><mo>max</mo><mo stretchy="false">&#x0007B;</mo><msub><mi>P</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><mo>&#x0002C;</mo><mi>&#x003F5;</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `log_loss(y_true, y_pred, *, labels=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>log</mi><mo>max</mo><mo stretchy="false">&#x0007B;</mo><msub><mi>P</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><mo>&#x0002C;</mo><mi>&#x003F5;</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [[0.7, 0.3], [0.4, 0.6], [0.2, 0.8], [0.3, 0.7]]
-rs.log_loss(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- matrix(c(0.7, 0.3, 0.4, 0.6, 0.2, 0.8, 0.3, 0.7), nrow = 4, byrow = TRUE)
-rustscore::log_loss(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [[0.7, 0.3], [0.4, 0.6], [0.2, 0.8], [0.3, 0.7]]
+    rs.log_loss(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- matrix(c(0.7, 0.3, 0.4, 0.6, 0.2, 0.8, 0.3, 0.7), nrow = 4, byrow = TRUE)
+    rustscore::log_loss(y_true, y_pred)
+    ```
 
 Expected result is `0.46319604`.
 
@@ -296,23 +344,27 @@ Expected result is `0.46319604`.
 
 Fraction of true classes among the k highest scores.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02208;</mo><msub><mo>TopK</mo><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `top_k_accuracy(y_true, y_pred, *, labels=None, k=2)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02208;</mo><msub><mo>TopK</mo><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [[0.7, 0.3], [0.4, 0.6], [0.2, 0.8], [0.3, 0.7]]
-rs.top_k_accuracy(y_true=y_true, y_pred=y_pred, k=1)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- matrix(c(0.7, 0.3, 0.4, 0.6, 0.2, 0.8, 0.3, 0.7), nrow = 4, byrow = TRUE)
-rustscore::top_k_accuracy(y_true = y_true, y_pred = y_pred, k = 1)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [[0.7, 0.3], [0.4, 0.6], [0.2, 0.8], [0.3, 0.7]]
+    rs.top_k_accuracy(y_true, y_pred, k=1)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- matrix(c(0.7, 0.3, 0.4, 0.6, 0.2, 0.8, 0.3, 0.7), nrow = 4, byrow = TRUE)
+    rustscore::top_k_accuracy(y_true, y_pred, k = 1)
+    ```
 
 Expected result is `0.75`.
 
@@ -320,25 +372,29 @@ Expected result is `0.75`.
 
 Mean squared error between class indicators and probabilities. Binary form is halved under auto scaling.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msub><mi>c</mi><mi>K</mi></msub></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></munderover><msup><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><msub><mi>P</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x0007D;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mn>2</mn></msup><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>c</mi><mi>K</mi></msub><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle></mtd><mtd columnalign="left"><mi>K</mi><mo>&#x0003D;</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="left"><mn>1</mn></mtd><mtd columnalign="left"><mi>K</mi><mo>&#x0003E;</mo><mn>2</mn></mtd></mtr></mtable></mrow></mrow></math></div>
-
 `brier_score_loss(y_true, y_pred, *, pos_label=None, sample_weights=None, labels=None, scale_by_half='auto')`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msub><mi>c</mi><mi>K</mi></msub></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></munderover><msup><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><msub><mi>P</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x0007D;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mn>2</mn></msup><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>c</mi><mi>K</mi></msub><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle></mtd><mtd columnalign="left"><mi>K</mi><mo>&#x0003D;</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="left"><mn>1</mn></mtd><mtd columnalign="left"><mi>K</mi><mo>&#x0003E;</mo><mn>2</mn></mtd></mtr></mtable></mrow></mrow></math></div>
 
-y_true = [0, 1, 0, 1]
-y_pred = [0.5, 0.5, 0.1, 0.9]
-sample_weights = [2, 1, 3, 4]
-rs.brier_score_loss(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 0, 1)
-y_pred <- c(0.5, 0.5, 0.1, 0.9)
-sample_weights <- c(2, 1, 3, 4)
-rustscore::brier_score_loss(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 0, 1]
+    y_pred = [0.5, 0.5, 0.1, 0.9]
+    sample_weights = [2, 1, 3, 4]
+    rs.brier_score_loss(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 0, 1)
+    y_pred <- c(0.5, 0.5, 0.1, 0.9)
+    sample_weights <- c(2, 1, 3, 4)
+    rustscore::brier_score_loss(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `0.082`.
 
@@ -346,25 +402,29 @@ Expected result is `0.082`.
 
 Trapezoidal area under the ROC curve. Tied positive-negative pairs contribute half credit.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></munderover><mfrac><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-
 `roc_auc_score(y_true, y_pred, *, pos_label=None, sample_weights=None, labels=None, average='macro')`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></munderover><mfrac><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
-y_true = [0, 1, 0, 1]
-y_pred = [0.5, 0.5, 0.1, 0.9]
-sample_weights = [2, 1, 3, 4]
-rs.roc_auc_score(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 0, 1)
-y_pred <- c(0.5, 0.5, 0.1, 0.9)
-sample_weights <- c(2, 1, 3, 4)
-rustscore::roc_auc_score(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 0, 1]
+    y_pred = [0.5, 0.5, 0.1, 0.9]
+    sample_weights = [2, 1, 3, 4]
+    rs.roc_auc_score(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 0, 1)
+    y_pred <- c(0.5, 0.5, 0.1, 0.9)
+    sample_weights <- c(2, 1, 3, 4)
+    rustscore::roc_auc_score(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `0.96`.
 
@@ -372,25 +432,29 @@ Expected result is `0.96`.
 
 Sum of each precision value multiplied by the increase in recall at that threshold.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>P</mi><mi>j</mi></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>t</mi><mn>1</mn></msub><mo>&#x0003E;</mo><mo>&#x022EF;</mo><mo>&#x0003E;</mo><msub><mi>t</mi><mi>m</mi></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>R</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></div>
-
 `average_precision_score(y_true, y_pred, *, pos_label=None, sample_weights=None, labels=None, average='macro')`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>P</mi><mi>j</mi></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>t</mi><mn>1</mn></msub><mo>&#x0003E;</mo><mo>&#x022EF;</mo><mo>&#x0003E;</mo><msub><mi>t</mi><mi>m</mi></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>R</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></div>
 
-y_true = [0, 1, 0, 1]
-y_pred = [0.5, 0.5, 0.1, 0.9]
-sample_weights = [2, 1, 3, 4]
-rs.average_precision_score(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 0, 1)
-y_pred <- c(0.5, 0.5, 0.1, 0.9)
-sample_weights <- c(2, 1, 3, 4)
-rustscore::average_precision_score(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 0, 1]
+    y_pred = [0.5, 0.5, 0.1, 0.9]
+    sample_weights = [2, 1, 3, 4]
+    rs.average_precision_score(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 0, 1)
+    y_pred <- c(0.5, 0.5, 0.1, 0.9)
+    sample_weights <- c(2, 1, 3, 4)
+    rustscore::average_precision_score(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `0.94285714`.
 
@@ -398,25 +462,29 @@ Expected result is `0.94285714`.
 
 Returns false positive rate, true positive rate, and descending thresholds in that order.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>t</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mo>&#x0002B;</mo><mo>&#x0221E;</mo></mrow></math></div>
-
 `roc_curve(y_true, y_pred, *, pos_label=None, sample_weights=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>t</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mo>&#x0002B;</mo><mo>&#x0221E;</mo></mrow></math></div>
 
-y_true = [0, 1, 0, 1]
-y_pred = [0.5, 0.5, 0.1, 0.9]
-sample_weights = [2, 1, 3, 4]
-rs.roc_curve(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 0, 1)
-y_pred <- c(0.5, 0.5, 0.1, 0.9)
-sample_weights <- c(2, 1, 3, 4)
-rustscore::roc_curve(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 0, 1]
+    y_pred = [0.5, 0.5, 0.1, 0.9]
+    sample_weights = [2, 1, 3, 4]
+    rs.roc_curve(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 0, 1)
+    y_pred <- c(0.5, 0.5, 0.1, 0.9)
+    sample_weights <- c(2, 1, 3, 4)
+    rustscore::roc_curve(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `[[0, 0, 0.4, 1], [0, 0.8, 1, 1], [Infinity, 0.9, 0.5, 0.1]]`.
 
@@ -424,25 +492,29 @@ Expected result is `[[0, 0, 0.4, 1], [0, 0.8, 1, 1], [Infinity, 0.9, 0.5, 0.1]]`
 
 Returns precision, recall, and ascending thresholds. The last precision and recall values have no threshold.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo>&#x0002C;</mo><msub><mi>R</mi><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `precision_recall_curve(y_true, y_pred, *, pos_label=None, sample_weights=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo>&#x0002C;</mo><msub><mi>R</mi><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [0, 1, 0, 1]
-y_pred = [0.5, 0.5, 0.1, 0.9]
-sample_weights = [2, 1, 3, 4]
-rs.precision_recall_curve(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 0, 1)
-y_pred <- c(0.5, 0.5, 0.1, 0.9)
-sample_weights <- c(2, 1, 3, 4)
-rustscore::precision_recall_curve(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 0, 1]
+    y_pred = [0.5, 0.5, 0.1, 0.9]
+    sample_weights = [2, 1, 3, 4]
+    rs.precision_recall_curve(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 0, 1)
+    y_pred <- c(0.5, 0.5, 0.1, 0.9)
+    sample_weights <- c(2, 1, 3, 4)
+    rustscore::precision_recall_curve(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `[[0.5, 0.71428571, 1, 1], [1, 1, 0.8, 0], [0.1, 0.5, 0.9]]`.
 
@@ -450,23 +522,27 @@ Expected result is `[[0.5, 0.71428571, 1, 1], [1, 1, 0.8, 0], [0.1, 0.5, 0.9]]`.
 
 Weighted average of the absolute gap between observed accuracy and mean confidence in equal-width bins.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>b</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>B</mi></mrow></munderover><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x02208;</mo><msub><mi>I</mi><mi>b</mi></msub></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo><mo>&#x02212;</mo><msub><mo>max</mo><mi>k</mi></msub><msub><mi>P</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow></mrow></math></div>
-
 `expected_calibration_error(y_true, y_pred, *, labels=None, n_bins=10, sample_weights=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>b</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>B</mi></mrow></munderover><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x02208;</mo><msub><mi>I</mi><mi>b</mi></msub></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo><mo>&#x02212;</mo><msub><mo>max</mo><mi>k</mi></msub><msub><mi>P</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow></mrow></math></div>
 
-y_true = [0, 1]
-y_pred = [[0.8, 0.2], [0.4, 0.6]]
-rs.expected_calibration_error(y_true=y_true, y_pred=y_pred, n_bins=2)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1)
-y_pred <- matrix(c(0.8, 0.2, 0.4, 0.6), nrow = 2, byrow = TRUE)
-rustscore::expected_calibration_error(y_true = y_true, y_pred = y_pred, n_bins = 2)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1]
+    y_pred = [[0.8, 0.2], [0.4, 0.6]]
+    rs.expected_calibration_error(y_true, y_pred, n_bins=2)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1)
+    y_pred <- matrix(c(0.8, 0.2, 0.4, 0.6), nrow = 2, byrow = TRUE)
+    rustscore::expected_calibration_error(y_true, y_pred, n_bins = 2)
+    ```
 
 Expected result is `0.3`.
 
@@ -474,25 +550,29 @@ Expected result is `0.3`.
 
 Average number of top-ranked labels needed to include all relevant labels.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>i</mi><mi>:</mi><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x02260;</mo><mo>&#x02205;</mo></mrow></munder><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mi>k</mi><mi>:</mi><msub><mi>s</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02265;</mo><msub><mo>min</mo><mrow><mi>&#x02113;</mi><mo>&#x02208;</mo><msub><mi>Y</mi><mi>i</mi></msub></mrow></msub><msub><mi>s</mi><mrow><mi>i</mi><mi>&#x02113;</mi></mrow></msub><mo stretchy="true" fence="true" form="postfix">&#x0007D;</mo></mrow><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow></mrow></math></div>
-
 `coverage_error(y_true, y_pred, *, sample_weights=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>i</mi><mi>:</mi><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x02260;</mo><mo>&#x02205;</mo></mrow></munder><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mi>k</mi><mi>:</mi><msub><mi>s</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02265;</mo><msub><mo>min</mo><mrow><mi>&#x02113;</mi><mo>&#x02208;</mo><msub><mi>Y</mi><mi>i</mi></msub></mrow></msub><msub><mi>s</mi><mrow><mi>i</mi><mi>&#x02113;</mi></mrow></msub><mo stretchy="true" fence="true" form="postfix">&#x0007D;</mo></mrow><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow></mrow></math></div>
 
-y_true = [[1, 0, 1], [0, 1, 0], [0, 0, 0], [1, 1, 1]]
-y_pred = [[0.4, 0.4, 0.9], [0.5, 0.2, 0.7], [1, 0, 0], [1, 0, 0]]
-sample_weights = [2, 1, 3, 4]
-rs.coverage_error(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1), nrow = 4, byrow = TRUE)
-y_pred <- matrix(c(0.4, 0.4, 0.9, 0.5, 0.2, 0.7, 1, 0, 0, 1, 0, 0), nrow = 4, byrow = TRUE)
-sample_weights <- c(2, 1, 3, 4)
-rustscore::coverage_error(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [0, 1, 0], [0, 0, 0], [1, 1, 1]]
+    y_pred = [[0.4, 0.4, 0.9], [0.5, 0.2, 0.7], [1, 0, 0], [1, 0, 0]]
+    sample_weights = [2, 1, 3, 4]
+    rs.coverage_error(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1), nrow = 4, byrow = TRUE)
+    y_pred <- matrix(c(0.4, 0.4, 0.9, 0.5, 0.2, 0.7, 1, 0, 0, 1, 0, 0), nrow = 4, byrow = TRUE)
+    sample_weights <- c(2, 1, 3, 4)
+    rustscore::coverage_error(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `2.1`.
 
@@ -500,25 +580,29 @@ Expected result is `2.1`.
 
 Mean fraction of relevant labels at or above the score of each relevant label.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>A</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>A</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><mn>1</mn></mtd><mtd columnalign="left"><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mo>&#x02205;</mo></mtd></mtr><mtr><mtd columnalign="left"><mfrac><mrow><mn>1</mn></mrow><mrow><mo>&#x0007C;</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x0007C;</mo></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>&#x02113;</mi><mo>&#x02208;</mo><msub><mi>Y</mi><mi>i</mi></msub></mrow></munder><mfrac><mrow><mo>&#x0007C;</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x02229;</mo><msub><mi>R</mi><mrow><mi>i</mi><mi>&#x02113;</mi></mrow></msub><mo>&#x0007C;</mo></mrow><mrow><mo>&#x0007C;</mo><msub><mi>R</mi><mrow><mi>i</mi><mi>&#x02113;</mi></mrow></msub><mo>&#x0007C;</mo></mrow></mfrac></mtd><mtd columnalign="left"><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x02260;</mo><mo>&#x02205;</mo></mtd></mtr></mtable></mrow><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>R</mi><mrow><mi>i</mi><mi>&#x02113;</mi></mrow></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mi>k</mi><mi>:</mi><msub><mi>s</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mi>i</mi><mi>&#x02113;</mi></mrow></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `label_ranking_average_precision_score(y_true, y_pred, *, sample_weights=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>A</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>A</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><mn>1</mn></mtd><mtd columnalign="left"><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mo>&#x02205;</mo></mtd></mtr><mtr><mtd columnalign="left"><mfrac><mrow><mn>1</mn></mrow><mrow><mo>&#x0007C;</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x0007C;</mo></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>&#x02113;</mi><mo>&#x02208;</mo><msub><mi>Y</mi><mi>i</mi></msub></mrow></munder><mfrac><mrow><mo>&#x0007C;</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x02229;</mo><msub><mi>R</mi><mrow><mi>i</mi><mi>&#x02113;</mi></mrow></msub><mo>&#x0007C;</mo></mrow><mrow><mo>&#x0007C;</mo><msub><mi>R</mi><mrow><mi>i</mi><mi>&#x02113;</mi></mrow></msub><mo>&#x0007C;</mo></mrow></mfrac></mtd><mtd columnalign="left"><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x02260;</mo><mo>&#x02205;</mo></mtd></mtr></mtable></mrow><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>R</mi><mrow><mi>i</mi><mi>&#x02113;</mi></mrow></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mi>k</mi><mi>:</mi><msub><mi>s</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mi>i</mi><mi>&#x02113;</mi></mrow></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [[1, 0, 1], [0, 1, 0], [0, 0, 0], [1, 1, 1]]
-y_pred = [[0.4, 0.4, 0.9], [0.5, 0.2, 0.7], [1, 0, 0], [1, 0, 0]]
-sample_weights = [2, 1, 3, 4]
-rs.label_ranking_average_precision_score(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1), nrow = 4, byrow = TRUE)
-y_pred <- matrix(c(0.4, 0.4, 0.9, 0.5, 0.2, 0.7, 1, 0, 0, 1, 0, 0), nrow = 4, byrow = TRUE)
-sample_weights <- c(2, 1, 3, 4)
-rustscore::label_ranking_average_precision_score(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [0, 1, 0], [0, 0, 0], [1, 1, 1]]
+    y_pred = [[0.4, 0.4, 0.9], [0.5, 0.2, 0.7], [1, 0, 0], [1, 0, 0]]
+    sample_weights = [2, 1, 3, 4]
+    rs.label_ranking_average_precision_score(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1), nrow = 4, byrow = TRUE)
+    y_pred <- matrix(c(0.4, 0.4, 0.9, 0.5, 0.2, 0.7, 1, 0, 0, 1, 0, 0), nrow = 4, byrow = TRUE)
+    sample_weights <- c(2, 1, 3, 4)
+    rustscore::label_ranking_average_precision_score(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `0.9`.
 
@@ -526,25 +610,29 @@ Expected result is `0.9`.
 
 Mean fraction of relevant-irrelevant label pairs ranked in the wrong order or tied.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>i</mi><mi>:</mi><mn>0</mn><mo>&#x0003C;</mo><mo>&#x0007C;</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x0007C;</mo><mo>&#x0003C;</mo><mi>L</mi></mrow></munder><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>a</mi><mo>&#x02208;</mo><msub><mi>Y</mi><mi>i</mi></msub></mrow></msub><msub><mo>&#x02211;</mo><mrow><mi>b</mi><mo>&#x02209;</mo><msub><mi>Y</mi><mi>i</mi></msub></mrow></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>s</mi><mrow><mi>i</mi><mi>a</mi></mrow></msub><mo>&#x02264;</mo><msub><mi>s</mi><mrow><mi>i</mi><mi>b</mi></mrow></msub><mo stretchy="false">&#x0007D;</mo></mrow><mrow><mo>&#x0007C;</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x0007C;</mo><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo>&#x02212;</mo><mo>&#x0007C;</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x0007C;</mo><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `label_ranking_loss(y_true, y_pred, *, sample_weights=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>i</mi><mi>:</mi><mn>0</mn><mo>&#x0003C;</mo><mo>&#x0007C;</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x0007C;</mo><mo>&#x0003C;</mo><mi>L</mi></mrow></munder><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>a</mi><mo>&#x02208;</mo><msub><mi>Y</mi><mi>i</mi></msub></mrow></msub><msub><mo>&#x02211;</mo><mrow><mi>b</mi><mo>&#x02209;</mo><msub><mi>Y</mi><mi>i</mi></msub></mrow></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>s</mi><mrow><mi>i</mi><mi>a</mi></mrow></msub><mo>&#x02264;</mo><msub><mi>s</mi><mrow><mi>i</mi><mi>b</mi></mrow></msub><mo stretchy="false">&#x0007D;</mo></mrow><mrow><mo>&#x0007C;</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x0007C;</mo><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo>&#x02212;</mo><mo>&#x0007C;</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x0007C;</mo><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0, 1], [0, 1, 0], [0, 0, 0], [1, 1, 1]]
-y_pred = [[0.4, 0.4, 0.9], [0.5, 0.2, 0.7], [1, 0, 0], [1, 0, 0]]
-sample_weights = [2, 1, 3, 4]
-rs.label_ranking_loss(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1), nrow = 4, byrow = TRUE)
-y_pred <- matrix(c(0.4, 0.4, 0.9, 0.5, 0.2, 0.7, 1, 0, 0, 1, 0, 0), nrow = 4, byrow = TRUE)
-sample_weights <- c(2, 1, 3, 4)
-rustscore::label_ranking_loss(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [0, 1, 0], [0, 0, 0], [1, 1, 1]]
+    y_pred = [[0.4, 0.4, 0.9], [0.5, 0.2, 0.7], [1, 0, 0], [1, 0, 0]]
+    sample_weights = [2, 1, 3, 4]
+    rs.label_ranking_loss(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1), nrow = 4, byrow = TRUE)
+    y_pred <- matrix(c(0.4, 0.4, 0.9, 0.5, 0.2, 0.7, 1, 0, 0, 1, 0, 0), nrow = 4, byrow = TRUE)
+    sample_weights <- c(2, 1, 3, 4)
+    rustscore::label_ranking_loss(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `0.2`.
 
@@ -552,29 +640,33 @@ Expected result is `0.2`.
 
 Share of observations predicted as the event. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow><mrow><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `detection_prevalence(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow><mrow><mi>N</mi></mrow></mfrac></mrow></math></div>
 
 Aliases include `detection_prevalence_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['b', 'b', 'a', 'b', 'a', 'a']
-y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
-case_weights = [2, 3, 5, 7, 11, 13]
-labels = ['b', 'a']
-rs.detection_prevalence(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("b", "b", "a", "b", "a", "a")
-y_pred <- c("b", "a", "a", "b", "b", "a")
-case_weights <- c(2, 3, 5, 7, 11, 13)
-labels <- c("b", "a")
-rustscore::detection_prevalence(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
-```
+    y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+    y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+    case_weights = [2, 3, 5, 7, 11, 13]
+    labels = ['b', 'a']
+    rs.detection_prevalence(y_true, y_pred, event_level='second', case_weights=case_weights, labels=labels)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("b", "b", "a", "b", "a", "a")
+    y_pred <- c("b", "a", "a", "b", "b", "a")
+    case_weights <- c(2, 3, 5, 7, 11, 13)
+    labels <- c("b", "a")
+    rustscore::detection_prevalence(y_true, y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+    ```
 
 Expected result is `0.51219512`.
 
@@ -582,29 +674,33 @@ Expected result is `0.51219512`.
 
 Share of all observations correctly predicted as the event. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `detection_rate(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>N</mi></mrow></mfrac></mrow></math></div>
 
 Aliases include `detection_rate_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['b', 'b', 'a', 'b', 'a', 'a']
-y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
-case_weights = [2, 3, 5, 7, 11, 13]
-labels = ['b', 'a']
-rs.detection_rate(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("b", "b", "a", "b", "a", "a")
-y_pred <- c("b", "a", "a", "b", "b", "a")
-case_weights <- c(2, 3, 5, 7, 11, 13)
-labels <- c("b", "a")
-rustscore::detection_rate(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
-```
+    y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+    y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+    case_weights = [2, 3, 5, 7, 11, 13]
+    labels = ['b', 'a']
+    rs.detection_rate(y_true, y_pred, event_level='second', case_weights=case_weights, labels=labels)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("b", "b", "a", "b", "a", "a")
+    y_pred <- c("b", "a", "a", "b", "b", "a")
+    case_weights <- c(2, 3, 5, 7, 11, 13)
+    labels <- c("b", "a")
+    rustscore::detection_rate(y_true, y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+    ```
 
 Expected result is `0.43902439`.
 
@@ -612,29 +708,33 @@ Expected result is `0.43902439`.
 
 Share of actual events predicted as non-events. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>F</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `miss_rate(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>F</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
 Aliases include `miss_rate_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['b', 'b', 'a', 'b', 'a', 'a']
-y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
-case_weights = [2, 3, 5, 7, 11, 13]
-labels = ['b', 'a']
-rs.miss_rate(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("b", "b", "a", "b", "a", "a")
-y_pred <- c("b", "a", "a", "b", "b", "a")
-case_weights <- c(2, 3, 5, 7, 11, 13)
-labels <- c("b", "a")
-rustscore::miss_rate(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
-```
+    y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+    y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+    case_weights = [2, 3, 5, 7, 11, 13]
+    labels = ['b', 'a']
+    rs.miss_rate(y_true, y_pred, event_level='second', case_weights=case_weights, labels=labels)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("b", "b", "a", "b", "a", "a")
+    y_pred <- c("b", "a", "a", "b", "b", "a")
+    case_weights <- c(2, 3, 5, 7, 11, 13)
+    labels <- c("b", "a")
+    rustscore::miss_rate(y_true, y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+    ```
 
 Expected result is `0.37931034`.
 
@@ -642,29 +742,33 @@ Expected result is `0.37931034`.
 
 Share of actual non-events predicted as the event. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>F</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
-
 `fall_out(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>F</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
 
 Aliases include `fall_out_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['b', 'b', 'a', 'b', 'a', 'a']
-y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
-case_weights = [2, 3, 5, 7, 11, 13]
-labels = ['b', 'a']
-rs.fall_out(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("b", "b", "a", "b", "a", "a")
-y_pred <- c("b", "a", "a", "b", "b", "a")
-case_weights <- c(2, 3, 5, 7, 11, 13)
-labels <- c("b", "a")
-rustscore::fall_out(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
-```
+    y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+    y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+    case_weights = [2, 3, 5, 7, 11, 13]
+    labels = ['b', 'a']
+    rs.fall_out(y_true, y_pred, event_level='second', case_weights=case_weights, labels=labels)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("b", "b", "a", "b", "a", "a")
+    y_pred <- c("b", "a", "a", "b", "b", "a")
+    case_weights <- c(2, 3, 5, 7, 11, 13)
+    labels <- c("b", "a")
+    rustscore::fall_out(y_true, y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+    ```
 
 Expected result is `0.25`.
 
@@ -672,29 +776,33 @@ Expected result is `0.25`.
 
 Combine sensitivity and specificity with observed or supplied event prevalence. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msub><mi>S</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>S</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>S</mi><mi>e</mi></msub><mo stretchy="false">&#x00029;</mo><mi>p</mi></mrow></mfrac></mrow></math></div>
-
 `npv(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None, prevalence=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msub><mi>S</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>S</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>S</mi><mi>e</mi></msub><mo stretchy="false">&#x00029;</mo><mi>p</mi></mrow></mfrac></mrow></math></div>
 
 Aliases include `npv_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['b', 'b', 'a', 'b', 'a', 'a']
-y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
-case_weights = [2, 3, 5, 7, 11, 13]
-labels = ['b', 'a']
-rs.npv(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("b", "b", "a", "b", "a", "a")
-y_pred <- c("b", "a", "a", "b", "b", "a")
-case_weights <- c(2, 3, 5, 7, 11, 13)
-labels <- c("b", "a")
-rustscore::npv(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
-```
+    y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+    y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+    case_weights = [2, 3, 5, 7, 11, 13]
+    labels = ['b', 'a']
+    rs.npv(y_true, y_pred, event_level='second', case_weights=case_weights, labels=labels)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("b", "b", "a", "b", "a", "a")
+    y_pred <- c("b", "a", "a", "b", "b", "a")
+    case_weights <- c(2, 3, 5, 7, 11, 13)
+    labels <- c("b", "a")
+    rustscore::npv(y_true, y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+    ```
 
 Expected result is `0.45`.
 
@@ -702,29 +810,33 @@ Expected result is `0.45`.
 
 Combine sensitivity and specificity with observed or supplied event prevalence. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msub><mi>S</mi><mi>e</mi></msub><mi>p</mi></mrow><mrow><msub><mi>S</mi><mi>e</mi></msub><mi>p</mi><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>S</mi><mi>p</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `ppv(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None, prevalence=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msub><mi>S</mi><mi>e</mi></msub><mi>p</mi></mrow><mrow><msub><mi>S</mi><mi>e</mi></msub><mi>p</mi><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>S</mi><mi>p</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
 Aliases include `ppv_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['b', 'b', 'a', 'b', 'a', 'a']
-y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
-case_weights = [2, 3, 5, 7, 11, 13]
-labels = ['b', 'a']
-rs.ppv(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("b", "b", "a", "b", "a", "a")
-y_pred <- c("b", "a", "a", "b", "b", "a")
-case_weights <- c(2, 3, 5, 7, 11, 13)
-labels <- c("b", "a")
-rustscore::ppv(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
-```
+    y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+    y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+    case_weights = [2, 3, 5, 7, 11, 13]
+    labels = ['b', 'a']
+    rs.ppv(y_true, y_pred, event_level='second', case_weights=case_weights, labels=labels)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("b", "b", "a", "b", "a", "a")
+    y_pred <- c("b", "a", "a", "b", "b", "a")
+    case_weights <- c(2, 3, 5, 7, 11, 13)
+    labels <- c("b", "a")
+    rustscore::ppv(y_true, y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+    ```
 
 Expected result is `0.85714286`.
 
@@ -732,29 +844,33 @@ Expected result is `0.85714286`.
 
 Add sensitivity and specificity, then subtract one. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>S</mi><mi>e</mi></msub><mo>&#x0002B;</mo><msub><mi>S</mi><mi>p</mi></msub><mo>&#x02212;</mo><mn>1</mn></mrow></math></div>
-
 `j_index(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>S</mi><mi>e</mi></msub><mo>&#x0002B;</mo><msub><mi>S</mi><mi>p</mi></msub><mo>&#x02212;</mo><mn>1</mn></mrow></math></div>
 
 Aliases include `j_index_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['b', 'b', 'a', 'b', 'a', 'a']
-y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
-case_weights = [2, 3, 5, 7, 11, 13]
-labels = ['b', 'a']
-rs.j_index(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("b", "b", "a", "b", "a", "a")
-y_pred <- c("b", "a", "a", "b", "b", "a")
-case_weights <- c(2, 3, 5, 7, 11, 13)
-labels <- c("b", "a")
-rustscore::j_index(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
-```
+    y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+    y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+    case_weights = [2, 3, 5, 7, 11, 13]
+    labels = ['b', 'a']
+    rs.j_index(y_true, y_pred, event_level='second', case_weights=case_weights, labels=labels)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("b", "b", "a", "b", "a", "a")
+    y_pred <- c("b", "a", "a", "b", "b", "a")
+    case_weights <- c(2, 3, 5, 7, 11, 13)
+    labels <- c("b", "a")
+    rustscore::j_index(y_true, y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+    ```
 
 Expected result is `0.37068966`.
 
@@ -762,29 +878,33 @@ Expected result is `0.37068966`.
 
 Add the precision of the event and non-event predictions, then subtract one. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac><mo>&#x02212;</mo><mn>1</mn></mrow></math></div>
-
 `markedness(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac><mo>&#x02212;</mo><mn>1</mn></mrow></math></div>
 
 Aliases include `markedness_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['b', 'b', 'a', 'b', 'a', 'a']
-y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
-case_weights = [2, 3, 5, 7, 11, 13]
-labels = ['b', 'a']
-rs.markedness(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("b", "b", "a", "b", "a", "a")
-y_pred <- c("b", "a", "a", "b", "b", "a")
-case_weights <- c(2, 3, 5, 7, 11, 13)
-labels <- c("b", "a")
-rustscore::markedness(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
-```
+    y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+    y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+    case_weights = [2, 3, 5, 7, 11, 13]
+    labels = ['b', 'a']
+    rs.markedness(y_true, y_pred, event_level='second', case_weights=case_weights, labels=labels)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("b", "b", "a", "b", "a", "a")
+    y_pred <- c("b", "a", "a", "b", "b", "a")
+    case_weights <- c(2, 3, 5, 7, 11, 13)
+    labels <- c("b", "a")
+    rustscore::markedness(y_true, y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+    ```
 
 Expected result is `0.30714286`.
 
@@ -792,29 +912,33 @@ Expected result is `0.30714286`.
 
 Recall of the event label. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `sens(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
 Aliases include `sens_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['b', 'b', 'a', 'b', 'a', 'a']
-y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
-case_weights = [2, 3, 5, 7, 11, 13]
-labels = ['b', 'a']
-rs.sens(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("b", "b", "a", "b", "a", "a")
-y_pred <- c("b", "a", "a", "b", "b", "a")
-case_weights <- c(2, 3, 5, 7, 11, 13)
-labels <- c("b", "a")
-rustscore::sens(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
-```
+    y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+    y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+    case_weights = [2, 3, 5, 7, 11, 13]
+    labels = ['b', 'a']
+    rs.sens(y_true, y_pred, event_level='second', case_weights=case_weights, labels=labels)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("b", "b", "a", "b", "a", "a")
+    y_pred <- c("b", "a", "a", "b", "b", "a")
+    case_weights <- c(2, 3, 5, 7, 11, 13)
+    labels <- c("b", "a")
+    rustscore::sens(y_true, y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+    ```
 
 Expected result is `0.62068966`.
 
@@ -822,29 +946,33 @@ Expected result is `0.62068966`.
 
 Recall of the non-event label. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
-
 `spec(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
 
 Aliases include `spec_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['b', 'b', 'a', 'b', 'a', 'a']
-y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
-case_weights = [2, 3, 5, 7, 11, 13]
-labels = ['b', 'a']
-rs.spec(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("b", "b", "a", "b", "a", "a")
-y_pred <- c("b", "a", "a", "b", "b", "a")
-case_weights <- c(2, 3, 5, 7, 11, 13)
-labels <- c("b", "a")
-rustscore::spec(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
-```
+    y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+    y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+    case_weights = [2, 3, 5, 7, 11, 13]
+    labels = ['b', 'a']
+    rs.spec(y_true, y_pred, event_level='second', case_weights=case_weights, labels=labels)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("b", "b", "a", "b", "a", "a")
+    y_pred <- c("b", "a", "a", "b", "b", "a")
+    case_weights <- c(2, 3, 5, 7, 11, 13)
+    labels <- c("b", "a")
+    rustscore::spec(y_true, y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+    ```
 
 Expected result is `0.75`.
 
@@ -852,29 +980,33 @@ Expected result is `0.75`.
 
 Compare the logarithms of the hit and false-alarm rates, each clamped to [1e−9, 1 − 1e−9]. Set estimator to binary, micro, macro, or macro_weighted. The default uses binary for two classes and macro otherwise. For binary scores, event_level selects the first or second class in labels or inferred ascending order. With na_rm, remove rows with missing labels or case weights. Undefined scores return NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>log</mi><mi>F</mi><mo>&#x02212;</mo><mi>log</mi><mi>H</mi><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>F</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>H</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>log</mi><mi>F</mi><mo>&#x0002B;</mo><mi>log</mi><mi>H</mi><mo>&#x0002B;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>F</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>H</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `sedi(y_true, y_pred, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>log</mi><mi>F</mi><mo>&#x02212;</mo><mi>log</mi><mi>H</mi><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>F</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>H</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>log</mi><mi>F</mi><mo>&#x0002B;</mo><mi>log</mi><mi>H</mi><mo>&#x0002B;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>F</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>H</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
 Aliases include `sedi_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['b', 'b', 'a', 'b', 'a', 'a']
-y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
-case_weights = [2, 3, 5, 7, 11, 13]
-labels = ['b', 'a']
-rs.sedi(y_true=y_true, y_pred=y_pred, event_level='second', case_weights=case_weights, labels=labels)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("b", "b", "a", "b", "a", "a")
-y_pred <- c("b", "a", "a", "b", "b", "a")
-case_weights <- c(2, 3, 5, 7, 11, 13)
-labels <- c("b", "a")
-rustscore::sedi(y_true = y_true, y_pred = y_pred, event_level = "second", case_weights = case_weights, labels = labels)
-```
+    y_true = ['b', 'b', 'a', 'b', 'a', 'a']
+    y_pred = ['b', 'a', 'a', 'b', 'b', 'a']
+    case_weights = [2, 3, 5, 7, 11, 13]
+    labels = ['b', 'a']
+    rs.sedi(y_true, y_pred, event_level='second', case_weights=case_weights, labels=labels)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("b", "b", "a", "b", "a", "a")
+    y_pred <- c("b", "a", "a", "b", "b", "a")
+    case_weights <- c(2, 3, 5, 7, 11, 13)
+    labels <- c("b", "a")
+    rustscore::sedi(y_true, y_pred, event_level = "second", case_weights = case_weights, labels = labels)
+    ```
 
 Expected result is `0.50991515`.
 
@@ -882,23 +1014,27 @@ Expected result is `0.50991515`.
 
 Return [LR+, LR−] using sensitivity, specificity and the two-by-two confusion matrix. Set labels to [negative, positive] to choose their order, or use ascending observed label order. Sample weights apply to the matrix entries. When false positives or true negatives are zero, use NaN, 1 for both, or a two-value fallback [LR+, LR−].
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0002B;</mo></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x02212;</mo></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `class_likelihood_ratios(y_true, y_pred, *, labels=None, sample_weight=None, replace_undefined_by=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0002B;</mo></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x02212;</mo></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 0, 1, 0]
-y_pred = [1, 1, 0, 0, 0]
-rs.class_likelihood_ratios(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 0, 1, 0)
-y_pred <- c(1, 1, 0, 0, 0)
-rustscore::class_likelihood_ratios(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 0, 1, 0]
+    y_pred = [1, 1, 0, 0, 0]
+    rs.class_likelihood_ratios(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 0, 1, 0)
+    y_pred <- c(1, 1, 0, 0, 0)
+    rustscore::class_likelihood_ratios(y_true, y_pred)
+    ```
 
 Expected result is `[1.5, 0.75]`.
 
@@ -906,25 +1042,29 @@ Expected result is `[1.5, 0.75]`.
 
 Count each mismatched observation once. With multilabel indicators, a row is correct when all label decisions match. With normalize, divide by total observation weight.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mn>0</mn><mo>&#x0002F;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msub><mi>w</mi><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x02260;</mo><msub><mover accent="true"><mi>Y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
-
 `zero_one_loss(y_true, y_pred, *, normalize=True, sample_weight=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mn>0</mn><mo>&#x0002F;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msub><mi>w</mi><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>&#x02260;</mo><msub><mover accent="true"><mi>Y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 1], [0, 1], [0, 1]]
-y_pred = [[1, 1], [1, 0], [1, 1]]
-sample_weight = [1, 0.5, 2]
-rs.zero_one_loss(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, normalize=False)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 1, 0, 1, 0, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 1, 0, 1, 1), nrow = 3, byrow = TRUE)
-sample_weight <- c(1, 0.5, 2)
-rustscore::zero_one_loss(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, normalize = FALSE)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 1], [0, 1], [0, 1]]
+    y_pred = [[1, 1], [1, 0], [1, 1]]
+    sample_weight = [1, 0.5, 2]
+    rs.zero_one_loss(y_true, y_pred, sample_weight=sample_weight, normalize=False)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 1, 0, 1, 0, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 1, 0, 1, 1), nrow = 3, byrow = TRUE)
+    sample_weight <- c(1, 0.5, 2)
+    rustscore::zero_one_loss(y_true, y_pred, sample_weight = sample_weight, normalize = FALSE)
+    ```
 
 Expected result is `2.5`.
 
@@ -932,27 +1072,31 @@ Expected result is `2.5`.
 
 Average the positive part of one minus the decision margin. Use one signed decision per binary observation with the greater observed label as positive. For multiclass, supply one score per class in ascending label order. The Crammer–Singer margin subtracts the largest competing score from the target class score.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>m</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>m</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>y</mi><mi>i</mi></msub><msub><mi>s</mi><mi>i</mi></msub><mtext>&#x000A0;</mtext><mtext>or</mtext><mtext>&#x000A0;</mtext><msub><mi>s</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><mo>&#x02212;</mo><msub><mo>max</mo><mrow><mi>j</mi><mo>&#x02260;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><msub><mi>s</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub></mrow></math></div>
-
 `hinge_loss(y_true, pred_decision, *, labels=None, sample_weight=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>m</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>m</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>y</mi><mi>i</mi></msub><msub><mi>s</mi><mi>i</mi></msub><mtext>&#x000A0;</mtext><mtext>or</mtext><mtext>&#x000A0;</mtext><msub><mi>s</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><mo>&#x02212;</mo><msub><mo>max</mo><mrow><mi>j</mi><mo>&#x02260;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><msub><mi>s</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub></mrow></math></div>
 
-y_true = [2, 0, 1]
-pred_decision = [[-0.3, 0.8, 0.7], [1, 0.1, 0], [0.4, 0.3, 0.7]]
-labels = [1, 2, 0]
-sample_weight = [1, 2, 1]
-rs.hinge_loss(y_true=y_true, pred_decision=pred_decision, labels=labels, sample_weight=sample_weight)
-```
+=== "Python"
 
-```r
-y_true <- c(2, 0, 1)
-pred_decision <- matrix(c(-0.3, 0.8, 0.7, 1, 0.1, 0, 0.4, 0.3, 0.7), nrow = 3, byrow = TRUE)
-labels <- c(1, 2, 0)
-sample_weight <- c(1, 2, 1)
-rustscore::hinge_loss(y_true = y_true, pred_decision = pred_decision, labels = labels, sample_weight = sample_weight)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [2, 0, 1]
+    pred_decision = [[-0.3, 0.8, 0.7], [1, 0.1, 0], [0.4, 0.3, 0.7]]
+    labels = [1, 2, 0]
+    sample_weight = [1, 2, 1]
+    rs.hinge_loss(y_true, pred_decision, labels=labels, sample_weight=sample_weight)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(2, 0, 1)
+    pred_decision <- matrix(c(-0.3, 0.8, 0.7, 1, 0.1, 0, 0.4, 0.3, 0.7), nrow = 3, byrow = TRUE)
+    labels <- c(1, 2, 0)
+    sample_weight <- c(1, 2, 1)
+    rustscore::hinge_loss(y_true, pred_decision, labels = labels, sample_weight = sample_weight)
+    ```
 
 Expected result is `0.675`.
 
@@ -960,27 +1104,31 @@ Expected result is `0.675`.
 
 Return one matrix [[TN, FP], [FN, TP]] for each observed class or multilabel column. Set labels to select or order class labels or zero-based indicator columns. Set samplewise for one matrix per indicator row.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mi>T</mi><msub><mi>N</mi><mi>k</mi></msub></mtd><mtd><mi>F</mi><msub><mi>P</mi><mi>k</mi></msub></mtd></mtr><mtr><mtd><mi>F</mi><msub><mi>N</mi><mi>k</mi></msub></mtd><mtd><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
-
 `multilabel_confusion_matrix(y_true, y_pred, *, labels=None, samplewise=False, sample_weight=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mi>T</mi><msub><mi>N</mi><mi>k</mi></msub></mtd><mtd><mi>F</mi><msub><mi>P</mi><mi>k</mi></msub></mtd></mtr><mtr><mtd><mi>F</mi><msub><mi>N</mi><mi>k</mi></msub></mtd><mtd><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
 
-y_true = [[1, 1], [0, 1], [0, 1]]
-y_pred = [[1, 1], [1, 0], [1, 1]]
-labels = [1]
-sample_weight = [1, 0.5, 2]
-rs.multilabel_confusion_matrix(y_true=y_true, y_pred=y_pred, labels=labels, samplewise=True, sample_weight=sample_weight)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 1, 0, 1, 0, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 1, 0, 1, 1), nrow = 3, byrow = TRUE)
-labels <- c(1)
-sample_weight <- c(1, 0.5, 2)
-rustscore::multilabel_confusion_matrix(y_true = y_true, y_pred = y_pred, labels = labels, samplewise = TRUE, sample_weight = sample_weight)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 1], [0, 1], [0, 1]]
+    y_pred = [[1, 1], [1, 0], [1, 1]]
+    labels = [1]
+    sample_weight = [1, 0.5, 2]
+    rs.multilabel_confusion_matrix(y_true, y_pred, labels=labels, samplewise=True, sample_weight=sample_weight)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 1, 0, 1, 0, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 1, 0, 1, 1), nrow = 3, byrow = TRUE)
+    labels <- c(1)
+    sample_weight <- c(1, 0.5, 2)
+    rustscore::multilabel_confusion_matrix(y_true, y_pred, labels = labels, samplewise = TRUE, sample_weight = sample_weight)
+    ```
 
 Expected result is `[[[0, 0], [0, 1]], [[0, 0], [0.5, 0]], [[0, 0], [0, 2]]]`.
 
@@ -988,27 +1136,31 @@ Expected result is `[[[0, 0], [0, 1]], [[0, 0], [0.5, 0]], [[0, 0], [0, 2]]]`.
 
 Return [precision, recall, F-beta, support] in the selected label order. With averaging, return three scalar scores and null support. Use weighted, macro, micro, binary, or samples averaging. Set zero_division to 0, 1, or NaN; warn uses 0.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mi>F</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>S</mi><mo>&#x0003D;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></math></div>
-
 `precision_recall_fscore_support(y_true, y_pred, *, beta=1, labels=None, pos_label=1, average=None, sample_weight=None, zero_division='warn')`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mi>F</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>S</mi><mo>&#x0003D;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></math></div>
 
-y_true = [0, 1, 2, 2, 1, 0]
-y_pred = [0, 2, 1, 2, 1, 2]
-labels = [2, 1, 0, 3]
-sample_weight = [1, 2, 1, 1, 3, 2]
-rs.precision_recall_fscore_support(y_true=y_true, y_pred=y_pred, labels=labels, sample_weight=sample_weight)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2, 1, 0)
-y_pred <- c(0, 2, 1, 2, 1, 2)
-labels <- c(2, 1, 0, 3)
-sample_weight <- c(1, 2, 1, 1, 3, 2)
-rustscore::precision_recall_fscore_support(y_true = y_true, y_pred = y_pred, labels = labels, sample_weight = sample_weight)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2, 1, 0]
+    y_pred = [0, 2, 1, 2, 1, 2]
+    labels = [2, 1, 0, 3]
+    sample_weight = [1, 2, 1, 1, 3, 2]
+    rs.precision_recall_fscore_support(y_true, y_pred, labels=labels, sample_weight=sample_weight)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2, 1, 0)
+    y_pred <- c(0, 2, 1, 2, 1, 2)
+    labels <- c(2, 1, 0, 3)
+    sample_weight <- c(1, 2, 1, 1, 3, 2)
+    rustscore::precision_recall_fscore_support(y_true, y_pred, labels = labels, sample_weight = sample_weight)
+    ```
 
 Expected result is `[[0.2, 0.75, 1, 0], [0.5, 0.6, 0.33333333, 0], [0.28571429, 0.66666667, 0.5, 0], [2, 5, 3, 0]]`.
 
@@ -1016,25 +1168,29 @@ Expected result is `[[0.2, 0.75, 1, 0], [0.5, 0.6, 0.33333333, 0], [0.28571429, 
 
 Return one minus model log loss divided by the log loss from predicting the weighted class frequencies for every observation. Binary vectors give positive-class probabilities. Matrix columns follow ascending class order. With fewer than two probability rows, return NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>D</mi><mrow><mi>log</mi></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">[</mo><mo>&#x02212;</mo><mi>log</mi><msub><mover accent="true"><mi>p</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><mo stretchy="false">]</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">[</mo><mo>&#x02212;</mo><mi>log</mi><msub><mover><mi>p</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><mo stretchy="false">]</mo></mrow></mfrac></mrow></math></div>
-
 `d2_log_loss_score(y_true, y_proba, *, sample_weight=None, labels=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>D</mi><mrow><mi>log</mi></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">[</mo><mo>&#x02212;</mo><mi>log</mi><msub><mover accent="true"><mi>p</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><mo stretchy="false">]</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">[</mo><mo>&#x02212;</mo><mi>log</mi><msub><mover><mi>p</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><mo stretchy="false">]</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 1, 0]
-y_proba = [0.2, 0.9, 0.6, 0.3]
-sample_weight = [1, 3, 1, 2]
-rs.d2_log_loss_score(y_true=y_true, y_proba=y_proba, sample_weight=sample_weight)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 1, 0)
-y_proba <- c(0.2, 0.9, 0.6, 0.3)
-sample_weight <- c(1, 3, 1, 2)
-rustscore::d2_log_loss_score(y_true = y_true, y_proba = y_proba, sample_weight = sample_weight)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 1, 0]
+    y_proba = [0.2, 0.9, 0.6, 0.3]
+    sample_weight = [1, 3, 1, 2]
+    rs.d2_log_loss_score(y_true, y_proba, sample_weight=sample_weight)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 1, 0)
+    y_proba <- c(0.2, 0.9, 0.6, 0.3)
+    sample_weight <- c(1, 3, 1, 2)
+    rustscore::d2_log_loss_score(y_true, y_proba, sample_weight = sample_weight)
+    ```
 
 Expected result is `0.63111527`.
 
@@ -1042,25 +1198,29 @@ Expected result is `0.63111527`.
 
 Return one minus Brier loss divided by the loss from predicting the weighted class frequencies for every observation. For a binary vector provide probabilities of pos_label. Matrix columns follow ascending class order. With fewer than two probability rows, return NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>D</mi><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><msub><mo>&#x02211;</mo><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x0007D;</mo><mo>&#x02212;</mo><msub><mover accent="true"><mi>p</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>k</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><msub><mo>&#x02211;</mo><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x0007D;</mo><mo>&#x02212;</mo><msub><mover><mi>p</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>k</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
-
 `d2_brier_score(y_true, y_proba, *, sample_weight=None, pos_label=None, labels=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>D</mi><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><msub><mo>&#x02211;</mo><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x0007D;</mo><mo>&#x02212;</mo><msub><mover accent="true"><mi>p</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>k</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><msub><mo>&#x02211;</mo><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x0007D;</mo><mo>&#x02212;</mo><msub><mover><mi>p</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>k</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
 
-y_true = ['no', 'yes', 'yes', 'no']
-y_proba = [0.2, 0.9, 0.6, 0.3]
-sample_weight = [1, 3, 1, 2]
-rs.d2_brier_score(y_true=y_true, y_proba=y_proba, sample_weight=sample_weight, pos_label='yes')
-```
+=== "Python"
 
-```r
-y_true <- c("no", "yes", "yes", "no")
-y_proba <- c(0.2, 0.9, 0.6, 0.3)
-sample_weight <- c(1, 3, 1, 2)
-rustscore::d2_brier_score(y_true = y_true, y_proba = y_proba, sample_weight = sample_weight, pos_label = "yes")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = ['no', 'yes', 'yes', 'no']
+    y_proba = [0.2, 0.9, 0.6, 0.3]
+    sample_weight = [1, 3, 1, 2]
+    rs.d2_brier_score(y_true, y_proba, sample_weight=sample_weight, pos_label='yes')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("no", "yes", "yes", "no")
+    y_proba <- c(0.2, 0.9, 0.6, 0.3)
+    sample_weight <- c(1, 3, 1, 2)
+    rustscore::d2_brier_score(y_true, y_proba, sample_weight = sample_weight, pos_label = "yes")
+    ```
 
 Expected result is `0.76083333`.
 
@@ -1068,25 +1228,29 @@ Expected result is `0.76083333`.
 
 Return [row names, rows] with a precision, recall, F1 and support row for each selected class. Include accuracy or micro average, macro and weighted averages, and samples average for multilabel indicators. The accuracy row is scalar. Set target_names to name rows in label order.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub></mrow><mrow><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>P</mi><mi>k</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>R</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub></mrow><mrow><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>k</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>F</mi><mrow><mn>1</mn><mo>&#x0002C;</mo><mi>k</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub></mrow><mrow><mn>2</mn><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>k</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>S</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>k</mi></msub></mrow></math></div>
-
 `classification_report(y_true, y_pred, *, labels=None, target_names=None, sample_weight=None, zero_division='warn')`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub></mrow><mrow><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>P</mi><mi>k</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>R</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub></mrow><mrow><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>k</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>F</mi><mrow><mn>1</mn><mo>&#x0002C;</mo><mi>k</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub></mrow><mrow><mn>2</mn><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>k</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>S</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>k</mi></msub></mrow></math></div>
 
-y_true = [0, 1, 1, 0]
-y_pred = [0, 1, 0, 0]
-target_names = ['negative', 'positive']
-rs.classification_report(y_true=y_true, y_pred=y_pred, target_names=target_names)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 1, 0)
-y_pred <- c(0, 1, 0, 0)
-target_names <- c("negative", "positive")
-rustscore::classification_report(y_true = y_true, y_pred = y_pred, target_names = target_names)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 1, 0]
+    y_pred = [0, 1, 0, 0]
+    target_names = ['negative', 'positive']
+    rs.classification_report(y_true, y_pred, target_names=target_names)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 1, 0)
+    y_pred <- c(0, 1, 0, 0)
+    target_names <- c("negative", "positive")
+    rustscore::classification_report(y_true, y_pred, target_names = target_names)
+    ```
 
 Expected result is `[[negative, positive, accuracy, macro avg, weighted avg], [[0.66666667, 1, 0.8, 2], [1, 0.5, 0.66666667, 2], 0.75, [0.83333333, 0.75, 0.73333333, 4], [0.83333333, 0.75, 0.73333333, 4]]]`.
 
@@ -1094,23 +1258,27 @@ Expected result is `[[negative, positive, accuracy, macro avg, weighted avg], [[
 
 Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `binary_accuracy(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 1, 0, 0]
-y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
-rs.binary_accuracy(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 1, 0, 0)
-y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
-rustscore::binary_accuracy(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 1, 0, 0]
+    y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
+    rs.binary_accuracy(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 1, 0, 0)
+    y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
+    rustscore::binary_accuracy(y_true, y_pred)
+    ```
 
 Expected result is `0.6`.
 
@@ -1118,23 +1286,27 @@ Expected result is `0.6`.
 
 Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `binary_f1_score(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 1, 0, 0]
-y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
-rs.binary_f1_score(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 1, 0, 0)
-y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
-rustscore::binary_f1_score(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 1, 0, 0]
+    y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
+    rs.binary_f1_score(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 1, 0, 0)
+    y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
+    rustscore::binary_f1_score(y_true, y_pred)
+    ```
 
 Expected result is `0.5`.
 
@@ -1142,23 +1314,27 @@ Expected result is `0.5`.
 
 Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mi>F</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
-
 `binary_fbeta_score(y_true, y_pred, *, beta, threshold=0.5, multidim_average='global', ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mi>F</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 1, 0, 0]
-y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
-rs.binary_fbeta_score(y_true=y_true, y_pred=y_pred, beta=2.0)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 1, 0, 0)
-y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
-rustscore::binary_fbeta_score(y_true = y_true, y_pred = y_pred, beta = 2.0)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 1, 0, 0]
+    y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
+    rs.binary_fbeta_score(y_true, y_pred, beta=2.0)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 1, 0, 0)
+    y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
+    rustscore::binary_fbeta_score(y_true, y_pred, beta = 2.0)
+    ```
 
 Expected result is `0.5`.
 
@@ -1166,23 +1342,27 @@ Expected result is `0.5`.
 
 Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
-
 `binary_precision(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 1, 0, 0]
-y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
-rs.binary_precision(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 1, 0, 0)
-y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
-rustscore::binary_precision(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 1, 0, 0]
+    y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
+    rs.binary_precision(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 1, 0, 0)
+    y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
+    rustscore::binary_precision(y_true, y_pred)
+    ```
 
 Expected result is `0.5`.
 
@@ -1190,23 +1370,27 @@ Expected result is `0.5`.
 
 Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `binary_recall(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 1, 0, 0]
-y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
-rs.binary_recall(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 1, 0, 0)
-y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
-rustscore::binary_recall(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 1, 0, 0]
+    y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
+    rs.binary_recall(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 1, 0, 0)
+    y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
+    rustscore::binary_recall(y_true, y_pred)
+    ```
 
 Expected result is `0.5`.
 
@@ -1214,23 +1398,27 @@ Expected result is `0.5`.
 
 Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
-
 `binary_specificity(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 1, 0, 0]
-y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
-rs.binary_specificity(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 1, 0, 0)
-y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
-rustscore::binary_specificity(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 1, 0, 0]
+    y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
+    rs.binary_specificity(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 1, 0, 0)
+    y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
+    rustscore::binary_specificity(y_true, y_pred)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -1238,23 +1426,27 @@ Expected result is `0.66666667`.
 
 Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>H</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow></mrow></math></div>
-
 `binary_hamming_distance(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>H</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow></mrow></math></div>
 
-y_true = [0, 1, 1, 0, 0]
-y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
-rs.binary_hamming_distance(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 1, 0, 0)
-y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
-rustscore::binary_hamming_distance(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 1, 0, 0]
+    y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
+    rs.binary_hamming_distance(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 1, 0, 0)
+    y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
+    rustscore::binary_hamming_distance(y_true, y_pred)
+    ```
 
 Expected result is `0.4`.
 
@@ -1262,23 +1454,27 @@ Expected result is `0.4`.
 
 Use paired (N, ...) tensors. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `binary_jaccard_index(y_true, y_pred, *, threshold=0.5, ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 1, 0, 0]
-y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
-rs.binary_jaccard_index(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 1, 0, 0)
-y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
-rustscore::binary_jaccard_index(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 1, 0, 0]
+    y_pred = [0.2, 0.7, 0.4, 0.8, 0.1]
+    rs.binary_jaccard_index(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 1, 0, 0)
+    y_pred <- c(0.2, 0.7, 0.4, 0.8, 0.1)
+    rustscore::binary_jaccard_index(y_true, y_pred)
+    ```
 
 Expected result is `0.33333333`.
 
@@ -1286,23 +1482,27 @@ Expected result is `0.33333333`.
 
 Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Per-class accuracy is recall. Hamming distance uses one minus accuracy. Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow><mi>k</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub></mrow><mrow><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>k</mi></msub></mrow></mfrac></mrow></math></div>
-
 `multiclass_accuracy(y_true, y_pred, *, num_classes=None, average='macro', top_k=1, multidim_average='global', ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow><mi>k</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub></mrow><mrow><mi>T</mi><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>k</mi></msub></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 2, 2, 1]
-y_pred = [0, 2, 2, 0, 1]
-rs.multiclass_accuracy(y_true=y_true, y_pred=y_pred, num_classes=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2, 1)
-y_pred <- c(0, 2, 2, 0, 1)
-rustscore::multiclass_accuracy(y_true = y_true, y_pred = y_pred, num_classes = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2, 1]
+    y_pred = [0, 2, 2, 0, 1]
+    rs.multiclass_accuracy(y_true, y_pred, num_classes=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2, 1)
+    y_pred <- c(0, 2, 2, 0, 1)
+    rustscore::multiclass_accuracy(y_true, y_pred, num_classes = 3)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -1310,23 +1510,27 @@ Expected result is `0.66666667`.
 
 Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `multiclass_f1_score(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 2, 2, 1]
-y_pred = [0, 2, 2, 0, 1]
-rs.multiclass_f1_score(y_true=y_true, y_pred=y_pred, num_classes=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2, 1)
-y_pred <- c(0, 2, 2, 0, 1)
-rustscore::multiclass_f1_score(y_true = y_true, y_pred = y_pred, num_classes = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2, 1]
+    y_pred = [0, 2, 2, 0, 1]
+    rs.multiclass_f1_score(y_true, y_pred, num_classes=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2, 1)
+    y_pred <- c(0, 2, 2, 0, 1)
+    rustscore::multiclass_f1_score(y_true, y_pred, num_classes = 3)
+    ```
 
 Expected result is `0.61111111`.
 
@@ -1334,23 +1538,27 @@ Expected result is `0.61111111`.
 
 Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mi>F</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
-
 `multiclass_fbeta_score(y_true, y_pred, *, beta, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mi>F</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 2, 2, 1]
-y_pred = [0, 2, 2, 0, 1]
-rs.multiclass_fbeta_score(y_true=y_true, y_pred=y_pred, num_classes=3, beta=2.0)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2, 1)
-y_pred <- c(0, 2, 2, 0, 1)
-rustscore::multiclass_fbeta_score(y_true = y_true, y_pred = y_pred, num_classes = 3, beta = 2.0)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2, 1]
+    y_pred = [0, 2, 2, 0, 1]
+    rs.multiclass_fbeta_score(y_true, y_pred, num_classes=3, beta=2.0)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2, 1)
+    y_pred <- c(0, 2, 2, 0, 1)
+    rustscore::multiclass_fbeta_score(y_true, y_pred, num_classes = 3, beta = 2.0)
+    ```
 
 Expected result is `0.62962963`.
 
@@ -1358,23 +1566,27 @@ Expected result is `0.62962963`.
 
 Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
-
 `multiclass_precision(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 2, 2, 1]
-y_pred = [0, 2, 2, 0, 1]
-rs.multiclass_precision(y_true=y_true, y_pred=y_pred, num_classes=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2, 1)
-y_pred <- c(0, 2, 2, 0, 1)
-rustscore::multiclass_precision(y_true = y_true, y_pred = y_pred, num_classes = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2, 1]
+    y_pred = [0, 2, 2, 0, 1]
+    rs.multiclass_precision(y_true, y_pred, num_classes=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2, 1)
+    y_pred <- c(0, 2, 2, 0, 1)
+    rustscore::multiclass_precision(y_true, y_pred, num_classes = 3)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -1382,23 +1594,27 @@ Expected result is `0.66666667`.
 
 Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `multiclass_recall(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 2, 2, 1]
-y_pred = [0, 2, 2, 0, 1]
-rs.multiclass_recall(y_true=y_true, y_pred=y_pred, num_classes=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2, 1)
-y_pred <- c(0, 2, 2, 0, 1)
-rustscore::multiclass_recall(y_true = y_true, y_pred = y_pred, num_classes = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2, 1]
+    y_pred = [0, 2, 2, 0, 1]
+    rs.multiclass_recall(y_true, y_pred, num_classes=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2, 1)
+    y_pred <- c(0, 2, 2, 0, 1)
+    rustscore::multiclass_recall(y_true, y_pred, num_classes = 3)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -1406,23 +1622,27 @@ Expected result is `0.66666667`.
 
 Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
-
 `multiclass_specificity(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 2, 2, 1]
-y_pred = [0, 2, 2, 0, 1]
-rs.multiclass_specificity(y_true=y_true, y_pred=y_pred, num_classes=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2, 1)
-y_pred <- c(0, 2, 2, 0, 1)
-rustscore::multiclass_specificity(y_true = y_true, y_pred = y_pred, num_classes = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2, 1]
+    y_pred = [0, 2, 2, 0, 1]
+    rs.multiclass_specificity(y_true, y_pred, num_classes=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2, 1)
+    y_pred <- c(0, 2, 2, 0, 1)
+    rustscore::multiclass_specificity(y_true, y_pred, num_classes = 3)
+    ```
 
 Expected result is `0.80555556`.
 
@@ -1430,23 +1650,27 @@ Expected result is `0.80555556`.
 
 Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Per-class accuracy is recall. Hamming distance uses one minus accuracy. Top-k counts a score row as its target class when that target is among the k largest scores. Ties use ascending class index. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>H</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow></mrow></math></div>
-
 `multiclass_hamming_distance(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>H</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow></mrow></math></div>
 
-y_true = [0, 1, 2, 2, 1]
-y_pred = [0, 2, 2, 0, 1]
-rs.multiclass_hamming_distance(y_true=y_true, y_pred=y_pred, num_classes=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2, 1)
-y_pred <- c(0, 2, 2, 0, 1)
-rustscore::multiclass_hamming_distance(y_true = y_true, y_pred = y_pred, num_classes = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2, 1]
+    y_pred = [0, 2, 2, 0, 1]
+    rs.multiclass_hamming_distance(y_true, y_pred, num_classes=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2, 1)
+    y_pred <- c(0, 2, 2, 0, 1)
+    rustscore::multiclass_hamming_distance(y_true, y_pred, num_classes = 3)
+    ```
 
 Expected result is `0.33333333`.
 
@@ -1454,23 +1678,27 @@ Expected result is `0.33333333`.
 
 Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). Reduce with micro, macro, weighted, or none. Weighted uses target support. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `multiclass_jaccard_index(y_true, y_pred, *, num_classes, average='macro', ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 2, 2, 1]
-y_pred = [0, 2, 2, 0, 1]
-rs.multiclass_jaccard_index(y_true=y_true, y_pred=y_pred, num_classes=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2, 1)
-y_pred <- c(0, 2, 2, 0, 1)
-rustscore::multiclass_jaccard_index(y_true = y_true, y_pred = y_pred, num_classes = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2, 1]
+    y_pred = [0, 2, 2, 0, 1]
+    rs.multiclass_jaccard_index(y_true, y_pred, num_classes=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2, 1)
+    y_pred <- c(0, 2, 2, 0, 1)
+    rustscore::multiclass_jaccard_index(y_true, y_pred, num_classes = 3)
+    ```
 
 Expected result is `0.44444444`.
 
@@ -1478,23 +1706,27 @@ Expected result is `0.44444444`.
 
 Use zero-based label tensors (N, ...) or prediction scores (N, C, ...). A sample is correct when every position matches. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><mo>&#x02200;</mo><mi>j</mi><mi>:</mi><msub><mi>Y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mover><mi>Y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `multiclass_exact_match(y_true, y_pred, *, num_classes, multidim_average='global', ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><mo>&#x02200;</mo><mi>j</mi><mi>:</mi><msub><mi>Y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mover><mi>Y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [0, 1, 2, 2, 1]
-y_pred = [0, 2, 2, 0, 1]
-rs.multiclass_exact_match(y_true=y_true, y_pred=y_pred, num_classes=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2, 1)
-y_pred <- c(0, 2, 2, 0, 1)
-rustscore::multiclass_exact_match(y_true = y_true, y_pred = y_pred, num_classes = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2, 1]
+    y_pred = [0, 2, 2, 0, 1]
+    rs.multiclass_exact_match(y_true, y_pred, num_classes=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2, 1)
+    y_pred <- c(0, 2, 2, 0, 1)
+    rustscore::multiclass_exact_match(y_true, y_pred, num_classes = 3)
+    ```
 
 Expected result is `0.6`.
 
@@ -1502,23 +1734,27 @@ Expected result is `0.6`.
 
 Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `multilabel_accuracy(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
-y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
-rs.multilabel_accuracy(y_true=y_true, y_pred=y_pred, num_labels=3)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
-rustscore::multilabel_accuracy(y_true = y_true, y_pred = y_pred, num_labels = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+    y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+    rs.multilabel_accuracy(y_true, y_pred, num_labels=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_accuracy(y_true, y_pred, num_labels = 3)
+    ```
 
 Expected result is `0.55555556`.
 
@@ -1526,23 +1762,27 @@ Expected result is `0.55555556`.
 
 Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `multilabel_f1_score(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
-y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
-rs.multilabel_f1_score(y_true=y_true, y_pred=y_pred, num_labels=3)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
-rustscore::multilabel_f1_score(y_true = y_true, y_pred = y_pred, num_labels = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+    y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+    rs.multilabel_f1_score(y_true, y_pred, num_labels=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_f1_score(y_true, y_pred, num_labels = 3)
+    ```
 
 Expected result is `0.61111111`.
 
@@ -1550,23 +1790,27 @@ Expected result is `0.61111111`.
 
 Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mi>F</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
-
 `multilabel_fbeta_score(y_true, y_pred, *, beta, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mi>F</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
-y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
-rs.multilabel_fbeta_score(y_true=y_true, y_pred=y_pred, num_labels=3, beta=2.0)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
-rustscore::multilabel_fbeta_score(y_true = y_true, y_pred = y_pred, num_labels = 3, beta = 2.0)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+    y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+    rs.multilabel_fbeta_score(y_true, y_pred, num_labels=3, beta=2.0)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_fbeta_score(y_true, y_pred, num_labels = 3, beta = 2.0)
+    ```
 
 Expected result is `0.62962963`.
 
@@ -1574,23 +1818,27 @@ Expected result is `0.62962963`.
 
 Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
-
 `multilabel_precision(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
-y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
-rs.multilabel_precision(y_true=y_true, y_pred=y_pred, num_labels=3)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
-rustscore::multilabel_precision(y_true = y_true, y_pred = y_pred, num_labels = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+    y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+    rs.multilabel_precision(y_true, y_pred, num_labels=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_precision(y_true, y_pred, num_labels = 3)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -1598,23 +1846,27 @@ Expected result is `0.66666667`.
 
 Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `multilabel_recall(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
-y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
-rs.multilabel_recall(y_true=y_true, y_pred=y_pred, num_labels=3)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
-rustscore::multilabel_recall(y_true = y_true, y_pred = y_pred, num_labels = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+    y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+    rs.multilabel_recall(y_true, y_pred, num_labels=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_recall(y_true, y_pred, num_labels = 3)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -1622,23 +1874,27 @@ Expected result is `0.66666667`.
 
 Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
-
 `multilabel_specificity(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
-y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
-rs.multilabel_specificity(y_true=y_true, y_pred=y_pred, num_labels=3)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
-rustscore::multilabel_specificity(y_true = y_true, y_pred = y_pred, num_labels = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+    y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+    rs.multilabel_specificity(y_true, y_pred, num_labels=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_specificity(y_true, y_pred, num_labels = 3)
+    ```
 
 Expected result is `0.5`.
 
@@ -1646,23 +1902,27 @@ Expected result is `0.5`.
 
 Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>H</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow></mrow></math></div>
-
 `multilabel_hamming_distance(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>H</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow></mrow></math></div>
 
-y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
-y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
-rs.multilabel_hamming_distance(y_true=y_true, y_pred=y_pred, num_labels=3)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
-rustscore::multilabel_hamming_distance(y_true = y_true, y_pred = y_pred, num_labels = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+    y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+    rs.multilabel_hamming_distance(y_true, y_pred, num_labels=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_hamming_distance(y_true, y_pred, num_labels = 3)
+    ```
 
 Expected result is `0.44444444`.
 
@@ -1670,23 +1930,27 @@ Expected result is `0.44444444`.
 
 Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. Reduce with micro, macro, weighted, or none. Weighted uses target support. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `multilabel_jaccard_index(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
-y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
-rs.multilabel_jaccard_index(y_true=y_true, y_pred=y_pred, num_labels=3)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
-rustscore::multilabel_jaccard_index(y_true = y_true, y_pred = y_pred, num_labels = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+    y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+    rs.multilabel_jaccard_index(y_true, y_pred, num_labels=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_jaccard_index(y_true, y_pred, num_labels = 3)
+    ```
 
 Expected result is `0.44444444`.
 
@@ -1694,23 +1958,27 @@ Expected result is `0.44444444`.
 
 Use indicator tensors (N, C, ...) with the label axis second. Floating predictions outside [0, 1] trigger sigmoid for the full tensor. A value is positive when strictly above threshold. Integer predictions are label decisions. A position is correct when every label at that position matches. Samplewise reports one score or one class vector per batch element and requires an extra spatial axis. ignore_index skips matching target values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><mo>&#x02200;</mo><mi>j</mi><mi>:</mi><msub><mi>Y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mover><mi>Y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `multilabel_exact_match(y_true, y_pred, *, num_labels, threshold=0.5, multidim_average='global', ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><mo>&#x02200;</mo><mi>j</mi><mi>:</mi><msub><mi>Y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mover><mi>Y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
-y_pred = [[1, 0, 1], [0, 1, 0], [0, 0, 1]]
-rs.multilabel_exact_match(y_true=y_true, y_pred=y_pred, num_labels=3)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 0, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
-rustscore::multilabel_exact_match(y_true = y_true, y_pred = y_pred, num_labels = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+    y_pred = [[1, 0, 1], [0, 1, 0], [0, 0, 1]]
+    rs.multilabel_exact_match(y_true, y_pred, num_labels=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 0, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_exact_match(y_true, y_pred, num_labels = 3)
+    ```
 
 Expected result is `0.33333333`.
 
@@ -1718,23 +1986,27 @@ Expected result is `0.33333333`.
 
 Use paired target and score arrays (N, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Use max_fpr to compute standardized partial AUROC.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow></math></div>
-
 `binary_auroc(y_true, y_pred, *, max_fpr=None, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.1, 0.4, 0.35, 0.8]
-rs.binary_auroc(y_true=y_true, y_pred=y_pred, max_fpr=0.5)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.1, 0.4, 0.35, 0.8)
-rustscore::binary_auroc(y_true = y_true, y_pred = y_pred, max_fpr = 0.5)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.1, 0.4, 0.35, 0.8]
+    rs.binary_auroc(y_true, y_pred, max_fpr=0.5)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.1, 0.4, 0.35, 0.8)
+    rustscore::binary_auroc(y_true, y_pred, max_fpr = 0.5)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -1742,23 +2014,27 @@ Expected result is `0.66666667`.
 
 Use paired target and score arrays (N, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mrow><mi>j</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>P</mi><mi>j</mi></msub></mrow></math></div>
-
 `binary_average_precision(y_true, y_pred, *, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mrow><mi>j</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>P</mi><mi>j</mi></msub></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.1, 0.4, 0.35, 0.8]
-rs.binary_average_precision(y_true=y_true, y_pred=y_pred, thresholds=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.1, 0.4, 0.35, 0.8)
-rustscore::binary_average_precision(y_true = y_true, y_pred = y_pred, thresholds = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.1, 0.4, 0.35, 0.8]
+    rs.binary_average_precision(y_true, y_pred, thresholds=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.1, 0.4, 0.35, 0.8)
+    rustscore::binary_average_precision(y_true, y_pred, thresholds = 3)
+    ```
 
 Expected result is `0.75`.
 
@@ -1766,23 +2042,27 @@ Expected result is `0.75`.
 
 Use paired target and score arrays (N, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Return [FPR, TPR, thresholds].
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `binary_roc(y_true, y_pred, *, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.1, 0.4, 0.35, 0.8]
-rs.binary_roc(y_true=y_true, y_pred=y_pred, thresholds=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.1, 0.4, 0.35, 0.8)
-rustscore::binary_roc(y_true = y_true, y_pred = y_pred, thresholds = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.1, 0.4, 0.35, 0.8]
+    rs.binary_roc(y_true, y_pred, thresholds=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.1, 0.4, 0.35, 0.8)
+    rustscore::binary_roc(y_true, y_pred, thresholds = 3)
+    ```
 
 Expected result is `[[0, 0, 1], [0, 0.5, 1], [1, 0.5, 0]]`.
 
@@ -1790,23 +2070,27 @@ Expected result is `[[0, 0, 1], [0, 0.5, 1], [1, 0.5, 0]]`.
 
 Use paired target and score arrays (N, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Return [precision, recall, thresholds].
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `binary_precision_recall_curve(y_true, y_pred, *, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.1, 0.4, 0.35, 0.8]
-rs.binary_precision_recall_curve(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.1, 0.4, 0.35, 0.8)
-rustscore::binary_precision_recall_curve(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.1, 0.4, 0.35, 0.8]
+    rs.binary_precision_recall_curve(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.1, 0.4, 0.35, 0.8)
+    rustscore::binary_precision_recall_curve(y_true, y_pred)
+    ```
 
 Expected result is `[[0.5, 0.66666667, 0.5, 1, 1], [1, 1, 0.5, 0.5, 0], [0.1, 0.35, 0.4, 0.8]]`.
 
@@ -1814,23 +2098,27 @@ Expected result is `[[0.5, 0.66666667, 0.5, 1, 1], [1, 1, 0.5, 0.5, 0], [0.1, 0.
 
 Use paired target and score arrays (N, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Compare each bin’s mean probability of the event to its event frequency. Choose l1, l2, or max across uniform confidence bins.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mfrac><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo stretchy="false">&#x0007C;</mo><msub><mover><mi>c</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msqrt><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><mfrac><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo stretchy="false">&#x00028;</mo><msub><mover><mi>c</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
-
 `binary_calibration_error(y_true, y_pred, *, n_bins=15, norm='l1', ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mfrac><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo stretchy="false">&#x0007C;</mo><msub><mover><mi>c</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msqrt><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><mfrac><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo stretchy="false">&#x00028;</mo><msub><mover><mi>c</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.1, 0.4, 0.35, 0.8]
-rs.binary_calibration_error(y_true=y_true, y_pred=y_pred, n_bins=2)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.1, 0.4, 0.35, 0.8)
-rustscore::binary_calibration_error(y_true = y_true, y_pred = y_pred, n_bins = 2)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.1, 0.4, 0.35, 0.8]
+    rs.binary_calibration_error(y_true, y_pred, n_bins=2)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.1, 0.4, 0.35, 0.8)
+    rustscore::binary_calibration_error(y_true, y_pred, n_bins = 2)
+    ```
 
 Expected result is `0.0875`.
 
@@ -1838,23 +2126,27 @@ Expected result is `0.0875`.
 
 Use score tensors (N, C, ...) and zero-based integer targets (N, ...). If any scored value is outside [0, 1], apply softmax across the classes. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Reduce one-vs-rest scores with macro, weighted, or none.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow></math></div>
-
 `multiclass_auroc(y_true, y_pred, *, num_classes, average='macro', thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow></math></div>
 
-y_true = [0, 1, 2, 1]
-y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
-rs.multiclass_auroc(y_true=y_true, y_pred=y_pred, num_classes=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 1)
-y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
-rustscore::multiclass_auroc(y_true = y_true, y_pred = y_pred, num_classes = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 1]
+    y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+    rs.multiclass_auroc(y_true, y_pred, num_classes=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 1)
+    y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+    rustscore::multiclass_auroc(y_true, y_pred, num_classes = 3)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -1862,23 +2154,27 @@ Expected result is `0.66666667`.
 
 Use score tensors (N, C, ...) and zero-based integer targets (N, ...). If any scored value is outside [0, 1], apply softmax across the classes. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Reduce one-vs-rest scores with macro, weighted, or none.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mrow><mi>j</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>P</mi><mi>j</mi></msub></mrow></math></div>
-
 `multiclass_average_precision(y_true, y_pred, *, num_classes, average='macro', thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mrow><mi>j</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>P</mi><mi>j</mi></msub></mrow></math></div>
 
-y_true = [0, 1, 2, 1]
-y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
-rs.multiclass_average_precision(y_true=y_true, y_pred=y_pred, num_classes=3, average='weighted')
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 1)
-y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
-rustscore::multiclass_average_precision(y_true = y_true, y_pred = y_pred, num_classes = 3, average = "weighted")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 1]
+    y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+    rs.multiclass_average_precision(y_true, y_pred, num_classes=3, average='weighted')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 1)
+    y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+    rustscore::multiclass_average_precision(y_true, y_pred, num_classes = 3, average = "weighted")
+    ```
 
 Expected result is `0.625`.
 
@@ -1886,23 +2182,27 @@ Expected result is `0.625`.
 
 Use score tensors (N, C, ...) and zero-based integer targets (N, ...). If any scored value is outside [0, 1], apply softmax across the classes. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Return [FPR, TPR, thresholds]. Class-wise output shares a single threshold vector for a fixed grid and uses one vector per class otherwise. Choose micro or macro for a single curve, or none for each class.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `multiclass_roc(y_true, y_pred, *, num_classes, thresholds=None, average=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 2, 1]
-y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
-rs.multiclass_roc(y_true=y_true, y_pred=y_pred, num_classes=3, thresholds=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 1)
-y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
-rustscore::multiclass_roc(y_true = y_true, y_pred = y_pred, num_classes = 3, thresholds = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 1]
+    y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+    rs.multiclass_roc(y_true, y_pred, num_classes=3, thresholds=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 1)
+    y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+    rustscore::multiclass_roc(y_true, y_pred, num_classes = 3, thresholds = 3)
+    ```
 
 Expected result is `[[[0, 0, 1], [0, 0.5, 1], [0, 0, 1]], [[0, 1, 1], [0, 0.5, 1], [0, 0, 1]], [1, 0.5, 0]]`.
 
@@ -1910,23 +2210,27 @@ Expected result is `[[[0, 0, 1], [0, 0.5, 1], [0, 0, 1]], [[0, 1, 1], [0, 0.5, 1
 
 Use score tensors (N, C, ...) and zero-based integer targets (N, ...). If any scored value is outside [0, 1], apply softmax across the classes. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Return [precision, recall, thresholds]. Class-wise output shares a single threshold vector for a fixed grid and uses one vector per class otherwise. Choose micro or macro for a single curve, or none for each class.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `multiclass_precision_recall_curve(y_true, y_pred, *, num_classes, thresholds=None, average=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 2, 1]
-y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
-rs.multiclass_precision_recall_curve(y_true=y_true, y_pred=y_pred, num_classes=3, thresholds=3, average='micro')
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 1)
-y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
-rustscore::multiclass_precision_recall_curve(y_true = y_true, y_pred = y_pred, num_classes = 3, thresholds = 3, average = "micro")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 1]
+    y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+    rs.multiclass_precision_recall_curve(y_true, y_pred, num_classes=3, thresholds=3, average='micro')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 1)
+    y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+    rustscore::multiclass_precision_recall_curve(y_true, y_pred, num_classes = 3, thresholds = 3, average = "micro")
+    ```
 
 Expected result is `[[0.33333333, 0.66666667, NaN, 1], [1, 0.5, 0, 0], [0, 0.5, 1]]`.
 
@@ -1934,23 +2238,27 @@ Expected result is `[[0.33333333, 0.66666667, NaN, 1], [1, 0.5, 0, 0], [0, 0.5, 
 
 Use score tensors (N, C, ...) and zero-based integer targets (N, ...). If any scored value is outside [0, 1], apply softmax across the classes. Mask observations selected by ignore_index. Compare each bin’s mean top-class confidence to its accuracy. Choose l1, l2, or max across uniform confidence bins. The example compares the analytic value with the mixed-precision bin accumulation used by the upstream calculation.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mfrac><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo stretchy="false">&#x0007C;</mo><msub><mover><mi>c</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msqrt><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><mfrac><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo stretchy="false">&#x00028;</mo><msub><mover><mi>c</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
-
 `multiclass_calibration_error(y_true, y_pred, *, num_classes, n_bins=15, norm='l1', ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mfrac><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo stretchy="false">&#x0007C;</mo><msub><mover><mi>c</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msqrt><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><mfrac><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo stretchy="false">&#x00028;</mo><msub><mover><mi>c</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
 
-y_true = [0, 1, 2, 1]
-y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
-rs.multiclass_calibration_error(y_true=y_true, y_pred=y_pred, num_classes=3, n_bins=2, norm='l2')
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 1)
-y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
-rustscore::multiclass_calibration_error(y_true = y_true, y_pred = y_pred, num_classes = 3, n_bins = 2, norm = "l2")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 1]
+    y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+    rs.multiclass_calibration_error(y_true, y_pred, num_classes=3, n_bins=2, norm='l2')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 1)
+    y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+    rustscore::multiclass_calibration_error(y_true, y_pred, num_classes = 3, n_bins = 2, norm = "l2")
+    ```
 
 Expected result is `0.30138569`.
 
@@ -1960,23 +2268,27 @@ The absolute tolerance for this example is `1e-08`.
 
 Use score and indicator tensors (N, C, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Reduce one-vs-rest scores with micro, macro, weighted, or none.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow></math></div>
-
 `multilabel_auroc(y_true, y_pred, *, num_labels, average='macro', thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow></math></div>
 
-y_true = [[1, 0], [0, 1], [1, 1]]
-y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
-rs.multilabel_auroc(y_true=y_true, y_pred=y_pred, num_labels=2, average='micro')
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
-rustscore::multilabel_auroc(y_true = y_true, y_pred = y_pred, num_labels = 2, average = "micro")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0], [0, 1], [1, 1]]
+    y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+    rs.multilabel_auroc(y_true, y_pred, num_labels=2, average='micro')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_auroc(y_true, y_pred, num_labels = 2, average = "micro")
+    ```
 
 Expected result is `0.625`.
 
@@ -1984,23 +2296,27 @@ Expected result is `0.625`.
 
 Use score and indicator tensors (N, C, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Reduce one-vs-rest scores with micro, macro, weighted, or none.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mrow><mi>j</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>P</mi><mi>j</mi></msub></mrow></math></div>
-
 `multilabel_average_precision(y_true, y_pred, *, num_labels, average='macro', thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mrow><mi>j</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>P</mi><mi>j</mi></msub></mrow></math></div>
 
-y_true = [[1, 0], [0, 1], [1, 1]]
-y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
-rs.multilabel_average_precision(y_true=y_true, y_pred=y_pred, num_labels=2)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
-rustscore::multilabel_average_precision(y_true = y_true, y_pred = y_pred, num_labels = 2)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0], [0, 1], [1, 1]]
+    y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+    rs.multilabel_average_precision(y_true, y_pred, num_labels=2)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_average_precision(y_true, y_pred, num_labels = 2)
+    ```
 
 Expected result is `0.83333333`.
 
@@ -2008,25 +2324,29 @@ Expected result is `0.83333333`.
 
 Use score and indicator tensors (N, C, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Return [FPR, TPR, thresholds]. Class-wise output shares a single threshold vector for a fixed grid and uses one vector per class otherwise.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `multilabel_roc(y_true, y_pred, *, num_labels, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0], [0, 1], [1, 1]]
-y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
-thresholds = [0.25, 0.5, 0.75]
-rs.multilabel_roc(y_true=y_true, y_pred=y_pred, num_labels=2, thresholds=thresholds)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
-thresholds <- c(0.25, 0.5, 0.75)
-rustscore::multilabel_roc(y_true = y_true, y_pred = y_pred, num_labels = 2, thresholds = thresholds)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0], [0, 1], [1, 1]]
+    y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+    thresholds = [0.25, 0.5, 0.75]
+    rs.multilabel_roc(y_true, y_pred, num_labels=2, thresholds=thresholds)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+    thresholds <- c(0.25, 0.5, 0.75)
+    rustscore::multilabel_roc(y_true, y_pred, num_labels = 2, thresholds = thresholds)
+    ```
 
 Expected result is `[[[0, 0, 1], [0, 0, 1]], [[0.5, 0.5, 1], [0.5, 0.5, 0.5]], [0.75, 0.5, 0.25]]`.
 
@@ -2034,23 +2354,27 @@ Expected result is `[[[0, 0, 1], [0, 0, 1]], [[0.5, 0.5, 1], [0.5, 0.5, 0.5]], [
 
 Use score and indicator tensors (N, C, ...). If any scored value is outside [0, 1], apply sigmoid. Mask observations selected by ignore_index. Use exact distinct scores, an explicit threshold list, or an integer count of evenly spaced thresholds from zero to one. Fixed grids use TorchMetrics default float32 threshold precision. Return [precision, recall, thresholds]. Class-wise output shares a single threshold vector for a fixed grid and uses one vector per class otherwise.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `multilabel_precision_recall_curve(y_true, y_pred, *, num_labels, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0], [0, 1], [1, 1]]
-y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
-rs.multilabel_precision_recall_curve(y_true=y_true, y_pred=y_pred, num_labels=2)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
-rustscore::multilabel_precision_recall_curve(y_true = y_true, y_pred = y_pred, num_labels = 2)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0], [0, 1], [1, 1]]
+    y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+    rs.multilabel_precision_recall_curve(y_true, y_pred, num_labels=2)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_precision_recall_curve(y_true, y_pred, num_labels = 2)
+    ```
 
 Expected result is `[[[0.66666667, 0.5, 1, 1], [0.66666667, 0.5, 1, 1]], [[1, 0.5, 0.5, 0], [1, 0.5, 0.5, 0]], [[0.35, 0.4, 0.8], [0.2, 0.3, 0.9]]]`.
 
@@ -2058,23 +2382,27 @@ Expected result is `[[[0.66666667, 0.5, 1, 1], [0.66666667, 0.5, 1, 1]], [[1, 0.
 
 Choose the first ROC point minimizing the absolute gap between the false positive and false negative rates, then average those two rates. Supply paired score and label arrays (N, ...). Fixed threshold grids use TorchMetrics default float32 precision.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo></mrow><mn>2</mn></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo>&#x02208;</mo><mi>\arg</mi><msub><mo>min</mo><mi>t</mi></msub><mo stretchy="false">&#x0007C;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
-
 `binary_eer(y_true, y_pred, *, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo></mrow><mn>2</mn></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo>&#x02208;</mo><mi>\arg</mi><msub><mo>min</mo><mi>t</mi></msub><mo stretchy="false">&#x0007C;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.1, 0.4, 0.35, 0.8]
-rs.binary_eer(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.1, 0.4, 0.35, 0.8)
-rustscore::binary_eer(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.1, 0.4, 0.35, 0.8]
+    rs.binary_eer(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.1, 0.4, 0.35, 0.8)
+    rustscore::binary_eer(y_true, y_pred)
+    ```
 
 Expected result is `0.5`.
 
@@ -2082,25 +2410,29 @@ Expected result is `0.5`.
 
 Integrate true-positive rate over log10 false-positive rate within fpr_range, then divide by the log width. Exact curves need negative targets for interior FPR bounds. Repeated FPR values in a fixed grid can yield Inf or NaN. Supply paired score and label arrays (N, ...). Fixed threshold grids use TorchMetrics default float32 precision.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x0222B;</mo><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>a</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>b</mi></mrow></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mn>10</mn><mi>u</mi></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `binary_logauc(y_true, y_pred, *, fpr_range=[0.001, 0.1], thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x0222B;</mo><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>a</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>b</mi></mrow></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mn>10</mn><mi>u</mi></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.1, 0.4, 0.35, 0.8]
-fpr_range = [0.01, 0.1]
-rs.binary_logauc(y_true=y_true, y_pred=y_pred, fpr_range=fpr_range)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.1, 0.4, 0.35, 0.8)
-fpr_range <- c(0.01, 0.1)
-rustscore::binary_logauc(y_true = y_true, y_pred = y_pred, fpr_range = fpr_range)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.1, 0.4, 0.35, 0.8]
+    fpr_range = [0.01, 0.1]
+    rs.binary_logauc(y_true, y_pred, fpr_range=fpr_range)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.1, 0.4, 0.35, 0.8)
+    fpr_range <- c(0.01, 0.1)
+    rustscore::binary_logauc(y_true, y_pred, fpr_range = fpr_range)
+    ```
 
 Expected result is `0.5`.
 
@@ -2108,23 +2440,27 @@ Expected result is `0.5`.
 
 Find the highest precision among thresholds whose recall reaches min_recall. Supply paired score and label arrays (N, ...). Return [score, threshold]. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision. The reference curve uses float32 rate accumulation.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>r</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `binary_precision_at_fixed_recall(y_true, y_pred, *, min_recall, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>r</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.1, 0.4, 0.35, 0.8]
-rs.binary_precision_at_fixed_recall(y_true=y_true, y_pred=y_pred, min_recall=0.75)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.1, 0.4, 0.35, 0.8)
-rustscore::binary_precision_at_fixed_recall(y_true = y_true, y_pred = y_pred, min_recall = 0.75)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.1, 0.4, 0.35, 0.8]
+    rs.binary_precision_at_fixed_recall(y_true, y_pred, min_recall=0.75)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.1, 0.4, 0.35, 0.8)
+    rustscore::binary_precision_at_fixed_recall(y_true, y_pred, min_recall = 0.75)
+    ```
 
 Expected result is `[0.66666667, 0.35]`.
 
@@ -2134,23 +2470,27 @@ The absolute tolerance for this example is `5e-08`.
 
 Find the highest recall among thresholds whose precision reaches min_precision. Supply paired score and label arrays (N, ...). Return [score, threshold]. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>p</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `binary_recall_at_fixed_precision(y_true, y_pred, *, min_precision, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>p</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.1, 0.4, 0.35, 0.8]
-rs.binary_recall_at_fixed_precision(y_true=y_true, y_pred=y_pred, min_precision=0.9)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.1, 0.4, 0.35, 0.8)
-rustscore::binary_recall_at_fixed_precision(y_true = y_true, y_pred = y_pred, min_precision = 0.9)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.1, 0.4, 0.35, 0.8]
+    rs.binary_recall_at_fixed_precision(y_true, y_pred, min_precision=0.9)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.1, 0.4, 0.35, 0.8)
+    rustscore::binary_recall_at_fixed_precision(y_true, y_pred, min_precision = 0.9)
+    ```
 
 Expected result is `[0.5, 0.8]`.
 
@@ -2158,23 +2498,27 @@ Expected result is `[0.5, 0.8]`.
 
 Find the highest sensitivity among ROC thresholds whose specificity reaches min_specificity. Supply paired score and label arrays (N, ...). Return [score, threshold]. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `binary_sensitivity_at_specificity(y_true, y_pred, *, min_specificity, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.1, 0.4, 0.35, 0.8]
-rs.binary_sensitivity_at_specificity(y_true=y_true, y_pred=y_pred, min_specificity=0.75)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.1, 0.4, 0.35, 0.8)
-rustscore::binary_sensitivity_at_specificity(y_true = y_true, y_pred = y_pred, min_specificity = 0.75)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.1, 0.4, 0.35, 0.8]
+    rs.binary_sensitivity_at_specificity(y_true, y_pred, min_specificity=0.75)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.1, 0.4, 0.35, 0.8)
+    rustscore::binary_sensitivity_at_specificity(y_true, y_pred, min_specificity = 0.75)
+    ```
 
 Expected result is `[0.5, 0.8]`.
 
@@ -2182,23 +2526,27 @@ Expected result is `[0.5, 0.8]`.
 
 Find the highest specificity among ROC thresholds whose sensitivity reaches min_sensitivity. Supply paired score and label arrays (N, ...). Return [score, threshold]. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `binary_specificity_at_sensitivity(y_true, y_pred, *, min_sensitivity, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.1, 0.4, 0.35, 0.8]
-rs.binary_specificity_at_sensitivity(y_true=y_true, y_pred=y_pred, min_sensitivity=0.75)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.1, 0.4, 0.35, 0.8)
-rustscore::binary_specificity_at_sensitivity(y_true = y_true, y_pred = y_pred, min_sensitivity = 0.75)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.1, 0.4, 0.35, 0.8]
+    rs.binary_specificity_at_sensitivity(y_true, y_pred, min_sensitivity=0.75)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.1, 0.4, 0.35, 0.8)
+    rustscore::binary_specificity_at_sensitivity(y_true, y_pred, min_sensitivity = 0.75)
+    ```
 
 Expected result is `[0.5, 0.35]`.
 
@@ -2206,23 +2554,27 @@ Expected result is `[0.5, 0.35]`.
 
 Choose the first ROC point minimizing the absolute gap between the false positive and false negative rates, then average those two rates. Supply scores (N, C, ...) and zero-based class labels (N, ...). Supports either one score per class or micro and macro ROC reduction. Fixed threshold grids use TorchMetrics default float32 precision. The reference curve uses float32 rate accumulation.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo></mrow><mn>2</mn></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo>&#x02208;</mo><mi>\arg</mi><msub><mo>min</mo><mi>t</mi></msub><mo stretchy="false">&#x0007C;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
-
 `multiclass_eer(y_true, y_pred, *, num_classes, thresholds=None, average=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo></mrow><mn>2</mn></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo>&#x02208;</mo><mi>\arg</mi><msub><mo>min</mo><mi>t</mi></msub><mo stretchy="false">&#x0007C;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
 
-y_true = [0, 1, 2, 1]
-y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
-rs.multiclass_eer(y_true=y_true, y_pred=y_pred, num_classes=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 1)
-y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
-rustscore::multiclass_eer(y_true = y_true, y_pred = y_pred, num_classes = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 1]
+    y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+    rs.multiclass_eer(y_true, y_pred, num_classes=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 1)
+    y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+    rustscore::multiclass_eer(y_true, y_pred, num_classes = 3)
+    ```
 
 Expected result is `[0, 0.5, 0.66666667]`.
 
@@ -2232,23 +2584,27 @@ The absolute tolerance for this example is `5e-08`.
 
 Integrate true-positive rate over log10 false-positive rate within fpr_range, then divide by the log width. Exact curves need negative targets for interior FPR bounds. Repeated FPR values in a fixed grid can yield Inf or NaN. Supply scores (N, C, ...) and zero-based class labels (N, ...). Use macro to average the one-vs-rest areas or none to return each area. Fixed threshold grids use TorchMetrics default float32 precision.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x0222B;</mo><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>a</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>b</mi></mrow></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mn>10</mn><mi>u</mi></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `multiclass_logauc(y_true, y_pred, *, num_classes, fpr_range=[0.001, 0.1], average='macro', thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x0222B;</mo><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>a</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>b</mi></mrow></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mn>10</mn><mi>u</mi></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 2, 1]
-y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
-rs.multiclass_logauc(y_true=y_true, y_pred=y_pred, num_classes=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 1)
-y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
-rustscore::multiclass_logauc(y_true = y_true, y_pred = y_pred, num_classes = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 1]
+    y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+    rs.multiclass_logauc(y_true, y_pred, num_classes=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 1)
+    y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+    rustscore::multiclass_logauc(y_true, y_pred, num_classes = 3)
+    ```
 
 Expected result is `0.33333333`.
 
@@ -2256,23 +2612,27 @@ Expected result is `0.33333333`.
 
 Find the highest precision among thresholds whose recall reaches min_recall. Supply scores (N, C, ...) and zero-based class labels (N, ...). Return two vectors [scores, thresholds] in class order. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision. The reference curve uses float32 rate accumulation.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>r</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `multiclass_precision_at_fixed_recall(y_true, y_pred, *, num_classes, min_recall, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>r</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [0, 1, 2, 1]
-y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
-rs.multiclass_precision_at_fixed_recall(y_true=y_true, y_pred=y_pred, num_classes=3, min_recall=0.75)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 1)
-y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
-rustscore::multiclass_precision_at_fixed_recall(y_true = y_true, y_pred = y_pred, num_classes = 3, min_recall = 0.75)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 1]
+    y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+    rs.multiclass_precision_at_fixed_recall(y_true, y_pred, num_classes=3, min_recall=0.75)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 1)
+    y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+    rustscore::multiclass_precision_at_fixed_recall(y_true, y_pred, num_classes = 3, min_recall = 0.75)
+    ```
 
 Expected result is `[[1, 0.66666667, 0.33333333], [0.6, 0.4, 0.2]]`.
 
@@ -2282,23 +2642,27 @@ The absolute tolerance for this example is `5e-08`.
 
 Find the highest recall among thresholds whose precision reaches min_precision. Supply scores (N, C, ...) and zero-based class labels (N, ...). Return two vectors [scores, thresholds] in class order. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>p</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `multiclass_recall_at_fixed_precision(y_true, y_pred, *, num_classes, min_precision, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>p</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [0, 1, 2, 1]
-y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
-rs.multiclass_recall_at_fixed_precision(y_true=y_true, y_pred=y_pred, num_classes=3, min_precision=0.9)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 1)
-y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
-rustscore::multiclass_recall_at_fixed_precision(y_true = y_true, y_pred = y_pred, num_classes = 3, min_precision = 0.9)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 1]
+    y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+    rs.multiclass_recall_at_fixed_precision(y_true, y_pred, num_classes=3, min_precision=0.9)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 1)
+    y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+    rustscore::multiclass_recall_at_fixed_precision(y_true, y_pred, num_classes = 3, min_precision = 0.9)
+    ```
 
 Expected result is `[[1, 0, 0], [0.6, NaN, NaN]]`.
 
@@ -2306,23 +2670,27 @@ Expected result is `[[1, 0, 0], [0.6, NaN, NaN]]`.
 
 Find the highest sensitivity among ROC thresholds whose specificity reaches min_specificity. Supply scores (N, C, ...) and zero-based class labels (N, ...). Return two vectors [scores, thresholds] in class order. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `multiclass_sensitivity_at_specificity(y_true, y_pred, *, num_classes, min_specificity, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [0, 1, 2, 1]
-y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
-rs.multiclass_sensitivity_at_specificity(y_true=y_true, y_pred=y_pred, num_classes=3, min_specificity=0.75)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 1)
-y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
-rustscore::multiclass_sensitivity_at_specificity(y_true = y_true, y_pred = y_pred, num_classes = 3, min_specificity = 0.75)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 1]
+    y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+    rs.multiclass_sensitivity_at_specificity(y_true, y_pred, num_classes=3, min_specificity=0.75)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 1)
+    y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+    rustscore::multiclass_sensitivity_at_specificity(y_true, y_pred, num_classes = 3, min_specificity = 0.75)
+    ```
 
 Expected result is `[[1, 0, 0], [0.6, 1, 1]]`.
 
@@ -2330,23 +2698,27 @@ Expected result is `[[1, 0, 0], [0.6, 1, 1]]`.
 
 Find the highest specificity among ROC thresholds whose sensitivity reaches min_sensitivity. Supply scores (N, C, ...) and zero-based class labels (N, ...). Return two vectors [scores, thresholds] in class order. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision. The reference curve uses float32 rate accumulation.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `multiclass_specificity_at_sensitivity(y_true, y_pred, *, num_classes, min_sensitivity, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [0, 1, 2, 1]
-y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
-rs.multiclass_specificity_at_sensitivity(y_true=y_true, y_pred=y_pred, num_classes=3, min_sensitivity=0.75)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 1)
-y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
-rustscore::multiclass_specificity_at_sensitivity(y_true = y_true, y_pred = y_pred, num_classes = 3, min_sensitivity = 0.75)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 1]
+    y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+    rs.multiclass_specificity_at_sensitivity(y_true, y_pred, num_classes=3, min_sensitivity=0.75)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 1)
+    y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+    rustscore::multiclass_specificity_at_sensitivity(y_true, y_pred, num_classes = 3, min_sensitivity = 0.75)
+    ```
 
 Expected result is `[[1, 0.5, 0.33333333], [0.6, 0.4, 0.2]]`.
 
@@ -2356,23 +2728,27 @@ The absolute tolerance for this example is `5e-08`.
 
 Choose the first ROC point minimizing the absolute gap between the false positive and false negative rates, then average those two rates. Supply matching score and label tensors (N, C, ...). Fixed threshold grids use TorchMetrics default float32 precision.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo></mrow><mn>2</mn></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo>&#x02208;</mo><mi>\arg</mi><msub><mo>min</mo><mi>t</mi></msub><mo stretchy="false">&#x0007C;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
-
 `multilabel_eer(y_true, y_pred, *, num_labels, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo></mrow><mn>2</mn></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo>&#x02208;</mo><mi>\arg</mi><msub><mo>min</mo><mi>t</mi></msub><mo stretchy="false">&#x0007C;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
 
-y_true = [[1, 0], [0, 1], [1, 1]]
-y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
-rs.multilabel_eer(y_true=y_true, y_pred=y_pred, num_labels=2)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
-rustscore::multilabel_eer(y_true = y_true, y_pred = y_pred, num_labels = 2)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0], [0, 1], [1, 1]]
+    y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+    rs.multilabel_eer(y_true, y_pred, num_labels=2)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_eer(y_true, y_pred, num_labels = 2)
+    ```
 
 Expected result is `[0.25, 0.25]`.
 
@@ -2380,23 +2756,27 @@ Expected result is `[0.25, 0.25]`.
 
 Integrate true-positive rate over log10 false-positive rate within fpr_range, then divide by the log width. Exact curves need negative targets for interior FPR bounds. Repeated FPR values in a fixed grid can yield Inf or NaN. Supply matching score and label tensors (N, C, ...). Use macro to average the one-vs-rest areas or none to return each area. Fixed threshold grids use TorchMetrics default float32 precision.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x0222B;</mo><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>a</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>b</mi></mrow></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mn>10</mn><mi>u</mi></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `multilabel_logauc(y_true, y_pred, *, num_labels, fpr_range=[0.001, 0.1], average='macro', thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x0222B;</mo><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>a</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>b</mi></mrow></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mn>10</mn><mi>u</mi></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0], [0, 1], [1, 1]]
-y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
-rs.multilabel_logauc(y_true=y_true, y_pred=y_pred, num_labels=2)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
-rustscore::multilabel_logauc(y_true = y_true, y_pred = y_pred, num_labels = 2)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0], [0, 1], [1, 1]]
+    y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+    rs.multilabel_logauc(y_true, y_pred, num_labels=2)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_logauc(y_true, y_pred, num_labels = 2)
+    ```
 
 Expected result is `0.5`.
 
@@ -2404,23 +2784,27 @@ Expected result is `0.5`.
 
 Find the highest precision among thresholds whose recall reaches min_recall. Supply matching score and label tensors (N, C, ...). Return two vectors [scores, thresholds] in class order. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision. The reference curve uses float32 rate accumulation.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>r</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `multilabel_precision_at_fixed_recall(y_true, y_pred, *, num_labels, min_recall, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>r</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [[1, 0], [0, 1], [1, 1]]
-y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
-rs.multilabel_precision_at_fixed_recall(y_true=y_true, y_pred=y_pred, num_labels=2, min_recall=0.75)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
-rustscore::multilabel_precision_at_fixed_recall(y_true = y_true, y_pred = y_pred, num_labels = 2, min_recall = 0.75)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0], [0, 1], [1, 1]]
+    y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+    rs.multilabel_precision_at_fixed_recall(y_true, y_pred, num_labels=2, min_recall=0.75)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_precision_at_fixed_recall(y_true, y_pred, num_labels = 2, min_recall = 0.75)
+    ```
 
 Expected result is `[[0.66666667, 0.66666667], [0.35, 0.2]]`.
 
@@ -2430,23 +2814,27 @@ The absolute tolerance for this example is `5e-08`.
 
 Find the highest recall among thresholds whose precision reaches min_precision. Supply matching score and label tensors (N, C, ...). Return two vectors [scores, thresholds] in class order. Ties favor a higher constrained rate and then a higher threshold. Zero returns a NaN threshold. Fixed threshold grids use TorchMetrics default float32 precision.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>p</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `multilabel_recall_at_fixed_precision(y_true, y_pred, *, num_labels, min_precision, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>p</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [[1, 0], [0, 1], [1, 1]]
-y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
-rs.multilabel_recall_at_fixed_precision(y_true=y_true, y_pred=y_pred, num_labels=2, min_precision=0.9)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
-rustscore::multilabel_recall_at_fixed_precision(y_true = y_true, y_pred = y_pred, num_labels = 2, min_precision = 0.9)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0], [0, 1], [1, 1]]
+    y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+    rs.multilabel_recall_at_fixed_precision(y_true, y_pred, num_labels=2, min_precision=0.9)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_recall_at_fixed_precision(y_true, y_pred, num_labels = 2, min_precision = 0.9)
+    ```
 
 Expected result is `[[0.5, 0.5], [0.8, 0.9]]`.
 
@@ -2454,23 +2842,27 @@ Expected result is `[[0.5, 0.5], [0.8, 0.9]]`.
 
 Find the highest sensitivity among ROC thresholds whose specificity reaches min_specificity. Supply matching score and label tensors (N, C, ...). Return two vectors [scores, thresholds] in class order. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `multilabel_sensitivity_at_specificity(y_true, y_pred, *, num_labels, min_specificity, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [[1, 0], [0, 1], [1, 1]]
-y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
-rs.multilabel_sensitivity_at_specificity(y_true=y_true, y_pred=y_pred, num_labels=2, min_specificity=0.75)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
-rustscore::multilabel_sensitivity_at_specificity(y_true = y_true, y_pred = y_pred, num_labels = 2, min_specificity = 0.75)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0], [0, 1], [1, 1]]
+    y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+    rs.multilabel_sensitivity_at_specificity(y_true, y_pred, num_labels=2, min_specificity=0.75)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_sensitivity_at_specificity(y_true, y_pred, num_labels = 2, min_specificity = 0.75)
+    ```
 
 Expected result is `[[0.5, 0.5], [0.8, 0.9]]`.
 
@@ -2478,23 +2870,27 @@ Expected result is `[[0.5, 0.5], [0.8, 0.9]]`.
 
 Find the highest specificity among ROC thresholds whose sensitivity reaches min_sensitivity. Supply matching score and label tensors (N, C, ...). Return two vectors [scores, thresholds] in class order. A tie keeps the first ROC point. An infeasible constraint returns [0, 1000000]. Fixed threshold grids use TorchMetrics default float32 precision.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `multilabel_specificity_at_sensitivity(y_true, y_pred, *, num_labels, min_sensitivity, thresholds=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [[1, 0], [0, 1], [1, 1]]
-y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
-rs.multilabel_specificity_at_sensitivity(y_true=y_true, y_pred=y_pred, num_labels=2, min_sensitivity=0.75)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
-rustscore::multilabel_specificity_at_sensitivity(y_true = y_true, y_pred = y_pred, num_labels = 2, min_sensitivity = 0.75)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0], [0, 1], [1, 1]]
+    y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+    rs.multilabel_specificity_at_sensitivity(y_true, y_pred, num_labels=2, min_sensitivity=0.75)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_specificity_at_sensitivity(y_true, y_pred, num_labels = 2, min_sensitivity = 0.75)
+    ```
 
 Expected result is `[[0, 0], [0.35, 0.2]]`.
 
@@ -2502,31 +2898,35 @@ Expected result is `[[0, 0], [0.35, 0.2]]`.
 
 For each observation, multiply every predicted probability by its cost for the observed class and sum. Average with case weights when supplied. The default cost is zero for a correct class and one otherwise. Supply a truth-by-prediction cost matrix in class order for custom costs. A binary score vector contains probabilities for event_level, with the complementary probability inferred.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><munder><mo>&#x02211;</mo><mi>k</mi></munder><msub><mi>p</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>C</mi><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mi>k</mi></mrow></msub></mrow></math></div>
-
 `classification_cost(y_true, y_pred, *, costs=None, event_level='first', labels=None, case_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><munder><mo>&#x02211;</mo><mi>k</mi></munder><msub><mi>p</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>C</mi><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mi>k</mi></mrow></msub></mrow></math></div>
 
 Aliases include `classification_cost_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['z', 'm', 'a', 'z', 'm']
-y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
-labels = ['z', 'a', 'm']
-case_weights = [2, 1, 3, 0, 4]
-costs = [[0, 2, 7], [5, 0, 1], [6, 4, 3]]
-rs.classification_cost(y_true=y_true, y_pred=y_pred, labels=labels, case_weights=case_weights, costs=costs)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("z", "m", "a", "z", "m")
-y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
-labels <- c("z", "a", "m")
-case_weights <- c(2, 1, 3, 0, 4)
-costs <- matrix(c(0, 2, 7, 5, 0, 1, 6, 4, 3), nrow = 3, byrow = TRUE)
-rustscore::classification_cost(y_true = y_true, y_pred = y_pred, labels = labels, case_weights = case_weights, costs = costs)
-```
+    y_true = ['z', 'm', 'a', 'z', 'm']
+    y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
+    labels = ['z', 'a', 'm']
+    case_weights = [2, 1, 3, 0, 4]
+    costs = [[0, 2, 7], [5, 0, 1], [6, 4, 3]]
+    rs.classification_cost(y_true, y_pred, labels=labels, case_weights=case_weights, costs=costs)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("z", "m", "a", "z", "m")
+    y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
+    labels <- c("z", "a", "m")
+    case_weights <- c(2, 1, 3, 0, 4)
+    costs <- matrix(c(0, 2, 7, 5, 0, 1, 6, 4, 3), nrow = 3, byrow = TRUE)
+    rustscore::classification_cost(y_true, y_pred, labels = labels, case_weights = case_weights, costs = costs)
+    ```
 
 Expected result is `2.63`.
 
@@ -2534,29 +2934,33 @@ Expected result is `2.63`.
 
 For each row, compare cumulative class probabilities with cumulative one-hot truth. Sum squared differences, divide by the number of classes minus one, and average with optional case weights. Pass labels in ordinal order or use an ordered factor in R. With omitted labels, use ascending class order.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mfrac><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x02264;</mo><mi>k</mi></mrow></msub><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02264;</mo><mi>k</mi><mo stretchy="false">]</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup></mrow><mrow><mi>K</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac></mrow></math></div>
-
 `ranked_prob_score(y_true, y_pred, *, labels=None, case_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mfrac><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x02264;</mo><mi>k</mi></mrow></msub><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02264;</mo><mi>k</mi><mo stretchy="false">]</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup></mrow><mrow><mi>K</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac></mrow></math></div>
 
 Aliases include `ranked_prob_score_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['z', 'm', 'a', 'z', 'm']
-y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
-labels = ['z', 'a', 'm']
-case_weights = [2, 1, 3, 0, 4]
-rs.ranked_prob_score(y_true=y_true, y_pred=y_pred, labels=labels, case_weights=case_weights)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("z", "m", "a", "z", "m")
-y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
-labels <- c("z", "a", "m")
-case_weights <- c(2, 1, 3, 0, 4)
-rustscore::ranked_prob_score(y_true = y_true, y_pred = y_pred, labels = labels, case_weights = case_weights)
-```
+    y_true = ['z', 'm', 'a', 'z', 'm']
+    y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
+    labels = ['z', 'a', 'm']
+    case_weights = [2, 1, 3, 0, 4]
+    rs.ranked_prob_score(y_true, y_pred, labels=labels, case_weights=case_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("z", "m", "a", "z", "m")
+    y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
+    labels <- c("z", "a", "m")
+    case_weights <- c(2, 1, 3, 0, 4)
+    rustscore::ranked_prob_score(y_true, y_pred, labels = labels, case_weights = case_weights)
+    ```
 
 Expected result is `0.168`.
 
@@ -2564,29 +2968,33 @@ Expected result is `0.168`.
 
 Average one-half of the squared Euclidean distance between each probability row and its one-hot reference. Binary score vectors use the probability of event_level and its complement. The one-half scaling also applies to multiclass inputs. Set labels to the class order of matrix columns.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow><mo>&#x0003D;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mo>mean</mo><mi>w</mi></msub><munder><mo>&#x02211;</mo><mi>k</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">]</mo><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
-
 `brier_class(y_true, y_pred, *, event_level='first', labels=None, case_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow><mo>&#x0003D;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mo>mean</mo><mi>w</mi></msub><munder><mo>&#x02211;</mo><mi>k</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">]</mo><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
 
 Aliases include `brier_class_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['z', 'm', 'a', 'z', 'm']
-y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
-labels = ['z', 'a', 'm']
-case_weights = [2, 1, 3, 0, 4]
-rs.brier_class(y_true=y_true, y_pred=y_pred, labels=labels, case_weights=case_weights)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("z", "m", "a", "z", "m")
-y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
-labels <- c("z", "a", "m")
-case_weights <- c(2, 1, 3, 0, 4)
-rustscore::brier_class(y_true = y_true, y_pred = y_pred, labels = labels, case_weights = case_weights)
-```
+    y_true = ['z', 'm', 'a', 'z', 'm']
+    y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
+    labels = ['z', 'a', 'm']
+    case_weights = [2, 1, 3, 0, 4]
+    rs.brier_class(y_true, y_pred, labels=labels, case_weights=case_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("z", "m", "a", "z", "m")
+    y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
+    labels <- c("z", "a", "m")
+    case_weights <- c(2, 1, 3, 0, 4)
+    rustscore::brier_class(y_true, y_pred, labels = labels, case_weights = case_weights)
+    ```
 
 Expected result is `0.282`.
 
@@ -2594,29 +3002,33 @@ Expected result is `0.282`.
 
 Clip the probability assigned to the observed class between float64 epsilon and one minus epsilon. Take its negative natural logarithm. Report the weighted mean by default or the weighted sum with sum=True. Binary score vectors use the probability for event_level and its complement.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mo>&#x02212;</mo><mi>log</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>clip</mo><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><mo>&#x0002C;</mo><mi>&#x003F5;</mi><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003F5;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
-
 `mn_log_loss(y_true, y_pred, *, sum=False, event_level='first', labels=None, case_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mo>&#x02212;</mo><mi>log</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>clip</mo><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><mo>&#x0002C;</mo><mi>&#x003F5;</mi><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003F5;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
 
 Aliases include `mn_log_loss_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['z', 'm', 'a', 'z', 'm']
-y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
-labels = ['z', 'a', 'm']
-case_weights = [2, 1, 3, 0, 4]
-rs.mn_log_loss(y_true=y_true, y_pred=y_pred, sum=True, labels=labels, case_weights=case_weights)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("z", "m", "a", "z", "m")
-y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
-labels <- c("z", "a", "m")
-case_weights <- c(2, 1, 3, 0, 4)
-rustscore::mn_log_loss(y_true = y_true, y_pred = y_pred, sum = TRUE, labels = labels, case_weights = case_weights)
-```
+    y_true = ['z', 'm', 'a', 'z', 'm']
+    y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
+    labels = ['z', 'a', 'm']
+    case_weights = [2, 1, 3, 0, 4]
+    rs.mn_log_loss(y_true, y_pred, sum=True, labels=labels, case_weights=case_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("z", "m", "a", "z", "m")
+    y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
+    labels <- c("z", "a", "m")
+    case_weights <- c(2, 1, 3, 0, 4)
+    rustscore::mn_log_loss(y_true, y_pred, sum = TRUE, labels = labels, case_weights = case_weights)
+    ```
 
 Expected result is `9.4536866`.
 
@@ -2624,27 +3036,31 @@ Expected result is `9.4536866`.
 
 Group tied scores after sorting in descending order. Return four series with an origin row, in the order tested weight, event weight, tested percentage, and found percentage. Binary score vectors use event_level. A score matrix returns one group of four series per class in labels order, or ascending class order when labels are omitted.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>G</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>100</mn><mspace width="0.167em" /><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x02265;</mo><mi>s</mi><mo stretchy="false">]</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow><mo stretchy="false">]</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow><mo stretchy="false">]</mo></mrow></mfrac></mrow></math></div>
-
 `gain_curve(y_true, y_pred, *, event_level='first', labels=None, case_weights=None, na_rm=True)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>G</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>100</mn><mspace width="0.167em" /><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x02265;</mo><mi>s</mi><mo stretchy="false">]</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow><mo stretchy="false">]</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow><mo stretchy="false">]</mo></mrow></mfrac></mrow></math></div>
 
-y_true = ['z', 'a', 'z', 'a', 'a', 'z']
-y_pred = [1, 0, 0.9, 0.2, 0.6, 0.6]
-labels = ['z', 'a']
-case_weights = [2, 1, 1, 3, 2, 0]
-rs.gain_curve(y_true=y_true, y_pred=y_pred, labels=labels, case_weights=case_weights)
-```
+=== "Python"
 
-```r
-y_true <- c("z", "a", "z", "a", "a", "z")
-y_pred <- c(1, 0, 0.9, 0.2, 0.6, 0.6)
-labels <- c("z", "a")
-case_weights <- c(2, 1, 1, 3, 2, 0)
-rustscore::gain_curve(y_true = y_true, y_pred = y_pred, labels = labels, case_weights = case_weights)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = ['z', 'a', 'z', 'a', 'a', 'z']
+    y_pred = [1, 0, 0.9, 0.2, 0.6, 0.6]
+    labels = ['z', 'a']
+    case_weights = [2, 1, 1, 3, 2, 0]
+    rs.gain_curve(y_true, y_pred, labels=labels, case_weights=case_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("z", "a", "z", "a", "a", "z")
+    y_pred <- c(1, 0, 0.9, 0.2, 0.6, 0.6)
+    labels <- c("z", "a")
+    case_weights <- c(2, 1, 1, 3, 2, 0)
+    rustscore::gain_curve(y_true, y_pred, labels = labels, case_weights = case_weights)
+    ```
 
 Expected result is `[[0, 2, 3, 5, 8, 9], [0, 2, 3, 3, 3, 3], [0, 22.222222, 33.333333, 55.555556, 88.888889, 100], [0, 66.666667, 100, 100, 100, 100]]`.
 
@@ -2652,27 +3068,31 @@ Expected result is `[[0, 2, 3, 5, 8, 9], [0, 2, 3, 3, 3, 3], [0, 22.222222, 33.3
 
 Build the gain curve and replace its fourth series with found percentage divided by tested percentage. Lift is NaN at the origin. A score matrix produces one group of four series per class in class order.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>G</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>100</mn><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x02265;</mo><mi>s</mi><mo stretchy="false">]</mo><mo>&#x0002F;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
-
 `lift_curve(y_true, y_pred, *, event_level='first', labels=None, case_weights=None, na_rm=True)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>G</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>100</mn><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x02265;</mo><mi>s</mi><mo stretchy="false">]</mo><mo>&#x0002F;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
 
-y_true = ['z', 'a', 'z', 'a', 'a', 'z']
-y_pred = [1, 0, 0.9, 0.2, 0.6, 0.6]
-labels = ['z', 'a']
-case_weights = [2, 1, 1, 3, 2, 0]
-rs.lift_curve(y_true=y_true, y_pred=y_pred, event_level='second', labels=labels, case_weights=case_weights)
-```
+=== "Python"
 
-```r
-y_true <- c("z", "a", "z", "a", "a", "z")
-y_pred <- c(1, 0, 0.9, 0.2, 0.6, 0.6)
-labels <- c("z", "a")
-case_weights <- c(2, 1, 1, 3, 2, 0)
-rustscore::lift_curve(y_true = y_true, y_pred = y_pred, event_level = "second", labels = labels, case_weights = case_weights)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = ['z', 'a', 'z', 'a', 'a', 'z']
+    y_pred = [1, 0, 0.9, 0.2, 0.6, 0.6]
+    labels = ['z', 'a']
+    case_weights = [2, 1, 1, 3, 2, 0]
+    rs.lift_curve(y_true, y_pred, event_level='second', labels=labels, case_weights=case_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("z", "a", "z", "a", "a", "z")
+    y_pred <- c(1, 0, 0.9, 0.2, 0.6, 0.6)
+    labels <- c("z", "a")
+    case_weights <- c(2, 1, 1, 3, 2, 0)
+    rustscore::lift_curve(y_true, y_pred, event_level = "second", labels = labels, case_weights = case_weights)
+    ```
 
 Expected result is `[[0, 2, 3, 5, 8, 9], [0, 0, 0, 2, 5, 6], [0, 22.222222, 33.333333, 55.555556, 88.888889, 100], [NaN, 0, 0, 0.6, 0.9375, 1]]`.
 
@@ -2680,29 +3100,33 @@ Expected result is `[[0, 2, 3, 5, 8, 9], [0, 0, 0, 2, 5, 6], [0, 22.222222, 33.3
 
 Take the Euclidean norm of (one minus sensitivity, one minus specificity). For macro and macro-weighted estimators, compute the distance for each class and then average. Micro combines one-vs-rest counts before computing the distance.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>d</mi><mo>&#x0003D;</mo><msqrt><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
-
 `roc_dist(y_true, y_pred, *, estimator=None, event_level='first', labels=None, case_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>d</mi><mo>&#x0003D;</mo><msqrt><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
 
 Aliases include `roc_dist_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['z', 'm', 'a', 'z', 'm']
-y_pred = ['a', 'm', 'm', 'z', 'z']
-labels = ['z', 'a', 'm']
-case_weights = [2, 1, 3, 0, 4]
-rs.roc_dist(y_true=y_true, y_pred=y_pred, estimator='macro_weighted', labels=labels, case_weights=case_weights)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("z", "m", "a", "z", "m")
-y_pred <- c("a", "m", "m", "z", "z")
-labels <- c("z", "a", "m")
-case_weights <- c(2, 1, 3, 0, 4)
-rustscore::roc_dist(y_true = y_true, y_pred = y_pred, estimator = "macro_weighted", labels = labels, case_weights = case_weights)
-```
+    y_true = ['z', 'm', 'a', 'z', 'm']
+    y_pred = ['a', 'm', 'm', 'z', 'z']
+    labels = ['z', 'a', 'm']
+    case_weights = [2, 1, 3, 0, 4]
+    rs.roc_dist(y_true, y_pred, estimator='macro_weighted', labels=labels, case_weights=case_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("z", "m", "a", "z", "m")
+    y_pred <- c("a", "m", "m", "z", "z")
+    labels <- c("z", "a", "m")
+    case_weights <- c(2, 1, 3, 0, 4)
+    rustscore::roc_dist(y_true, y_pred, estimator = "macro_weighted", labels = labels, case_weights = case_weights)
+    ```
 
 Expected result is `1.0356115`.
 
@@ -2710,25 +3134,29 @@ Expected result is `1.0356115`.
 
 Compare one class label or one complete indicator row per sample. With normalize=False return the sum of weights of matching samples. Otherwise divide by total sample weight.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">]</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
-
 `evaluate_accuracy(y_true, y_pred, *, normalize=True, sample_weight=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">]</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
 
-y_true = [[0, 1], [1, 0]]
-y_pred = [[0, 1], [1, 1]]
-sample_weight = [2, 1]
-rs.evaluate_accuracy(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(0, 1, 1, 0), nrow = 2, byrow = TRUE)
-y_pred <- matrix(c(0, 1, 1, 1), nrow = 2, byrow = TRUE)
-sample_weight <- c(2, 1)
-rustscore::evaluate_accuracy(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[0, 1], [1, 0]]
+    y_pred = [[0, 1], [1, 1]]
+    sample_weight = [2, 1]
+    rs.evaluate_accuracy(y_true, y_pred, sample_weight=sample_weight)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(0, 1, 1, 0), nrow = 2, byrow = TRUE)
+    y_pred <- matrix(c(0, 1, 1, 1), nrow = 2, byrow = TRUE)
+    sample_weight <- c(2, 1)
+    rustscore::evaluate_accuracy(y_true, y_pred, sample_weight = sample_weight)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -2736,23 +3164,27 @@ Expected result is `0.66666667`.
 
 Divide true positives by predicted positives. For multilabel indicators select micro, macro, weighted, samples, or None. Select labels in the requested order. A one-label result is scalar. The warn fallback returns zero. Evaluate 0.4.6 returns a scalar for one selected label with NumPy 2.3.5. RustScore preserves that scalar when Evaluate raises a conversion error under NumPy 2.5.5.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></mfrac></mrow></math></div>
-
 `evaluate_precision(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn')`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0, 1, 1, 1]
-rs.evaluate_precision(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0, 1, 1, 1)
-rustscore::evaluate_precision(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0, 1, 1, 1]
+    rs.evaluate_precision(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0, 1, 1, 1)
+    rustscore::evaluate_precision(y_true, y_pred)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -2760,23 +3192,27 @@ Expected result is `0.66666667`.
 
 Divide true positives by actual positives. For multilabel indicators select micro, macro, weighted, samples, or None. Select labels in the requested order. A one-label result is scalar. The warn fallback returns zero. Evaluate 0.4.6 returns a scalar for one selected label with NumPy 2.3.5. RustScore preserves that scalar when Evaluate raises a conversion error under NumPy 2.5.5.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
-
 `evaluate_recall(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn')`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0, 1, 1, 1]
-rs.evaluate_recall(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0, 1, 1, 1)
-rustscore::evaluate_recall(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0, 1, 1, 1]
+    rs.evaluate_recall(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0, 1, 1, 1)
+    rustscore::evaluate_recall(y_true, y_pred)
+    ```
 
 Expected result is `1`.
 
@@ -2784,23 +3220,27 @@ Expected result is `1`.
 
 Calculate the harmonic mean of precision and recall for the selected labels. For multilabel indicators select micro, macro, weighted, samples, or None. A one-label result is scalar. Undefined F1 is zero. Evaluate 0.4.6 returns a scalar for one selected label with NumPy 2.3.5. RustScore preserves that scalar when Evaluate raises a conversion error under NumPy 2.5.5.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mn>2</mn><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
-
 `evaluate_f1(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mn>2</mn><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0], [0, 1]]
-y_pred = [[1, 1], [0, 1]]
-rs.evaluate_f1(y_true=y_true, y_pred=y_pred, average='micro')
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 0, 1), nrow = 2, byrow = TRUE)
-rustscore::evaluate_f1(y_true = y_true, y_pred = y_pred, average = "micro")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0], [0, 1]]
+    y_pred = [[1, 1], [0, 1]]
+    rs.evaluate_f1(y_true, y_pred, average='micro')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 0, 1), nrow = 2, byrow = TRUE)
+    rustscore::evaluate_f1(y_true, y_pred, average = "micro")
+    ```
 
 Expected result is `0.8`.
 
@@ -2808,23 +3248,27 @@ Expected result is `0.8`.
 
 Use multiclass Matthews correlation for a label vector. For a label matrix calculate Matthews correlation independently for each column. Return the scores in column order unless average is macro.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mi>s</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>p</mi><mi>k</mi></msub><msub><mi>t</mi><mi>k</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>k</mi></msub><msubsup><mi>p</mi><mi>k</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>k</mi></msub><msubsup><mi>t</mi><mi>k</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
-
 `evaluate_matthews_correlation(y_true, y_pred, *, sample_weight=None, average=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mi>s</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>p</mi><mi>k</mi></msub><msub><mi>t</mi><mi>k</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>k</mi></msub><msubsup><mi>p</mi><mi>k</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>k</mi></msub><msubsup><mi>t</mi><mi>k</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
 
-y_true = [[0, 0], [1, 1], [1, 0]]
-y_pred = [[0, 1], [1, 1], [1, 0]]
-rs.evaluate_matthews_correlation(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(0, 0, 1, 1, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(0, 1, 1, 1, 1, 0), nrow = 3, byrow = TRUE)
-rustscore::evaluate_matthews_correlation(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[0, 0], [1, 1], [1, 0]]
+    y_pred = [[0, 1], [1, 1], [1, 0]]
+    rs.evaluate_matthews_correlation(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(0, 0, 1, 1, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(0, 1, 1, 1, 1, 0), nrow = 3, byrow = TRUE)
+    rustscore::evaluate_matthews_correlation(y_true, y_pred)
+    ```
 
 Expected result is `[1, 0.5]`.
 
@@ -2832,23 +3276,27 @@ Expected result is `[1, 0.5]`.
 
 Use the float32 probability storage convention. For a probability vector, score squared distance to the selected positive-class indicator. For a score matrix, compare with the target indicator matrix or sorted one-hot classes. Halve the sum of squared errors if there are two columns.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>B</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><msub><mo>&#x02211;</mo><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><mi>s</mi><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
-
 `evaluate_brier_score(y_true, y_pred, *, sample_weight=None, pos_label=1)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>B</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><msub><mo>&#x02211;</mo><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><mi>s</mi><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 1], [0, 0]]
-y_pred = [[0.25, 0.75], [0.25, 0.75]]
-rs.evaluate_brier_score(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 1, 0, 0), nrow = 2, byrow = TRUE)
-y_pred <- matrix(c(0.25, 0.75, 0.25, 0.75), nrow = 2, byrow = TRUE)
-rustscore::evaluate_brier_score(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 1], [0, 0]]
+    y_pred = [[0.25, 0.75], [0.25, 0.75]]
+    rs.evaluate_brier_score(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 1, 0, 0), nrow = 2, byrow = TRUE)
+    y_pred <- matrix(c(0.25, 0.75, 0.25, 0.75), nrow = 2, byrow = TRUE)
+    rustscore::evaluate_brier_score(y_true, y_pred)
+    ```
 
 Expected result is `0.3125`.
 
@@ -2856,23 +3304,27 @@ Expected result is `0.3125`.
 
 Return the proportion of equal labels. The default task compares integer labels. The sts-b configuration compares values after float32 storage conversion.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">]</mo></mrow></math></div>
-
 `xnli_score(y_true, y_pred, *, task='default')`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">]</mo></mrow></math></div>
 
-y_true = [0, 1, 2]
-y_pred = [0, 2, 2]
-rs.xnli_score(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2)
-y_pred <- c(0, 2, 2)
-rustscore::xnli_score(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2]
+    y_pred = [0, 2, 2]
+    rs.xnli_score(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2)
+    y_pred <- c(0, 2, 2)
+    rustscore::xnli_score(y_true, y_pred)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -2880,23 +3332,27 @@ Expected result is `0.66666667`.
 
 Return TP, FP, TN, FN, and true-label support in that order. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold. Samplewise reduction requires a spatial axis and preserves the batch dimension.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">s</mi></mrow><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002C;</mo><mi>F</mi><mi>P</mi><mo>&#x0002C;</mo><mi>T</mi><mi>N</mi><mo>&#x0002C;</mo><mi>F</mi><mi>N</mi><mo>&#x0002C;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `binary_stat_scores(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">s</mi></mrow><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002C;</mo><mi>F</mi><mi>P</mi><mo>&#x0002C;</mo><mi>T</mi><mi>N</mi><mo>&#x0002C;</mo><mi>F</mi><mi>N</mi><mo>&#x0002C;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.2, 0.3, 0.4, 0.8]
-rs.binary_stat_scores(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.2, 0.3, 0.4, 0.8)
-rustscore::binary_stat_scores(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.2, 0.3, 0.4, 0.8]
+    rs.binary_stat_scores(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.2, 0.3, 0.4, 0.8)
+    rustscore::binary_stat_scores(y_true, y_pred)
+    ```
 
 Expected result is `[1, 0, 2, 1, 2]`.
 
@@ -2904,23 +3360,27 @@ Expected result is `[1, 0, 2, 1, 2]`.
 
 Divide true negatives by predicted negatives, TN + FN. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold. Samplewise reduction requires a spatial axis and preserves the batch dimension.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `binary_negative_predictive_value(y_true, y_pred, *, threshold=0.5, multidim_average='global', ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.2, 0.3, 0.4, 0.8]
-rs.binary_negative_predictive_value(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.2, 0.3, 0.4, 0.8)
-rustscore::binary_negative_predictive_value(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.2, 0.3, 0.4, 0.8]
+    rs.binary_negative_predictive_value(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.2, 0.3, 0.4, 0.8)
+    rustscore::binary_negative_predictive_value(y_true, y_pred)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -2928,23 +3388,27 @@ Expected result is `0.66666667`.
 
 Compute correlation from observed agreement and actual and predicted label marginals. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mi>s</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>t</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
-
 `binary_matthews_corrcoef(y_true, y_pred, *, threshold=0.5, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mi>s</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>t</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.2, 0.3, 0.4, 0.8]
-rs.binary_matthews_corrcoef(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.2, 0.3, 0.4, 0.8)
-rustscore::binary_matthews_corrcoef(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.2, 0.3, 0.4, 0.8]
+    rs.binary_matthews_corrcoef(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.2, 0.3, 0.4, 0.8)
+    rustscore::binary_matthews_corrcoef(y_true, y_pred)
+    ```
 
 Expected result is `0.57735027`.
 
@@ -2952,23 +3416,27 @@ Expected result is `0.57735027`.
 
 Rows are actual classes and columns are predicted classes. Normalize by true class, predicted class, or total with true, pred, or all. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>i</mi><mo>&#x0002C;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>k</mi></msub><mo>&#x0003D;</mo><mi>j</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `binary_confusion_matrix(y_true, y_pred, *, threshold=0.5, normalize=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>i</mi><mo>&#x0002C;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>k</mi></msub><mo>&#x0003D;</mo><mi>j</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.2, 0.3, 0.4, 0.8]
-rs.binary_confusion_matrix(y_true=y_true, y_pred=y_pred, normalize='true')
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.2, 0.3, 0.4, 0.8)
-rustscore::binary_confusion_matrix(y_true = y_true, y_pred = y_pred, normalize = "true")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.2, 0.3, 0.4, 0.8]
+    rs.binary_confusion_matrix(y_true, y_pred, normalize='true')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.2, 0.3, 0.4, 0.8)
+    rustscore::binary_confusion_matrix(y_true, y_pred, normalize = "true")
+    ```
 
 Expected result is `[[1, 0], [0.5, 0.5]]`.
 
@@ -2976,23 +3444,27 @@ Expected result is `[[1, 0], [0.5, 0.5]]`.
 
 Adjust agreement for chance using nominal, linear, or quadratic disagreement weights. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>j</mi></msub><mo>&#x0002F;</mo><mi>s</mi></mrow></mfrac></mrow></math></div>
-
 `binary_cohen_kappa(y_true, y_pred, *, threshold=0.5, weights=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>j</mi></msub><mo>&#x0002F;</mo><mi>s</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.2, 0.3, 0.4, 0.8]
-rs.binary_cohen_kappa(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.2, 0.3, 0.4, 0.8)
-rustscore::binary_cohen_kappa(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.2, 0.3, 0.4, 0.8]
+    rs.binary_cohen_kappa(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.2, 0.3, 0.4, 0.8)
+    rustscore::binary_cohen_kappa(y_true, y_pred)
+    ```
 
 Expected result is `0.5`.
 
@@ -3000,23 +3472,27 @@ Expected result is `0.5`.
 
 Return TP, FP, TN, FN, and true-label support in that order. Target values equal to ignore_index are excluded. Samplewise reduction requires a spatial axis and preserves the batch dimension. Top-k uses score columns, with ties in ascending class index.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">s</mi></mrow><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002C;</mo><mi>F</mi><mi>P</mi><mo>&#x0002C;</mo><mi>T</mi><mi>N</mi><mo>&#x0002C;</mo><mi>F</mi><mi>N</mi><mo>&#x0002C;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `multiclass_stat_scores(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">s</mi></mrow><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002C;</mo><mi>F</mi><mi>P</mi><mo>&#x0002C;</mo><mi>T</mi><mi>N</mi><mo>&#x0002C;</mo><mi>F</mi><mi>N</mi><mo>&#x0002C;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [0, 1, 2, 2, 1]
-y_pred = [0, 2, 2, 0, 1]
-rs.multiclass_stat_scores(y_true=y_true, y_pred=y_pred, num_classes=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2, 1)
-y_pred <- c(0, 2, 2, 0, 1)
-rustscore::multiclass_stat_scores(y_true = y_true, y_pred = y_pred, num_classes = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2, 1]
+    y_pred = [0, 2, 2, 0, 1]
+    rs.multiclass_stat_scores(y_true, y_pred, num_classes=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2, 1)
+    y_pred <- c(0, 2, 2, 0, 1)
+    rustscore::multiclass_stat_scores(y_true, y_pred, num_classes = 3)
+    ```
 
 Expected result is `[1, 0.66666667, 2.6666667, 0.66666667, 1.6666667]`.
 
@@ -3024,23 +3500,27 @@ Expected result is `[1, 0.66666667, 2.6666667, 0.66666667, 1.6666667]`.
 
 Divide true negatives by predicted negatives, TN + FN. Target values equal to ignore_index are excluded. Samplewise reduction requires a spatial axis and preserves the batch dimension. Top-k uses score columns, with ties in ascending class index.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `multiclass_negative_predictive_value(y_true, y_pred, *, num_classes, average='macro', top_k=1, multidim_average='global', ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 2, 2, 1]
-y_pred = [0, 2, 2, 0, 1]
-rs.multiclass_negative_predictive_value(y_true=y_true, y_pred=y_pred, num_classes=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2, 1)
-y_pred <- c(0, 2, 2, 0, 1)
-rustscore::multiclass_negative_predictive_value(y_true = y_true, y_pred = y_pred, num_classes = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2, 1]
+    y_pred = [0, 2, 2, 0, 1]
+    rs.multiclass_negative_predictive_value(y_true, y_pred, num_classes=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2, 1)
+    y_pred <- c(0, 2, 2, 0, 1)
+    rustscore::multiclass_negative_predictive_value(y_true, y_pred, num_classes = 3)
+    ```
 
 Expected result is `0.80555556`.
 
@@ -3048,23 +3528,27 @@ Expected result is `0.80555556`.
 
 Compute correlation from observed agreement and actual and predicted label marginals. Target values equal to ignore_index are excluded.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mi>s</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>t</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
-
 `multiclass_matthews_corrcoef(y_true, y_pred, *, num_classes, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mi>s</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>t</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 2, 2, 1]
-y_pred = [0, 2, 2, 0, 1]
-rs.multiclass_matthews_corrcoef(y_true=y_true, y_pred=y_pred, num_classes=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2, 1)
-y_pred <- c(0, 2, 2, 0, 1)
-rustscore::multiclass_matthews_corrcoef(y_true = y_true, y_pred = y_pred, num_classes = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2, 1]
+    y_pred = [0, 2, 2, 0, 1]
+    rs.multiclass_matthews_corrcoef(y_true, y_pred, num_classes=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2, 1)
+    y_pred <- c(0, 2, 2, 0, 1)
+    rustscore::multiclass_matthews_corrcoef(y_true, y_pred, num_classes = 3)
+    ```
 
 Expected result is `0.4375`.
 
@@ -3072,23 +3556,27 @@ Expected result is `0.4375`.
 
 Rows are actual classes and columns are predicted classes. Normalize by true class, predicted class, or total with true, pred, or all. Target values equal to ignore_index are excluded.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>i</mi><mo>&#x0002C;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>k</mi></msub><mo>&#x0003D;</mo><mi>j</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `multiclass_confusion_matrix(y_true, y_pred, *, num_classes, normalize=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>i</mi><mo>&#x0002C;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>k</mi></msub><mo>&#x0003D;</mo><mi>j</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [0, 1, 2, 2, 1]
-y_pred = [0, 2, 2, 0, 1]
-rs.multiclass_confusion_matrix(y_true=y_true, y_pred=y_pred, num_classes=3, normalize='true')
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2, 1)
-y_pred <- c(0, 2, 2, 0, 1)
-rustscore::multiclass_confusion_matrix(y_true = y_true, y_pred = y_pred, num_classes = 3, normalize = "true")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2, 1]
+    y_pred = [0, 2, 2, 0, 1]
+    rs.multiclass_confusion_matrix(y_true, y_pred, num_classes=3, normalize='true')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2, 1)
+    y_pred <- c(0, 2, 2, 0, 1)
+    rustscore::multiclass_confusion_matrix(y_true, y_pred, num_classes = 3, normalize = "true")
+    ```
 
 Expected result is `[[1, 0, 0], [0, 0.5, 0.5], [0.5, 0, 0.5]]`.
 
@@ -3096,23 +3584,27 @@ Expected result is `[[1, 0, 0], [0, 0.5, 0.5], [0.5, 0, 0.5]]`.
 
 Adjust agreement for chance using nominal, linear, or quadratic disagreement weights. Target values equal to ignore_index are excluded.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>j</mi></msub><mo>&#x0002F;</mo><mi>s</mi></mrow></mfrac></mrow></math></div>
-
 `multiclass_cohen_kappa(y_true, y_pred, *, num_classes, weights=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>j</mi></msub><mo>&#x0002F;</mo><mi>s</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 2, 2, 1]
-y_pred = [0, 2, 2, 0, 1]
-rs.multiclass_cohen_kappa(y_true=y_true, y_pred=y_pred, num_classes=3, weights='quadratic')
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2, 1)
-y_pred <- c(0, 2, 2, 0, 1)
-rustscore::multiclass_cohen_kappa(y_true = y_true, y_pred = y_pred, num_classes = 3, weights = "quadratic")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2, 1]
+    y_pred = [0, 2, 2, 0, 1]
+    rs.multiclass_cohen_kappa(y_true, y_pred, num_classes=3, weights='quadratic')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2, 1)
+    y_pred <- c(0, 2, 2, 0, 1)
+    rustscore::multiclass_cohen_kappa(y_true, y_pred, num_classes = 3, weights = "quadratic")
+    ```
 
 Expected result is `0.28571429`.
 
@@ -3120,23 +3612,27 @@ Expected result is `0.28571429`.
 
 Return TP, FP, TN, FN, and true-label support in that order. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold. Samplewise reduction requires a spatial axis and preserves the batch dimension. For weighted samplewise scores, normalize support across the whole batch.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">s</mi></mrow><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002C;</mo><mi>F</mi><mi>P</mi><mo>&#x0002C;</mo><mi>T</mi><mi>N</mi><mo>&#x0002C;</mo><mi>F</mi><mi>N</mi><mo>&#x0002C;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `multilabel_stat_scores(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">s</mi></mrow><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002C;</mo><mi>F</mi><mi>P</mi><mo>&#x0002C;</mo><mi>T</mi><mi>N</mi><mo>&#x0002C;</mo><mi>F</mi><mi>N</mi><mo>&#x0002C;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
-y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
-rs.multilabel_stat_scores(y_true=y_true, y_pred=y_pred, num_labels=3, average='none')
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
-rustscore::multilabel_stat_scores(y_true = y_true, y_pred = y_pred, num_labels = 3, average = "none")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+    y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+    rs.multilabel_stat_scores(y_true, y_pred, num_labels=3, average='none')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_stat_scores(y_true, y_pred, num_labels = 3, average = "none")
+    ```
 
 Expected result is `[[1, 0, 1, 1, 2], [1, 1, 0, 1, 2], [1, 1, 1, 0, 1]]`.
 
@@ -3144,23 +3640,27 @@ Expected result is `[[1, 0, 1, 1, 2], [1, 1, 0, 1, 2], [1, 1, 1, 0, 1]]`.
 
 Divide true negatives by predicted negatives, TN + FN. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold. Samplewise reduction requires a spatial axis and preserves the batch dimension.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `multilabel_negative_predictive_value(y_true, y_pred, *, num_labels, threshold=0.5, average='macro', multidim_average='global', ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
-y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
-rs.multilabel_negative_predictive_value(y_true=y_true, y_pred=y_pred, num_labels=3)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
-rustscore::multilabel_negative_predictive_value(y_true = y_true, y_pred = y_pred, num_labels = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+    y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+    rs.multilabel_negative_predictive_value(y_true, y_pred, num_labels=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_negative_predictive_value(y_true, y_pred, num_labels = 3)
+    ```
 
 Expected result is `0.5`.
 
@@ -3168,23 +3668,27 @@ Expected result is `0.5`.
 
 Compute correlation from observed agreement and actual and predicted label marginals. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold. Pool all label-specific confusion matrices before computing the coefficient.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mi>s</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>t</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
-
 `multilabel_matthews_corrcoef(y_true, y_pred, *, num_labels, threshold=0.5, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mi>s</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>t</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
-y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
-rs.multilabel_matthews_corrcoef(y_true=y_true, y_pred=y_pred, num_labels=3)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
-rustscore::multilabel_matthews_corrcoef(y_true = y_true, y_pred = y_pred, num_labels = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+    y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+    rs.multilabel_matthews_corrcoef(y_true, y_pred, num_labels=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+    rustscore::multilabel_matthews_corrcoef(y_true, y_pred, num_labels = 3)
+    ```
 
 Expected result is `0.1`.
 
@@ -3192,23 +3696,27 @@ Expected result is `0.1`.
 
 Rows are actual classes and columns are predicted classes. Normalize by true class, predicted class, or total with true, pred, or all. Target values equal to ignore_index are excluded. Floating predictions outside [0, 1] trigger sigmoid. Scores are positive strictly above threshold. Results contain one 2 × 2 matrix per label.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>i</mi><mo>&#x0002C;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>k</mi></msub><mo>&#x0003D;</mo><mi>j</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `torch_multilabel_confusion_matrix(y_true, y_pred, *, num_labels, threshold=0.5, normalize=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>i</mi><mo>&#x0002C;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>k</mi></msub><mo>&#x0003D;</mo><mi>j</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
-y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
-rs.torch_multilabel_confusion_matrix(y_true=y_true, y_pred=y_pred, num_labels=3)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
-rustscore::torch_multilabel_confusion_matrix(y_true = y_true, y_pred = y_pred, num_labels = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+    y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+    rs.torch_multilabel_confusion_matrix(y_true, y_pred, num_labels=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+    rustscore::torch_multilabel_confusion_matrix(y_true, y_pred, num_labels = 3)
+    ```
 
 Expected result is `[[[1, 0], [1, 1]], [[0, 1], [1, 1]], [[1, 1], [0, 1]]]`.
 
@@ -3216,23 +3724,27 @@ Expected result is `[[[1, 0], [1, 1]], [[0, 1], [1, 1]], [[1, 1], [0, 1]]]`.
 
 Return TP, FP, TN, FN, and true-label support in that order. Select task and supply num_classes or num_labels for the corresponding axis.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">s</mi></mrow><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002C;</mo><mi>F</mi><mi>P</mi><mo>&#x0002C;</mo><mi>T</mi><mi>N</mi><mo>&#x0002C;</mo><mi>F</mi><mi>N</mi><mo>&#x0002C;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `stat_scores(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">s</mi></mrow><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><mi>P</mi><mo>&#x0002C;</mo><mi>F</mi><mi>P</mi><mo>&#x0002C;</mo><mi>T</mi><mi>N</mi><mo>&#x0002C;</mo><mi>F</mi><mi>N</mi><mo>&#x0002C;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [0, 1, 2, 2, 1]
-y_pred = [0, 2, 2, 0, 1]
-rs.stat_scores(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2, 1)
-y_pred <- c(0, 2, 2, 0, 1)
-rustscore::stat_scores(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2, 1]
+    y_pred = [0, 2, 2, 0, 1]
+    rs.stat_scores(y_true, y_pred, task='multiclass', num_classes=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2, 1)
+    y_pred <- c(0, 2, 2, 0, 1)
+    rustscore::stat_scores(y_true, y_pred, task = "multiclass", num_classes = 3)
+    ```
 
 Expected result is `[3, 2, 8, 2, 5]`.
 
@@ -3240,23 +3752,27 @@ Expected result is `[3, 2, 8, 2, 5]`.
 
 Divide true negatives by predicted negatives, TN + FN. Select task and supply num_classes or num_labels for the corresponding axis.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `negative_predictive_value(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.2, 0.3, 0.4, 0.8]
-rs.negative_predictive_value(y_true=y_true, y_pred=y_pred, task='binary')
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.2, 0.3, 0.4, 0.8)
-rustscore::negative_predictive_value(y_true = y_true, y_pred = y_pred, task = "binary")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.2, 0.3, 0.4, 0.8]
+    rs.negative_predictive_value(y_true, y_pred, task='binary')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.2, 0.3, 0.4, 0.8)
+    rustscore::negative_predictive_value(y_true, y_pred, task = "binary")
+    ```
 
 Expected result is `0.66666667`.
 
@@ -3264,23 +3780,27 @@ Expected result is `0.66666667`.
 
 Compute correlation from observed agreement and actual and predicted label marginals. Select task and supply num_classes or num_labels for the corresponding axis.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mi>s</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>t</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
-
 `matthews_corrcoef(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mi>s</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>t</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
-y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
-rs.matthews_corrcoef(y_true=y_true, y_pred=y_pred, task='multilabel', num_labels=3)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
-rustscore::matthews_corrcoef(y_true = y_true, y_pred = y_pred, task = "multilabel", num_labels = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+    y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+    rs.matthews_corrcoef(y_true, y_pred, task='multilabel', num_labels=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+    rustscore::matthews_corrcoef(y_true, y_pred, task = "multilabel", num_labels = 3)
+    ```
 
 Expected result is `0.1`.
 
@@ -3288,23 +3808,27 @@ Expected result is `0.1`.
 
 Rows are actual classes and columns are predicted classes. Normalize by true class, predicted class, or total with true, pred, or all. Select task and supply num_classes or num_labels for the corresponding axis.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>i</mi><mo>&#x0002C;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>k</mi></msub><mo>&#x0003D;</mo><mi>j</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `torch_confusion_matrix(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, normalize=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>i</mi><mo>&#x0002C;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>k</mi></msub><mo>&#x0003D;</mo><mi>j</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.2, 0.3, 0.4, 0.8]
-rs.torch_confusion_matrix(y_true=y_true, y_pred=y_pred, task='binary', normalize='pred')
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.2, 0.3, 0.4, 0.8)
-rustscore::torch_confusion_matrix(y_true = y_true, y_pred = y_pred, task = "binary", normalize = "pred")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.2, 0.3, 0.4, 0.8]
+    rs.torch_confusion_matrix(y_true, y_pred, task='binary', normalize='pred')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.2, 0.3, 0.4, 0.8)
+    rustscore::torch_confusion_matrix(y_true, y_pred, task = "binary", normalize = "pred")
+    ```
 
 Expected result is `[[0.66666667, 0], [0.33333333, 1]]`.
 
@@ -3312,23 +3836,27 @@ Expected result is `[[0.66666667, 0], [0.33333333, 1]]`.
 
 Adjust agreement for chance using nominal, linear, or quadratic disagreement weights. Select binary or multiclass and supply num_classes for the multiclass task.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>j</mi></msub><mo>&#x0002F;</mo><mi>s</mi></mrow></mfrac></mrow></math></div>
-
 `cohen_kappa(y_true, y_pred, *, task, threshold=0.5, num_classes=None, weights=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>j</mi></msub><mo>&#x0002F;</mo><mi>s</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 2, 2, 1]
-y_pred = [0, 2, 2, 0, 1]
-rs.cohen_kappa(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2, 1)
-y_pred <- c(0, 2, 2, 0, 1)
-rustscore::cohen_kappa(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2, 1]
+    y_pred = [0, 2, 2, 0, 1]
+    rs.cohen_kappa(y_true, y_pred, task='multiclass', num_classes=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2, 1)
+    y_pred <- c(0, 2, 2, 0, 1)
+    rustscore::cohen_kappa(y_true, y_pred, task = "multiclass", num_classes = 3)
+    ```
 
 Expected result is `0.41176471`.
 
@@ -3336,27 +3864,31 @@ Expected result is `0.41176471`.
 
 Binary ROC AUC gives half credit for tied scores and uses the first class as the event by default. Multiclass defaults to Hand–Till without case weights and macro one-vs-rest with case weights. Explicit estimators are binary, hand_till, macro, and macro_weighted. For Hand–Till, average both directed AUCs for each pair of observed classes and then average over the pairs.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `yardstick_roc_auc(y_true, y_pred, *, estimator=None, event_level='first', labels=None, case_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
 Aliases include `roc_auc`, `roc_auc_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['z', 'm', 'a', 'z', 'm']
-y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
-labels = ['z', 'a', 'm']
-rs.yardstick_roc_auc(y_true=y_true, y_pred=y_pred, labels=labels)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("z", "m", "a", "z", "m")
-y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
-labels <- c("z", "a", "m")
-rustscore::yardstick_roc_auc(y_true = y_true, y_pred = y_pred, labels = labels)
-```
+    y_true = ['z', 'm', 'a', 'z', 'm']
+    y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
+    labels = ['z', 'a', 'm']
+    rs.yardstick_roc_auc(y_true, y_pred, labels=labels)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("z", "m", "a", "z", "m")
+    y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
+    labels <- c("z", "a", "m")
+    rustscore::yardstick_roc_auc(y_true, y_pred, labels = labels)
+    ```
 
 Expected result is `0.79166667`.
 
@@ -3364,29 +3896,33 @@ Expected result is `0.79166667`.
 
 Return threshold, specificity, and sensitivity series in that order, with endpoints at negative and positive infinity. Case weights of zero are excluded. A probability matrix produces one group of series per class in class order. For an explicit threshold grid, yardstick sorts unique values in [0, 1] and uses the event and control counts at the lowest retained threshold as denominators.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>N</mi></mrow></mfrac><mo>&#x0002C;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>P</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-
 `yardstick_roc_curve(y_true, y_pred, *, event_level='first', labels=None, case_weights=None, na_rm=True, thresholds=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>N</mi></mrow></mfrac><mo>&#x0002C;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>P</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
-y_true = ['z', 'a', 'z', 'a', 'a', 'z']
-y_pred = [1, 0, 0.9, 0.2, 0.6, 0.6]
-labels = ['z', 'a']
-case_weights = [2, 1, 1, 3, 2, 0]
-thresholds = [0.5, 0.3, 0.8, 0.3]
-rs.yardstick_roc_curve(y_true=y_true, y_pred=y_pred, labels=labels, case_weights=case_weights, thresholds=thresholds)
-```
+=== "Python"
 
-```r
-y_true <- c("z", "a", "z", "a", "a", "z")
-y_pred <- c(1, 0, 0.9, 0.2, 0.6, 0.6)
-labels <- c("z", "a")
-case_weights <- c(2, 1, 1, 3, 2, 0)
-thresholds <- c(0.5, 0.3, 0.8, 0.3)
-rustscore::yardstick_roc_curve(y_true = y_true, y_pred = y_pred, labels = labels, case_weights = case_weights, thresholds = thresholds)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = ['z', 'a', 'z', 'a', 'a', 'z']
+    y_pred = [1, 0, 0.9, 0.2, 0.6, 0.6]
+    labels = ['z', 'a']
+    case_weights = [2, 1, 1, 3, 2, 0]
+    thresholds = [0.5, 0.3, 0.8, 0.3]
+    rs.yardstick_roc_curve(y_true, y_pred, labels=labels, case_weights=case_weights, thresholds=thresholds)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("z", "a", "z", "a", "a", "z")
+    y_pred <- c(1, 0, 0.9, 0.2, 0.6, 0.6)
+    labels <- c("z", "a")
+    case_weights <- c(2, 1, 1, 3, 2, 0)
+    thresholds <- c(0.5, 0.3, 0.8, 0.3)
+    rustscore::yardstick_roc_curve(y_true, y_pred, labels = labels, case_weights = case_weights, thresholds = thresholds)
+    ```
 
 Expected result is `[[-Infinity, 0.3, 0.5, 0.8, Infinity], [0, 0, 0, 1, 1], [1, 1, 1, 1, 0]]`.
 
@@ -3394,29 +3930,33 @@ Expected result is `[[-Infinity, 0.3, 0.5, 0.8, Infinity], [0, 0, 0, 1, 1], [1, 
 
 Integrate precision over increasing recall with trapezoids beginning at recall zero and precision one. For a multiclass probability matrix, average one-vs-rest areas equally or weight them by observed class support. The binary event defaults to the first class.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi><mtext>&#x000A0;</mtext><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></munder><mo stretchy="false">&#x00028;</mo><msub><mi>r</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>r</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mfrac><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow><mn>2</mn></mfrac></mrow></math></div>
-
 `yardstick_pr_auc(y_true, y_pred, *, estimator=None, event_level='first', labels=None, case_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi><mtext>&#x000A0;</mtext><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></munder><mo stretchy="false">&#x00028;</mo><msub><mi>r</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>r</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mfrac><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow><mn>2</mn></mfrac></mrow></math></div>
 
 Aliases include `pr_auc`, `pr_auc_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['z', 'a', 'z', 'a', 'a', 'z']
-y_pred = [1, 0, 0.9, 0.2, 0.6, 0.6]
-labels = ['z', 'a']
-case_weights = [2, 1, 1, 3, 2, 0]
-rs.yardstick_pr_auc(y_true=y_true, y_pred=y_pred, event_level='second', labels=labels, case_weights=case_weights)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("z", "a", "z", "a", "a", "z")
-y_pred <- c(1, 0, 0.9, 0.2, 0.6, 0.6)
-labels <- c("z", "a")
-case_weights <- c(2, 1, 1, 3, 2, 0)
-rustscore::yardstick_pr_auc(y_true = y_true, y_pred = y_pred, event_level = "second", labels = labels, case_weights = case_weights)
-```
+    y_true = ['z', 'a', 'z', 'a', 'a', 'z']
+    y_pred = [1, 0, 0.9, 0.2, 0.6, 0.6]
+    labels = ['z', 'a']
+    case_weights = [2, 1, 1, 3, 2, 0]
+    rs.yardstick_pr_auc(y_true, y_pred, event_level='second', labels=labels, case_weights=case_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("z", "a", "z", "a", "a", "z")
+    y_pred <- c(1, 0, 0.9, 0.2, 0.6, 0.6)
+    labels <- c("z", "a")
+    case_weights <- c(2, 1, 1, 3, 2, 0)
+    rustscore::yardstick_pr_auc(y_true, y_pred, event_level = "second", labels = labels, case_weights = case_weights)
+    ```
 
 Expected result is `0.43055556`.
 
@@ -3424,29 +3964,33 @@ Expected result is `0.43055556`.
 
 Return threshold, recall, and precision series in that order. Begin at an infinite threshold, zero recall, and precision one. Group equal scores and exclude zero-weight observations. A probability matrix produces one group of series per class in class order.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>r</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>P</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `yardstick_pr_curve(y_true, y_pred, *, event_level='first', labels=None, case_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>r</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>P</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
 Aliases include `pr_curve`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['z', 'a', 'z', 'a', 'a', 'z']
-y_pred = [1, 0, 0.9, 0.2, 0.6, 0.6]
-labels = ['z', 'a']
-case_weights = [2, 1, 1, 3, 2, 0]
-rs.yardstick_pr_curve(y_true=y_true, y_pred=y_pred, labels=labels, case_weights=case_weights)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("z", "a", "z", "a", "a", "z")
-y_pred <- c(1, 0, 0.9, 0.2, 0.6, 0.6)
-labels <- c("z", "a")
-case_weights <- c(2, 1, 1, 3, 2, 0)
-rustscore::yardstick_pr_curve(y_true = y_true, y_pred = y_pred, labels = labels, case_weights = case_weights)
-```
+    y_true = ['z', 'a', 'z', 'a', 'a', 'z']
+    y_pred = [1, 0, 0.9, 0.2, 0.6, 0.6]
+    labels = ['z', 'a']
+    case_weights = [2, 1, 1, 3, 2, 0]
+    rs.yardstick_pr_curve(y_true, y_pred, labels=labels, case_weights=case_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("z", "a", "z", "a", "a", "z")
+    y_pred <- c(1, 0, 0.9, 0.2, 0.6, 0.6)
+    labels <- c("z", "a")
+    case_weights <- c(2, 1, 1, 3, 2, 0)
+    rustscore::yardstick_pr_curve(y_true, y_pred, labels = labels, case_weights = case_weights)
+    ```
 
 Expected result is `[[Infinity, 1, 0.9, 0.6, 0.2, 0], [0, 0.66666667, 1, 1, 1, 1], [1, 1, 1, 0.6, 0.375, 0.33333333]]`.
 
@@ -3454,29 +3998,33 @@ Expected result is `[[Infinity, 1, 0.9, 0.6, 0.2, 0], [0, 0.66666667, 1, 1, 1, 1
 
 Sum each threshold's precision times its increase in recall. Default to a first-class event for binary input and macro one-vs-rest for multiclass input. With macro_weighted, weight by observed class support. Recall is undefined when all active rows are controls.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></munder><mo stretchy="false">&#x00028;</mo><msub><mi>r</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>r</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>p</mi><mi>i</mi></msub></mrow></math></div>
-
 `yardstick_average_precision(y_true, y_pred, *, estimator=None, event_level='first', labels=None, case_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></munder><mo stretchy="false">&#x00028;</mo><msub><mi>r</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>r</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>p</mi><mi>i</mi></msub></mrow></math></div>
 
 Aliases include `average_precision_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['z', 'a', 'z', 'a', 'a', 'z']
-y_pred = [1, 0, 0.9, 0.2, 0.6, 0.6]
-labels = ['z', 'a']
-case_weights = [2, 1, 1, 3, 2, 0]
-rs.yardstick_average_precision(y_true=y_true, y_pred=y_pred, event_level='second', labels=labels, case_weights=case_weights)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("z", "a", "z", "a", "a", "z")
-y_pred <- c(1, 0, 0.9, 0.2, 0.6, 0.6)
-labels <- c("z", "a")
-case_weights <- c(2, 1, 1, 3, 2, 0)
-rustscore::yardstick_average_precision(y_true = y_true, y_pred = y_pred, event_level = "second", labels = labels, case_weights = case_weights)
-```
+    y_true = ['z', 'a', 'z', 'a', 'a', 'z']
+    y_pred = [1, 0, 0.9, 0.2, 0.6, 0.6]
+    labels = ['z', 'a']
+    case_weights = [2, 1, 1, 3, 2, 0]
+    rs.yardstick_average_precision(y_true, y_pred, event_level='second', labels=labels, case_weights=case_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("z", "a", "z", "a", "a", "z")
+    y_pred <- c(1, 0, 0.9, 0.2, 0.6, 0.6)
+    labels <- c("z", "a")
+    case_weights <- c(2, 1, 1, 3, 2, 0)
+    rustscore::yardstick_average_precision(y_true, y_pred, event_level = "second", labels = labels, case_weights = case_weights)
+    ```
 
 Expected result is `0.55694444`.
 
@@ -3484,29 +4032,33 @@ Expected result is `0.55694444`.
 
 Compute the case-weighted ROC area for each class against all others. Average class areas with equal weight. Supply one probability column per class in class order.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">U</mi></mrow><mo>&#x0003D;</mo><mfrac><mn>1</mn><mi>K</mi></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>K</mi></munderover><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mi>k</mi></msub></mrow></math></div>
-
 `roc_aunu(y_true, y_pred, *, labels=None, case_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">U</mi></mrow><mo>&#x0003D;</mo><mfrac><mn>1</mn><mi>K</mi></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>K</mi></munderover><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mi>k</mi></msub></mrow></math></div>
 
 Aliases include `roc_aunu_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['z', 'm', 'a', 'z', 'm']
-y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
-labels = ['z', 'a', 'm']
-case_weights = [2, 1, 3, 0, 4]
-rs.roc_aunu(y_true=y_true, y_pred=y_pred, labels=labels, case_weights=case_weights)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("z", "m", "a", "z", "m")
-y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
-labels <- c("z", "a", "m")
-case_weights <- c(2, 1, 3, 0, 4)
-rustscore::roc_aunu(y_true = y_true, y_pred = y_pred, labels = labels, case_weights = case_weights)
-```
+    y_true = ['z', 'm', 'a', 'z', 'm']
+    y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
+    labels = ['z', 'a', 'm']
+    case_weights = [2, 1, 3, 0, 4]
+    rs.roc_aunu(y_true, y_pred, labels=labels, case_weights=case_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("z", "m", "a", "z", "m")
+    y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
+    labels <- c("z", "a", "m")
+    case_weights <- c(2, 1, 3, 0, 4)
+    rustscore::roc_aunu(y_true, y_pred, labels = labels, case_weights = case_weights)
+    ```
 
 Expected result is `0.64952381`.
 
@@ -3514,29 +4066,33 @@ Expected result is `0.64952381`.
 
 Compute each one-vs-rest ROC area and average using class support as the weight. With case weights, class support is the sum of case weights for the class. Supply one probability column per class in class order.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>n</mi><mi>k</mi></msub><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mi>k</mi></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>n</mi><mi>k</mi></msub></mrow></mfrac></mrow></math></div>
-
 `roc_aunp(y_true, y_pred, *, labels=None, case_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>n</mi><mi>k</mi></msub><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mi>k</mi></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>n</mi><mi>k</mi></msub></mrow></mfrac></mrow></math></div>
 
 Aliases include `roc_aunp_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['z', 'm', 'a', 'z', 'm']
-y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
-labels = ['z', 'a', 'm']
-case_weights = [2, 1, 3, 0, 4]
-rs.roc_aunp(y_true=y_true, y_pred=y_pred, labels=labels, case_weights=case_weights)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("z", "m", "a", "z", "m")
-y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
-labels <- c("z", "a", "m")
-case_weights <- c(2, 1, 3, 0, 4)
-rustscore::roc_aunp(y_true = y_true, y_pred = y_pred, labels = labels, case_weights = case_weights)
-```
+    y_true = ['z', 'm', 'a', 'z', 'm']
+    y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
+    labels = ['z', 'a', 'm']
+    case_weights = [2, 1, 3, 0, 4]
+    rs.roc_aunp(y_true, y_pred, labels=labels, case_weights=case_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("z", "m", "a", "z", "m")
+    y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
+    labels <- c("z", "a", "m")
+    case_weights <- c(2, 1, 3, 0, 4)
+    rustscore::roc_aunp(y_true, y_pred, labels = labels, case_weights = case_weights)
+    ```
 
 Expected result is `0.58857143`.
 
@@ -3544,29 +4100,33 @@ Expected result is `0.58857143`.
 
 Integrate the cumulative gain curve and subtract the random-order area. Divide by the analogous area for perfect ordering. In multiclass mode, average one-vs-rest captures equally or use class support with macro_weighted. Binary scores apply to event_level.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><mi>G</mi><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></mfrac></mrow></math></div>
-
 `gain_capture(y_true, y_pred, *, estimator=None, event_level='first', labels=None, case_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><mi>G</mi><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></mfrac></mrow></math></div>
 
 Aliases include `gain_capture_vec`.
 
-```python
-from rustscore import classification as rs
+=== "Python"
 
-y_true = ['z', 'm', 'a', 'z', 'm']
-y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
-labels = ['z', 'a', 'm']
-case_weights = [2, 1, 3, 0, 4]
-rs.gain_capture(y_true=y_true, y_pred=y_pred, estimator='macro_weighted', labels=labels, case_weights=case_weights)
-```
+    ```python
+    from rustscore import classification as rs
 
-```r
-y_true <- c("z", "m", "a", "z", "m")
-y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
-labels <- c("z", "a", "m")
-case_weights <- c(2, 1, 3, 0, 4)
-rustscore::gain_capture(y_true = y_true, y_pred = y_pred, estimator = "macro_weighted", labels = labels, case_weights = case_weights)
-```
+    y_true = ['z', 'm', 'a', 'z', 'm']
+    y_pred = [[0.7, 0.2, 0.1], [0.1, 0.1, 0.8], [0.2, 0.5, 0.3], [0.4, 0.3, 0.3], [0.2, 0.6, 0.2]]
+    labels = ['z', 'a', 'm']
+    case_weights = [2, 1, 3, 0, 4]
+    rs.gain_capture(y_true, y_pred, estimator='macro_weighted', labels=labels, case_weights=case_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("z", "m", "a", "z", "m")
+    y_pred <- matrix(c(0.7, 0.2, 0.1, 0.1, 0.1, 0.8, 0.2, 0.5, 0.3, 0.4, 0.3, 0.3, 0.2, 0.6, 0.2), nrow = 5, byrow = TRUE)
+    labels <- c("z", "a", "m")
+    case_weights <- c(2, 1, 3, 0, 4)
+    rustscore::gain_capture(y_true, y_pred, estimator = "macro_weighted", labels = labels, case_weights = case_weights)
+    ```
 
 Expected result is `0.17714286`.
 
@@ -3574,25 +4134,29 @@ Expected result is `0.17714286`.
 
 Return [group names, rate rows] where each row contains TP, FP, TN, and FN as fractions of the group’s observations. Supply one group ID per batch element. Output group numbers index the observed groups in ascending ID order. An entirely ignored group has NaN rates.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi mathvariant="bold">r</mi><mi>g</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002C;</mo><mi>F</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002C;</mo><mi>T</mi><msub><mi>N</mi><mi>g</mi></msub><mo>&#x0002C;</mo><mi>F</mi><msub><mi>N</mi><mi>g</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>T</mi><msub><mi>N</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>g</mi></msub></mrow></mfrac></mrow></math></div>
-
 `binary_groups_stat_rates(y_true, y_pred, *, groups, num_groups, threshold=0.5, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi mathvariant="bold">r</mi><mi>g</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002C;</mo><mi>F</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002C;</mo><mi>T</mi><msub><mi>N</mi><mi>g</mi></msub><mo>&#x0002C;</mo><mi>F</mi><msub><mi>N</mi><mi>g</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>T</mi><msub><mi>N</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>g</mi></msub></mrow></mfrac></mrow></math></div>
 
-y_true = [1, 1, 0, 1]
-y_pred = [0, 1, 1, 1]
-groups = [2, 0, 2, 0]
-rs.binary_groups_stat_rates(y_true=y_true, y_pred=y_pred, groups=groups, num_groups=3)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 1, 0, 1)
-y_pred <- c(0, 1, 1, 1)
-groups <- c(2, 0, 2, 0)
-rustscore::binary_groups_stat_rates(y_true = y_true, y_pred = y_pred, groups = groups, num_groups = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [1, 1, 0, 1]
+    y_pred = [0, 1, 1, 1]
+    groups = [2, 0, 2, 0]
+    rs.binary_groups_stat_rates(y_true, y_pred, groups=groups, num_groups=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 1, 0, 1)
+    y_pred <- c(0, 1, 1, 1)
+    groups <- c(2, 0, 2, 0)
+    rustscore::binary_groups_stat_rates(y_true, y_pred, groups = groups, num_groups = 3)
+    ```
 
 Expected result is `[[group_0, group_1], [[1, 0, 0, 0], [0, 0.5, 0, 0.5]]]`.
 
@@ -3600,25 +4164,29 @@ Expected result is `[[group_0, group_1], [[1, 0, 0, 0], [0, 0.5, 0, 0.5]]]`.
 
 Return [comparison names, ratios] with the lowest rate divided by the highest. Demographic parity compares predicted-positive rates. Equal opportunity compares true-positive rates. Set task to demographic_parity, equal_opportunity, or all. Demographic parity alone accepts null targets. Comparison indices follow the ascending order of the observed group IDs.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>min</mo><mi>g</mi></msub><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>P</mi><mi>g</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msub><mi>n</mi><mi>g</mi></msub></mrow><mrow><msub><mo>max</mo><mi>g</mi></msub><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>P</mi><mi>g</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msub><mi>n</mi><mi>g</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">O</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>min</mo><mi>g</mi></msub><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>g</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>max</mo><mi>g</mi></msub><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>g</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `binary_fairness(y_true, y_pred, *, groups, task='all', threshold=0.5, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>min</mo><mi>g</mi></msub><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>P</mi><mi>g</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msub><mi>n</mi><mi>g</mi></msub></mrow><mrow><msub><mo>max</mo><mi>g</mi></msub><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>P</mi><mi>g</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msub><mi>n</mi><mi>g</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">O</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>min</mo><mi>g</mi></msub><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>g</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>max</mo><mi>g</mi></msub><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><msub><mi>P</mi><mi>g</mi></msub><mo>&#x0002B;</mo><mi>F</mi><msub><mi>N</mi><mi>g</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [1, 1, 0, 1]
-y_pred = [0, 1, 1, 1]
-groups = [2, 0, 2, 0]
-rs.binary_fairness(y_true=y_true, y_pred=y_pred, groups=groups)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 1, 0, 1)
-y_pred <- c(0, 1, 1, 1)
-groups <- c(2, 0, 2, 0)
-rustscore::binary_fairness(y_true = y_true, y_pred = y_pred, groups = groups)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [1, 1, 0, 1]
+    y_pred = [0, 1, 1, 1]
+    groups = [2, 0, 2, 0]
+    rs.binary_fairness(y_true, y_pred, groups=groups)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 1, 0, 1)
+    y_pred <- c(0, 1, 1, 1)
+    groups <- c(2, 0, 2, 0)
+    rustscore::binary_fairness(y_true, y_pred, groups = groups)
+    ```
 
 Expected result is `[[DP_1_0, EO_1_0], [0.5, 0]]`.
 
@@ -3626,23 +4194,27 @@ Expected result is `[[DP_1_0, EO_1_0], [0.5, 0]]`.
 
 Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Binary max_fpr gives standardized partial AUROC. Reduce class-wise scores with macro, weighted, or none. Multilabel also supports micro. Thresholds accept exact data cutoffs, an integer count, or a list of values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow></math></div>
-
 `auroc(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, average='macro', max_fpr=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow></math></div>
 
-y_true = [[1, 0], [0, 1], [1, 1]]
-y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
-rs.auroc(y_true=y_true, y_pred=y_pred, task='multilabel', num_labels=2, average='micro')
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
-rustscore::auroc(y_true = y_true, y_pred = y_pred, task = "multilabel", num_labels = 2, average = "micro")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0], [0, 1], [1, 1]]
+    y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+    rs.auroc(y_true, y_pred, task='multilabel', num_labels=2, average='micro')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+    rustscore::auroc(y_true, y_pred, task = "multilabel", num_labels = 2, average = "micro")
+    ```
 
 Expected result is `0.625`.
 
@@ -3650,23 +4222,27 @@ Expected result is `0.625`.
 
 Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Compute area from recall increments times precision. Reduce class-wise scores with macro, weighted, or none. Multilabel also supports micro. Thresholds accept exact data cutoffs, an integer count, or a list of values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mrow><mi>j</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>P</mi><mi>j</mi></msub></mrow></math></div>
-
 `average_precision(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, average='macro', ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mrow><mi>j</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>P</mi><mi>j</mi></msub></mrow></math></div>
 
-y_true = [0, 1, 2, 1]
-y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
-rs.average_precision(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=3, average='weighted')
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 1)
-y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
-rustscore::average_precision(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 3, average = "weighted")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 1]
+    y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+    rs.average_precision(y_true, y_pred, task='multiclass', num_classes=3, average='weighted')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 1)
+    y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+    rustscore::average_precision(y_true, y_pred, task = "multiclass", num_classes = 3, average = "weighted")
+    ```
 
 Expected result is `0.625`.
 
@@ -3674,23 +4250,27 @@ Expected result is `0.625`.
 
 Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return [FPR, TPR, thresholds] with one curve for binary and one per class or label by default. Multiclass also supports micro and macro curves. Thresholds accept exact data cutoffs, an integer count, or a list of values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `roc(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, average=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>T</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.1, 0.4, 0.35, 0.8]
-rs.roc(y_true=y_true, y_pred=y_pred, task='binary', thresholds=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.1, 0.4, 0.35, 0.8)
-rustscore::roc(y_true = y_true, y_pred = y_pred, task = "binary", thresholds = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.1, 0.4, 0.35, 0.8]
+    rs.roc(y_true, y_pred, task='binary', thresholds=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.1, 0.4, 0.35, 0.8)
+    rustscore::roc(y_true, y_pred, task = "binary", thresholds = 3)
+    ```
 
 Expected result is `[[0, 0, 1], [0, 0.5, 1], [1, 0.5, 0]]`.
 
@@ -3698,23 +4278,27 @@ Expected result is `[[0, 0, 1], [0, 0.5, 1], [1, 0.5, 0]]`.
 
 Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return [precision, recall, thresholds] with one curve for binary and one per class or label by default. Multiclass also supports micro and macro curves. Thresholds accept exact data cutoffs, an integer count, or a list of values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `torch_precision_recall_curve(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, average=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>T</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0], [0, 1], [1, 1]]
-y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
-rs.torch_precision_recall_curve(y_true=y_true, y_pred=y_pred, task='multilabel', num_labels=2, average='micro')
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
-rustscore::torch_precision_recall_curve(y_true = y_true, y_pred = y_pred, task = "multilabel", num_labels = 2, average = "micro")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0], [0, 1], [1, 1]]
+    y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+    rs.torch_precision_recall_curve(y_true, y_pred, task='multilabel', num_labels=2, average='micro')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+    rustscore::torch_precision_recall_curve(y_true, y_pred, task = "multilabel", num_labels = 2, average = "micro")
+    ```
 
 Expected result is `[[[0.66666667, 0.5, 1, 1], [0.66666667, 0.5, 1, 1]], [[1, 0.5, 0.5, 0], [1, 0.5, 0.5, 0]], [[0.35, 0.4, 0.8], [0.2, 0.3, 0.9]]]`.
 
@@ -3722,23 +4306,27 @@ Expected result is `[[[0.66666667, 0.5, 1, 1], [0.66666667, 0.5, 1, 1]], [[1, 0.
 
 Select binary or multiclass with task and supply num_classes for multiclass. Use equal-width confidence bins and an l1, l2, or max norm. Binary uses the positive-class probability and multiclass uses top-class confidence. When ignore_index masks every target, l1 returns NaN and l2 and max return zero.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mfrac><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo stretchy="false">&#x0007C;</mo><msub><mover><mi>c</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msqrt><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><mfrac><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo stretchy="false">&#x00028;</mo><msub><mover><mi>c</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
-
 `calibration_error(y_true, y_pred, *, task, n_bins=15, norm='l1', num_classes=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><mfrac><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo stretchy="false">&#x0007C;</mo><msub><mover><mi>c</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msqrt><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><mfrac><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow><mrow><mi>N</mi></mrow></mfrac><mo stretchy="false">&#x00028;</mo><msub><mover><mi>c</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
 
-y_true = [0, 1, 2, 1]
-y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
-rs.calibration_error(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=3, n_bins=2, norm='l2')
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 1)
-y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
-rustscore::calibration_error(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 3, n_bins = 2, norm = "l2")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 1]
+    y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+    rs.calibration_error(y_true, y_pred, task='multiclass', num_classes=3, n_bins=2, norm='l2')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 1)
+    y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+    rustscore::calibration_error(y_true, y_pred, task = "multiclass", num_classes = 3, n_bins = 2, norm = "l2")
+    ```
 
 Expected result is `0.30138569`.
 
@@ -3748,23 +4336,27 @@ The absolute tolerance for this example is `5e-09`.
 
 Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Choose the first point where the absolute gap between false-positive and false-negative rates is minimal. Multiclass supports micro and macro ROC interpolation. Thresholds accept exact data cutoffs, an integer count, or a list of values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo>&#x02208;</mo><mi>\arg</mi><msub><mo>min</mo><mi>t</mi></msub><mo stretchy="false">&#x0007C;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
-
 `eer(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, average=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msup><mi>t</mi><mo>&#x022C6;</mo></msup><mo>&#x02208;</mo><mi>\arg</mi><msub><mo>min</mo><mi>t</mi></msub><mo stretchy="false">&#x0007C;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.1, 0.4, 0.35, 0.8]
-rs.eer(y_true=y_true, y_pred=y_pred, task='binary', thresholds=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.1, 0.4, 0.35, 0.8)
-rustscore::eer(y_true = y_true, y_pred = y_pred, task = "binary", thresholds = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.1, 0.4, 0.35, 0.8]
+    rs.eer(y_true, y_pred, task='binary', thresholds=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.1, 0.4, 0.35, 0.8)
+    rustscore::eer(y_true, y_pred, task = "binary", thresholds = 3)
+    ```
 
 Expected result is `0.25`.
 
@@ -3772,23 +4364,27 @@ Expected result is `0.25`.
 
 Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Integrate true-positive rates over the log10 FPR interval. By default, return one score per class or label. Set average to macro to pool them. Thresholds accept exact data cutoffs, an integer count, or a list of values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x0222B;</mo><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>a</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>b</mi></mrow></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mn>10</mn><mi>u</mi></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `logauc(y_true, y_pred, *, task, thresholds=None, num_classes=None, num_labels=None, fpr_range=[0.001, 0.1], average=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x0222B;</mo><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>a</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mi>b</mi></mrow></msubsup><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mn>10</mn><mi>u</mi></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow><mrow><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0], [0, 1], [1, 1]]
-y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
-rs.logauc(y_true=y_true, y_pred=y_pred, task='multilabel', num_labels=2)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
-rustscore::logauc(y_true = y_true, y_pred = y_pred, task = "multilabel", num_labels = 2)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0], [0, 1], [1, 1]]
+    y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+    rs.logauc(y_true, y_pred, task='multilabel', num_labels=2)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+    rustscore::logauc(y_true, y_pred, task = "multilabel", num_labels = 2)
+    ```
 
 Expected result is `[0.5, 0.5]`.
 
@@ -3796,23 +4392,27 @@ Expected result is `[0.5, 0.5]`.
 
 Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return the largest precision satisfying min_recall and its threshold. Binary returns two numbers and other tasks return two vectors. Thresholds accept exact data cutoffs, an integer count, or a list of values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>r</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `precision_at_fixed_recall(y_true, y_pred, *, task, min_recall, thresholds=None, num_classes=None, num_labels=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>r</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.1, 0.4, 0.35, 0.8]
-rs.precision_at_fixed_recall(y_true=y_true, y_pred=y_pred, task='binary', min_recall=0.75)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.1, 0.4, 0.35, 0.8)
-rustscore::precision_at_fixed_recall(y_true = y_true, y_pred = y_pred, task = "binary", min_recall = 0.75)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.1, 0.4, 0.35, 0.8]
+    rs.precision_at_fixed_recall(y_true, y_pred, task='binary', min_recall=0.75)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.1, 0.4, 0.35, 0.8)
+    rustscore::precision_at_fixed_recall(y_true, y_pred, task = "binary", min_recall = 0.75)
+    ```
 
 Expected result is `[0.66666667, 0.35]`.
 
@@ -3822,23 +4422,27 @@ The absolute tolerance for this example is `2e-08`.
 
 Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return the largest recall satisfying min_precision and its threshold. Binary returns two numbers and other tasks return two vectors. Thresholds accept exact data cutoffs, an integer count, or a list of values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>p</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `recall_at_fixed_precision(y_true, y_pred, *, task, min_precision, thresholds=None, num_classes=None, num_labels=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>p</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [0, 1, 2, 1]
-y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
-rs.recall_at_fixed_precision(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=3, min_precision=0.9)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 1)
-y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
-rustscore::recall_at_fixed_precision(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 3, min_precision = 0.9)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 1]
+    y_pred = [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3], [0.1, 0.7, 0.2], [0.2, 0.6, 0.2]]
+    rs.recall_at_fixed_precision(y_true, y_pred, task='multiclass', num_classes=3, min_precision=0.9)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 1)
+    y_pred <- matrix(c(0.6, 0.3, 0.1, 0.3, 0.4, 0.3, 0.1, 0.7, 0.2, 0.2, 0.6, 0.2), nrow = 4, byrow = TRUE)
+    rustscore::recall_at_fixed_precision(y_true, y_pred, task = "multiclass", num_classes = 3, min_precision = 0.9)
+    ```
 
 Expected result is `[[1, 0, 0], [0.6, NaN, NaN]]`.
 
@@ -3846,23 +4450,27 @@ Expected result is `[[1, 0, 0], [0.6, NaN, NaN]]`.
 
 Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return the largest sensitivity satisfying min_specificity and its threshold. Binary returns two numbers and other tasks return two vectors. Thresholds accept exact data cutoffs, an integer count, or a list of values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `sensitivity_at_specificity(y_true, y_pred, *, task, min_specificity, thresholds=None, num_classes=None, num_labels=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [[1, 0], [0, 1], [1, 1]]
-y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
-rs.sensitivity_at_specificity(y_true=y_true, y_pred=y_pred, task='multilabel', num_labels=2, min_specificity=0.75)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
-rustscore::sensitivity_at_specificity(y_true = y_true, y_pred = y_pred, task = "multilabel", num_labels = 2, min_specificity = 0.75)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0], [0, 1], [1, 1]]
+    y_pred = [[0.8, 0.3], [0.4, 0.9], [0.35, 0.2]]
+    rs.sensitivity_at_specificity(y_true, y_pred, task='multilabel', num_labels=2, min_specificity=0.75)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(0.8, 0.3, 0.4, 0.9, 0.35, 0.2), nrow = 3, byrow = TRUE)
+    rustscore::sensitivity_at_specificity(y_true, y_pred, task = "multilabel", num_labels = 2, min_specificity = 0.75)
+    ```
 
 Expected result is `[[0.5, 0.5], [0.8, 0.9]]`.
 
@@ -3870,23 +4478,27 @@ Expected result is `[[0.5, 0.5], [0.8, 0.9]]`.
 
 Select binary, multiclass, or multilabel with task. Supply num_classes or num_labels as needed. Return the largest specificity satisfying min_sensitivity and its threshold. Binary returns two numbers and other tasks return two vectors. Thresholds accept exact data cutoffs, an integer count, or a list of values.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `specificity_at_sensitivity(y_true, y_pred, *, task, min_sensitivity, thresholds=None, num_classes=None, num_labels=None, ignore_index=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>t</mi><mi>:</mi><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><msub><mi>s</mi><mrow><mo>min</mo></mrow></msub></mrow></msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.1, 0.4, 0.35, 0.8]
-rs.specificity_at_sensitivity(y_true=y_true, y_pred=y_pred, task='binary', min_sensitivity=0.75)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.1, 0.4, 0.35, 0.8)
-rustscore::specificity_at_sensitivity(y_true = y_true, y_pred = y_pred, task = "binary", min_sensitivity = 0.75)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.1, 0.4, 0.35, 0.8]
+    rs.specificity_at_sensitivity(y_true, y_pred, task='binary', min_sensitivity=0.75)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.1, 0.4, 0.35, 0.8)
+    rustscore::specificity_at_sensitivity(y_true, y_pred, task = "binary", min_sensitivity = 0.75)
+    ```
 
 Expected result is `[0.5, 0.35]`.
 
@@ -3894,23 +4506,27 @@ Expected result is `[0.5, 0.35]`.
 
 Divide true positives by predicted positives. Binary mode selects pos_label, default 1. Choose binary, micro, macro, weighted, samples, or null for per-label results. Use zero, one, NaN, or warn for an undefined ratio.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
-
 `sklearn_precision_score(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn')`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 1, 0, 1]
-y_pred = [1, 1, 0, 0, 1]
-rs.sklearn_precision_score(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 1, 0, 1)
-y_pred <- c(1, 1, 0, 0, 1)
-rustscore::sklearn_precision_score(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 1, 0, 1]
+    y_pred = [1, 1, 0, 0, 1]
+    rs.sklearn_precision_score(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 1, 0, 1)
+    y_pred <- c(1, 1, 0, 0, 1)
+    rustscore::sklearn_precision_score(y_true, y_pred)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -3918,25 +4534,29 @@ Expected result is `0.66666667`.
 
 Divide true positives by actual positives. Binary mode selects pos_label, default 1. Choose binary, micro, macro, weighted, samples, or null for per-label results. Use zero, one, NaN, or warn for an undefined ratio.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `sklearn_recall_score(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn')`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 1, 0, 1]
-y_pred = [1, 1, 0, 0, 1]
-sample_weight = [1, 2, 3, 4, 5]
-rs.sklearn_recall_score(y_true=y_true, y_pred=y_pred, pos_label=0, sample_weight=sample_weight)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 1, 0, 1)
-y_pred <- c(1, 1, 0, 0, 1)
-sample_weight <- c(1, 2, 3, 4, 5)
-rustscore::sklearn_recall_score(y_true = y_true, y_pred = y_pred, pos_label = 0, sample_weight = sample_weight)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 1, 0, 1]
+    y_pred = [1, 1, 0, 0, 1]
+    sample_weight = [1, 2, 3, 4, 5]
+    rs.sklearn_recall_score(y_true, y_pred, pos_label=0, sample_weight=sample_weight)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 1, 0, 1)
+    y_pred <- c(1, 1, 0, 0, 1)
+    sample_weight <- c(1, 2, 3, 4, 5)
+    rustscore::sklearn_recall_score(y_true, y_pred, pos_label = 0, sample_weight = sample_weight)
+    ```
 
 Expected result is `0.8`.
 
@@ -3944,25 +4564,29 @@ Expected result is `0.8`.
 
 Compute the harmonic mean of precision and recall from confusion counts. Choose binary, micro, macro, weighted, samples, or null for per-label results. Use zero, one, NaN, or warn for an undefined ratio.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `sklearn_f1_score(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn')`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 1, 0, 1]
-y_pred = [1, 1, 0, 0, 1]
-sample_weight = [1, 2, 3, 4, 5]
-rs.sklearn_f1_score(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 1, 0, 1)
-y_pred <- c(1, 1, 0, 0, 1)
-sample_weight <- c(1, 2, 3, 4, 5)
-rustscore::sklearn_f1_score(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 1, 0, 1]
+    y_pred = [1, 1, 0, 0, 1]
+    sample_weight = [1, 2, 3, 4, 5]
+    rs.sklearn_f1_score(y_true, y_pred, sample_weight=sample_weight)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 1, 0, 1)
+    y_pred <- c(1, 1, 0, 0, 1)
+    sample_weight <- c(1, 2, 3, 4, 5)
+    rustscore::sklearn_f1_score(y_true, y_pred, sample_weight = sample_weight)
+    ```
 
 Expected result is `0.77777778`.
 
@@ -3970,25 +4594,29 @@ Expected result is `0.77777778`.
 
 Weight recall relative to precision by beta squared. Beta zero gives precision and infinity gives recall. Choose binary, micro, macro, weighted, samples, or null for per-label results. Use zero, one, NaN, or warn for an undefined ratio.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mi>F</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
-
 `sklearn_fbeta_score(y_true, y_pred, *, beta, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn')`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mi>F</mi><mi>N</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 1, 0, 1]
-y_pred = [1, 1, 0, 0, 1]
-sample_weight = [1, 2, 3, 4, 5]
-rs.sklearn_fbeta_score(y_true=y_true, y_pred=y_pred, beta=2, sample_weight=sample_weight)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 1, 0, 1)
-y_pred <- c(1, 1, 0, 0, 1)
-sample_weight <- c(1, 2, 3, 4, 5)
-rustscore::sklearn_fbeta_score(y_true = y_true, y_pred = y_pred, beta = 2, sample_weight = sample_weight)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 1, 0, 1]
+    y_pred = [1, 1, 0, 0, 1]
+    sample_weight = [1, 2, 3, 4, 5]
+    rs.sklearn_fbeta_score(y_true, y_pred, beta=2, sample_weight=sample_weight)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 1, 0, 1)
+    y_pred <- c(1, 1, 0, 0, 1)
+    sample_weight <- c(1, 2, 3, 4, 5)
+    rustscore::sklearn_fbeta_score(y_true, y_pred, beta = 2, sample_weight = sample_weight)
+    ```
 
 Expected result is `0.72916667`.
 
@@ -3996,25 +4624,29 @@ Expected result is `0.72916667`.
 
 Divide intersecting positive labels by the union of true and predicted positives. Choose binary, micro, macro, weighted, samples, or null for per-label results. Use zero, one, or warn for an undefined ratio.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `sklearn_jaccard_score(y_true, y_pred, *, labels=None, pos_label=1, average='binary', sample_weight=None, zero_division='warn')`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
-y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
-sample_weight = [2, 1, 1]
-rs.sklearn_jaccard_score(y_true=y_true, y_pred=y_pred, average='samples', sample_weight=sample_weight)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
-sample_weight <- c(2, 1, 1)
-rustscore::sklearn_jaccard_score(y_true = y_true, y_pred = y_pred, average = "samples", sample_weight = sample_weight)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+    y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+    sample_weight = [2, 1, 1]
+    rs.sklearn_jaccard_score(y_true, y_pred, average='samples', sample_weight=sample_weight)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+    sample_weight <- c(2, 1, 1)
+    rustscore::sklearn_jaccard_score(y_true, y_pred, average = "samples", sample_weight = sample_weight)
+    ```
 
 Expected result is `0.45833333`.
 
@@ -4022,25 +4654,29 @@ Expected result is `0.45833333`.
 
 Average per-class recall over the classes with defined recall. Set adjusted to remove the uniform chance baseline.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">A</mi></mrow><mo>&#x0003D;</mo><mfrac><mn>1</mn><mi>K</mi></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></munderover><msub><mi>R</mi><mi>k</mi></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">A</mi></mrow><mrow><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">j</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">A</mi></mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>K</mi></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>K</mi></mrow></mfrac></mrow></math></div>
-
 `sklearn_balanced_accuracy_score(y_true, y_pred, *, sample_weight=None, adjusted=False)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">A</mi></mrow><mo>&#x0003D;</mo><mfrac><mn>1</mn><mi>K</mi></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></munderover><msub><mi>R</mi><mi>k</mi></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">A</mi></mrow><mrow><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">j</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">A</mi></mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>K</mi></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>K</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 1, 0, 1]
-y_pred = [1, 1, 0, 0, 1]
-sample_weight = [1, 2, 3, 4, 5]
-rs.sklearn_balanced_accuracy_score(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, adjusted=True)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 1, 0, 1)
-y_pred <- c(1, 1, 0, 0, 1)
-sample_weight <- c(1, 2, 3, 4, 5)
-rustscore::sklearn_balanced_accuracy_score(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, adjusted = TRUE)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 1, 0, 1]
+    y_pred = [1, 1, 0, 0, 1]
+    sample_weight = [1, 2, 3, 4, 5]
+    rs.sklearn_balanced_accuracy_score(y_true, y_pred, sample_weight=sample_weight, adjusted=True)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 1, 0, 1)
+    y_pred <- c(1, 1, 0, 0, 1)
+    sample_weight <- c(1, 2, 3, 4, 5)
+    rustscore::sklearn_balanced_accuracy_score(y_true, y_pred, sample_weight = sample_weight, adjusted = TRUE)
+    ```
 
 Expected result is `0.5`.
 
@@ -4048,25 +4684,29 @@ Expected result is `0.5`.
 
 Average the fraction of mismatched labels. Multilabel rows contribute one comparison per indicator column.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mi>&#x00048;</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><msub><mo>&#x02211;</mo><mi>j</mi></msub><mn mathvariant="bold">1</mn><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02260;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x0007D;</mo></mrow><mrow><mi>C</mi><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
-
 `sklearn_hamming_loss(y_true, y_pred, *, sample_weight=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mi>&#x00048;</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><msub><mo>&#x02211;</mo><mi>j</mi></msub><mn mathvariant="bold">1</mn><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02260;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x0007D;</mo></mrow><mrow><mi>C</mi><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
-y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
-sample_weight = [2, 1, 1]
-rs.sklearn_hamming_loss(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
-sample_weight <- c(2, 1, 1)
-rustscore::sklearn_hamming_loss(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0, 1], [1, 1, 0], [0, 1, 0]]
+    y_pred = [[1, 1, 1], [0, 1, 0], [0, 0, 1]]
+    sample_weight = [2, 1, 1]
+    rs.sklearn_hamming_loss(y_true, y_pred, sample_weight=sample_weight)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 1, 1, 1, 0, 0, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 1, 0, 1, 0, 0, 0, 1), nrow = 3, byrow = TRUE)
+    sample_weight <- c(2, 1, 1)
+    rustscore::sklearn_hamming_loss(y_true, y_pred, sample_weight = sample_weight)
+    ```
 
 Expected result is `0.41666667`.
 
@@ -4074,23 +4714,27 @@ Expected result is `0.41666667`.
 
 Compare observed and expected disagreement with optional linear or quadratic weights. Use replace_undefined_by for zero expected disagreement; its default is NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>j</mi></msub><mo>&#x0002F;</mo><mi>s</mi></mrow></mfrac></mrow></math></div>
-
 `sklearn_cohen_kappa_score(y1, y2, *, labels=None, weights=None, sample_weight=None, replace_undefined_by=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>j</mi></msub><mo>&#x0002F;</mo><mi>s</mi></mrow></mfrac></mrow></math></div>
 
-y1 = [0, 1, 2, 2, 1]
-y2 = [0, 2, 2, 0, 1]
-rs.sklearn_cohen_kappa_score(y1=y1, y2=y2, weights='quadratic')
-```
+=== "Python"
 
-```r
-y1 <- c(0, 1, 2, 2, 1)
-y2 <- c(0, 2, 2, 0, 1)
-rustscore::sklearn_cohen_kappa_score(y1 = y1, y2 = y2, weights = "quadratic")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y1 = [0, 1, 2, 2, 1]
+    y2 = [0, 2, 2, 0, 1]
+    rs.sklearn_cohen_kappa_score(y1, y2, weights='quadratic')
+    ```
+
+=== "R"
+
+    ```r
+    y1 <- c(0, 1, 2, 2, 1)
+    y2 <- c(0, 2, 2, 0, 1)
+    rustscore::sklearn_cohen_kappa_score(y1, y2, weights = "quadratic")
+    ```
 
 Expected result is `0.28571429`.
 
@@ -4098,25 +4742,29 @@ Expected result is `0.28571429`.
 
 Compute the coefficient from class marginals. Either constant margin gives zero.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mi>s</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>t</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
-
 `sklearn_matthews_corrcoef(y_true, y_pred, *, sample_weight=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mi>s</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>t</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 1, 0, 1]
-y_pred = [1, 1, 0, 0, 1]
-sample_weight = [1, 2, 3, 4, 5]
-rs.sklearn_matthews_corrcoef(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 1, 0, 1)
-y_pred <- c(1, 1, 0, 0, 1)
-sample_weight <- c(1, 2, 3, 4, 5)
-rustscore::sklearn_matthews_corrcoef(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 1, 0, 1]
+    y_pred = [1, 1, 0, 0, 1]
+    sample_weight = [1, 2, 3, 4, 5]
+    rs.sklearn_matthews_corrcoef(y_true, y_pred, sample_weight=sample_weight)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 1, 0, 1)
+    y_pred <- c(1, 1, 0, 0, 1)
+    sample_weight <- c(1, 2, 3, 4, 5)
+    rustscore::sklearn_matthews_corrcoef(y_true, y_pred, sample_weight = sample_weight)
+    ```
 
 Expected result is `0.47245559`.
 
@@ -4124,27 +4772,31 @@ Expected result is `0.47245559`.
 
 Use actual labels as rows and predictions as columns. Labels select and order the output classes. With normalize, divide by the actual class, predicted class, or the total.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><msub><mi>w</mi><mi>k</mi></msub><mn mathvariant="bold">1</mn><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>i</mi><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>k</mi></msub><mo>&#x0003D;</mo><mi>j</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `sklearn_confusion_matrix(y_true, y_pred, *, labels=None, sample_weight=None, normalize=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><msub><mi>w</mi><mi>k</mi></msub><mn mathvariant="bold">1</mn><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>i</mi><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>k</mi></msub><mo>&#x0003D;</mo><mi>j</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [0, 1, 2, 2]
-y_pred = [2, 2, 1, 2]
-labels = [2, 1]
-sample_weight = [1, 2, 3, 4]
-rs.sklearn_confusion_matrix(y_true=y_true, y_pred=y_pred, labels=labels, sample_weight=sample_weight, normalize='true')
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 2)
-y_pred <- c(2, 2, 1, 2)
-labels <- c(2, 1)
-sample_weight <- c(1, 2, 3, 4)
-rustscore::sklearn_confusion_matrix(y_true = y_true, y_pred = y_pred, labels = labels, sample_weight = sample_weight, normalize = "true")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 2]
+    y_pred = [2, 2, 1, 2]
+    labels = [2, 1]
+    sample_weight = [1, 2, 3, 4]
+    rs.sklearn_confusion_matrix(y_true, y_pred, labels=labels, sample_weight=sample_weight, normalize='true')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 2)
+    y_pred <- c(2, 2, 1, 2)
+    labels <- c(2, 1)
+    sample_weight <- c(1, 2, 3, 4)
+    rustscore::sklearn_confusion_matrix(y_true, y_pred, labels = labels, sample_weight = sample_weight, normalize = "true")
+    ```
 
 Expected result is `[[0.57142857, 0.42857143], [1, 0]]`.
 
@@ -4152,27 +4804,31 @@ Expected result is `[[0.57142857, 0.42857143], [1, 0]]`.
 
 Clip probabilities at float64 machine precision and sum negative natural log probabilities for the true labels. Normalize by total sample weight by default. Provide y_proba in ascending class order.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mi>log</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><msub><mo>&#x02211;</mo><mi>c</mi></msub><msub><mi>y</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mi>log</mi><msub><mi>p</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
-
 `sklearn_log_loss(y_true, y_proba, *, normalize=True, sample_weight=None, labels=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mi>log</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><msub><mo>&#x02211;</mo><mi>c</mi></msub><msub><mi>y</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mi>log</mi><msub><mi>p</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
 
-y_true = ['b', 'a', 'b']
-y_proba = [0.8, 0.2, 0.4]
-labels = ['b', 'a']
-sample_weight = [1, 2, 3]
-rs.sklearn_log_loss(y_true=y_true, y_proba=y_proba, normalize=False, labels=labels, sample_weight=sample_weight)
-```
+=== "Python"
 
-```r
-y_true <- c("b", "a", "b")
-y_proba <- c(0.8, 0.2, 0.4)
-labels <- c("b", "a")
-sample_weight <- c(1, 2, 3)
-rustscore::sklearn_log_loss(y_true = y_true, y_proba = y_proba, normalize = FALSE, labels = labels, sample_weight = sample_weight)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = ['b', 'a', 'b']
+    y_proba = [0.8, 0.2, 0.4]
+    labels = ['b', 'a']
+    sample_weight = [1, 2, 3]
+    rs.sklearn_log_loss(y_true, y_proba, normalize=False, labels=labels, sample_weight=sample_weight)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("b", "a", "b")
+    y_proba <- c(0.8, 0.2, 0.4)
+    labels <- c("b", "a")
+    sample_weight <- c(1, 2, 3)
+    rustscore::sklearn_log_loss(y_true, y_proba, normalize = FALSE, labels = labels, sample_weight = sample_weight)
+    ```
 
 Expected result is `3.4183028`.
 
@@ -4180,23 +4836,27 @@ Expected result is `3.4183028`.
 
 Take the fraction of matching labels. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Accuracy</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mspace width="0.167em" /><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">]</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
-
 `yardstick_accuracy(truth, estimate, *, na_rm=True, case_weights=None, labels=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Accuracy</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mspace width="0.167em" /><mo stretchy="false">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">]</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
 
-truth = [0, 0, 1, 1]
-estimate = [0, 0, 0, 1]
-rs.yardstick_accuracy(truth=truth, estimate=estimate)
-```
+=== "Python"
 
-```r
-truth <- c(0, 0, 1, 1)
-estimate <- c(0, 0, 0, 1)
-rustscore::yardstick_accuracy(truth = truth, estimate = estimate)
-```
+    ```python
+    from rustscore import classification as rs
+
+    truth = [0, 0, 1, 1]
+    estimate = [0, 0, 0, 1]
+    rs.yardstick_accuracy(truth, estimate)
+    ```
+
+=== "R"
+
+    ```r
+    truth <- c(0, 0, 1, 1)
+    estimate <- c(0, 0, 0, 1)
+    rustscore::yardstick_accuracy(truth, estimate)
+    ```
 
 Expected result is `0.75`.
 
@@ -4204,23 +4864,27 @@ Expected result is `0.75`.
 
 Average sensitivity and specificity. Use the binary event at the first level by default. A second event level is optional. Multiclass supports macro, micro, and macro_weighted, which uses actual support. Undefined class results are omitted when averaging. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>BA</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mo>TPR</mo><mo>&#x0002B;</mo><mo>TNR</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></math></div>
-
 `yardstick_bal_accuracy(truth, estimate, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>BA</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mo>TPR</mo><mo>&#x0002B;</mo><mo>TNR</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></math></div>
 
-truth = [0, 0, 1, 1]
-estimate = [0, 0, 0, 1]
-rs.yardstick_bal_accuracy(truth=truth, estimate=estimate)
-```
+=== "Python"
 
-```r
-truth <- c(0, 0, 1, 1)
-estimate <- c(0, 0, 0, 1)
-rustscore::yardstick_bal_accuracy(truth = truth, estimate = estimate)
-```
+    ```python
+    from rustscore import classification as rs
+
+    truth = [0, 0, 1, 1]
+    estimate = [0, 0, 0, 1]
+    rs.yardstick_bal_accuracy(truth, estimate)
+    ```
+
+=== "R"
+
+    ```r
+    truth <- c(0, 0, 1, 1)
+    estimate <- c(0, 0, 0, 1)
+    rustscore::yardstick_bal_accuracy(truth, estimate)
+    ```
 
 Expected result is `0.75`.
 
@@ -4228,23 +4892,27 @@ Expected result is `0.75`.
 
 Divide true positives by predictions of the event. Use the binary event at the first level by default. A second event level is optional. Multiclass supports macro, micro, and macro_weighted, which uses actual support. Undefined class results are omitted when averaging. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Precision</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
-
 `yardstick_precision(truth, estimate, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Precision</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></div>
 
-truth = [0, 0, 1, 1]
-estimate = [0, 0, 0, 1]
-rs.yardstick_precision(truth=truth, estimate=estimate)
-```
+=== "Python"
 
-```r
-truth <- c(0, 0, 1, 1)
-estimate <- c(0, 0, 0, 1)
-rustscore::yardstick_precision(truth = truth, estimate = estimate)
-```
+    ```python
+    from rustscore import classification as rs
+
+    truth = [0, 0, 1, 1]
+    estimate = [0, 0, 0, 1]
+    rs.yardstick_precision(truth, estimate)
+    ```
+
+=== "R"
+
+    ```r
+    truth <- c(0, 0, 1, 1)
+    estimate <- c(0, 0, 0, 1)
+    rustscore::yardstick_precision(truth, estimate)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -4252,23 +4920,27 @@ Expected result is `0.66666667`.
 
 Divide true positives by actual observations of the event. Use the binary event at the first level by default. A second event level is optional. Multiclass supports macro, micro, and macro_weighted, which uses actual support. Undefined class results are omitted when averaging. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Recall</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
-
 `yardstick_recall(truth, estimate, *, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Recall</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></div>
 
-truth = [0, 0, 1, 1]
-estimate = [0, 0, 0, 1]
-rs.yardstick_recall(truth=truth, estimate=estimate)
-```
+=== "Python"
 
-```r
-truth <- c(0, 0, 1, 1)
-estimate <- c(0, 0, 0, 1)
-rustscore::yardstick_recall(truth = truth, estimate = estimate)
-```
+    ```python
+    from rustscore import classification as rs
+
+    truth = [0, 0, 1, 1]
+    estimate = [0, 0, 0, 1]
+    rs.yardstick_recall(truth, estimate)
+    ```
+
+=== "R"
+
+    ```r
+    truth <- c(0, 0, 1, 1)
+    estimate <- c(0, 0, 0, 1)
+    rustscore::yardstick_recall(truth, estimate)
+    ```
 
 Expected result is `1`.
 
@@ -4276,23 +4948,27 @@ Expected result is `1`.
 
 Combine precision and recall with beta. An undefined precision or recall gives NaN for that class. Use the binary event at the first level by default. A second event level is optional. Multiclass supports macro, micro, and macro_weighted, which uses actual support. Undefined class results are omitted when averaging. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mfrac><mrow><mi>P</mi><mi>R</mi></mrow><mrow><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mi>P</mi><mo>&#x0002B;</mo><mi>R</mi></mrow></mfrac></mrow></math></div>
-
 `yardstick_f_meas(truth, estimate, *, beta=1.0, estimator=None, event_level='first', na_rm=True, case_weights=None, labels=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>&#x003B2;</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mfrac><mrow><mi>P</mi><mi>R</mi></mrow><mrow><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mi>P</mi><mo>&#x0002B;</mo><mi>R</mi></mrow></mfrac></mrow></math></div>
 
-truth = [0, 0, 1, 1]
-estimate = [0, 0, 0, 1]
-rs.yardstick_f_meas(truth=truth, estimate=estimate)
-```
+=== "Python"
 
-```r
-truth <- c(0, 0, 1, 1)
-estimate <- c(0, 0, 0, 1)
-rustscore::yardstick_f_meas(truth = truth, estimate = estimate)
-```
+    ```python
+    from rustscore import classification as rs
+
+    truth = [0, 0, 1, 1]
+    estimate = [0, 0, 0, 1]
+    rs.yardstick_f_meas(truth, estimate)
+    ```
+
+=== "R"
+
+    ```r
+    truth <- c(0, 0, 1, 1)
+    estimate <- c(0, 0, 0, 1)
+    rustscore::yardstick_f_meas(truth, estimate)
+    ```
 
 Expected result is `0.8`.
 
@@ -4300,23 +4976,27 @@ Expected result is `0.8`.
 
 Compare observed agreement with agreement expected from the class marginals. Degenerate marginals return NaN. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>MCC</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mi>t</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>a</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
-
 `yardstick_mcc(truth, estimate, *, na_rm=True, case_weights=None, labels=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>MCC</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi><mi>t</mi><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>a</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>t</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
 
-truth = [0, 0, 1, 1]
-estimate = [0, 0, 0, 1]
-rs.yardstick_mcc(truth=truth, estimate=estimate)
-```
+=== "Python"
 
-```r
-truth <- c(0, 0, 1, 1)
-estimate <- c(0, 0, 0, 1)
-rustscore::yardstick_mcc(truth = truth, estimate = estimate)
-```
+    ```python
+    from rustscore import classification as rs
+
+    truth = [0, 0, 1, 1]
+    estimate = [0, 0, 0, 1]
+    rs.yardstick_mcc(truth, estimate)
+    ```
+
+=== "R"
+
+    ```r
+    truth <- c(0, 0, 1, 1)
+    estimate <- c(0, 0, 0, 1)
+    rustscore::yardstick_mcc(truth, estimate)
+    ```
 
 Expected result is `0.57735027`.
 
@@ -4324,23 +5004,27 @@ Expected result is `0.57735027`.
 
 Scale weighted disagreement by chance disagreement. Use none, linear, or quadratic weighting over the given label order. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required. With na_rm=True, discard pairs with missing values or weights. With na_rm=False, return NaN if any pair is missing.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003BA;</mi><mi>w</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>O</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></mfrac></mrow></math></div>
-
 `yardstick_kap(truth, estimate, *, weighting='none', na_rm=True, case_weights=None, labels=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003BA;</mi><mi>w</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>O</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></mfrac></mrow></math></div>
 
-truth = [0, 0, 1, 1]
-estimate = [0, 0, 0, 1]
-rs.yardstick_kap(truth=truth, estimate=estimate)
-```
+=== "Python"
 
-```r
-truth <- c(0, 0, 1, 1)
-estimate <- c(0, 0, 0, 1)
-rustscore::yardstick_kap(truth = truth, estimate = estimate)
-```
+    ```python
+    from rustscore import classification as rs
+
+    truth = [0, 0, 1, 1]
+    estimate = [0, 0, 0, 1]
+    rs.yardstick_kap(truth, estimate)
+    ```
+
+=== "R"
+
+    ```r
+    truth <- c(0, 0, 1, 1)
+    estimate <- c(0, 0, 0, 1)
+    rustscore::yardstick_kap(truth, estimate)
+    ```
 
 Expected result is `0.5`.
 
@@ -4348,23 +5032,27 @@ Expected result is `0.5`.
 
 Return the ordered class labels and a matrix with predictions as rows and truth as columns. Missing pairs are omitted. Inputs pair class labels and optional nonnegative case weights. Preserve unused classes and event order with labels. R factors supply truth levels when labels is omitted. Otherwise levels are sorted. At least two classes are required.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><msub><mi>w</mi><mi>k</mi></msub><mspace width="0.167em" /><mo stretchy="false">[</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>k</mi></msub><mo>&#x0003D;</mo><mi>i</mi><mo>&#x02227;</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>j</mi><mo stretchy="false">]</mo></mrow></math></div>
-
 `yardstick_conf_mat(truth, estimate, *, case_weights=None, labels=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><msub><mi>w</mi><mi>k</mi></msub><mspace width="0.167em" /><mo stretchy="false">[</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>k</mi></msub><mo>&#x0003D;</mo><mi>i</mi><mo>&#x02227;</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>j</mi><mo stretchy="false">]</mo></mrow></math></div>
 
-truth = [0, 0, 1, 1]
-estimate = [0, 0, 0, 1]
-rs.yardstick_conf_mat(truth=truth, estimate=estimate)
-```
+=== "Python"
 
-```r
-truth <- c(0, 0, 1, 1)
-estimate <- c(0, 0, 0, 1)
-rustscore::yardstick_conf_mat(truth = truth, estimate = estimate)
-```
+    ```python
+    from rustscore import classification as rs
+
+    truth = [0, 0, 1, 1]
+    estimate = [0, 0, 0, 1]
+    rs.yardstick_conf_mat(truth, estimate)
+    ```
+
+=== "R"
+
+    ```r
+    truth <- c(0, 0, 1, 1)
+    estimate <- c(0, 0, 0, 1)
+    rustscore::yardstick_conf_mat(truth, estimate)
+    ```
 
 Expected result is `[[0, 1], [[2, 1], [0, 1]]]`.
 
@@ -4372,25 +5060,29 @@ Expected result is `[[0, 1], [[2, 1], [0, 1]]]`.
 
 Calculate the weighted fraction of correct predictions. Set normalize to false for a weighted count. Dense inputs accept class label vectors or Boolean and zero-one indicator matrices. In multilabel classification, every label in a row must match. With normalize=false and Boolean weights, return one if any positively weighted prediction is correct, or zero otherwise.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Accuracy</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mspace width="0.167em" /><mrow><mn mathvariant="double-struck">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
-
 `sklearn_accuracy_score(y_true, y_pred, *, normalize=True, sample_weight=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Accuracy</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mspace width="0.167em" /><mrow><mn mathvariant="double-struck">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
 
-y_true = [[0, 1], [1, 1], [1, 0]]
-y_pred = [[0, 1], [1, 0], [1, 0]]
-sample_weight = [1, 3, 2]
-rs.sklearn_accuracy_score(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(0, 1, 1, 1, 1, 0), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(0, 1, 1, 0, 1, 0), nrow = 3, byrow = TRUE)
-sample_weight <- c(1, 3, 2)
-rustscore::sklearn_accuracy_score(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[0, 1], [1, 1], [1, 0]]
+    y_pred = [[0, 1], [1, 0], [1, 0]]
+    sample_weight = [1, 3, 2]
+    rs.sklearn_accuracy_score(y_true, y_pred, sample_weight=sample_weight)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(0, 1, 1, 1, 1, 0), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(0, 1, 1, 0, 1, 0), nrow = 3, byrow = TRUE)
+    sample_weight <- c(1, 3, 2)
+    rustscore::sklearn_accuracy_score(y_true, y_pred, sample_weight = sample_weight)
+    ```
 
 Expected result is `0.5`.
 
@@ -4398,25 +5090,29 @@ Expected result is `0.5`.
 
 Calculate the weighted fraction of incorrect predictions. Set normalize to false for a weighted count. Dense inputs accept class label vectors or Boolean and zero-one indicator matrices. In multilabel classification, every label in a row must match. With normalize=false and Boolean weights, subtract whether any positively weighted row matches from the number of true weights.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mn>0</mn><mo>&#x0002F;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mspace width="0.167em" /><mrow><mn mathvariant="double-struck">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02260;</mo><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
-
 `sklearn_zero_one_loss(y_true, y_pred, *, normalize=True, sample_weight=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mn>0</mn><mo>&#x0002F;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mspace width="0.167em" /><mrow><mn mathvariant="double-struck">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02260;</mo><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
 
-y_true = ['dog', 'fox', 'cat']
-y_pred = ['dog', 'dog', 'cat']
-sample_weight = [1, 3, 2]
-rs.sklearn_zero_one_loss(y_true=y_true, y_pred=y_pred, normalize=False, sample_weight=sample_weight)
-```
+=== "Python"
 
-```r
-y_true <- c("dog", "fox", "cat")
-y_pred <- c("dog", "dog", "cat")
-sample_weight <- c(1, 3, 2)
-rustscore::sklearn_zero_one_loss(y_true = y_true, y_pred = y_pred, normalize = FALSE, sample_weight = sample_weight)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = ['dog', 'fox', 'cat']
+    y_pred = ['dog', 'dog', 'cat']
+    sample_weight = [1, 3, 2]
+    rs.sklearn_zero_one_loss(y_true, y_pred, normalize=False, sample_weight=sample_weight)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("dog", "fox", "cat")
+    y_pred <- c("dog", "dog", "cat")
+    sample_weight <- c(1, 3, 2)
+    rustscore::sklearn_zero_one_loss(y_true, y_pred, normalize = FALSE, sample_weight = sample_weight)
+    ```
 
 Expected result is `3`.
 
@@ -4424,25 +5120,29 @@ Expected result is `3`.
 
 Calculate the weighted fraction or count of true labels in the top k scores. Larger class indices win ties. Multiclass score columns follow sorted class labels. Supply labels in sorted order if some classes are absent. For binary k equal to one, accept one score per row and predict the higher class above 0.5 if all scores are probabilities in [0, 1], or above zero otherwise. With normalize=false and Boolean weights, return one if any positively weighted prediction is correct, or zero otherwise.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo /><mrow><mi>A</mi><mi>c</mi><mi>c</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>c</mi><mi>y</mi><mi>@</mi></mrow><mi>k</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mspace width="0.167em" /><mrow><mn mathvariant="double-struck">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02208;</mo><msub><mo>Top</mo><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
-
 `sklearn_top_k_accuracy_score(y_true, y_score, *, k=2, normalize=True, sample_weight=None, labels=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo /><mrow><mi>A</mi><mi>c</mi><mi>c</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>c</mi><mi>y</mi><mi>@</mi></mrow><mi>k</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mspace width="0.167em" /><mrow><mn mathvariant="double-struck">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02208;</mo><msub><mo>Top</mo><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
 
-y_true = ['a', 'c', 'b', 'b']
-y_score = [[0.5, 0.5, 0.5], [0, 0.7, 0.7], [0.2, 0.2, 0.1], [0.1, 0.6, 0.6]]
-sample_weight = [1, 3, 4, 2]
-rs.sklearn_top_k_accuracy_score(y_true=y_true, y_score=y_score, k=1, sample_weight=sample_weight)
-```
+=== "Python"
 
-```r
-y_true <- c("a", "c", "b", "b")
-y_score <- matrix(c(0.5, 0.5, 0.5, 0, 0.7, 0.7, 0.2, 0.2, 0.1, 0.1, 0.6, 0.6), nrow = 4, byrow = TRUE)
-sample_weight <- c(1, 3, 4, 2)
-rustscore::sklearn_top_k_accuracy_score(y_true = y_true, y_score = y_score, k = 1, sample_weight = sample_weight)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = ['a', 'c', 'b', 'b']
+    y_score = [[0.5, 0.5, 0.5], [0, 0.7, 0.7], [0.2, 0.2, 0.1], [0.1, 0.6, 0.6]]
+    sample_weight = [1, 3, 4, 2]
+    rs.sklearn_top_k_accuracy_score(y_true, y_score, k=1, sample_weight=sample_weight)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c("a", "c", "b", "b")
+    y_score <- matrix(c(0.5, 0.5, 0.5, 0, 0.7, 0.7, 0.2, 0.2, 0.1, 0.1, 0.6, 0.6), nrow = 4, byrow = TRUE)
+    sample_weight <- c(1, 3, 4, 2)
+    rustscore::sklearn_top_k_accuracy_score(y_true, y_score, k = 1, sample_weight = sample_weight)
+    ```
 
 Expected result is `0.7`.
 
@@ -4450,27 +5150,31 @@ Expected result is `0.7`.
 
 Add each sample's weight to its reference row and prediction column. Infer labels in sorted order or use the supplied labels in order and exclude samples outside them. Use normalize='true', 'pred', or 'all' to divide by row, column, or total mass. The Evaluate multilabel configuration accepts a single column per sample; use multilabel_confusion_matrix for independent label columns.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>w</mi><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>a</mi><mo>&#x0002C;</mo><mspace width="0.167em" /><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0003D;</mo><mi>b</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `evaluate_confusion_matrix(references, predictions, *, labels=None, sample_weight=None, normalize=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>C</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>w</mi><mi>i</mi></msub><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>a</mi><mo>&#x0002C;</mo><mspace width="0.167em" /><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0003D;</mo><mi>b</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-references = [0, 1, 1, 0]
-predictions = [0, 0, 1, 1]
-labels = [1, 0]
-sample_weight = [2, 1, 3, 1]
-rs.evaluate_confusion_matrix(references=references, predictions=predictions, labels=labels, sample_weight=sample_weight, normalize='true')
-```
+=== "Python"
 
-```r
-references <- c(0, 1, 1, 0)
-predictions <- c(0, 0, 1, 1)
-labels <- c(1, 0)
-sample_weight <- c(2, 1, 3, 1)
-rustscore::evaluate_confusion_matrix(references = references, predictions = predictions, labels = labels, sample_weight = sample_weight, normalize = "true")
-```
+    ```python
+    from rustscore import classification as rs
+
+    references = [0, 1, 1, 0]
+    predictions = [0, 0, 1, 1]
+    labels = [1, 0]
+    sample_weight = [2, 1, 3, 1]
+    rs.evaluate_confusion_matrix(references, predictions, labels=labels, sample_weight=sample_weight, normalize='true')
+    ```
+
+=== "R"
+
+    ```r
+    references <- c(0, 1, 1, 0)
+    predictions <- c(0, 0, 1, 1)
+    labels <- c(1, 0)
+    sample_weight <- c(2, 1, 3, 1)
+    rustscore::evaluate_confusion_matrix(references, predictions, labels = labels, sample_weight = sample_weight, normalize = "true")
+    ```
 
 Expected result is `[[0.75, 0.25], [0.33333333, 0.66666667]]`.
 
@@ -4478,23 +5182,27 @@ Expected result is `[[0.75, 0.25], [0.33333333, 0.66666667]]`.
 
 Convert scores through Evaluate's float32 storage, group equal scores, and integrate the ROC curve by trapezoids. In binary mode the larger reference label is positive. Set max_fpr for a standardized partial area in binary or multilabel mode. Multiclass requires probability rows and multi_class='ovr' or 'ovo'. One-vs-rest supports macro, weighted, micro, or per-class averaging. One-vs-one uses macro or weighted averaging and has no sample weights. Multilabel also supports samples averaging.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></munderover><mfrac><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>x</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>z</mi><mi>j</mi></msub><mo>&#x0002B;</mo><msub><mi>z</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>A</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><msubsup><mo>&#x0222B;</mo><mn>0</mn><mi>p</mi></msubsup><mi>z</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>x</mi><mo>&#x02212;</mo><msup><mi>p</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mrow><mrow><mi>p</mi><mo>&#x02212;</mo><msup><mi>p</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-
 `evaluate_roc_auc(references, prediction_scores, *, average='macro', sample_weight=None, max_fpr=None, multi_class='raise', labels=None)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></munderover><mfrac><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>x</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>z</mi><mi>j</mi></msub><mo>&#x0002B;</mo><msub><mi>z</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>A</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><msubsup><mo>&#x0222B;</mo><mn>0</mn><mi>p</mi></msubsup><mi>z</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>x</mi><mo>&#x02212;</mo><msup><mi>p</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mrow><mrow><mi>p</mi><mo>&#x02212;</mo><msup><mi>p</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
-references = [0, 0, 1, 1]
-prediction_scores = [0.1, 0.4, 0.35, 0.8]
-rs.evaluate_roc_auc(references=references, prediction_scores=prediction_scores, max_fpr=0.5)
-```
+=== "Python"
 
-```r
-references <- c(0, 0, 1, 1)
-prediction_scores <- c(0.1, 0.4, 0.35, 0.8)
-rustscore::evaluate_roc_auc(references = references, prediction_scores = prediction_scores, max_fpr = 0.5)
-```
+    ```python
+    from rustscore import classification as rs
+
+    references = [0, 0, 1, 1]
+    prediction_scores = [0.1, 0.4, 0.35, 0.8]
+    rs.evaluate_roc_auc(references, prediction_scores, max_fpr=0.5)
+    ```
+
+=== "R"
+
+    ```r
+    references <- c(0, 0, 1, 1)
+    prediction_scores <- c(0.1, 0.4, 0.35, 0.8)
+    rustscore::evaluate_roc_auc(references, prediction_scores, max_fpr = 0.5)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -4502,23 +5210,27 @@ Expected result is `0.66666667`.
 
 Compute the fraction of correct classifications. Select binary, multiclass, or multilabel task. Provide num_classes or num_labels as required. The count-based reductions default to micro. Input shapes and numeric domains are always checked.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">y</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
-
 `torch_accuracy(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">y</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 0, 1]
-y_pred = [0, 0, 0, 0]
-rs.torch_accuracy(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=2)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 0, 1)
-y_pred <- c(0, 0, 0, 0)
-rustscore::torch_accuracy(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 2)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 0, 1]
+    y_pred = [0, 0, 0, 0]
+    rs.torch_accuracy(y_true, y_pred, task='multiclass', num_classes=2)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 0, 1)
+    y_pred <- c(0, 0, 0, 0)
+    rustscore::torch_accuracy(y_true, y_pred, task = "multiclass", num_classes = 2)
+    ```
 
 Expected result is `0.75`.
 
@@ -4526,23 +5238,27 @@ Expected result is `0.75`.
 
 Compute the harmonic mean of precision and recall. Select binary, multiclass, or multilabel task. Provide num_classes or num_labels as required. The count-based reductions default to micro. Input shapes and numeric domains are always checked.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mn>2</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
-
 `torch_f1_score(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mn>2</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.3, 0.8, 0.4, 0.9]
-rs.torch_f1_score(y_true=y_true, y_pred=y_pred, task='binary')
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.3, 0.8, 0.4, 0.9)
-rustscore::torch_f1_score(y_true = y_true, y_pred = y_pred, task = "binary")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.3, 0.8, 0.4, 0.9]
+    rs.torch_f1_score(y_true, y_pred, task='binary')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.3, 0.8, 0.4, 0.9)
+    rustscore::torch_f1_score(y_true, y_pred, task = "binary")
+    ```
 
 Expected result is `0.5`.
 
@@ -4550,23 +5266,27 @@ Expected result is `0.5`.
 
 Combine precision and recall using beta, default one. Select binary, multiclass, or multilabel task. Provide num_classes or num_labels as required. The count-based reductions default to micro. Input shapes and numeric domains are always checked.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mrow><mi>&#x003B2;</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
-
 `torch_fbeta_score(y_true, y_pred, *, task, beta=1, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mrow><mi>&#x003B2;</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><msup><mi>&#x003B2;</mi><mn>2</mn></msup><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.3, 0.8, 0.4, 0.9]
-rs.torch_fbeta_score(y_true=y_true, y_pred=y_pred, task='binary')
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.3, 0.8, 0.4, 0.9)
-rustscore::torch_fbeta_score(y_true = y_true, y_pred = y_pred, task = "binary")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.3, 0.8, 0.4, 0.9]
+    rs.torch_fbeta_score(y_true, y_pred, task='binary')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.3, 0.8, 0.4, 0.9)
+    rustscore::torch_fbeta_score(y_true, y_pred, task = "binary")
+    ```
 
 Expected result is `0.5`.
 
@@ -4574,23 +5294,27 @@ Expected result is `0.5`.
 
 Divide true positives by predicted positives. Select binary, multiclass, or multilabel task. Provide num_classes or num_labels as required. The count-based reductions default to micro. Input shapes and numeric domains are always checked.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></mfrac></mrow></math></div>
-
 `torch_precision(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.3, 0.8, 0.4, 0.9]
-rs.torch_precision(y_true=y_true, y_pred=y_pred, task='binary')
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.3, 0.8, 0.4, 0.9)
-rustscore::torch_precision(y_true = y_true, y_pred = y_pred, task = "binary")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.3, 0.8, 0.4, 0.9]
+    rs.torch_precision(y_true, y_pred, task='binary')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.3, 0.8, 0.4, 0.9)
+    rustscore::torch_precision(y_true, y_pred, task = "binary")
+    ```
 
 Expected result is `0.5`.
 
@@ -4598,23 +5322,27 @@ Expected result is `0.5`.
 
 Divide true positives by actual positives. Select binary, multiclass, or multilabel task. Provide num_classes or num_labels as required. The count-based reductions default to micro. Input shapes and numeric domains are always checked.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
-
 `torch_recall(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 0, 1]
-y_pred = [0, 0, 0, 0]
-rs.torch_recall(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=2)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 0, 1)
-y_pred <- c(0, 0, 0, 0)
-rustscore::torch_recall(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 2)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 0, 1]
+    y_pred = [0, 0, 0, 0]
+    rs.torch_recall(y_true, y_pred, task='multiclass', num_classes=2)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 0, 1)
+    y_pred <- c(0, 0, 0, 0)
+    rustscore::torch_recall(y_true, y_pred, task = "multiclass", num_classes = 2)
+    ```
 
 Expected result is `0.75`.
 
@@ -4622,23 +5350,27 @@ Expected result is `0.75`.
 
 Divide true negatives by actual negatives. Select binary, multiclass, or multilabel task. Provide num_classes or num_labels as required. The count-based reductions default to micro. Input shapes and numeric domains are always checked.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></mfrac></mrow></math></div>
-
 `torch_specificity(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 1, 1]
-y_pred = [0.3, 0.8, 0.4, 0.9]
-rs.torch_specificity(y_true=y_true, y_pred=y_pred, task='binary')
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1)
-y_pred <- c(0.3, 0.8, 0.4, 0.9)
-rustscore::torch_specificity(y_true = y_true, y_pred = y_pred, task = "binary")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1]
+    y_pred = [0.3, 0.8, 0.4, 0.9]
+    rs.torch_specificity(y_true, y_pred, task='binary')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1)
+    y_pred <- c(0.3, 0.8, 0.4, 0.9)
+    rustscore::torch_specificity(y_true, y_pred, task = "binary")
+    ```
 
 Expected result is `0.5`.
 
@@ -4646,23 +5378,27 @@ Expected result is `0.5`.
 
 Return the fraction of incorrect positions. Select binary, multiclass, or multilabel task. Provide num_classes or num_labels as required. The count-based reductions default to micro. Input shapes and numeric domains are always checked.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>H</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="double-struck">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02260;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `torch_hamming_distance(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='micro', multidim_average='global', top_k=1, ignore_index=None, validate_args=True)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>H</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="double-struck">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02260;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [0, 0, 0, 1]
-y_pred = [0, 0, 0, 0]
-rs.torch_hamming_distance(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=2)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 0, 1)
-y_pred <- c(0, 0, 0, 0)
-rustscore::torch_hamming_distance(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 2)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 0, 1]
+    y_pred = [0, 0, 0, 0]
+    rs.torch_hamming_distance(y_true, y_pred, task='multiclass', num_classes=2)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 0, 1)
+    y_pred <- c(0, 0, 0, 0)
+    rustscore::torch_hamming_distance(y_true, y_pred, task = "multiclass", num_classes = 2)
+    ```
 
 Expected result is `0.25`.
 
@@ -4670,23 +5406,27 @@ Expected result is `0.25`.
 
 Divide true positives by the union of true and predicted positives. Select binary, multiclass, or multilabel task. The default averaging is macro. Provide num_classes for multiclass or num_labels for multilabel. Input shapes and numeric domains are always checked.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
-
 `torch_jaccard_index(y_true, y_pred, *, task, threshold=0.5, num_classes=None, num_labels=None, average='macro', ignore_index=None, validate_args=True, zero_division=0)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 0, 0, 1]
-y_pred = [0, 0, 0, 0]
-rs.torch_jaccard_index(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=2)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 0, 1)
-y_pred <- c(0, 0, 0, 0)
-rustscore::torch_jaccard_index(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 2)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 0, 1]
+    y_pred = [0, 0, 0, 0]
+    rs.torch_jaccard_index(y_true, y_pred, task='multiclass', num_classes=2)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 0, 1)
+    y_pred <- c(0, 0, 0, 0)
+    rustscore::torch_jaccard_index(y_true, y_pred, task = "multiclass", num_classes = 2)
+    ```
 
 Expected result is `0.375`.
 
@@ -4694,23 +5434,27 @@ Expected result is `0.375`.
 
 A sample matches when every nonignored position agrees. Select multiclass or multilabel task and provide num_classes or num_labels. Input shapes and numeric domains are always checked.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">M</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="double-struck">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `torch_exact_match(y_true, y_pred, *, task, num_classes=None, num_labels=None, threshold=0.5, multidim_average='global', ignore_index=None, validate_args=True)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">M</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mn mathvariant="double-struck">1</mn></mrow><mo stretchy="false">&#x0007B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [[1, 0], [0, 1], [1, 1]]
-y_pred = [[1, 0], [1, 1], [1, 1]]
-rs.torch_exact_match(y_true=y_true, y_pred=y_pred, task='multilabel', num_labels=2)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(1, 0, 1, 1, 1, 1), nrow = 3, byrow = TRUE)
-rustscore::torch_exact_match(y_true = y_true, y_pred = y_pred, task = "multilabel", num_labels = 2)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [[1, 0], [0, 1], [1, 1]]
+    y_pred = [[1, 0], [1, 1], [1, 1]]
+    rs.torch_exact_match(y_true, y_pred, task='multilabel', num_labels=2)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 0, 0, 1, 1, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(1, 0, 1, 1, 1, 1), nrow = 3, byrow = TRUE)
+    rustscore::torch_exact_match(y_true, y_pred, task = "multilabel", num_labels = 2)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -4718,23 +5462,27 @@ Expected result is `0.66666667`.
 
 Average the positive part of one minus the signed margin. Use dense targets and floating scores of equal shape. If any retained score lies outside [0, 1], apply sigmoid. Set squared for squared hinge. Matching ignore_index targets are removed before logits are detected.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><msub><mi>p</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mi>q</mi></msup><mo>&#x0002C;</mo><mspace width="1em" /><mi>q</mi><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `binary_hinge_loss(y_true, y_pred, *, squared=False, ignore_index=None, validate_args=False)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><msub><mi>p</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mi>q</mi></msup><mo>&#x0002C;</mo><mspace width="1em" /><mi>q</mi><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [0, 0, 1, 1, 1]
-y_pred = [0.25, 0.25, 0.55, 0.75, 0.75]
-rs.binary_hinge_loss(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 0, 1, 1, 1)
-y_pred <- c(0.25, 0.25, 0.55, 0.75, 0.75)
-rustscore::binary_hinge_loss(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 0, 1, 1, 1]
+    y_pred = [0.25, 0.25, 0.55, 0.75, 0.75]
+    rs.binary_hinge_loss(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 0, 1, 1, 1)
+    y_pred <- c(0.25, 0.25, 0.55, 0.75, 0.75)
+    rustscore::binary_hinge_loss(y_true, y_pred)
+    ```
 
 Expected result is `0.69`.
 
@@ -4742,23 +5490,27 @@ Expected result is `0.69`.
 
 Use scores of shape (N, C, ...) and targets (N, ...). If any retained score lies outside [0, 1], apply softmax across classes. Crammer–Singer returns a scalar; one-vs-all returns one loss per class. Set squared for squared hinge. Matching ignore_index targets are removed before logits are detected.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">S</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><mo>&#x0002B;</mo><msub><mo>max</mo><mrow><mi>c</mi><mo>&#x02260;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>c</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mi>q</mi></msup></mrow></math></div>
-
 `multiclass_hinge_loss(y_true, y_pred, *, num_classes, squared=False, multiclass_mode='crammer-singer', ignore_index=None, validate_args=False)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">S</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><mo>&#x0002B;</mo><msub><mo>max</mo><mrow><mi>c</mi><mo>&#x02260;</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msub><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>c</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mi>q</mi></msup></mrow></math></div>
 
-y_true = [0, 1, 2, 0]
-y_pred = [[0.25, 0.2, 0.55], [0.55, 0.05, 0.4], [0.1, 0.3, 0.6], [0.9, 0.05, 0.05]]
-rs.multiclass_hinge_loss(y_true=y_true, y_pred=y_pred, num_classes=3, multiclass_mode='one-vs-all')
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 0)
-y_pred <- matrix(c(0.25, 0.2, 0.55, 0.55, 0.05, 0.4, 0.1, 0.3, 0.6, 0.9, 0.05, 0.05), nrow = 4, byrow = TRUE)
-rustscore::multiclass_hinge_loss(y_true = y_true, y_pred = y_pred, num_classes = 3, multiclass_mode = "one-vs-all")
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 0]
+    y_pred = [[0.25, 0.2, 0.55], [0.55, 0.05, 0.4], [0.1, 0.3, 0.6], [0.9, 0.05, 0.05]]
+    rs.multiclass_hinge_loss(y_true, y_pred, num_classes=3, multiclass_mode='one-vs-all')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 0)
+    y_pred <- matrix(c(0.25, 0.2, 0.55, 0.55, 0.05, 0.4, 0.1, 0.3, 0.6, 0.9, 0.05, 0.05), nrow = 4, byrow = TRUE)
+    rustscore::multiclass_hinge_loss(y_true, y_pred, num_classes = 3, multiclass_mode = "one-vs-all")
+    ```
 
 Expected result is `[0.875, 1.125, 1.1]`.
 
@@ -4766,22 +5518,26 @@ Expected result is `[0.875, 1.125, 1.1]`.
 
 Select binary or multiclass task and supply num_classes for multiclass. Scores outside [0, 1] are normalized with sigmoid or softmax. The multiclass mode controls scalar or per-class output. Set squared for squared hinge. Matching ignore_index targets are removed before logits are detected.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>m</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mi>q</mi></msup><mo>&#x0002C;</mo><mspace width="1em" /><mi>q</mi><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `torch_hinge_loss(y_true, y_pred, *, task, num_classes=None, squared=False, multiclass_mode='crammer-singer', ignore_index=None, validate_args=True)`
 
-```python
-from rustscore import classification as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>m</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mi>q</mi></msup><mo>&#x0002C;</mo><mspace width="1em" /><mi>q</mi><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [0, 1, 2, 0]
-y_pred = [[0.25, 0.2, 0.55], [0.55, 0.05, 0.4], [0.1, 0.3, 0.6], [0.9, 0.05, 0.05]]
-rs.torch_hinge_loss(y_true=y_true, y_pred=y_pred, task='multiclass', num_classes=3)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2, 0)
-y_pred <- matrix(c(0.25, 0.2, 0.55, 0.55, 0.05, 0.4, 0.1, 0.3, 0.6, 0.9, 0.05, 0.05), nrow = 4, byrow = TRUE)
-rustscore::torch_hinge_loss(y_true = y_true, y_pred = y_pred, task = "multiclass", num_classes = 3)
-```
+    ```python
+    from rustscore import classification as rs
+
+    y_true = [0, 1, 2, 0]
+    y_pred = [[0.25, 0.2, 0.55], [0.55, 0.05, 0.4], [0.1, 0.3, 0.6], [0.9, 0.05, 0.05]]
+    rs.torch_hinge_loss(y_true, y_pred, task='multiclass', num_classes=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2, 0)
+    y_pred <- matrix(c(0.25, 0.2, 0.55, 0.55, 0.05, 0.4, 0.1, 0.3, 0.6, 0.9, 0.05, 0.05), nrow = 4, byrow = TRUE)
+    rustscore::torch_hinge_loss(y_true, y_pred, task = "multiclass", num_classes = 3)
+    ```
 
 Expected result is `0.9125`.

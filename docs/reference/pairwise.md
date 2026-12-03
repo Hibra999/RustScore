@@ -8,23 +8,27 @@ Use `from rustscore import pairwise as rs` as shown below, or import a metric di
 
 Square root of the sum of squared coordinate differences. Set squared to return the sum.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt><mo>&#x0003D;</mo><mo>&#x02016;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>j</mi></msub><msub><mo>&#x02016;</mo><mn>2</mn></msub></mrow></math></div>
-
 `euclidean_distances(x, y=None, *, squared=False)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt><mo>&#x0003D;</mo><mo>&#x02016;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>j</mi></msub><msub><mo>&#x02016;</mo><mn>2</mn></msub></mrow></math></div>
 
-x = [[1, 0], [0, 1]]
-y = [[1, 0], [0, 2]]
-rs.euclidean_distances(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
-rustscore::euclidean_distances(x = x, y = y)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[1, 0], [0, 1]]
+    y = [[1, 0], [0, 2]]
+    rs.euclidean_distances(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
+    rustscore::euclidean_distances(x, y)
+    ```
 
 Expected result is `[[0, 2.236068], [1.4142136, 1]]`.
 
@@ -32,23 +36,27 @@ Expected result is `[[0, 2.236068], [1.4142136, 1]]`.
 
 Scale the squared distance on shared coordinates by total features divided by shared features.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtable><mtr><mtd columnalign="right"><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mi>d</mi></mrow><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo></mrow></mfrac><msub><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x02208;</mo><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="right"><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mi>k</mi><mi>:</mi><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mtext>&#x000A0;</mtext><mtext>both&#x000A0;observed</mtext><mo stretchy="false">&#x0007D;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">N</mi></mrow><mtext>&#x000A0;</mtext><mtext>if&#x000A0;</mtext><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02205;</mo><mo>&#x0002E;</mo></mtd></mtr></mtable></mrow></math></div>
-
 `nan_euclidean_distances(x, y=None, *, squared=False, missing_values=None)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtable><mtr><mtd columnalign="right"><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mi>d</mi></mrow><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo></mrow></mfrac><msub><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x02208;</mo><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="right"><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mi>k</mi><mi>:</mi><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mtext>&#x000A0;</mtext><mtext>both&#x000A0;observed</mtext><mo stretchy="false">&#x0007D;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">N</mi></mrow><mtext>&#x000A0;</mtext><mtext>if&#x000A0;</mtext><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02205;</mo><mo>&#x0002E;</mo></mtd></mtr></mtable></mrow></math></div>
 
-x = [[0, -99], [3, 4]]
-y = [[0, 2], [3, 4]]
-rs.nan_euclidean_distances(x=x, y=y, missing_values=-99)
-```
+=== "Python"
 
-```r
-x <- matrix(c(0, -99, 3, 4), nrow = 2, byrow = TRUE)
-y <- matrix(c(0, 2, 3, 4), nrow = 2, byrow = TRUE)
-rustscore::nan_euclidean_distances(x = x, y = y, missing_values = -99)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[0, -99], [3, 4]]
+    y = [[0, 2], [3, 4]]
+    rs.nan_euclidean_distances(x, y, missing_values=-99)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(0, -99, 3, 4), nrow = 2, byrow = TRUE)
+    y <- matrix(c(0, 2, 3, 4), nrow = 2, byrow = TRUE)
+    rustscore::nan_euclidean_distances(x, y, missing_values = -99)
+    ```
 
 Expected result is `[[0, 4.2426407], [3.6055513, 0]]`.
 
@@ -56,23 +64,27 @@ Expected result is `[[0, 4.2426407], [3.6055513, 0]]`.
 
 Haversine great-circle distance in radians. Each row is latitude and longitude in radians.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtable><mtr><mtd columnalign="right"><mi>D</mi></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mn>2</mn><mo /><mrow><mi>a</mi><mi>t</mi><mi>a</mi><mi>n</mi><mn>2</mn></mrow><mo stretchy="false">&#x00028;</mo><msqrt><mrow><mi>a</mi></mrow></msqrt><mo>&#x0002C;</mo><msqrt><mrow><mn>1</mn><mo>&#x02212;</mo><mi>a</mi></mrow></msqrt><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="right"><mi>a</mi></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><msub><mo>clip</mo><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msup><mi>sin</mi><mn>2</mn></msup><mfrac><mrow><msub><mi>&#x003D5;</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>&#x003D5;</mi><mn>1</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002B;</mo><mi>cos</mi><msub><mi>&#x003D5;</mi><mn>1</mn></msub><mi>cos</mi><msub><mi>&#x003D5;</mi><mn>2</mn></msub><msup><mi>sin</mi><mn>2</mn></msup><mfrac><mrow><msub><mi>&#x003BB;</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>&#x003BB;</mi><mn>1</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002E;</mo></mtd></mtr></mtable></mrow></math></div>
-
 `haversine_distances(x, y=None)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtable><mtr><mtd columnalign="right"><mi>D</mi></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mn>2</mn><mo /><mrow><mi>a</mi><mi>t</mi><mi>a</mi><mi>n</mi><mn>2</mn></mrow><mo stretchy="false">&#x00028;</mo><msqrt><mrow><mi>a</mi></mrow></msqrt><mo>&#x0002C;</mo><msqrt><mrow><mn>1</mn><mo>&#x02212;</mo><mi>a</mi></mrow></msqrt><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="right"><mi>a</mi></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><msub><mo>clip</mo><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msup><mi>sin</mi><mn>2</mn></msup><mfrac><mrow><msub><mi>&#x003D5;</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>&#x003D5;</mi><mn>1</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002B;</mo><mi>cos</mi><msub><mi>&#x003D5;</mi><mn>1</mn></msub><mi>cos</mi><msub><mi>&#x003D5;</mi><mn>2</mn></msub><msup><mi>sin</mi><mn>2</mn></msup><mfrac><mrow><msub><mi>&#x003BB;</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>&#x003BB;</mi><mn>1</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002E;</mo></mtd></mtr></mtable></mrow></math></div>
 
-x = [[0, 0], [0, 1.5707963267948966]]
-y = None
-rs.haversine_distances(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- matrix(c(0, 0, 0, 1.5707963267948966), nrow = 2, byrow = TRUE)
-y <- NULL
-rustscore::haversine_distances(x = x, y = y)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[0, 0], [0, 1.5707963267948966]]
+    y = None
+    rs.haversine_distances(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(0, 0, 0, 1.5707963267948966), nrow = 2, byrow = TRUE)
+    y <- NULL
+    rustscore::haversine_distances(x, y)
+    ```
 
 Expected result is `[[0, 1.5707963], [1.5707963, 0]]`.
 
@@ -80,23 +92,27 @@ Expected result is `[[0, 1.5707963], [1.5707963, 0]]`.
 
 Sum of absolute coordinate differences.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></munderover><mo stretchy="false">&#x0007C;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mo>&#x02016;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>j</mi></msub><msub><mo>&#x02016;</mo><mn>1</mn></msub></mrow></math></div>
-
 `manhattan_distances(x, y=None)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></munderover><mo stretchy="false">&#x0007C;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mo>&#x02016;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>j</mi></msub><msub><mo>&#x02016;</mo><mn>1</mn></msub></mrow></math></div>
 
-x = [[1, 0], [0, 1]]
-y = [[1, 0], [0, 2]]
-rs.manhattan_distances(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
-rustscore::manhattan_distances(x = x, y = y)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[1, 0], [0, 1]]
+    y = [[1, 0], [0, 2]]
+    rs.manhattan_distances(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
+    rustscore::manhattan_distances(x, y)
+    ```
 
 Expected result is `[[0, 3], [2, 1]]`.
 
@@ -104,23 +120,27 @@ Expected result is `[[0, 3], [2, 1]]`.
 
 Dot product divided by the product of the two row norms.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtable><mtr><mtd columnalign="right"><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mi>&#x027E8;</mi><msub><mover><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mover><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mi>&#x027E9;</mi><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="right"><mover><mrow><mi>v</mi></mrow><mo>&#x0005E;</mo></mover></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><mi>v</mi><mo>&#x0002F;</mo><mo>&#x02016;</mo><mi>v</mi><msub><mo>&#x02016;</mo><mn>2</mn></msub><mo>&#x0002C;</mo></mtd><mtd columnalign="left"><mo>&#x02016;</mo><mi>v</mi><msub><mo>&#x02016;</mo><mn>2</mn></msub><mo>&#x02265;</mo><mn>10</mn><msub><mi>&#x003B5;</mi><mrow><mn>64</mn></mrow></msub><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="left"><mi>v</mi><mo>&#x0002C;</mo></mtd><mtd columnalign="left"><mtext>otherwise</mtext><mo>&#x0002E;</mo></mtd></mtr></mtable></mrow></mtd></mtr></mtable></mrow></math></div>
-
 `cosine_similarity(x, y=None, *, dense_output=True)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtable><mtr><mtd columnalign="right"><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mi>&#x027E8;</mi><msub><mover><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mover><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mi>&#x027E9;</mi><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="right"><mover><mrow><mi>v</mi></mrow><mo>&#x0005E;</mo></mover></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><mi>v</mi><mo>&#x0002F;</mo><mo>&#x02016;</mo><mi>v</mi><msub><mo>&#x02016;</mo><mn>2</mn></msub><mo>&#x0002C;</mo></mtd><mtd columnalign="left"><mo>&#x02016;</mo><mi>v</mi><msub><mo>&#x02016;</mo><mn>2</mn></msub><mo>&#x02265;</mo><mn>10</mn><msub><mi>&#x003B5;</mi><mrow><mn>64</mn></mrow></msub><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="left"><mi>v</mi><mo>&#x0002C;</mo></mtd><mtd columnalign="left"><mtext>otherwise</mtext><mo>&#x0002E;</mo></mtd></mtr></mtable></mrow></mtd></mtr></mtable></mrow></math></div>
 
-x = [[1, 0], [0, 1]]
-y = None
-rs.cosine_similarity(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
-y <- NULL
-rustscore::cosine_similarity(x = x, y = y)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[1, 0], [0, 1]]
+    y = None
+    rs.cosine_similarity(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+    y <- NULL
+    rustscore::cosine_similarity(x, y)
+    ```
 
 Expected result is `[[1, 0], [0, 1]]`.
 
@@ -128,23 +148,27 @@ Expected result is `[[1, 0], [0, 1]]`.
 
 One minus cosine similarity.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtable><mtr><mtd columnalign="right"><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><msub><mo>clip</mo><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">]</mo></mrow></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mo /><mrow><mi>c</mi><mi>o</mi><mi>s</mi><mi>i</mi><mi>n</mi><mi>e</mi><mi>&#x0005F;</mi><mi>s</mi><mi>i</mi><mi>m</mi><mi>i</mi><mi>l</mi><mi>a</mi><mi>r</mi><mi>i</mi><mi>t</mi><mi>y</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="right"><msub><mi>D</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mn>0</mn><mspace width="1em" /><mtext>when&#x000A0;</mtext><mi>Y</mi><mtext>&#x000A0;is&#x000A0;omitted</mtext><mo>&#x0002E;</mo></mtd></mtr></mtable></mrow></math></div>
-
 `cosine_distances(x, y=None)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtable><mtr><mtd columnalign="right"><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><msub><mo>clip</mo><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">]</mo></mrow></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mo /><mrow><mi>c</mi><mi>o</mi><mi>s</mi><mi>i</mi><mi>n</mi><mi>e</mi><mi>&#x0005F;</mi><mi>s</mi><mi>i</mi><mi>m</mi><mi>i</mi><mi>l</mi><mi>a</mi><mi>r</mi><mi>i</mi><mi>t</mi><mi>y</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="right"><msub><mi>D</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mn>0</mn><mspace width="1em" /><mtext>when&#x000A0;</mtext><mi>Y</mi><mtext>&#x000A0;is&#x000A0;omitted</mtext><mo>&#x0002E;</mo></mtd></mtr></mtable></mrow></math></div>
 
-x = [[1, 0], [0, 1]]
-y = [[1, 0], [0, 2]]
-rs.cosine_distances(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
-rustscore::cosine_distances(x = x, y = y)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[1, 0], [0, 1]]
+    y = [[1, 0], [0, 2]]
+    rs.cosine_distances(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
+    rustscore::cosine_distances(x, y)
+    ```
 
 Expected result is `[[0, 1], [1, 0]]`.
 
@@ -152,23 +176,27 @@ Expected result is `[[0, 1], [1, 0]]`.
 
 Dot product for every pair of rows.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>&#x027E8;</mi><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mi>&#x027E9;</mi><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></munderover><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub></mrow></math></div>
-
 `linear_kernel(x, y=None, *, dense_output=True)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>&#x027E8;</mi><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mi>&#x027E9;</mi><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></munderover><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub></mrow></math></div>
 
-x = [[1, 0], [0, 1]]
-y = [[1, 0], [0, 2]]
-rs.linear_kernel(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
-rustscore::linear_kernel(x = x, y = y)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[1, 0], [0, 1]]
+    y = [[1, 0], [0, 2]]
+    rs.linear_kernel(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
+    rustscore::linear_kernel(x, y)
+    ```
 
 Expected result is `[[1, 0], [0, 2]]`.
 
@@ -176,25 +204,29 @@ Expected result is `[[1, 0], [0, 2]]`.
 
 (gamma × dot product + coef0) raised to degree. Gamma defaults to one divided by feature count.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtable><mtr><mtd columnalign="right"><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003B3;</mi><mi>&#x027E8;</mi><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mi>&#x027E9;</mi><mo>&#x0002B;</mo><msub><mi>c</mi><mn>0</mn></msub><msup><mo stretchy="false">&#x00029;</mo><mi>p</mi></msup><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="right"><mo stretchy="false">&#x00028;</mo><mi>&#x003B3;</mi><mo>&#x0002C;</mo><msub><mi>c</mi><mn>0</mn></msub><mo>&#x0002C;</mo><mi>p</mi><msub><mo stretchy="false">&#x00029;</mo><mrow><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>d</mi><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mtd></mtr></mtable></mrow></math></div>
-
 `polynomial_kernel(x, y=None, *, degree=3, gamma=None, coef0=1)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtable><mtr><mtd columnalign="right"><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003B3;</mi><mi>&#x027E8;</mi><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mi>&#x027E9;</mi><mo>&#x0002B;</mo><msub><mi>c</mi><mn>0</mn></msub><msup><mo stretchy="false">&#x00029;</mo><mi>p</mi></msup><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="right"><mo stretchy="false">&#x00028;</mo><mi>&#x003B3;</mi><mo>&#x0002C;</mo><msub><mi>c</mi><mn>0</mn></msub><mo>&#x0002C;</mo><mi>p</mi><msub><mo stretchy="false">&#x00029;</mo><mrow><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>d</mi><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mtd></mtr></mtable></mrow></math></div>
 
 Aliases include `poly_kernel`.
 
-```python
-from rustscore import pairwise as rs
+=== "Python"
 
-x = [[1, 0], [0, 1]]
-y = [[1, 0], [0, 2]]
-rs.polynomial_kernel(x=x, y=y)
-```
+    ```python
+    from rustscore import pairwise as rs
 
-```r
-x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
-rustscore::polynomial_kernel(x = x, y = y)
-```
+    x = [[1, 0], [0, 1]]
+    y = [[1, 0], [0, 2]]
+    rs.polynomial_kernel(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
+    rustscore::polynomial_kernel(x, y)
+    ```
 
 Expected result is `[[3.375, 1], [1, 8]]`.
 
@@ -202,23 +234,27 @@ Expected result is `[[3.375, 1], [1, 8]]`.
 
 Hyperbolic tangent of gamma × dot product + coef0.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>tanh</mi><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>&#x003B3;</mi><mi>&#x027E8;</mi><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mi>&#x027E9;</mi><mo>&#x0002B;</mo><msub><mi>c</mi><mn>0</mn></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><mi>&#x003B3;</mi><mo>&#x0002C;</mo><msub><mi>c</mi><mn>0</mn></msub><msub><mo stretchy="false">&#x00029;</mo><mrow><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>d</mi><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `sigmoid_kernel(x, y=None, *, gamma=None, coef0=1)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>tanh</mi><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>&#x003B3;</mi><mi>&#x027E8;</mi><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mi>&#x027E9;</mi><mo>&#x0002B;</mo><msub><mi>c</mi><mn>0</mn></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><mi>&#x003B3;</mi><mo>&#x0002C;</mo><msub><mi>c</mi><mn>0</mn></msub><msub><mo stretchy="false">&#x00029;</mo><mrow><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>d</mi><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-x = [[1, 0], [0, 1]]
-y = [[1, 0], [0, 2]]
-rs.sigmoid_kernel(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
-rustscore::sigmoid_kernel(x = x, y = y)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[1, 0], [0, 1]]
+    y = [[1, 0], [0, 2]]
+    rs.sigmoid_kernel(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
+    rustscore::sigmoid_kernel(x, y)
+    ```
 
 Expected result is `[[0.90514825, 0.76159416], [0.76159416, 0.96402758]]`.
 
@@ -226,23 +262,27 @@ Expected result is `[[0.90514825, 0.76159416], [0.76159416, 0.96402758]]`.
 
 Exponential of negative gamma times squared Euclidean distance.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>exp</mi><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>&#x02212;</mo><mi>&#x003B3;</mi><mo>&#x02016;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>j</mi></msub><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>d</mi><mtext>&#x000A0;</mtext><mtext>by&#x000A0;default</mtext></mrow></math></div>
-
 `rbf_kernel(x, y=None, *, gamma=None)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>exp</mi><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>&#x02212;</mo><mi>&#x003B3;</mi><mo>&#x02016;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>j</mi></msub><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>d</mi><mtext>&#x000A0;</mtext><mtext>by&#x000A0;default</mtext></mrow></math></div>
 
-x = [[1, 0], [0, 1]]
-y = [[1, 0], [0, 2]]
-rs.rbf_kernel(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
-rustscore::rbf_kernel(x = x, y = y)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[1, 0], [0, 1]]
+    y = [[1, 0], [0, 2]]
+    rs.rbf_kernel(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
+    rustscore::rbf_kernel(x, y)
+    ```
 
 Expected result is `[[1, 0.082084999], [0.36787944, 0.60653066]]`.
 
@@ -250,23 +290,27 @@ Expected result is `[[1, 0.082084999], [0.36787944, 0.60653066]]`.
 
 Exponential of negative gamma times Manhattan distance.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>exp</mi><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>&#x02212;</mo><mi>&#x003B3;</mi><mo>&#x02016;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>j</mi></msub><msub><mo>&#x02016;</mo><mn>1</mn></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>d</mi><mtext>&#x000A0;</mtext><mtext>by&#x000A0;default</mtext></mrow></math></div>
-
 `laplacian_kernel(x, y=None, *, gamma=None)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>exp</mi><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>&#x02212;</mo><mi>&#x003B3;</mi><mo>&#x02016;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>j</mi></msub><msub><mo>&#x02016;</mo><mn>1</mn></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>d</mi><mtext>&#x000A0;</mtext><mtext>by&#x000A0;default</mtext></mrow></math></div>
 
-x = [[1, 0], [0, 1]]
-y = [[1, 0], [0, 2]]
-rs.laplacian_kernel(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
-rustscore::laplacian_kernel(x = x, y = y)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[1, 0], [0, 1]]
+    y = [[1, 0], [0, 2]]
+    rs.laplacian_kernel(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
+    rustscore::laplacian_kernel(x, y)
+    ```
 
 Expected result is `[[1, 0.22313016], [0.36787944, 0.60653066]]`.
 
@@ -274,23 +318,27 @@ Expected result is `[[1, 0.22313016], [0.36787944, 0.60653066]]`.
 
 Negative sum of squared coordinate differences divided by coordinate sums for nonnegative features.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><munder><mo>&#x02211;</mo><mrow><mi>k</mi><mi>:</mi><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></munder><mfrac><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub></mrow></mfrac></mrow></math></div>
-
 `additive_chi2_kernel(x, y=None)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><munder><mo>&#x02211;</mo><mrow><mi>k</mi><mi>:</mi><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></munder><mfrac><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub></mrow></mfrac></mrow></math></div>
 
-x = [[1, 0], [0, 1]]
-y = [[1, 0], [0, 2]]
-rs.additive_chi2_kernel(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
-rustscore::additive_chi2_kernel(x = x, y = y)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[1, 0], [0, 1]]
+    y = [[1, 0], [0, 2]]
+    rs.additive_chi2_kernel(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
+    rustscore::additive_chi2_kernel(x, y)
+    ```
 
 Expected result is `[[0, -3], [-2, -0.33333333]]`.
 
@@ -298,23 +346,27 @@ Expected result is `[[0, -3], [-2, -0.33333333]]`.
 
 Exponential of gamma times the additive chi-square kernel.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>exp</mi><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>&#x02212;</mo><mi>&#x003B3;</mi><msub><mo>&#x02211;</mo><mrow><mi>k</mi><mi>:</mi><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></msub><mfrac><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn><mtext>&#x000A0;</mtext><mtext>by&#x000A0;default</mtext></mrow></math></div>
-
 `chi2_kernel(x, y=None, *, gamma=1)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>exp</mi><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>&#x02212;</mo><mi>&#x003B3;</mi><msub><mo>&#x02211;</mo><mrow><mi>k</mi><mi>:</mi><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></msub><mfrac><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn><mtext>&#x000A0;</mtext><mtext>by&#x000A0;default</mtext></mrow></math></div>
 
-x = [[1, 0], [0, 1]]
-y = [[1, 0], [0, 2]]
-rs.chi2_kernel(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
-rustscore::chi2_kernel(x = x, y = y)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[1, 0], [0, 1]]
+    y = [[1, 0], [0, 2]]
+    rs.chi2_kernel(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
+    rustscore::chi2_kernel(x, y)
+    ```
 
 Expected result is `[[1, 0.049787068], [0.13533528, 0.71653131]]`.
 
@@ -322,23 +374,27 @@ Expected result is `[[1, 0.049787068], [0.13533528, 0.71653131]]`.
 
 One Euclidean distance per row pair, with rows matched by position.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt><mo>&#x0003D;</mo><mo>&#x02016;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><msub><mo>&#x02016;</mo><mn>2</mn></msub></mrow></math></div>
-
 `paired_euclidean_distances(x, y)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt><mo>&#x0003D;</mo><mo>&#x02016;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><msub><mo>&#x02016;</mo><mn>2</mn></msub></mrow></math></div>
 
-x = [[1, 0], [0, 1]]
-y = [[1, 0], [0, 2]]
-rs.paired_euclidean_distances(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
-rustscore::paired_euclidean_distances(x = x, y = y)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[1, 0], [0, 1]]
+    y = [[1, 0], [0, 2]]
+    rs.paired_euclidean_distances(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
+    rustscore::paired_euclidean_distances(x, y)
+    ```
 
 Expected result is `[0, 1]`.
 
@@ -346,23 +402,27 @@ Expected result is `[0, 1]`.
 
 One sum of absolute differences per matching row pair.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></munderover><mo stretchy="false">&#x0007C;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mo>&#x02016;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><msub><mo>&#x02016;</mo><mn>1</mn></msub></mrow></math></div>
-
 `paired_manhattan_distances(x, y)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></munderover><mo stretchy="false">&#x0007C;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mo>&#x02016;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><msub><mo>&#x02016;</mo><mn>1</mn></msub></mrow></math></div>
 
-x = [[1, 0], [0, 1]]
-y = [[1, 0], [0, 2]]
-rs.paired_manhattan_distances(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
-rustscore::paired_manhattan_distances(x = x, y = y)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[1, 0], [0, 1]]
+    y = [[1, 0], [0, 2]]
+    rs.paired_manhattan_distances(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
+    rustscore::paired_manhattan_distances(x, y)
+    ```
 
 Expected result is `[0, 1]`.
 
@@ -370,23 +430,27 @@ Expected result is `[0, 1]`.
 
 Half the squared Euclidean distance between pairs of normalized rows.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtable><mtr><mtd columnalign="right"><msub><mi>D</mi><mi>i</mi></msub></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>&#x02016;</mo><msub><mover><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="right"><mover><mrow><mi>v</mi></mrow><mo>&#x0005E;</mo></mover></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><mi>v</mi><mo>&#x0002F;</mo><mo>&#x02016;</mo><mi>v</mi><msub><mo>&#x02016;</mo><mn>2</mn></msub><mo>&#x0002C;</mo></mtd><mtd columnalign="left"><mo>&#x02016;</mo><mi>v</mi><msub><mo>&#x02016;</mo><mn>2</mn></msub><mo>&#x02265;</mo><mn>10</mn><msub><mi>&#x003B5;</mi><mrow><mn>64</mn></mrow></msub><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="left"><mi>v</mi><mo>&#x0002C;</mo></mtd><mtd columnalign="left"><mtext>otherwise</mtext><mo>&#x0002E;</mo></mtd></mtr></mtable></mrow></mtd></mtr></mtable></mrow></math></div>
-
 `paired_cosine_distances(x, y)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtable><mtr><mtd columnalign="right"><msub><mi>D</mi><mi>i</mi></msub></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>&#x02016;</mo><msub><mover><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="right"><mover><mrow><mi>v</mi></mrow><mo>&#x0005E;</mo></mover></mtd><mtd columnalign="left"><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><mi>v</mi><mo>&#x0002F;</mo><mo>&#x02016;</mo><mi>v</mi><msub><mo>&#x02016;</mo><mn>2</mn></msub><mo>&#x0002C;</mo></mtd><mtd columnalign="left"><mo>&#x02016;</mo><mi>v</mi><msub><mo>&#x02016;</mo><mn>2</mn></msub><mo>&#x02265;</mo><mn>10</mn><msub><mi>&#x003B5;</mi><mrow><mn>64</mn></mrow></msub><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="left"><mi>v</mi><mo>&#x0002C;</mo></mtd><mtd columnalign="left"><mtext>otherwise</mtext><mo>&#x0002E;</mo></mtd></mtr></mtable></mrow></mtd></mtr></mtable></mrow></math></div>
 
-x = [[1, 0], [0, 1]]
-y = [[1, 0], [0, 2]]
-rs.paired_cosine_distances(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
-rustscore::paired_cosine_distances(x = x, y = y)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[1, 0], [0, 1]]
+    y = [[1, 0], [0, 2]]
+    rs.paired_cosine_distances(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(1, 0, 0, 1), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 0, 0, 2), nrow = 2, byrow = TRUE)
+    rustscore::paired_cosine_distances(x, y)
+    ```
 
 Expected result is `[0, 0]`.
 
@@ -394,23 +458,27 @@ Expected result is `[0, 0]`.
 
 Take the dot product of L2-normalized rows. Zero-norm rows yield NaN unless the entry is masked by zero_diagonal. Omit y to compare x with itself. By default the diagonal is set to zero only when y is omitted. Set reduction to sum or mean to aggregate along columns.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>s</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>d</mi></msub><msub><mi>x</mi><mi>d</mi></msub><msub><mi>y</mi><mi>d</mi></msub></mrow><mrow><msqrt><mrow><msub><mo>&#x02211;</mo><mi>d</mi></msub><msubsup><mi>x</mi><mi>d</mi><mn>2</mn></msubsup></mrow></msqrt><msqrt><mrow><msub><mo>&#x02211;</mo><mi>d</mi></msub><msubsup><mi>y</mi><mi>d</mi><mn>2</mn></msubsup></mrow></msqrt></mrow></mfrac></mrow></math></div>
-
 `pairwise_cosine_similarity(x, y=None, *, reduction=None, zero_diagonal=None)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>s</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>d</mi></msub><msub><mi>x</mi><mi>d</mi></msub><msub><mi>y</mi><mi>d</mi></msub></mrow><mrow><msqrt><mrow><msub><mo>&#x02211;</mo><mi>d</mi></msub><msubsup><mi>x</mi><mi>d</mi><mn>2</mn></msubsup></mrow></msqrt><msqrt><mrow><msub><mo>&#x02211;</mo><mi>d</mi></msub><msubsup><mi>y</mi><mi>d</mi><mn>2</mn></msubsup></mrow></msqrt></mrow></mfrac></mrow></math></div>
 
-x = [[0, 1], [1, 0]]
-y = [[3, 4], [4, 3], [0, 2]]
-rs.pairwise_cosine_similarity(x=x, y=y, reduction='sum')
-```
+=== "Python"
 
-```r
-x <- matrix(c(0, 1, 1, 0), nrow = 2, byrow = TRUE)
-y <- matrix(c(3, 4, 4, 3, 0, 2), nrow = 3, byrow = TRUE)
-rustscore::pairwise_cosine_similarity(x = x, y = y, reduction = "sum")
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[0, 1], [1, 0]]
+    y = [[3, 4], [4, 3], [0, 2]]
+    rs.pairwise_cosine_similarity(x, y, reduction='sum')
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(0, 1, 1, 0), nrow = 2, byrow = TRUE)
+    y <- matrix(c(3, 4, 4, 3, 0, 2), nrow = 3, byrow = TRUE)
+    rustscore::pairwise_cosine_similarity(x, y, reduction = "sum")
+    ```
 
 Expected result is `[2.4, 1.4]`.
 
@@ -418,23 +486,27 @@ Expected result is `[2.4, 1.4]`.
 
 Calculate the L2 norm of each difference between input rows. Omit y to compare x with itself. By default the diagonal is set to zero only when y is omitted. Set reduction to sum or mean to aggregate along columns.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msqrt><mrow><msub><mo>&#x02211;</mo><mi>d</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>d</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>d</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
-
 `pairwise_euclidean_distance(x, y=None, *, reduction=None, zero_diagonal=None)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msqrt><mrow><msub><mo>&#x02211;</mo><mi>d</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>d</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>d</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
 
-x = [[0, 0], [3, 4]]
-y = None
-rs.pairwise_euclidean_distance(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- matrix(c(0, 0, 3, 4), nrow = 2, byrow = TRUE)
-y <- NULL
-rustscore::pairwise_euclidean_distance(x = x, y = y)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[0, 0], [3, 4]]
+    y = None
+    rs.pairwise_euclidean_distance(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(0, 0, 3, 4), nrow = 2, byrow = TRUE)
+    y <- NULL
+    rustscore::pairwise_euclidean_distance(x, y)
+    ```
 
 Expected result is `[[0, 5], [5, 0]]`.
 
@@ -442,23 +514,27 @@ Expected result is `[[0, 5], [5, 0]]`.
 
 Take the dot product of each pair of rows. Omit y to compare x with itself. By default the diagonal is set to zero only when y is omitted. Set reduction to sum or mean to aggregate along columns.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>s</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>d</mi></munder><msub><mi>x</mi><mi>d</mi></msub><msub><mi>y</mi><mi>d</mi></msub></mrow></math></div>
-
 `pairwise_linear_similarity(x, y=None, *, reduction=None, zero_diagonal=None)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>s</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>d</mi></munder><msub><mi>x</mi><mi>d</mi></msub><msub><mi>y</mi><mi>d</mi></msub></mrow></math></div>
 
-x = [[1], [2]]
-y = [[3], [4], [5]]
-rs.pairwise_linear_similarity(x=x, y=y, zero_diagonal=True, reduction='sum')
-```
+=== "Python"
 
-```r
-x <- matrix(c(1, 2), nrow = 2, byrow = TRUE)
-y <- matrix(c(3, 4, 5), nrow = 3, byrow = TRUE)
-rustscore::pairwise_linear_similarity(x = x, y = y, zero_diagonal = TRUE, reduction = "sum")
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[1], [2]]
+    y = [[3], [4], [5]]
+    rs.pairwise_linear_similarity(x, y, zero_diagonal=True, reduction='sum')
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(1, 2), nrow = 2, byrow = TRUE)
+    y <- matrix(c(3, 4, 5), nrow = 3, byrow = TRUE)
+    rustscore::pairwise_linear_similarity(x, y, zero_diagonal = TRUE, reduction = "sum")
+    ```
 
 Expected result is `[9, 16]`.
 
@@ -466,23 +542,27 @@ Expected result is `[9, 16]`.
 
 Sum the absolute coordinate differences for each pair of rows. Omit y to compare x with itself. By default the diagonal is set to zero only when y is omitted. Set reduction to sum or mean to aggregate along columns.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>d</mi></munder><mo>&#x0007C;</mo><msub><mi>x</mi><mi>d</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>d</mi></msub><mo>&#x0007C;</mo></mrow></math></div>
-
 `pairwise_manhattan_distance(x, y=None, *, reduction=None, zero_diagonal=None)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>d</mi></munder><mo>&#x0007C;</mo><msub><mi>x</mi><mi>d</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>d</mi></msub><mo>&#x0007C;</mo></mrow></math></div>
 
-x = [[0, 0], [3, 4]]
-y = [[0, 1], [1, 0], [1, 1]]
-rs.pairwise_manhattan_distance(x=x, y=y, reduction='mean')
-```
+=== "Python"
 
-```r
-x <- matrix(c(0, 0, 3, 4), nrow = 2, byrow = TRUE)
-y <- matrix(c(0, 1, 1, 0, 1, 1), nrow = 3, byrow = TRUE)
-rustscore::pairwise_manhattan_distance(x = x, y = y, reduction = "mean")
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[0, 0], [3, 4]]
+    y = [[0, 1], [1, 0], [1, 1]]
+    rs.pairwise_manhattan_distance(x, y, reduction='mean')
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(0, 0, 3, 4), nrow = 2, byrow = TRUE)
+    y <- matrix(c(0, 1, 1, 0, 1, 1), nrow = 3, byrow = TRUE)
+    rustscore::pairwise_manhattan_distance(x, y, reduction = "mean")
+    ```
 
 Expected result is `[1.3333333, 5.6666667]`.
 
@@ -490,23 +570,27 @@ Expected result is `[1.3333333, 5.6666667]`.
 
 Take the Lp norm of each pair of row differences. The exponent must be finite and at least 1. Omit y to compare x with itself. By default the diagonal is set to zero only when y is omitted. Set reduction to sum or mean to aggregate along columns.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mo>&#x02211;</mo><mi>d</mi></msub><mo>&#x0007C;</mo><msub><mi>x</mi><mi>d</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>d</mi></msub><msup><mo>&#x0007C;</mo><mi>p</mi></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>p</mi></mrow></msup></mrow></math></div>
-
 `pairwise_minkowski_distance(x, y=None, *, exponent=2, reduction=None, zero_diagonal=None)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mo>&#x02211;</mo><mi>d</mi></msub><mo>&#x0007C;</mo><msub><mi>x</mi><mi>d</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>d</mi></msub><msup><mo>&#x0007C;</mo><mi>p</mi></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>p</mi></mrow></msup></mrow></math></div>
 
-x = [[-1, 2], [0, 0]]
-y = [[1, 1], [0, 1]]
-rs.pairwise_minkowski_distance(x=x, y=y, exponent=3)
-```
+=== "Python"
 
-```r
-x <- matrix(c(-1, 2, 0, 0), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 1, 0, 1), nrow = 2, byrow = TRUE)
-rustscore::pairwise_minkowski_distance(x = x, y = y, exponent = 3)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[-1, 2], [0, 0]]
+    y = [[1, 1], [0, 1]]
+    rs.pairwise_minkowski_distance(x, y, exponent=3)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(-1, 2, 0, 0), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 1, 0, 1), nrow = 2, byrow = TRUE)
+    rustscore::pairwise_minkowski_distance(x, y, exponent = 3)
+    ```
 
 Expected result is `[[2.0800838, 1.259921], [1.259921, 1]]`.
 
@@ -514,23 +598,27 @@ Expected result is `[[2.0800838, 1.259921], [1.259921, 1]]`.
 
 Compute a distance for each pair of rows. Omit y for self-comparisons. A precomputed input must be a nonnegative matrix with one column per candidate. Dense float64 distances for euclidean/l2, sqeuclidean, manhattan/cityblock/l1, cosine, haversine, nan_euclidean, minkowski, chebyshev, hamming, and canberra. Supply squared, missing_values, or p directly where applicable.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `pairwise_distances(x, y=None, *, metric='euclidean', squared=None, missing_values=None, p=None)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-x = [[0, 0], [3, 4]]
-y = [[0, 4], [6, 8]]
-rs.pairwise_distances(x=x, y=y, metric='chebyshev')
-```
+=== "Python"
 
-```r
-x <- matrix(c(0, 0, 3, 4), nrow = 2, byrow = TRUE)
-y <- matrix(c(0, 4, 6, 8), nrow = 2, byrow = TRUE)
-rustscore::pairwise_distances(x = x, y = y, metric = "chebyshev")
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[0, 0], [3, 4]]
+    y = [[0, 4], [6, 8]]
+    rs.pairwise_distances(x, y, metric='chebyshev')
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(0, 0, 3, 4), nrow = 2, byrow = TRUE)
+    y <- matrix(c(0, 4, 6, 8), nrow = 2, byrow = TRUE)
+    rustscore::pairwise_distances(x, y, metric = "chebyshev")
+    ```
 
 Expected result is `[[4, 8], [3, 4]]`.
 
@@ -538,23 +626,27 @@ Expected result is `[[4, 8], [3, 4]]`.
 
 Compute a kernel value for each pair of rows. Supports linear, polynomial/poly, sigmoid, rbf, laplacian, cosine, additive_chi2, chi2, and precomputed. Omit y for self-comparisons. Set filter_params to ignore parameters the selected kernel does not accept. gamma, degree, and coef0 accept finite numbers.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `pairwise_kernels(x, y=None, *, metric='linear', filter_params=False, gamma=None, degree=None, coef0=None, dense_output=None)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-x = [[0], [2]]
-y = [[1], [4]]
-rs.pairwise_kernels(x=x, y=y, metric='rbf', gamma=0.5)
-```
+=== "Python"
 
-```r
-x <- matrix(c(0, 2), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 4), nrow = 2, byrow = TRUE)
-rustscore::pairwise_kernels(x = x, y = y, metric = "rbf", gamma = 0.5)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[0], [2]]
+    y = [[1], [4]]
+    rs.pairwise_kernels(x, y, metric='rbf', gamma=0.5)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(0, 2), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 4), nrow = 2, byrow = TRUE)
+    rustscore::pairwise_kernels(x, y, metric = "rbf", gamma = 0.5)
+    ```
 
 Expected result is `[[0.60653066, 0.00033546263], [0.60653066, 0.13533528]]`.
 
@@ -562,23 +654,27 @@ Expected result is `[[0.60653066, 0.00033546263], [0.60653066, 0.13533528]]`.
 
 Compute one distance per pair of corresponding rows using euclidean/l2, manhattan/cityblock/l1, or cosine. Paired cosine uses half the squared Euclidean distance between normalized rows.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `paired_distances(x, y, *, metric='euclidean')`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-x = [[0, 0], [1, 1]]
-y = [[1, 0], [1, -1]]
-rs.paired_distances(x=x, y=y, metric='cosine')
-```
+=== "Python"
 
-```r
-x <- matrix(c(0, 0, 1, 1), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 0, 1, -1), nrow = 2, byrow = TRUE)
-rustscore::paired_distances(x = x, y = y, metric = "cosine")
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[0, 0], [1, 1]]
+    y = [[1, 0], [1, -1]]
+    rs.paired_distances(x, y, metric='cosine')
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(0, 0, 1, 1), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 0, 1, -1), nrow = 2, byrow = TRUE)
+    rustscore::paired_distances(x, y, metric = "cosine")
+    ```
 
 Expected result is `[0.5, 1]`.
 
@@ -586,23 +682,27 @@ Expected result is `[0.5, 1]`.
 
 Use axis 1 to search y for each x row, or axis 0 to search x for each y row. Indices are zero-based. Dense float64 distances for euclidean/l2, sqeuclidean, manhattan/cityblock/l1, cosine, haversine, nan_euclidean, minkowski, chebyshev, hamming, and canberra. Supply squared, missing_values, or p directly where applicable.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>j</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mo /><mo>&#x0002A;</mo><msub><mrow><mi>a</mi><mi>r</mi><mi>g</mi><mspace width="0.167em" /><mi>m</mi><mi>i</mi><mi>n</mi></mrow><mrow><mi>j</mi></mrow></msub><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `pairwise_distances_argmin(x, y, *, axis=1, metric='euclidean', squared=None, missing_values=None, p=None)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>j</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mo /><mo>&#x0002A;</mo><msub><mrow><mi>a</mi><mi>r</mi><mi>g</mi><mspace width="0.167em" /><mi>m</mi><mi>i</mi><mi>n</mi></mrow><mrow><mi>j</mi></mrow></msub><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-x = [[0], [7]]
-y = [[1], [3], [6]]
-rs.pairwise_distances_argmin(x=x, y=y)
-```
+=== "Python"
 
-```r
-x <- matrix(c(0, 7), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 3, 6), nrow = 3, byrow = TRUE)
-rustscore::pairwise_distances_argmin(x = x, y = y)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[0], [7]]
+    y = [[1], [3], [6]]
+    rs.pairwise_distances_argmin(x, y)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(0, 7), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 3, 6), nrow = 3, byrow = TRUE)
+    rustscore::pairwise_distances_argmin(x, y)
+    ```
 
 Expected result is `[0, 2]`.
 
@@ -610,22 +710,26 @@ Expected result is `[0, 2]`.
 
 Use axis 1 to search y for each x row, or axis 0 to search x for each y row. Indices are zero-based. Dense float64 distances for euclidean/l2, sqeuclidean, manhattan/cityblock/l1, cosine, haversine, nan_euclidean, minkowski, chebyshev, hamming, and canberra. Supply squared, missing_values, or p directly where applicable. Return two vectors in a list, indices followed by minimum distances.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>j</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>m</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo /><mo>&#x0002A;</mo><msub><mrow><mi>a</mi><mi>r</mi><mi>g</mi><mspace width="0.167em" /><mi>m</mi><mi>i</mi><mi>n</mi></mrow><mrow><mi>j</mi></mrow></msub><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mo>min</mo><mi>j</mi></msub><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-
 `pairwise_distances_argmin_min(x, y, *, axis=1, metric='euclidean', squared=None, missing_values=None, p=None)`
 
-```python
-from rustscore import pairwise as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>j</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>m</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo /><mo>&#x0002A;</mo><msub><mrow><mi>a</mi><mi>r</mi><mi>g</mi><mspace width="0.167em" /><mi>m</mi><mi>i</mi><mi>n</mi></mrow><mrow><mi>j</mi></mrow></msub><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mo>min</mo><mi>j</mi></msub><mi>d</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
-x = [[0], [2]]
-y = [[1], [3], [6]]
-rs.pairwise_distances_argmin_min(x=x, y=y, axis=0)
-```
+=== "Python"
 
-```r
-x <- matrix(c(0, 2), nrow = 2, byrow = TRUE)
-y <- matrix(c(1, 3, 6), nrow = 3, byrow = TRUE)
-rustscore::pairwise_distances_argmin_min(x = x, y = y, axis = 0)
-```
+    ```python
+    from rustscore import pairwise as rs
+
+    x = [[0], [2]]
+    y = [[1], [3], [6]]
+    rs.pairwise_distances_argmin_min(x, y, axis=0)
+    ```
+
+=== "R"
+
+    ```r
+    x <- matrix(c(0, 2), nrow = 2, byrow = TRUE)
+    y <- matrix(c(1, 3, 6), nrow = 3, byrow = TRUE)
+    rustscore::pairwise_distances_argmin_min(x, y, axis = 0)
+    ```
 
 Expected result is `[[0, 1, 1], [1, 1, 4]]`.

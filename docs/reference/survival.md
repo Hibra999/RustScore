@@ -10,27 +10,31 @@ Each y_true row contains the observed time and an event indicator. An indicator 
 
 At each evaluation time, compare predicted survival with observed survival using inverse censoring weights. Case weights a are optional.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">S</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msub><mi>a</mi><mi>i</mi></msub><msub><mi>W</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><mn mathvariant="bold">1</mn><mo stretchy="false">&#x0007B;</mo><msub><mi>T</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mi>t</mi><mo stretchy="false">&#x0007D;</mo><mo>&#x02212;</mo><msub><mover><mi>S</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo><mn>2</mn></msup></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msub><mi>a</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
-
 `brier_survival(y_true, y_pred, *, times, sample_weights=None, censoring_weights=None, censoring_truth=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">S</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msub><mi>a</mi><mi>i</mi></msub><msub><mi>W</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><mn mathvariant="bold">1</mn><mo stretchy="false">&#x0007B;</mo><msub><mi>T</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mi>t</mi><mo stretchy="false">&#x0007D;</mo><mo>&#x02212;</mo><msub><mover><mi>S</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo><mn>2</mn></msup></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msub><mi>a</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
 
 Aliases include `brier_survival_vec`.
 
-```python
-from rustscore import survival as rs
+=== "Python"
 
-y_true = [[1, 1], [2, 0], [3, 1], [4, 1]]
-y_pred = [[0.2, 0.1], [0.5, 0.4], [0.8, 0.3], [0.9, 0.7]]
-times = [2, 3]
-rs.brier_survival(y_true=y_true, y_pred=y_pred, times=times)
-```
+    ```python
+    from rustscore import survival as rs
 
-```r
-y_true <- matrix(c(1, 1, 2, 0, 3, 1, 4, 1), nrow = 4, byrow = TRUE)
-y_pred <- matrix(c(0.2, 0.1, 0.5, 0.4, 0.8, 0.3, 0.9, 0.7), nrow = 4, byrow = TRUE)
-times <- c(2, 3)
-rustscore::brier_survival(y_true = y_true, y_pred = y_pred, times = times)
-```
+    y_true = [[1, 1], [2, 0], [3, 1], [4, 1]]
+    y_pred = [[0.2, 0.1], [0.5, 0.4], [0.8, 0.3], [0.9, 0.7]]
+    times = [2, 3]
+    rs.brier_survival(y_true, y_pred, times=times)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 1, 2, 0, 3, 1, 4, 1), nrow = 4, byrow = TRUE)
+    y_pred <- matrix(c(0.2, 0.1, 0.5, 0.4, 0.8, 0.3, 0.9, 0.7), nrow = 4, byrow = TRUE)
+    times <- c(2, 3)
+    rustscore::brier_survival(y_true, y_pred, times = times)
+    ```
 
 Expected result is `[0.0225, 0.07]`.
 
@@ -38,27 +42,31 @@ Expected result is `[0.0225, 0.07]`.
 
 Trapezoidal area of the Brier scores divided by the largest evaluation time, following yardstick.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">S</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>t</mi><mi>m</mi></msub></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>2</mn></mrow><mrow><mi>m</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>t</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mfrac><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">S</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">S</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
-
 `brier_survival_integrated(y_true, y_pred, *, times, sample_weights=None, censoring_weights=None, censoring_truth=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">S</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>t</mi><mi>m</mi></msub></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>2</mn></mrow><mrow><mi>m</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>t</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mfrac><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">S</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">S</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
 
 Aliases include `brier_survival_integrated_vec`.
 
-```python
-from rustscore import survival as rs
+=== "Python"
 
-y_true = [[1, 1], [2, 0], [3, 1], [4, 1]]
-y_pred = [[0.2, 0.1], [0.5, 0.4], [0.8, 0.3], [0.9, 0.7]]
-times = [2, 3]
-rs.brier_survival_integrated(y_true=y_true, y_pred=y_pred, times=times)
-```
+    ```python
+    from rustscore import survival as rs
 
-```r
-y_true <- matrix(c(1, 1, 2, 0, 3, 1, 4, 1), nrow = 4, byrow = TRUE)
-y_pred <- matrix(c(0.2, 0.1, 0.5, 0.4, 0.8, 0.3, 0.9, 0.7), nrow = 4, byrow = TRUE)
-times <- c(2, 3)
-rustscore::brier_survival_integrated(y_true = y_true, y_pred = y_pred, times = times)
-```
+    y_true = [[1, 1], [2, 0], [3, 1], [4, 1]]
+    y_pred = [[0.2, 0.1], [0.5, 0.4], [0.8, 0.3], [0.9, 0.7]]
+    times = [2, 3]
+    rs.brier_survival_integrated(y_true, y_pred, times=times)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 1, 2, 0, 3, 1, 4, 1), nrow = 4, byrow = TRUE)
+    y_pred <- matrix(c(0.2, 0.1, 0.5, 0.4, 0.8, 0.3, 0.9, 0.7), nrow = 4, byrow = TRUE)
+    times <- c(2, 3)
+    rustscore::brier_survival_integrated(y_true, y_pred, times = times)
+    ```
 
 Expected result is `0.015416667`.
 
@@ -66,31 +74,35 @@ Expected result is `0.015416667`.
 
 Trapezoidal ROC area computed separately at each evaluation time. Tied case-control scores receive half credit.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi><mo>&#x02212;</mo><mn>1</mn></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x02212;</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><mfrac><mrow><msub><mi>y</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>y</mi><mi>k</mi></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>x</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mi>k</mi></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0003D;</mo><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mi>k</mi></msub></mrow></math></div>
-
 `roc_auc_survival(y_true, y_pred, *, times, sample_weights=None, censoring_weights=None, censoring_truth=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>K</mi><mo>&#x02212;</mo><mn>1</mn></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x02212;</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><mfrac><mrow><msub><mi>y</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>y</mi><mi>k</mi></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>x</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mi>k</mi></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0003D;</mo><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow><mi>k</mi></msub></mrow></math></div>
 
 Aliases include `roc_auc_survival_vec`.
 
-```python
-from rustscore import survival as rs
+=== "Python"
 
-y_true = [[1, 1], [2, 0], [3, 1], [4, 1]]
-y_pred = [[0.9], [0.05], [0.5], [0.5]]
-times = [3]
-sample_weights = [1, 2, 3, 4]
-censoring_weights = [[1], [0], [2], [1]]
-rs.roc_auc_survival(y_true=y_true, y_pred=y_pred, times=times, sample_weights=sample_weights, censoring_weights=censoring_weights)
-```
+    ```python
+    from rustscore import survival as rs
 
-```r
-y_true <- matrix(c(1, 1, 2, 0, 3, 1, 4, 1), nrow = 4, byrow = TRUE)
-y_pred <- matrix(c(0.9, 0.05, 0.5, 0.5), nrow = 4, byrow = TRUE)
-times <- c(3)
-sample_weights <- c(1, 2, 3, 4)
-censoring_weights <- matrix(c(1, 0, 2, 1), nrow = 4, byrow = TRUE)
-rustscore::roc_auc_survival(y_true = y_true, y_pred = y_pred, times = times, sample_weights = sample_weights, censoring_weights = censoring_weights)
-```
+    y_true = [[1, 1], [2, 0], [3, 1], [4, 1]]
+    y_pred = [[0.9], [0.05], [0.5], [0.5]]
+    times = [3]
+    sample_weights = [1, 2, 3, 4]
+    censoring_weights = [[1], [0], [2], [1]]
+    rs.roc_auc_survival(y_true, y_pred, times=times, sample_weights=sample_weights, censoring_weights=censoring_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 1, 2, 0, 3, 1, 4, 1), nrow = 4, byrow = TRUE)
+    y_pred <- matrix(c(0.9, 0.05, 0.5, 0.5), nrow = 4, byrow = TRUE)
+    times <- c(3)
+    sample_weights <- c(1, 2, 3, 4)
+    censoring_weights <- matrix(c(1, 0, 2, 1), nrow = 4, byrow = TRUE)
+    rustscore::roc_auc_survival(y_true, y_pred, times = times, sample_weights = sample_weights, censoring_weights = censoring_weights)
+    ```
 
 Expected result is `[0.42857143]`.
 
@@ -98,29 +110,33 @@ Expected result is `[0.42857143]`.
 
 Rows contain time, survival threshold, sensitivity, and specificity in that order. Thresholds ascend for each evaluation time.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><msub><mi>w</mi><mi>i</mi></msub><mn mathvariant="bold">1</mn><mo stretchy="false">&#x0007B;</mo><msub><mover><mi>S</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x02264;</mo><mi>q</mi><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><msub><mi>w</mi><mi>i</mi></msub><mn mathvariant="bold">1</mn><mo stretchy="false">&#x0007B;</mo><msub><mover><mi>S</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0003E;</mo><mi>q</mi><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
-
 `roc_curve_survival(y_true, y_pred, *, times, sample_weights=None, censoring_weights=None, censoring_truth=None)`
 
-```python
-from rustscore import survival as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><msub><mi>w</mi><mi>i</mi></msub><mn mathvariant="bold">1</mn><mo stretchy="false">&#x0007B;</mo><msub><mover><mi>S</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x02264;</mo><mi>q</mi><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><msub><mi>w</mi><mi>i</mi></msub><mn mathvariant="bold">1</mn><mo stretchy="false">&#x0007B;</mo><msub><mover><mi>S</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0003E;</mo><mi>q</mi><mo stretchy="false">&#x0007D;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 1], [2, 0], [3, 1], [4, 1]]
-y_pred = [[0.9], [0.05], [0.5], [0.5]]
-times = [3]
-sample_weights = [1, 2, 3, 4]
-censoring_weights = [[1], [0], [2], [1]]
-rs.roc_curve_survival(y_true=y_true, y_pred=y_pred, times=times, sample_weights=sample_weights, censoring_weights=censoring_weights)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 1, 2, 0, 3, 1, 4, 1), nrow = 4, byrow = TRUE)
-y_pred <- matrix(c(0.9, 0.05, 0.5, 0.5), nrow = 4, byrow = TRUE)
-times <- c(3)
-sample_weights <- c(1, 2, 3, 4)
-censoring_weights <- matrix(c(1, 0, 2, 1), nrow = 4, byrow = TRUE)
-rustscore::roc_curve_survival(y_true = y_true, y_pred = y_pred, times = times, sample_weights = sample_weights, censoring_weights = censoring_weights)
-```
+    ```python
+    from rustscore import survival as rs
+
+    y_true = [[1, 1], [2, 0], [3, 1], [4, 1]]
+    y_pred = [[0.9], [0.05], [0.5], [0.5]]
+    times = [3]
+    sample_weights = [1, 2, 3, 4]
+    censoring_weights = [[1], [0], [2], [1]]
+    rs.roc_curve_survival(y_true, y_pred, times=times, sample_weights=sample_weights, censoring_weights=censoring_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 1, 2, 0, 3, 1, 4, 1), nrow = 4, byrow = TRUE)
+    y_pred <- matrix(c(0.9, 0.05, 0.5, 0.5), nrow = 4, byrow = TRUE)
+    times <- c(3)
+    sample_weights <- c(1, 2, 3, 4)
+    censoring_weights <- matrix(c(1, 0, 2, 1), nrow = 4, byrow = TRUE)
+    rustscore::roc_curve_survival(y_true, y_pred, times = times, sample_weights = sample_weights, censoring_weights = censoring_weights)
+    ```
 
 Expected result is `[[3, -Infinity, 0, 1], [3, 0.05, 0, 1], [3, 0.5, 0.85714286, 0], [3, 0.9, 1, 0], [3, Infinity, 1, 0]]`.
 
@@ -128,27 +144,31 @@ Expected result is `[[3, -Infinity, 0, 1], [3, 0.05, 0, 1], [3, 0.5, 0.85714286,
 
 Weighted agreement in comparable pairs. Larger predicted times mean longer survival. Prediction ties get half credit.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>W</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0002B;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>W</mi><mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mtext>&#x000A0;</mtext><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub></mrow><mrow><msub><mi>W</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub></mrow></mfrac></mrow></math></div>
-
 `concordance_survival(y_true, y_pred, *, sample_weights=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>W</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0002B;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>W</mi><mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mtext>&#x000A0;</mtext><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub></mrow><mrow><msub><mi>W</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub></mrow></mfrac></mrow></math></div>
 
 Aliases include `concordance_survival_vec`.
 
-```python
-from rustscore import survival as rs
+=== "Python"
 
-y_true = [[1, 1], [1, 0], [2, 1], [3, 0]]
-y_pred = [2, 4, 2, 1]
-sample_weights = [1, 2, 3, 4]
-rs.concordance_survival(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+    ```python
+    from rustscore import survival as rs
 
-```r
-y_true <- matrix(c(1, 1, 1, 0, 2, 1, 3, 0), nrow = 4, byrow = TRUE)
-y_pred <- c(2, 4, 2, 1)
-sample_weights <- c(1, 2, 3, 4)
-rustscore::concordance_survival(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    y_true = [[1, 1], [1, 0], [2, 1], [3, 0]]
+    y_pred = [2, 4, 2, 1]
+    sample_weights = [1, 2, 3, 4]
+    rs.concordance_survival(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 1, 1, 0, 2, 1, 3, 0), nrow = 4, byrow = TRUE)
+    y_pred <- c(2, 4, 2, 1)
+    sample_weights <- c(1, 2, 3, 4)
+    rustscore::concordance_survival(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `0.16666667`.
 
@@ -156,27 +176,31 @@ Expected result is `0.16666667`.
 
 Fit an Efron Cox model to Blom-normalized prediction ranks. The fitted coefficient determines D. Optional sample weights are integer frequencies.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>R</mi><mi>D</mi><mn>2</mn></msubsup><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>D</mi><mn>2</mn></msup></mrow><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mi>&#x003C0;</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>6</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>D</mi><mo>&#x0003D;</mo><msub><mover><mrow><mi>&#x003B2;</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">x</mi></mrow></mrow></msub></mrow></math></div>
-
 `royston_survival(y_true, y_pred, *, sample_weights=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>R</mi><mi>D</mi><mn>2</mn></msubsup><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>D</mi><mn>2</mn></msup></mrow><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mi>&#x003C0;</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>6</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>D</mi><mo>&#x0003D;</mo><msub><mover><mrow><mi>&#x003B2;</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">x</mi></mrow></mrow></msub></mrow></math></div>
 
 Aliases include `royston_survival_vec`.
 
-```python
-from rustscore import survival as rs
+=== "Python"
 
-y_true = [[1, 1], [2, 1], [2, 1], [3, 0], [4, 1], [5, 0], [6, 1], [7, 0]]
-y_pred = [0.4, 0.6, 0.52, 0.6, 0.9, 0.1, 0.3, 0.8]
-sample_weights = [2, 1, 3, 1, 2, 1, 1, 0]
-rs.royston_survival(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+    ```python
+    from rustscore import survival as rs
 
-```r
-y_true <- matrix(c(1, 1, 2, 1, 2, 1, 3, 0, 4, 1, 5, 0, 6, 1, 7, 0), nrow = 8, byrow = TRUE)
-y_pred <- c(0.4, 0.6, 0.52, 0.6, 0.9, 0.1, 0.3, 0.8)
-sample_weights <- c(2, 1, 3, 1, 2, 1, 1, 0)
-rustscore::royston_survival(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    y_true = [[1, 1], [2, 1], [2, 1], [3, 0], [4, 1], [5, 0], [6, 1], [7, 0]]
+    y_pred = [0.4, 0.6, 0.52, 0.6, 0.9, 0.1, 0.3, 0.8]
+    sample_weights = [2, 1, 3, 1, 2, 1, 1, 0]
+    rs.royston_survival(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 1, 2, 1, 2, 1, 3, 0, 4, 1, 5, 0, 6, 1, 7, 0), nrow = 8, byrow = TRUE)
+    y_pred <- c(0.4, 0.6, 0.52, 0.6, 0.9, 0.1, 0.3, 0.8)
+    sample_weights <- c(2, 1, 3, 1, 2, 1, 1, 0)
+    rustscore::royston_survival(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `0.018332774`.
 

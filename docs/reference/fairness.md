@@ -10,25 +10,29 @@ Every observation belongs to one group. These metrics use the first ordered clas
 
 Difference between the largest and smallest predicted-positive rate across groups. An exemplary score of zero means the group rates match.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mi>g</mi></msub><msub><mi>r</mi><mi>g</mi></msub><mo>&#x02212;</mo><msub><mo>min</mo><mi>g</mi></msub><msub><mi>r</mi><mi>g</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>r</mi><mi>g</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub></mrow><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mi>g</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mi>g</mi></msub></mrow></mfrac></mrow></math></div>
-
 `demographic_parity(y_true, y_pred, *, groups, pos_label=None, sample_weights=None)`
 
-```python
-from rustscore import fairness as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mi>g</mi></msub><msub><mi>r</mi><mi>g</mi></msub><mo>&#x02212;</mo><msub><mo>min</mo><mi>g</mi></msub><msub><mi>r</mi><mi>g</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>r</mi><mi>g</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub></mrow><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mi>g</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mi>g</mi></msub></mrow></mfrac></mrow></math></div>
 
-y_true = [1, 1, 0, 0, 1, 1, 0, 0]
-y_pred = [1, 0, 1, 1, 1, 1, 0, 0]
-groups = ['A', 'A', 'A', 'A', 'B', 'B', 'B', 'B']
-rs.demographic_parity(y_true=y_true, y_pred=y_pred, groups=groups, pos_label=1)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 1, 0, 0, 1, 1, 0, 0)
-y_pred <- c(1, 0, 1, 1, 1, 1, 0, 0)
-groups <- c("A", "A", "A", "A", "B", "B", "B", "B")
-rustscore::demographic_parity(y_true = y_true, y_pred = y_pred, groups = groups, pos_label = 1)
-```
+    ```python
+    from rustscore import fairness as rs
+
+    y_true = [1, 1, 0, 0, 1, 1, 0, 0]
+    y_pred = [1, 0, 1, 1, 1, 1, 0, 0]
+    groups = ['A', 'A', 'A', 'A', 'B', 'B', 'B', 'B']
+    rs.demographic_parity(y_true, y_pred, groups=groups, pos_label=1)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 1, 0, 0, 1, 1, 0, 0)
+    y_pred <- c(1, 0, 1, 1, 1, 1, 0, 0)
+    groups <- c("A", "A", "A", "A", "B", "B", "B", "B")
+    rustscore::demographic_parity(y_true, y_pred, groups = groups, pos_label = 1)
+    ```
 
 Expected result is `0.25`.
 
@@ -36,25 +40,29 @@ Expected result is `0.25`.
 
 Difference between the largest and smallest true-positive rate across groups.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x02212;</mo><msub><mo>min</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub></mrow><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mi>g</mi></msub></mrow></mfrac></mrow></math></div>
-
 `equal_opportunity(y_true, y_pred, *, groups, pos_label=None, sample_weights=None)`
 
-```python
-from rustscore import fairness as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x02212;</mo><msub><mo>min</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub></mrow><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi>g</mi></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow><mi>g</mi></msub></mrow></mfrac></mrow></math></div>
 
-y_true = [1, 1, 0, 0, 1, 1, 0, 0]
-y_pred = [1, 0, 1, 1, 1, 1, 0, 0]
-groups = ['A', 'A', 'A', 'A', 'B', 'B', 'B', 'B']
-rs.equal_opportunity(y_true=y_true, y_pred=y_pred, groups=groups, pos_label=1)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 1, 0, 0, 1, 1, 0, 0)
-y_pred <- c(1, 0, 1, 1, 1, 1, 0, 0)
-groups <- c("A", "A", "A", "A", "B", "B", "B", "B")
-rustscore::equal_opportunity(y_true = y_true, y_pred = y_pred, groups = groups, pos_label = 1)
-```
+    ```python
+    from rustscore import fairness as rs
+
+    y_true = [1, 1, 0, 0, 1, 1, 0, 0]
+    y_pred = [1, 0, 1, 1, 1, 1, 0, 0]
+    groups = ['A', 'A', 'A', 'A', 'B', 'B', 'B', 'B']
+    rs.equal_opportunity(y_true, y_pred, groups=groups, pos_label=1)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 1, 0, 0, 1, 1, 0, 0)
+    y_pred <- c(1, 0, 1, 1, 1, 1, 0, 0)
+    groups <- c("A", "A", "A", "A", "B", "B", "B", "B")
+    rustscore::equal_opportunity(y_true, y_pred, groups = groups, pos_label = 1)
+    ```
 
 Expected result is `0.5`.
 
@@ -62,24 +70,28 @@ Expected result is `0.5`.
 
 The maximum of the true-positive rate gap and the false-positive rate gap.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>max</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><msub><mo>max</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x02212;</mo><msub><mo>min</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mo>max</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x02212;</mo><msub><mo>min</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></div>
-
 `equalized_odds(y_true, y_pred, *, groups, pos_label=None, sample_weights=None)`
 
-```python
-from rustscore import fairness as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>max</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><msub><mo>max</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x02212;</mo><msub><mo>min</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msub><mo>max</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo>&#x02212;</mo><msub><mo>min</mo><mi>g</mi></msub><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mi>g</mi></msub><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></div>
 
-y_true = [1, 1, 0, 0, 1, 1, 0, 0]
-y_pred = [1, 0, 1, 1, 1, 1, 0, 0]
-groups = ['A', 'A', 'A', 'A', 'B', 'B', 'B', 'B']
-rs.equalized_odds(y_true=y_true, y_pred=y_pred, groups=groups, pos_label=1)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 1, 0, 0, 1, 1, 0, 0)
-y_pred <- c(1, 0, 1, 1, 1, 1, 0, 0)
-groups <- c("A", "A", "A", "A", "B", "B", "B", "B")
-rustscore::equalized_odds(y_true = y_true, y_pred = y_pred, groups = groups, pos_label = 1)
-```
+    ```python
+    from rustscore import fairness as rs
+
+    y_true = [1, 1, 0, 0, 1, 1, 0, 0]
+    y_pred = [1, 0, 1, 1, 1, 1, 0, 0]
+    groups = ['A', 'A', 'A', 'A', 'B', 'B', 'B', 'B']
+    rs.equalized_odds(y_true, y_pred, groups=groups, pos_label=1)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 1, 0, 0, 1, 1, 0, 0)
+    y_pred <- c(1, 0, 1, 1, 1, 1, 0, 0)
+    groups <- c("A", "A", "A", "A", "B", "B", "B", "B")
+    rustscore::equalized_odds(y_true, y_pred, groups = groups, pos_label = 1)
+    ```
 
 Expected result is `1`.

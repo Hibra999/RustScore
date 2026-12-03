@@ -8,23 +8,27 @@ Use `from rustscore import reinforcement_learning as rs` as shown below, or impo
 
 Each row of rewards contains the returns of one rollout set. The six output rows follow MadAcrossRollouts, IqrAcrossRollouts, StddevAcrossRollouts, LowerCVaRAcrossRollouts, UpperCVaRAcrossRollouts, and MedianPerfAcrossRollouts, with one column per rollout set. MAD is unscaled, IQR uses linear quartiles, and standard deviation uses n − 1. CVaR averages all values at or beyond the linearly interpolated tail quantile, including ties. The default baseline divides dispersion and CVaR by the median of each rollout set. CVaR applies normalization before selecting its tail. Use baseline='none' for raw returns or pass a numeric divisor. Median performance always uses raw returns.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">D</mi></mrow><mo>&#x0003D;</mo><msub><mo>med</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>r</mi><mi>i</mi></msub><mo>&#x02212;</mo><mo>med</mo><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><msub><mi>Q</mi><mrow><mn>0.75</mn></mrow></msub><mo>&#x02212;</mo><msub><mi>Q</mi><mrow><mn>0.25</mn></mrow></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>&#x0003D;</mo><mo>mean</mo><mo stretchy="false">&#x0007B;</mo><msub><mi>r</mi><mi>i</mi></msub><mi>:</mi><msub><mi>r</mi><mi>i</mi></msub><mo>&#x02264;</mo><msub><mi>Q</mi><mi>&#x003B1;</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `rl_reliability_offline(timesteps, rewards, *, baseline='default', alpha=0.05)`
 
-```python
-from rustscore import reinforcement_learning as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">D</mi></mrow><mo>&#x0003D;</mo><msub><mo>med</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>r</mi><mi>i</mi></msub><mo>&#x02212;</mo><mo>med</mo><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><msub><mi>Q</mi><mrow><mn>0.75</mn></mrow></msub><mo>&#x02212;</mo><msub><mi>Q</mi><mrow><mn>0.25</mn></mrow></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>&#x0003D;</mo><mo>mean</mo><mo stretchy="false">&#x0007B;</mo><msub><mi>r</mi><mi>i</mi></msub><mi>:</mi><msub><mi>r</mi><mi>i</mi></msub><mo>&#x02264;</mo><msub><mi>Q</mi><mi>&#x003B1;</mi></msub><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-timesteps = [[3, 7, 9, 10], [1, 2, 9, 15], [0, 2, 10]]
-rewards = [[10, 20, 30, 40], [-8, -4, -2, -2], [1, 3, 9]]
-rs.rl_reliability_offline(timesteps=timesteps, rewards=rewards, alpha=0.25)
-```
+=== "Python"
 
-```r
-timesteps <- list(list(3, 7, 9, 10), list(1, 2, 9, 15), list(0, 2, 10))
-rewards <- list(list(10, 20, 30, 40), list(-8, -4, -2, -2), list(1, 3, 9))
-rustscore::rl_reliability_offline(timesteps = timesteps, rewards = rewards, alpha = 0.25)
-```
+    ```python
+    from rustscore import reinforcement_learning as rs
+
+    timesteps = [[3, 7, 9, 10], [1, 2, 9, 15], [0, 2, 10]]
+    rewards = [[10, 20, 30, 40], [-8, -4, -2, -2], [1, 3, 9]]
+    rs.rl_reliability_offline(timesteps, rewards, alpha=0.25)
+    ```
+
+=== "R"
+
+    ```r
+    timesteps <- list(list(3, 7, 9, 10), list(1, 2, 9, 15), list(0, 2, 10))
+    rewards <- list(list(10, 20, 30, 40), list(-8, -4, -2, -2), list(1, 3, 9))
+    rustscore::rl_reliability_offline(timesteps, rewards, alpha = 0.25)
+    ```
 
 Expected result is `[[0.4, -0.33333333, 0.66666667], [0.6, -1, 1.3333333], [0.51639778, -0.94280904, 1.3877773], [0.4, 0.66666667, 0.33333333], [1.6, 2.6666667, 3], [25, -3, 3]]`.
 
@@ -32,24 +36,28 @@ Expected result is `[[0.4, -0.33333333, 0.66666667], [0.6, -1, 1.3333333], [0.51
 
 Each run pairs a reward series with strictly increasing timesteps. Within-run dispersion uses slope differences in trailing windows. Across-run dispersion and CVaR use the input samples nearest each evaluation point in centered windows. The default curve_range baseline is the 95th percentile minus the first reward. Across-run dispersion divides by the median range, and across-run CVaR normalizes each run first. Drawdown is the gap below the running peak. Alpha sets the lower raw tail and all upper tails. Other lower tails use 0.05. The unfiltered suite requires freq_thresh=0. HighFreqEnergy is one when positive-frequency power exists and NaN otherwise. Default eval_points run from 50,000 to 1,950,000 in steps of 100,000. The output order is HighFreqEnergyWithinRuns, IqrWithinRuns, IqrAcrossRuns, LowerCVaROnDiffs, LowerCVaROnDrawdown, LowerCVaROnAcross, LowerCVaROnRaw, MadAcrossRuns, MadWithinRuns, MaxDrawdown, StddevAcrossRuns, StddevWithinRuns, UpperCVaROnAcross, UpperCVaROnDiffs, UpperCVaROnDrawdown, UpperCVaROnRaw, MedianPerfDuringTraining. Outputs indexed by run and evaluation point are matrices. The remaining outputs are vectors.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00394;</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>r</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow><mrow><msub><mi>t</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>t</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mo>max</mo><mrow><mi>j</mi><mo>&#x02264;</mo><mi>i</mi></mrow></msub><msub><mi>r</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>r</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mspace width="1em" /><mi>b</mi><mo>&#x0003D;</mo><msub><mi>Q</mi><mrow><mn>0.95</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>r</mi><mn>0</mn></msub></mrow></math></div>
-
 `rl_reliability_online(timesteps, rewards, *, baseline='default', freq_thresh=0.0, window_size=100000, window_size_trimmed=99000, alpha=0.05, eval_points=None)`
 
-```python
-from rustscore import reinforcement_learning as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00394;</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>r</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow><mrow><msub><mi>t</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>t</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mo>max</mo><mrow><mi>j</mi><mo>&#x02264;</mo><mi>i</mi></mrow></msub><msub><mi>r</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>r</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mspace width="1em" /><mi>b</mi><mo>&#x0003D;</mo><msub><mi>Q</mi><mrow><mn>0.95</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>r</mi><mn>0</mn></msub></mrow></math></div>
 
-timesteps = [[0, 1, 2, 4, 6, 7, 8], [0, 1, 3, 4, 6, 7], [0, 2, 3, 5, 6, 8]]
-rewards = [[1, 2, 2, 5, 4, 6, 3], [2, 5, 3, 5, 7, 4], [4, 3, 2, 0, 1, 1]]
-eval_points = [4, 6]
-rs.rl_reliability_online(timesteps=timesteps, rewards=rewards, eval_points=eval_points, window_size=5, window_size_trimmed=4, alpha=0.35)
-```
+=== "Python"
 
-```r
-timesteps <- list(list(0, 1, 2, 4, 6, 7, 8), list(0, 1, 3, 4, 6, 7), list(0, 2, 3, 5, 6, 8))
-rewards <- list(list(1, 2, 2, 5, 4, 6, 3), list(2, 5, 3, 5, 7, 4), list(4, 3, 2, 0, 1, 1))
-eval_points <- c(4, 6)
-rustscore::rl_reliability_online(timesteps = timesteps, rewards = rewards, eval_points = eval_points, window_size = 5, window_size_trimmed = 4, alpha = 0.35)
-```
+    ```python
+    from rustscore import reinforcement_learning as rs
+
+    timesteps = [[0, 1, 2, 4, 6, 7, 8], [0, 1, 3, 4, 6, 7], [0, 2, 3, 5, 6, 8]]
+    rewards = [[1, 2, 2, 5, 4, 6, 3], [2, 5, 3, 5, 7, 4], [4, 3, 2, 0, 1, 1]]
+    eval_points = [4, 6]
+    rs.rl_reliability_online(timesteps, rewards, eval_points=eval_points, window_size=5, window_size_trimmed=4, alpha=0.35)
+    ```
+
+=== "R"
+
+    ```r
+    timesteps <- list(list(0, 1, 2, 4, 6, 7, 8), list(0, 1, 3, 4, 6, 7), list(0, 2, 3, 5, 6, 8))
+    rewards <- list(list(1, 2, 2, 5, 4, 6, 3), list(2, 5, 3, 5, 7, 4), list(4, 3, 2, 0, 1, 1))
+    eval_points <- c(4, 6)
+    rustscore::rl_reliability_online(timesteps, rewards, eval_points = eval_points, window_size = 5, window_size_trimmed = 4, alpha = 0.35)
+    ```
 
 Expected result is `[[1, 1, 1], [[0.15957447, 0.21276596], [0.44444444, 0.33333333], [-1, -4]], [0.33333333, 0.66666667], [-0.63829787, -0.66666667, -4], [0, 0, 0], [-8, -4], [0.35460993, 0.55555556, -14], [0, 0.66666667], [[0.10638298, 0.21276596], [0.22222222, 0.22222222], [-1, 0]], [3, 3, 4], [0.38490018, 0.66666667], [[0.16250268, 0.3008965], [0.46259244, 0.33945005], [-1.4142136, -4.6188022]], [1.1111111, 1.5555556], [0.37234043, 0.55555556, 4], [0.12158055, 0.55555556, 4], [1.0638298, 1.2592593, -2.6666667], [[2, 4], [4, 5], [3, 1.5]]]`.

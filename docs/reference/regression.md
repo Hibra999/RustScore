@@ -8,23 +8,27 @@ Use `from rustscore import regression as rs` as shown below, or import a metric 
 
 Mean of |y_true − y_pred|.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo>&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0007C;</mo></mrow></math></div>
-
 `mean_absolute_error(y_true, y_pred, *, sample_weights=None, method='mean', multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo>&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0007C;</mo></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.mean_absolute_error(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::mean_absolute_error(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.mean_absolute_error(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::mean_absolute_error(y_true, y_pred)
+    ```
 
 Expected result is `0.33333333`.
 
@@ -32,23 +36,27 @@ Expected result is `0.33333333`.
 
 Mean of (y_true − y_pred)².
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
-
 `mean_squared_error(y_true, y_pred, *, squared=True, sample_weights=None, method='mean', multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.mean_squared_error(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::mean_squared_error(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.mean_squared_error(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::mean_squared_error(y_true, y_pred)
+    ```
 
 Expected result is `0.33333333`.
 
@@ -56,23 +64,27 @@ Expected result is `0.33333333`.
 
 Square root of the mean squared error.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msqrt><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
-
 `root_mean_squared_error(y_true, y_pred, *, sample_weights=None, method='mean', multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msqrt><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.root_mean_squared_error(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::root_mean_squared_error(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.root_mean_squared_error(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::root_mean_squared_error(y_true, y_pred)
+    ```
 
 Expected result is `0.57735027`.
 
@@ -80,23 +92,27 @@ Expected result is `0.57735027`.
 
 Mean of y_true − y_pred. Relative mode divides by the mean absolute target.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `mean_bias_deviation(y_true, y_pred, *, sample_weights=None, method='mean', multioutput='uniform_average', relative=False)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.mean_bias_deviation(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::mean_bias_deviation(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.mean_bias_deviation(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::mean_bias_deviation(y_true, y_pred)
+    ```
 
 Expected result is `-0.33333333`.
 
@@ -104,23 +120,27 @@ Expected result is `-0.33333333`.
 
 1 − residual sum of squares / total sum of squares.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
-
 `r_squared(y_true, y_pred, *, sample_weights=None, adjusted=False, n_features=None, method='standard', epsilon=1e-10, multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.r_squared(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::r_squared(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.r_squared(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::r_squared(y_true, y_pred)
+    ```
 
 Expected result is `0.5`.
 
@@ -128,23 +148,27 @@ Expected result is `0.5`.
 
 1 − (1 − R²)(n − 1)/(n − p − 1), where p is the number of features.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>R</mi><mrow><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">j</mi></mrow></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>R</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mfrac><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mi>p</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac></mrow></math></div>
-
 `adjusted_r_squared(y_true, y_pred, *, n_features, sample_weights=None, method='standard', epsilon=1e-10, multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>R</mi><mrow><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">j</mi></mrow></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>R</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mfrac><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mi>p</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.adjusted_r_squared(y_true=y_true, y_pred=y_pred, n_features=1)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::adjusted_r_squared(y_true = y_true, y_pred = y_pred, n_features = 1)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.adjusted_r_squared(y_true, y_pred, n_features=1)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::adjusted_r_squared(y_true, y_pred, n_features = 1)
+    ```
 
 Expected result is `0`.
 
@@ -152,23 +176,27 @@ Expected result is `0`.
 
 100 × mean of |y_true − y_pred| / (|y_true| + epsilon). Near-zero targets are rejected.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>100</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mfrac><mrow><mo>&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0007C;</mo></mrow><mrow><mo>&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0007C;</mo><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow></mfrac></mrow></math></div>
-
 `mean_absolute_percentage_error(y_true, y_pred, *, sample_weights=None, method='mean', multioutput='uniform_average', epsilon=1e-10)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>100</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mfrac><mrow><mo>&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0007C;</mo></mrow><mrow><mo>&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0007C;</mo><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.mean_absolute_percentage_error(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::mean_absolute_percentage_error(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.mean_absolute_percentage_error(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::mean_absolute_percentage_error(y_true, y_pred)
+    ```
 
 Expected result is `11.111111`.
 
@@ -176,23 +204,27 @@ Expected result is `11.111111`.
 
 200 × mean of |y_true − y_pred| / (|y_true| + |y_pred| + epsilon).
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>200</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mfrac><mrow><mo>&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0007C;</mo></mrow><mrow><mo>&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0007C;</mo><mo>&#x0002B;</mo><mo>&#x0007C;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0007C;</mo><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow></mfrac></mrow></math></div>
-
 `symmetric_mean_absolute_percentage_error(y_true, y_pred, *, sample_weights=None, method='mean', multioutput='uniform_average', epsilon=1e-10)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>200</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mfrac><mrow><mo>&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0007C;</mo></mrow><mrow><mo>&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0007C;</mo><mo>&#x0002B;</mo><mo>&#x0007C;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0007C;</mo><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow></mfrac></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.symmetric_mean_absolute_percentage_error(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::symmetric_mean_absolute_percentage_error(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.symmetric_mean_absolute_percentage_error(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::symmetric_mean_absolute_percentage_error(y_true, y_pred)
+    ```
 
 Expected result is `9.5238095`.
 
@@ -200,23 +232,27 @@ Expected result is `9.5238095`.
 
 Quadratic loss inside delta and linear loss outside delta.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>L</mi><mi>&#x003B4;</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>e</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>e</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>L</mi><mi>&#x003B4;</mi></msub><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><mfrac><mrow><msup><mi>e</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mtd><mtd columnalign="left"><mo>&#x0007C;</mo><mi>e</mi><mo>&#x0007C;</mo><mo>&#x02264;</mo><mi>&#x003B4;</mi></mtd></mtr><mtr><mtd columnalign="left"><mi>&#x003B4;</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>&#x0007C;</mo><mi>e</mi><mo>&#x0007C;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>&#x003B4;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mtd><mtd columnalign="left"><mo>&#x0007C;</mo><mi>e</mi><mo>&#x0007C;</mo><mo>&#x0003E;</mo><mi>&#x003B4;</mi></mtd></mtr></mtable></mrow></mrow></math></div>
-
 `huber_loss(y_true, y_pred, *, delta=1, sample_weights=None, method='mean', multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>L</mi><mi>&#x003B4;</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>e</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>e</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>L</mi><mi>&#x003B4;</mi></msub><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><mfrac><mrow><msup><mi>e</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mtd><mtd columnalign="left"><mo>&#x0007C;</mo><mi>e</mi><mo>&#x0007C;</mo><mo>&#x02264;</mo><mi>&#x003B4;</mi></mtd></mtr><mtr><mtd columnalign="left"><mi>&#x003B4;</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>&#x0007C;</mo><mi>e</mi><mo>&#x0007C;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>&#x003B4;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mtd><mtd columnalign="left"><mo>&#x0007C;</mo><mi>e</mi><mo>&#x0007C;</mo><mo>&#x0003E;</mo><mi>&#x003B4;</mi></mtd></mtr></mtable></mrow></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.huber_loss(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::huber_loss(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.huber_loss(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::huber_loss(y_true, y_pred)
+    ```
 
 Expected result is `0.16666667`.
 
@@ -224,23 +260,27 @@ Expected result is `0.16666667`.
 
 Residual sum of squares relative to the specified constant baseline.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mi>b</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>b</mi><mo>&#x0003D;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></div>
-
 `relative_squared_error(y_true, y_pred, *, sample_weights=None, baseline='mean', epsilon=1e-10)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mi>b</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>b</mi><mo>&#x0003D;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.relative_squared_error(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::relative_squared_error(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.relative_squared_error(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::relative_squared_error(y_true, y_pred)
+    ```
 
 Expected result is `0.5`.
 
@@ -248,23 +288,27 @@ Expected result is `0.5`.
 
 Mean of (log1p(y_true) − log1p(y_pred))².
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msup><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mi>&#x003F5;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0002B;</mo><mi>&#x003F5;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mn>2</mn></msup></mrow></math></div>
-
 `mean_squared_log_error(y_true, y_pred, *, squared=True, sample_weights=None, method='mean', multioutput='uniform_average', epsilon=1e-15)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msup><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mi>&#x003F5;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0002B;</mo><mi>&#x003F5;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mn>2</mn></msup></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.mean_squared_log_error(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::mean_squared_log_error(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.mean_squared_log_error(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::mean_squared_log_error(y_true, y_pred)
+    ```
 
 Expected result is `0.016597681`.
 
@@ -272,23 +316,27 @@ Expected result is `0.016597681`.
 
 Square root of the mean squared logarithmic error.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msqrt><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msup><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mi>&#x003F5;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0002B;</mo><mi>&#x003F5;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
-
 `root_mean_squared_log_error(y_true, y_pred, *, sample_weights=None, method='mean', multioutput='uniform_average', epsilon=1e-15)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msqrt><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msup><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mi>&#x003F5;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0002B;</mo><mi>&#x003F5;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.root_mean_squared_log_error(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::root_mean_squared_log_error(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.root_mean_squared_log_error(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::root_mean_squared_log_error(y_true, y_pred)
+    ```
 
 Expected result is `0.12883199`.
 
@@ -296,23 +344,27 @@ Expected result is `0.12883199`.
 
 Mean of log(cosh(y_true − y_pred)).
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>log</mi><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mi>cosh</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
-
 `log_cosh_loss(y_true, y_pred, *, sample_weights=None, method='mean', multioutput='uniform_average', approximate=False)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mi>log</mi><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mi>cosh</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.log_cosh_loss(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::log_cosh_loss(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.log_cosh_loss(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::log_cosh_loss(y_true, y_pred)
+    ```
 
 Expected result is `0.14459361`.
 
@@ -320,23 +372,27 @@ Expected result is `0.14459361`.
 
 1 − variance of residuals / variance of targets.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x02212;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `explained_variance(y_true, y_pred, *, sample_weights=None, multioutput='uniform_average', method='standard', epsilon=1e-10)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x02212;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.explained_variance(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::explained_variance(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.explained_variance(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::explained_variance(y_true, y_pred)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -344,23 +400,27 @@ Expected result is `0.66666667`.
 
 Median of |y_true − y_pred|.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>median</mo><mrow><mn>1</mn><mo>&#x02264;</mo><mi>i</mi><mo>&#x02264;</mo><mi>n</mi></mrow></msub><mo>&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0007C;</mo></mrow></math></div>
-
 `median_absolute_error(y_true, y_pred, *, sample_weights=None, scale=None)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>median</mo><mrow><mn>1</mn><mo>&#x02264;</mo><mi>i</mi><mo>&#x02264;</mo><mi>n</mi></mrow></msub><mo>&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0007C;</mo></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.median_absolute_error(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::median_absolute_error(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.median_absolute_error(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::median_absolute_error(y_true, y_pred)
+    ```
 
 Expected result is `0`.
 
@@ -368,23 +428,27 @@ Expected result is `0`.
 
 Largest |y_true − y_pred|.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mn>1</mn><mo>&#x02264;</mo><mi>i</mi><mo>&#x02264;</mo><mi>n</mi></mrow></msub><mo>&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0007C;</mo></mrow></math></div>
-
 `max_error(y_true, y_pred, *, sample_weights=None, return_index=False)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mn>1</mn><mo>&#x02264;</mo><mi>i</mi><mo>&#x02264;</mo><mi>n</mi></mrow></msub><mo>&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0007C;</mo></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.max_error(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::max_error(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.max_error(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::max_error(y_true, y_pred)
+    ```
 
 Expected result is `1`.
 
@@ -392,23 +456,27 @@ Expected result is `1`.
 
 Mean unit deviance for variance power p, including Gaussian, Poisson, and Gamma cases.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>d</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>d</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>&#x003BC;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mtd><mtd columnalign="left"><mi>p</mi><mo>&#x0003D;</mo><mn>0</mn></mtd></mtr><mtr><mtd columnalign="left"><mn>2</mn><mo stretchy="false">&#x00028;</mo><mi>y</mi><mi>&#x02113;</mi><mo>&#x02212;</mo><mi>y</mi><mo>&#x0002B;</mo><mi>&#x003BC;</mi><mo stretchy="false">&#x00029;</mo></mtd><mtd columnalign="left"><mi>p</mi><mo>&#x0003D;</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="left"><mn>2</mn><mo stretchy="false">&#x00028;</mo><mi>exp</mi><mo stretchy="false">&#x00028;</mo><mi>&#x02113;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x02113;</mi><mo stretchy="false">&#x00029;</mo></mtd><mtd columnalign="left"><mi>p</mi><mo>&#x0003D;</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="left"><mn>2</mn><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mfrac><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><mi>y</mi><msup><mi>&#x003BC;</mi><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msup><mi>&#x003BC;</mi><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mtd><mtd columnalign="left"><mi>p</mi><mo>&#x02209;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x0007D;</mo></mtd></mtr></mtable></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mi>&#x02113;</mi><mo>&#x0003D;</mo><mo>clip</mo><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>log</mi><mfrac><mrow><mi>y</mi></mrow><mrow><mi>&#x003BC;</mi></mrow></mfrac><mo>&#x0002C;</mo><mi>log</mi><mi>&#x003F5;</mi><mo>&#x0002C;</mo><mo>&#x02212;</mo><mi>log</mi><mi>&#x003F5;</mi><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-
 `mean_tweedie_deviance(y_true, y_pred, *, p=0, sample_weights=None, method='mean', multioutput='uniform_average', epsilon=1e-10, safe_log=True)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>d</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>d</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>&#x003BC;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mtd><mtd columnalign="left"><mi>p</mi><mo>&#x0003D;</mo><mn>0</mn></mtd></mtr><mtr><mtd columnalign="left"><mn>2</mn><mo stretchy="false">&#x00028;</mo><mi>y</mi><mi>&#x02113;</mi><mo>&#x02212;</mo><mi>y</mi><mo>&#x0002B;</mo><mi>&#x003BC;</mi><mo stretchy="false">&#x00029;</mo></mtd><mtd columnalign="left"><mi>p</mi><mo>&#x0003D;</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="left"><mn>2</mn><mo stretchy="false">&#x00028;</mo><mi>exp</mi><mo stretchy="false">&#x00028;</mo><mi>&#x02113;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x02113;</mi><mo stretchy="false">&#x00029;</mo></mtd><mtd columnalign="left"><mi>p</mi><mo>&#x0003D;</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="left"><mn>2</mn><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mfrac><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><mi>y</mi><msup><mi>&#x003BC;</mi><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msup><mi>&#x003BC;</mi><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mtd><mtd columnalign="left"><mi>p</mi><mo>&#x02209;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x0007D;</mo></mtd></mtr></mtable></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mi>&#x02113;</mi><mo>&#x0003D;</mo><mo>clip</mo><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>log</mi><mfrac><mrow><mi>y</mi></mrow><mrow><mi>&#x003BC;</mi></mrow></mfrac><mo>&#x0002C;</mo><mi>log</mi><mi>&#x003F5;</mi><mo>&#x0002C;</mo><mo>&#x02212;</mo><mi>log</mi><mi>&#x003F5;</mi><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.mean_tweedie_deviance(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::mean_tweedie_deviance(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.mean_tweedie_deviance(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::mean_tweedie_deviance(y_true, y_pred)
+    ```
 
 Expected result is `0.33333333`.
 
@@ -416,25 +484,29 @@ Expected result is `0.33333333`.
 
 Mean of tau × positive residual and (1 − tau) × negative residual magnitude.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mi>&#x003C4;</mi><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003C4;</mi><mo stretchy="false">&#x00029;</mo><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
-
 `mean_pinball_loss(y_true, y_pred, *, tau=0.5, sample_weights=None, method='mean', multioutput='uniform_average')`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mi>&#x003C4;</mi><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003C4;</mi><mo stretchy="false">&#x00029;</mo><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
 
 Aliases include `pinball_loss`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [1, 2, 3]
-y_pred = [1, 2, 4]
-rs.mean_pinball_loss(y_true=y_true, y_pred=y_pred)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 2, 4)
-rustscore::mean_pinball_loss(y_true = y_true, y_pred = y_pred)
-```
+    y_true = [1, 2, 3]
+    y_pred = [1, 2, 4]
+    rs.mean_pinball_loss(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 2, 4)
+    rustscore::mean_pinball_loss(y_true, y_pred)
+    ```
 
 Expected result is `0.16666667`.
 
@@ -442,23 +514,27 @@ Expected result is `0.16666667`.
 
 Normalize the centered covariance by the product of the centered norms. Matrices produce one coefficient per column. A constant column gives NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>r</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msqrt><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></math></div>
-
 `pearson_corrcoef(y_true, y_pred)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>r</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msqrt><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></math></div>
 
-y_true = [1, 2, 2, 4]
-y_pred = [3, 4, 1, 2]
-rs.pearson_corrcoef(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 2, 4)
-y_pred <- c(3, 4, 1, 2)
-rustscore::pearson_corrcoef(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 2, 4]
+    y_pred = [3, 4, 1, 2]
+    rs.pearson_corrcoef(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 2, 4)
+    y_pred <- c(3, 4, 1, 2)
+    rustscore::pearson_corrcoef(y_true, y_pred)
+    ```
 
 Expected result is `-0.30779351`.
 
@@ -466,23 +542,27 @@ Expected result is `-0.30779351`.
 
 Rank each input and compute Pearson correlation of the ranks. Equal values share the mean of their positions. Matrices produce one coefficient per column.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mi>r</mi><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">k</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">k</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></div>
-
 `spearman_corrcoef(y_true, y_pred)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mi>r</mi><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">k</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">k</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></div>
 
-y_true = [1, 2, 2, 4]
-y_pred = [3, 4, 1, 2]
-rs.spearman_corrcoef(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 2, 4)
-y_pred <- c(3, 4, 1, 2)
-rustscore::spearman_corrcoef(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 2, 4]
+    y_pred = [3, 4, 1, 2]
+    rs.spearman_corrcoef(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 2, 4)
+    y_pred <- c(3, 4, 1, 2)
+    rustscore::spearman_corrcoef(y_true, y_pred)
+    ```
 
 Expected result is `-0.31622777`.
 
@@ -490,23 +570,27 @@ Expected result is `-0.31622777`.
 
 Count concordant and discordant pairs in O(n log n). Variant b adjusts the denominator for ties, c uses the smaller number of distinct ranks, and a follows TorchMetrics by counting only concordant or discordant pairs in the denominator. Use a_with_ties for all observation pairs. Matrices produce one coefficient per column. Significance tests remain pending.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C4;</mi><mi>b</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>C</mi><mo>&#x02212;</mo><mi>D</mi></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo>&#x02212;</mo><msub><mi>T</mi><mi>x</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo>&#x02212;</mo><msub><mi>T</mi><mi>y</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
-
 `kendall_rank_corrcoef(y_true, y_pred, *, variant='b')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C4;</mi><mi>b</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>C</mi><mo>&#x02212;</mo><mi>D</mi></mrow><mrow><msqrt><mrow><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo>&#x02212;</mo><msub><mi>T</mi><mi>x</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo>&#x02212;</mo><msub><mi>T</mi><mi>y</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
 
-y_true = [1, 2, 2, 4]
-y_pred = [3, 4, 1, 2]
-rs.kendall_rank_corrcoef(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 2, 4)
-y_pred <- c(3, 4, 1, 2)
-rustscore::kendall_rank_corrcoef(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 2, 4]
+    y_pred = [3, 4, 1, 2]
+    rs.kendall_rank_corrcoef(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 2, 4)
+    y_pred <- c(3, 4, 1, 2)
+    rustscore::kendall_rank_corrcoef(y_true, y_pred)
+    ```
 
 Expected result is `-0.18257419`.
 
@@ -514,23 +598,27 @@ Expected result is `-0.18257419`.
 
 Normalize twice the covariance by the two variances plus squared mean shift. The default uses sample covariance, as TorchMetrics does. Set sample=False to use population moments. Constant samples in sample mode produce NaN. Matrices produce one coefficient per column.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C1;</mi><mi>c</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mo>cov</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msubsup><mi>s</mi><mi>x</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>s</mi><mi>y</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
-
 `concordance_corrcoef(y_true, y_pred, *, sample=True)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C1;</mi><mi>c</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mo>cov</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msubsup><mi>s</mi><mi>x</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>s</mi><mi>y</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
 
-y_true = [0, 1, 2]
-y_pred = [0, 2, 4]
-rs.concordance_corrcoef(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 1, 2)
-y_pred <- c(0, 2, 4)
-rustscore::concordance_corrcoef(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [0, 1, 2]
+    y_pred = [0, 2, 4]
+    rs.concordance_corrcoef(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 1, 2)
+    y_pred <- c(0, 2, 4)
+    rustscore::concordance_corrcoef(y_true, y_pred)
+    ```
 
 Expected result is `0.66666667`.
 
@@ -538,25 +626,29 @@ Expected result is `0.66666667`.
 
 Divide mean absolute prediction error by mean absolute deviation around the reference mean, following mlr3measures. With sample weights, use the weighted mean and weighted absolute errors.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>w</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></mfrac></mrow></math></div>
-
 `relative_absolute_error(y_true, y_pred, *, sample_weights=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>w</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></mfrac></mrow></math></div>
 
 Aliases include `rae`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [1, 3, 9, 10]
-y_pred = [2, 2, 8, 14]
-rs.relative_absolute_error(y_true=y_true, y_pred=y_pred)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- c(1, 3, 9, 10)
-y_pred <- c(2, 2, 8, 14)
-rustscore::relative_absolute_error(y_true = y_true, y_pred = y_pred)
-```
+    y_true = [1, 3, 9, 10]
+    y_pred = [2, 2, 8, 14]
+    rs.relative_absolute_error(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 3, 9, 10)
+    y_pred <- c(2, 2, 8, 14)
+    rustscore::relative_absolute_error(y_true, y_pred)
+    ```
 
 Expected result is `0.46666667`.
 
@@ -564,27 +656,31 @@ Expected result is `0.46666667`.
 
 Divide the reference standard deviation by RMSE. The variance uses yardstick's unbiased case-weight correction.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">D</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>SD</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>w</mi></msub></mrow></mfrac></mrow></math></div>
-
 `rpd(y_true, y_pred, *, sample_weights=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">D</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>SD</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>w</mi></msub></mrow></mfrac></mrow></math></div>
 
 Aliases include `rpd_vec`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [1, 3, 9, 10]
-y_pred = [2, 2, 8, 14]
-sample_weights = [0, 2, 1, 3]
-rs.rpd(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- c(1, 3, 9, 10)
-y_pred <- c(2, 2, 8, 14)
-sample_weights <- c(0, 2, 1, 3)
-rustscore::rpd(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    y_true = [1, 3, 9, 10]
+    y_pred = [2, 2, 8, 14]
+    sample_weights = [0, 2, 1, 3]
+    rs.rpd(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 3, 9, 10)
+    y_pred <- c(2, 2, 8, 14)
+    sample_weights <- c(0, 2, 1, 3)
+    rustscore::rpd(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `1.4047285`.
 
@@ -592,27 +688,31 @@ Expected result is `1.4047285`.
 
 Divide the reference interquartile range by RMSE. Use type 7 quantiles without weights and yardstick's linearly interpolated weighted empirical CDF with weights.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>Q</mi><mrow><mn>0.75</mn><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>Q</mi><mrow><mn>0.25</mn><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>w</mi></msub></mrow></mfrac></mrow></math></div>
-
 `rpiq(y_true, y_pred, *, sample_weights=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>Q</mi><mrow><mn>0.75</mn><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>Q</mi><mrow><mn>0.25</mn><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>w</mi></msub></mrow></mfrac></mrow></math></div>
 
 Aliases include `rpiq_vec`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [1, 3, 9, 10]
-y_pred = [2, 2, 8, 14]
-sample_weights = [0, 2, 1, 3]
-rs.rpiq(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- c(1, 3, 9, 10)
-y_pred <- c(2, 2, 8, 14)
-sample_weights <- c(0, 2, 1, 3)
-rustscore::rpiq(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    y_true = [1, 3, 9, 10]
+    y_pred = [2, 2, 8, 14]
+    sample_weights = [0, 2, 1, 3]
+    rs.rpiq(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 3, 9, 10)
+    y_pred <- c(2, 2, 8, 14)
+    sample_weights <- c(0, 2, 1, 3)
+    rustscore::rpiq(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `2.4009802`.
 
@@ -620,27 +720,31 @@ Expected result is `2.4009802`.
 
 Divide RMSE by the maximum minus the minimum of all reference observations, following yardstick. Weights apply to the RMSE.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>w</mi></msub></mrow><mrow><msub><mo>max</mo><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mo>min</mo><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
-
 `rmse_relative(y_true, y_pred, *, sample_weights=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>w</mi></msub></mrow><mrow><msub><mo>max</mo><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mo>min</mo><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
 
 Aliases include `rmse_relative_vec`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [1, 3, 9, 10]
-y_pred = [2, 2, 8, 14]
-sample_weights = [0, 2, 1, 3]
-rs.rmse_relative(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- c(1, 3, 9, 10)
-y_pred <- c(2, 2, 8, 14)
-sample_weights <- c(0, 2, 1, 3)
-rustscore::rmse_relative(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    y_true = [1, 3, 9, 10]
+    y_pred = [2, 2, 8, 14]
+    sample_weights = [0, 2, 1, 3]
+    rs.rmse_relative(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 3, 9, 10)
+    y_pred <- c(2, 2, 8, 14)
+    sample_weights <- c(0, 2, 1, 3)
+    rustscore::rmse_relative(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `0.32394177`.
 
@@ -648,27 +752,31 @@ Expected result is `0.32394177`.
 
 Yardstick reports 200 times the mean absolute error divided by the sum of absolute reference and prediction values, with 0/0 undefined. Evaluate reports twice the ratio and floors each magnitude at float64 epsilon. TorchMetrics reports twice the ratio and floors their sum at 1.17e-6. AllMetrics reports 200 times the ratio and adds 1e-10 to the denominator. Multioutput accepts raw_values, uniform_average, or numeric output weights.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><mi>c</mi><mspace width="0.167em" /><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
-
 `smape(y_true, y_pred, *, variant='yardstick', sample_weights=None, multioutput='uniform_average')`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><mi>c</mi><mspace width="0.167em" /><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
 
 Aliases include `smape_vec`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [1, 3, 9, 10]
-y_pred = [2, 2, 8, 14]
-sample_weights = [0, 2, 1, 3]
-rs.smape(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- c(1, 3, 9, 10)
-y_pred <- c(2, 2, 8, 14)
-sample_weights <- c(0, 2, 1, 3)
-rustscore::smape(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    y_true = [1, 3, 9, 10]
+    y_pred = [2, 2, 8, 14]
+    sample_weights = [0, 2, 1, 3]
+    rs.smape(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 3, 9, 10)
+    y_pred <- c(2, 2, 8, 14)
+    sample_weights <- c(0, 2, 1, 3)
+    rustscore::smape(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `31.960784`.
 
@@ -676,25 +784,29 @@ Expected result is `31.960784`.
 
 Divide the prediction absolute error by the error of the reference median and subtract the ratio from one. The weighted median uses scikit-learn's averaged inverse empirical CDF. Multioutput accepts raw_values, uniform_average, or output weights.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>D</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><msub><mi>Q</mi><mrow><mn>0.5</mn><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `d2_absolute_error_score(y_true, y_pred, *, sample_weights=None, multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>D</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><msub><mi>Q</mi><mrow><mn>0.5</mn><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 3], [3, 2], [9, 4], [10, 8]]
-y_pred = [[2, 1], [2, 3], [8, 6], [14, 7]]
-sample_weights = [0, 2, 1, 3]
-rs.d2_absolute_error_score(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights, multioutput='raw_values')
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 3, 3, 2, 9, 4, 10, 8), nrow = 4, byrow = TRUE)
-y_pred <- matrix(c(2, 1, 2, 3, 8, 6, 14, 7), nrow = 4, byrow = TRUE)
-sample_weights <- c(0, 2, 1, 3)
-rustscore::d2_absolute_error_score(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights, multioutput = "raw_values")
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[1, 3], [3, 2], [9, 4], [10, 8]]
+    y_pred = [[2, 1], [2, 3], [8, 6], [14, 7]]
+    sample_weights = [0, 2, 1, 3]
+    rs.d2_absolute_error_score(y_true, y_pred, sample_weights=sample_weights, multioutput='raw_values')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 3, 3, 2, 9, 4, 10, 8), nrow = 4, byrow = TRUE)
+    y_pred <- matrix(c(2, 1, 2, 3, 8, 6, 14, 7), nrow = 4, byrow = TRUE)
+    sample_weights <- c(0, 2, 1, 3)
+    rustscore::d2_absolute_error_score(y_true, y_pred, sample_weights = sample_weights, multioutput = "raw_values")
+    ```
 
 Expected result is `[0, 0.5625]`.
 
@@ -702,25 +814,29 @@ Expected result is `[0, 0.5625]`.
 
 Divide mean pinball loss by the loss of the reference alpha quantile, then subtract from one. The baseline uses the averaged inverse weighted empirical CDF. Perfect constant targets score one, with zero for imperfect predictions whose baseline loss is zero. Alpha ranges from 0 to 1.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>D</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mi>L</mi><mi>&#x003B1;</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>L</mi><mi>&#x003B1;</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><msub><mi>Q</mi><mrow><mi>&#x003B1;</mi><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `d2_pinball_score(y_true, y_pred, *, alpha=0.5, sample_weights=None, multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>D</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mi>L</mi><mi>&#x003B1;</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>L</mi><mi>&#x003B1;</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><msub><mi>Q</mi><mrow><mi>&#x003B1;</mi><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 3], [3, 2], [9, 4], [10, 8]]
-y_pred = [[2, 1], [2, 3], [8, 6], [14, 7]]
-sample_weights = [0, 2, 1, 3]
-rs.d2_pinball_score(y_true=y_true, y_pred=y_pred, alpha=0.25, sample_weights=sample_weights, multioutput='raw_values')
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 3, 3, 2, 9, 4, 10, 8), nrow = 4, byrow = TRUE)
-y_pred <- matrix(c(2, 1, 2, 3, 8, 6, 14, 7), nrow = 4, byrow = TRUE)
-sample_weights <- c(0, 2, 1, 3)
-rustscore::d2_pinball_score(y_true = y_true, y_pred = y_pred, alpha = 0.25, sample_weights = sample_weights, multioutput = "raw_values")
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[1, 3], [3, 2], [9, 4], [10, 8]]
+    y_pred = [[2, 1], [2, 3], [8, 6], [14, 7]]
+    sample_weights = [0, 2, 1, 3]
+    rs.d2_pinball_score(y_true, y_pred, alpha=0.25, sample_weights=sample_weights, multioutput='raw_values')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 3, 3, 2, 9, 4, 10, 8), nrow = 4, byrow = TRUE)
+    y_pred <- matrix(c(2, 1, 2, 3, 8, 6, 14, 7), nrow = 4, byrow = TRUE)
+    sample_weights <- c(0, 2, 1, 3)
+    rustscore::d2_pinball_score(y_true, y_pred, alpha = 0.25, sample_weights = sample_weights, multioutput = "raw_values")
+    ```
 
 Expected result is `[-0.44444444, 0.25]`.
 
@@ -728,25 +844,29 @@ Expected result is `[-0.44444444, 0.25]`.
 
 Divide the prediction deviance by the deviance of a constant predictor at the weighted reference mean and subtract from one. The power determines the valid input domain.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>D</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mi>D</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>D</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>w</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `d2_tweedie_score(y_true, y_pred, *, power=0, sample_weights=None)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>D</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mi>D</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>D</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>w</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [1, 3, 9, 10]
-y_pred = [2, 2, 8, 14]
-sample_weights = [0, 2, 1, 3]
-rs.d2_tweedie_score(y_true=y_true, y_pred=y_pred, power=2, sample_weights=sample_weights)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 3, 9, 10)
-y_pred <- c(2, 2, 8, 14)
-sample_weights <- c(0, 2, 1, 3)
-rustscore::d2_tweedie_score(y_true = y_true, y_pred = y_pred, power = 2, sample_weights = sample_weights)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 3, 9, 10]
+    y_pred = [2, 2, 8, 14]
+    sample_weights = [0, 2, 1, 3]
+    rs.d2_tweedie_score(y_true, y_pred, power=2, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 3, 9, 10)
+    y_pred <- c(2, 2, 8, 14)
+    sample_weights <- c(0, 2, 1, 3)
+    rustscore::d2_tweedie_score(y_true, y_pred, power = 2, sample_weights = sample_weights)
+    ```
 
 Expected result is `0.55722238`.
 
@@ -754,25 +874,29 @@ Expected result is `0.55722238`.
 
 Use Tweedie power one. Targets are nonnegative and estimates are strictly positive. A target of zero contributes twice its estimate.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mi>log</mi><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><mrow><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow></mfrac><mo>&#x0002B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-
 `mean_poisson_deviance(y_true, y_pred, *, sample_weights=None)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mi>log</mi><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><mrow><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow></mfrac><mo>&#x0002B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
-y_true = [1, 3, 9, 10]
-y_pred = [2, 2, 8, 14]
-sample_weights = [0, 2, 1, 3]
-rs.mean_poisson_deviance(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 3, 9, 10)
-y_pred <- c(2, 2, 8, 14)
-sample_weights <- c(0, 2, 1, 3)
-rustscore::mean_poisson_deviance(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 3, 9, 10]
+    y_pred = [2, 2, 8, 14]
+    sample_weights = [0, 2, 1, 3]
+    rs.mean_poisson_deviance(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 3, 9, 10)
+    y_pred <- c(2, 2, 8, 14)
+    sample_weights <- c(0, 2, 1, 3)
+    rustscore::mean_poisson_deviance(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `0.79955696`.
 
@@ -780,25 +904,29 @@ Expected result is `0.79955696`.
 
 Use Tweedie power two, with strictly positive targets and predictions.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><mrow><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow></mfrac><mo>&#x02212;</mo><mn>1</mn><mo>&#x02212;</mo><mi>log</mi><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><mrow><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-
 `mean_gamma_deviance(y_true, y_pred, *, sample_weights=None)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><mrow><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow></mfrac><mo>&#x02212;</mo><mn>1</mn><mo>&#x02212;</mo><mi>log</mi><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><mrow><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
-y_true = [1, 3, 9, 10]
-y_pred = [2, 2, 8, 14]
-sample_weights = [0, 2, 1, 3]
-rs.mean_gamma_deviance(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 3, 9, 10)
-y_pred <- c(2, 2, 8, 14)
-sample_weights <- c(0, 2, 1, 3)
-rustscore::mean_gamma_deviance(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 3, 9, 10]
+    y_pred = [2, 2, 8, 14]
+    sample_weights = [0, 2, 1, 3]
+    rs.mean_gamma_deviance(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 3, 9, 10)
+    y_pred <- c(2, 2, 8, 14)
+    sample_weights <- c(0, 2, 1, 3)
+    rustscore::mean_gamma_deviance(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `0.11618687`.
 
@@ -806,27 +934,31 @@ Expected result is `0.11618687`.
 
 Take the weighted mean of (truth − prediction) divided by truth and multiply by 100. An active zero reference uses ordinary floating-point division. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><mn>100</mn><mspace width="0.167em" /><msub><mo>mean</mo><mi>w</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>y</mi><mo>&#x02212;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover></mrow><mrow><mi>y</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-
 `mpe(y_true, y_pred, *, sample_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><mn>100</mn><mspace width="0.167em" /><msub><mo>mean</mo><mi>w</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>y</mi><mo>&#x02212;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover></mrow><mrow><mi>y</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
 Aliases include `mpe_vec`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [1, 3, 9, 10]
-y_pred = [2, 2, 8, 14]
-sample_weights = [0, 2, 1, 3]
-rs.mpe(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- c(1, 3, 9, 10)
-y_pred <- c(2, 2, 8, 14)
-sample_weights <- c(0, 2, 1, 3)
-rustscore::mpe(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    y_true = [1, 3, 9, 10]
+    y_pred = [2, 2, 8, 14]
+    sample_weights = [0, 2, 1, 3]
+    rs.mpe(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 3, 9, 10)
+    y_pred <- c(2, 2, 8, 14)
+    sample_weights <- c(0, 2, 1, 3)
+    rustscore::mpe(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `-7.037037`.
 
@@ -834,27 +966,31 @@ Expected result is `-7.037037`.
 
 Average delta squared times the square root of one plus the squared residual scaled by delta, minus one inside the product. Delta is nonnegative and zero gives NaN, following yardstick. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>&#x003B4;</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><msup><mi>&#x003B4;</mi><mn>2</mn></msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msqrt><mrow><mn>1</mn><mo>&#x0002B;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>y</mi><mo>&#x02212;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover></mrow><mrow><mi>&#x003B4;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup></mrow></msqrt><mo>&#x02212;</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
-
 `huber_loss_pseudo(y_true, y_pred, *, delta=1.0, sample_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>&#x003B4;</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><msup><mi>&#x003B4;</mi><mn>2</mn></msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msqrt><mrow><mn>1</mn><mo>&#x0002B;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>y</mi><mo>&#x02212;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover></mrow><mrow><mi>&#x003B4;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup></mrow></msqrt><mo>&#x02212;</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
 
 Aliases include `huber_loss_pseudo_vec`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [1, 3, 9, 10]
-y_pred = [2, 2, 8, 14]
-sample_weights = [0, 2, 1, 3]
-rs.huber_loss_pseudo(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- c(1, 3, 9, 10)
-y_pred <- c(2, 2, 8, 14)
-sample_weights <- c(0, 2, 1, 3)
-rustscore::huber_loss_pseudo(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    y_true = [1, 3, 9, 10]
+    y_pred = [2, 2, 8, 14]
+    sample_weights = [0, 2, 1, 3]
+    rs.huber_loss_pseudo(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 3, 9, 10)
+    y_pred <- c(2, 2, 8, 14)
+    sample_weights <- c(0, 2, 1, 3)
+    rustscore::huber_loss_pseudo(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `1.7686596`.
 
@@ -862,27 +998,31 @@ Expected result is `1.7686596`.
 
 Truncate the reference to a signed 32-bit count and floor the predicted rate at 1e-15, following yardstick. Average log(count!) plus rate minus count times log(rate). Negative counts yield infinity, and counts outside R's integer range yield NaN. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">L</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo>&#x00021;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mi>k</mi><mi>log</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003BB;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mi>k</mi><mo>&#x0003D;</mo><mo>trunc</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>&#x003BB;</mi><mo>&#x0003D;</mo><mo>max</mo><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo>&#x0002C;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>15</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `poisson_log_loss(y_true, y_pred, *, sample_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">L</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo>&#x00021;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>&#x003BB;</mi><mo>&#x02212;</mo><mi>k</mi><mi>log</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003BB;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mi>k</mi><mo>&#x0003D;</mo><mo>trunc</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>&#x003BB;</mi><mo>&#x0003D;</mo><mo>max</mo><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo>&#x0002C;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>15</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
 Aliases include `poisson_log_loss_vec`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [1, 3, 9, 10]
-y_pred = [2, 2, 8, 14]
-sample_weights = [0, 2, 1, 3]
-rs.poisson_log_loss(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- c(1, 3, 9, 10)
-y_pred <- c(2, 2, 8, 14)
-sample_weights <- c(0, 2, 1, 3)
-rustscore::poisson_log_loss(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    y_true = [1, 3, 9, 10]
+    y_pred = [2, 2, 8, 14]
+    sample_weights = [0, 2, 1, 3]
+    rs.poisson_log_loss(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 3, 9, 10)
+    y_pred <- c(2, 2, 8, 14)
+    sample_weights <- c(0, 2, 1, 3)
+    rustscore::poisson_log_loss(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `2.2755012`.
 
@@ -890,27 +1030,31 @@ Expected result is `2.2755012`.
 
 Divide twice the covariance by the sum of both variances and the squared difference of means. Variances and covariance use the sample correction 1 − sum of squared normalized weights. With bias=True, multiply these moments by (n − 1)/n, with n equal to the sum of raw weights or the observation count. Without weights, this gives population moments. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C1;</mi><mi>c</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><msub><mo>Cov</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>Var</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mo>Var</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>w</mi></msub><mo>&#x02212;</mo><msub><mover><mrow><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover></mrow><mo accent="true">&#x02015;</mo></mover><mi>w</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
-
 `ccc(y_true, y_pred, *, bias=False, sample_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C1;</mi><mi>c</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><msub><mo>Cov</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>Var</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mo>Var</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>w</mi></msub><mo>&#x02212;</mo><msub><mover><mrow><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover></mrow><mo accent="true">&#x02015;</mo></mover><mi>w</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
 
 Aliases include `ccc_vec`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [1, 3, 9, 10]
-y_pred = [2, 2, 8, 14]
-sample_weights = [0, 2, 1, 3]
-rs.ccc(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- c(1, 3, 9, 10)
-y_pred <- c(2, 2, 8, 14)
-sample_weights <- c(0, 2, 1, 3)
-rustscore::ccc(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    y_true = [1, 3, 9, 10]
+    y_pred = [2, 2, 8, 14]
+    sample_weights = [0, 2, 1, 3]
+    rs.ccc(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 3, 9, 10)
+    y_pred <- c(2, 2, 8, 14)
+    sample_weights <- c(0, 2, 1, 3)
+    rustscore::ccc(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `0.81230769`.
 
@@ -918,27 +1062,31 @@ Expected result is `0.81230769`.
 
 Multiply weighted Pearson correlation by the smaller over the larger weighted MAE for negative and nonnegative residuals. Each group normalizes its own weights. An empty group or undefined correlation yields NaN. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><msub><mi>r</mi><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mfrac><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mrow><mi>w</mi><mo>&#x0002C;</mo><mo>&#x02212;</mo></mrow></msub><mo>&#x0002C;</mo><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mrow><mi>w</mi><mo>&#x0002C;</mo><mo>&#x0002B;</mo></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mrow><mi>w</mi><mo>&#x0002C;</mo><mo>&#x02212;</mo></mrow></msub><mo>&#x0002C;</mo><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mrow><mi>w</mi><mo>&#x0002C;</mo><mo>&#x0002B;</mo></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `iic(y_true, y_pred, *, sample_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><msub><mi>r</mi><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mfrac><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mrow><mi>w</mi><mo>&#x0002C;</mo><mo>&#x02212;</mo></mrow></msub><mo>&#x0002C;</mo><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mrow><mi>w</mi><mo>&#x0002C;</mo><mo>&#x0002B;</mo></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mrow><mi>w</mi><mo>&#x0002C;</mo><mo>&#x02212;</mo></mrow></msub><mo>&#x0002C;</mo><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mrow><mi>w</mi><mo>&#x0002C;</mo><mo>&#x0002B;</mo></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
 Aliases include `iic_vec`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [1, 3, 9, 10]
-y_pred = [2, 2, 8, 14]
-sample_weights = [0, 2, 1, 3]
-rs.iic(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- c(1, 3, 9, 10)
-y_pred <- c(2, 2, 8, 14)
-sample_weights <- c(0, 2, 1, 3)
-rustscore::iic(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    y_true = [1, 3, 9, 10]
+    y_pred = [2, 2, 8, 14]
+    sample_weights = [0, 2, 1, 3]
+    rs.iic(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 3, 9, 10)
+    y_pred <- c(2, 2, 8, 14)
+    sample_weights <- c(0, 2, 1, 3)
+    rustscore::iic(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `0.2392561`.
 
@@ -946,27 +1094,31 @@ Expected result is `0.2392561`.
 
 Square the weighted Pearson correlation between references and predictions. This measures association and can equal one for an affine transformation of the reference. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>rsq</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>r</mi><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
-
 `rsq(y_true, y_pred, *, sample_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>rsq</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>r</mi><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
 
 Aliases include `rsq_vec`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [1, 3, 9, 10]
-y_pred = [2, 2, 8, 14]
-sample_weights = [0, 2, 1, 3]
-rs.rsq(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- c(1, 3, 9, 10)
-y_pred <- c(2, 2, 8, 14)
-sample_weights <- c(0, 2, 1, 3)
-rustscore::rsq(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    y_true = [1, 3, 9, 10]
+    y_pred = [2, 2, 8, 14]
+    sample_weights = [0, 2, 1, 3]
+    rs.rsq(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 3, 9, 10)
+    y_pred <- c(2, 2, 8, 14)
+    sample_weights <- c(0, 2, 1, 3)
+    rustscore::rsq(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `0.91589571`.
 
@@ -974,27 +1126,31 @@ Expected result is `0.91589571`.
 
 Integrate weighted cumulative truth against cumulative weight in descending prediction order and divide the resulting Gini by the Gini in descending truth order. Prediction ties use descending truth. A constant reference or near-zero unweighted reference sum gives NaN. Use na_rm=False to return NaN when any observed value, prediction, or weight is missing.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>G</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn><mo>&#x02212;</mo><mn>2</mn><msub><mi>A</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mn>2</mn><msub><mi>A</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi></mrow></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>A</mi><mi>s</mi></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><mfrac><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>P</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>L</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>L</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
-
 `gini_coef(y_true, y_pred, *, sample_weights=None, na_rm=True)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>G</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn><mo>&#x02212;</mo><mn>2</mn><msub><mi>A</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mn>2</mn><msub><mi>A</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi></mrow></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>A</mi><mi>s</mi></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><mfrac><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>P</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>L</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>L</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
 
 Aliases include `gini_coef_vec`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [1, 3, 9, 10]
-y_pred = [14, 2, 8, 2]
-sample_weights = [0, 2, 1, 3]
-rs.gini_coef(y_true=y_true, y_pred=y_pred, sample_weights=sample_weights)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- c(1, 3, 9, 10)
-y_pred <- c(14, 2, 8, 2)
-sample_weights <- c(0, 2, 1, 3)
-rustscore::gini_coef(y_true = y_true, y_pred = y_pred, sample_weights = sample_weights)
-```
+    y_true = [1, 3, 9, 10]
+    y_pred = [14, 2, 8, 2]
+    sample_weights = [0, 2, 1, 3]
+    rs.gini_coef(y_true, y_pred, sample_weights=sample_weights)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 3, 9, 10)
+    y_pred <- c(14, 2, 8, 2)
+    sample_weights <- c(0, 2, 1, 3)
+    rustscore::gini_coef(y_true, y_pred, sample_weights = sample_weights)
+    ```
 
 Expected result is `0.89473684`.
 
@@ -1002,25 +1158,29 @@ Expected result is `0.89473684`.
 
 For each observation, subtract half the mean pairwise distance between ensemble members from their mean absolute deviation from the observed value. Average across observations. Forecasts are an observations-by-members matrix with at least two members.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>M</mi></mrow></mfrac><msub><mo>&#x02211;</mo><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msup><mi>M</mi><mn>2</mn></msup></mrow></mfrac><msub><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0002C;</mo><mi>k</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
-
 `continuous_ranked_probability_score(y_true, y_pred)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>M</mi></mrow></mfrac><msub><mo>&#x02211;</mo><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><msup><mi>M</mi><mn>2</mn></msup></mrow></mfrac><msub><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0002C;</mo><mi>k</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
 
 Aliases include `crps`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [2, 4]
-y_pred = [[3, 1, 2], [1, 2, 2]]
-rs.continuous_ranked_probability_score(y_true=y_true, y_pred=y_pred)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- c(2, 4)
-y_pred <- matrix(c(3, 1, 2, 1, 2, 2), nrow = 2, byrow = TRUE)
-rustscore::continuous_ranked_probability_score(y_true = y_true, y_pred = y_pred)
-```
+    y_true = [2, 4]
+    y_pred = [[3, 1, 2], [1, 2, 2]]
+    rs.continuous_ranked_probability_score(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(2, 4)
+    y_pred <- matrix(c(3, 1, 2, 1, 2, 2), nrow = 2, byrow = TRUE)
+    rustscore::continuous_ranked_probability_score(y_true, y_pred)
+    ```
 
 Expected result is `1.1666667`.
 
@@ -1028,25 +1188,29 @@ Expected result is `1.1666667`.
 
 Mark values greater than or equal to threshold as events. Divide hits by hits plus misses plus false alarms, with zero returned for an empty union. keep_sequence_dim retains a zero-based axis and aggregates other axes. A vector input returns a scalar.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
-
 `critical_success_index(y_true, y_pred, *, threshold, keep_sequence_dim=None)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow></math></div>
 
 Aliases include `csi`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [[0, 1, 4], [4, 4, 0]]
-y_pred = [[0, 4, 5], [6, 1, 0]]
-rs.critical_success_index(y_true=y_true, y_pred=y_pred, threshold=4, keep_sequence_dim=1)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- matrix(c(0, 1, 4, 4, 4, 0), nrow = 2, byrow = TRUE)
-y_pred <- matrix(c(0, 4, 5, 6, 1, 0), nrow = 2, byrow = TRUE)
-rustscore::critical_success_index(y_true = y_true, y_pred = y_pred, threshold = 4, keep_sequence_dim = 1)
-```
+    y_true = [[0, 1, 4], [4, 4, 0]]
+    y_pred = [[0, 4, 5], [6, 1, 0]]
+    rs.critical_success_index(y_true, y_pred, threshold=4, keep_sequence_dim=1)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(0, 1, 4, 4, 4, 0), nrow = 2, byrow = TRUE)
+    y_pred <- matrix(c(0, 4, 5, 6, 1, 0), nrow = 2, byrow = TRUE)
+    rustscore::critical_success_index(y_true, y_pred, threshold = 4, keep_sequence_dim = 1)
+    ```
 
 Expected result is `[1, 0, 1]`.
 
@@ -1054,25 +1218,29 @@ Expected result is `[1, 0, 1]`.
 
 Average the two KL divergences to the equal mixture in natural-log units. Each input is an observations-by-categories matrix. Normalize probability rows when log_prob is false. With log_prob, pass natural logarithms of probabilities. Use reduction=none for one value per row.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">J</mi><mi mathvariant="normal">S</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x0002C;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02223;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo>&#x02223;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>m</mi><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x0002B;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `jensen_shannon_divergence(y_true, y_pred, *, log_prob=False, reduction='mean')`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">J</mi><mi mathvariant="normal">S</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x0002C;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02223;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo>&#x02223;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>m</mi><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x0002B;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
 Aliases include `jsd`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [[2, 1, 1], [0, 2, 6]]
-y_pred = [[1, 1, 2], [4, 2, 2]]
-rs.jensen_shannon_divergence(y_true=y_true, y_pred=y_pred, reduction='none')
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- matrix(c(2, 1, 1, 0, 2, 6), nrow = 2, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 2, 4, 2, 2), nrow = 2, byrow = TRUE)
-rustscore::jensen_shannon_divergence(y_true = y_true, y_pred = y_pred, reduction = "none")
-```
+    y_true = [[2, 1, 1], [0, 2, 6]]
+    y_pred = [[1, 1, 2], [4, 2, 2]]
+    rs.jensen_shannon_divergence(y_true, y_pred, reduction='none')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(2, 1, 1, 0, 2, 6), nrow = 2, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 2, 4, 2, 2), nrow = 2, byrow = TRUE)
+    rustscore::jensen_shannon_divergence(y_true, y_pred, reduction = "none")
+    ```
 
 Expected result is `[0.042474759, 0.23869281]`.
 
@@ -1080,25 +1248,29 @@ Expected result is `[0.042474759, 0.23869281]`.
 
 Sum p log(p/q) over categories, with the reference as p and the prediction as q. Normalize each row of the input probability matrices unless log_prob is true. With log_prob, use exp(log p) times the difference of log probabilities, which can yield NaN for zero reference mass. reduction accepts mean, sum, and none.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02223;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><msub><mi>p</mi><mi>j</mi></msub><mi>log</mi><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>j</mi></msub><mo>&#x0002F;</mo><msub><mi>q</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `kl_divergence(y_true, y_pred, *, log_prob=False, reduction='mean')`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02223;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>j</mi></munder><msub><mi>p</mi><mi>j</mi></msub><mi>log</mi><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>j</mi></msub><mo>&#x0002F;</mo><msub><mi>q</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
 Aliases include `kld`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [[2, 1, 1], [0, 2, 6]]
-y_pred = [[1, 1, 2], [4, 2, 2]]
-rs.kl_divergence(y_true=y_true, y_pred=y_pred)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- matrix(c(2, 1, 1, 0, 2, 6), nrow = 2, byrow = TRUE)
-y_pred <- matrix(c(1, 1, 2, 4, 2, 2), nrow = 2, byrow = TRUE)
-rustscore::kl_divergence(y_true = y_true, y_pred = y_pred)
-```
+    y_true = [[2, 1, 1], [0, 2, 6]]
+    y_pred = [[1, 1, 2], [4, 2, 2]]
+    rs.kl_divergence(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(2, 1, 1, 0, 2, 6), nrow = 2, byrow = TRUE)
+    y_pred <- matrix(c(1, 1, 2, 4, 2, 2), nrow = 2, byrow = TRUE)
+    rustscore::kl_divergence(y_true, y_pred)
+    ```
 
 Expected result is `0.49862301`.
 
@@ -1106,23 +1278,27 @@ Expected result is `0.49862301`.
 
 Sum the p-th power of absolute differences and take the 1/p power. Inputs must have the same shape and p must be at least 1. Positive infinity follows the TorchMetrics power expression and returns 1.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>p</mi></msub><mo>&#x0003D;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x0007C;</mo><mi>p</mi></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>p</mi></mrow></msup></mrow></math></div>
-
 `minkowski_distance(y_true, y_pred, *, p)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mi>p</mi></msub><mo>&#x0003D;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x0007C;</mo><mi>p</mi></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>p</mi></mrow></msup></mrow></math></div>
 
-y_true = [[0, 1, 4], [4, 4, 0]]
-y_pred = [[0, 4, 5], [6, 1, 0]]
-rs.minkowski_distance(y_true=y_true, y_pred=y_pred, p=3)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(0, 1, 4, 4, 4, 0), nrow = 2, byrow = TRUE)
-y_pred <- matrix(c(0, 4, 5, 6, 1, 0), nrow = 2, byrow = TRUE)
-rustscore::minkowski_distance(y_true = y_true, y_pred = y_pred, p = 3)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[0, 1, 4], [4, 4, 0]]
+    y_pred = [[0, 4, 5], [6, 1, 0]]
+    rs.minkowski_distance(y_true, y_pred, p=3)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(0, 1, 4, 4, 4, 0), nrow = 2, byrow = TRUE)
+    y_pred <- matrix(c(0, 4, 5, 6, 1, 0), nrow = 2, byrow = TRUE)
+    rustscore::minkowski_distance(y_true, y_pred, p = 3)
+    ```
 
 Expected result is `3.9790572`.
 
@@ -1130,25 +1306,29 @@ Expected result is `3.9790572`.
 
 Divide RMSE by the reference mean, range, population standard deviation, or L2 norm. num_outputs=1 flattens all elements. For per-column results, set num_outputs to the matrix column count. A zero denominator follows ordinary floating-point division.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msqrt><mrow><msub><mo>mean</mo><mi>i</mi></msub><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow></msqrt></mrow><mrow><mo>norm</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `normalized_root_mean_squared_error(y_true, y_pred, *, normalization='mean', num_outputs=1)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msqrt><mrow><msub><mo>mean</mo><mi>i</mi></msub><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow></msqrt></mrow><mrow><mo>norm</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
 Aliases include `nrmse`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [[1, 4], [3, -2], [8, -5]]
-y_pred = [[2, 3], [2, 0], [10, -4]]
-rs.normalized_root_mean_squared_error(y_true=y_true, y_pred=y_pred, normalization='std', num_outputs=2)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(2, 3, 2, 0, 10, -4), nrow = 3, byrow = TRUE)
-rustscore::normalized_root_mean_squared_error(y_true = y_true, y_pred = y_pred, normalization = "std", num_outputs = 2)
-```
+    y_true = [[1, 4], [3, -2], [8, -5]]
+    y_pred = [[2, 3], [2, 0], [10, -4]]
+    rs.normalized_root_mean_squared_error(y_true, y_pred, normalization='std', num_outputs=2)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(2, 3, 2, 0, 10, -4), nrow = 3, byrow = TRUE)
+    rustscore::normalized_root_mean_squared_error(y_true, y_pred, normalization = "std", num_outputs = 2)
+    ```
 
 Expected result is `[0.48038446, 0.37796447]`.
 
@@ -1156,23 +1336,27 @@ Expected result is `[0.48038446, 0.37796447]`.
 
 Divide each output column's squared residual sum by its centered reference sum of squares, floored at float64 epsilon. Set squared=False to take the square root of each column score. Average the resulting scores across columns.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>j</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002C;</mo><mi>&#x003F5;</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
-
 `torchmetrics_relative_squared_error(y_true, y_pred, *, squared=True)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>j</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002C;</mo><mi>&#x003F5;</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
 
-y_true = [[1, 4], [3, -2], [8, -5]]
-y_pred = [[2, 3], [2, 0], [10, -4]]
-rs.torchmetrics_relative_squared_error(y_true=y_true, y_pred=y_pred, squared=False)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(2, 3, 2, 0, 10, -4), nrow = 3, byrow = TRUE)
-rustscore::torchmetrics_relative_squared_error(y_true = y_true, y_pred = y_pred, squared = FALSE)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[1, 4], [3, -2], [8, -5]]
+    y_pred = [[2, 3], [2, 0], [10, -4]]
+    rs.torchmetrics_relative_squared_error(y_true, y_pred, squared=False)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(2, 3, 2, 0, 10, -4), nrow = 3, byrow = TRUE)
+    rustscore::torchmetrics_relative_squared_error(y_true, y_pred, squared = FALSE)
+    ```
 
 Expected result is `0.42917447`.
 
@@ -1180,25 +1364,29 @@ Expected result is `0.42917447`.
 
 Divide total absolute prediction error by total absolute reference magnitude, floored at 1.17e-6. Aggregate all elements and report the ratio in units of one.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002C;</mo><mn>1.17</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `weighted_mean_absolute_percentage_error(y_true, y_pred)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002C;</mo><mn>1.17</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
 Aliases include `wmape`.
 
-```python
-from rustscore import regression as rs
+=== "Python"
 
-y_true = [[1, 4], [3, -2], [8, -5]]
-y_pred = [[2, 3], [2, 0], [10, -4]]
-rs.weighted_mean_absolute_percentage_error(y_true=y_true, y_pred=y_pred)
-```
+    ```python
+    from rustscore import regression as rs
 
-```r
-y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(2, 3, 2, 0, 10, -4), nrow = 3, byrow = TRUE)
-rustscore::weighted_mean_absolute_percentage_error(y_true = y_true, y_pred = y_pred)
-```
+    y_true = [[1, 4], [3, -2], [8, -5]]
+    y_pred = [[2, 3], [2, 0], [10, -4]]
+    rs.weighted_mean_absolute_percentage_error(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(2, 3, 2, 0, 10, -4), nrow = 3, byrow = TRUE)
+    rustscore::weighted_mean_absolute_percentage_error(y_true, y_pred)
+    ```
 
 Expected result is `0.34782609`.
 
@@ -1206,23 +1394,27 @@ Expected result is `0.34782609`.
 
 Average the absolute residuals. num_outputs=1 flattens all elements. For a matrix with multiple output columns, set num_outputs to its column count to return one mean per column.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
-
 `torchmetrics_mean_absolute_error(y_true, y_pred, *, num_outputs=1)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
 
-y_true = [[1, 4], [3, -2], [8, -5]]
-y_pred = [[2, 4], [2, -2], [10, -4]]
-rs.torchmetrics_mean_absolute_error(y_true=y_true, y_pred=y_pred, num_outputs=2)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(2, 4, 2, -2, 10, -4), nrow = 3, byrow = TRUE)
-rustscore::torchmetrics_mean_absolute_error(y_true = y_true, y_pred = y_pred, num_outputs = 2)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[1, 4], [3, -2], [8, -5]]
+    y_pred = [[2, 4], [2, -2], [10, -4]]
+    rs.torchmetrics_mean_absolute_error(y_true, y_pred, num_outputs=2)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(2, 4, 2, -2, 10, -4), nrow = 3, byrow = TRUE)
+    rustscore::torchmetrics_mean_absolute_error(y_true, y_pred, num_outputs = 2)
+    ```
 
 Expected result is `[1.3333333, 0.33333333]`.
 
@@ -1230,23 +1422,27 @@ Expected result is `[1.3333333, 0.33333333]`.
 
 Average squared residuals. With squared=False, return the square root. num_outputs=1 flattens all elements. For a matrix with multiple output columns, set num_outputs to its column count to return one value per column.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
-
 `torchmetrics_mean_squared_error(y_true, y_pred, *, squared=True, num_outputs=1)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
 
-y_true = [[1, 4], [3, -2], [8, -5]]
-y_pred = [[2, 4], [2, -2], [10, -4]]
-rs.torchmetrics_mean_squared_error(y_true=y_true, y_pred=y_pred, squared=False, num_outputs=2)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(2, 4, 2, -2, 10, -4), nrow = 3, byrow = TRUE)
-rustscore::torchmetrics_mean_squared_error(y_true = y_true, y_pred = y_pred, squared = FALSE, num_outputs = 2)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[1, 4], [3, -2], [8, -5]]
+    y_pred = [[2, 4], [2, -2], [10, -4]]
+    rs.torchmetrics_mean_squared_error(y_true, y_pred, squared=False, num_outputs=2)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(2, 4, 2, -2, 10, -4), nrow = 3, byrow = TRUE)
+    rustscore::torchmetrics_mean_squared_error(y_true, y_pred, squared = FALSE, num_outputs = 2)
+    ```
 
 Expected result is `[1.4142136, 0.57735027]`.
 
@@ -1254,23 +1450,27 @@ Expected result is `[1.4142136, 0.57735027]`.
 
 Apply log1p to both inputs and average squared differences across all elements. Values at or below −1 follow floating-point log1p behavior and may produce infinity or NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>i</mi></msub><mo stretchy="false">[</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow></math></div>
-
 `torchmetrics_mean_squared_log_error(y_true, y_pred)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>i</mi></msub><mo stretchy="false">[</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow></math></div>
 
-y_true = [[1, 3], [2, -0.5]]
-y_pred = [[0, 2], [4, 0.25]]
-rs.torchmetrics_mean_squared_log_error(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 3, 2, -0.5), nrow = 2, byrow = TRUE)
-y_pred <- matrix(c(0, 2, 4, 0.25), nrow = 2, byrow = TRUE)
-rustscore::torchmetrics_mean_squared_log_error(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[1, 3], [2, -0.5]]
+    y_pred = [[0, 2], [4, 0.25]]
+    rs.torchmetrics_mean_squared_log_error(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 3, 2, -0.5), nrow = 2, byrow = TRUE)
+    y_pred <- matrix(c(0, 2, 4, 0.25), nrow = 2, byrow = TRUE)
+    rustscore::torchmetrics_mean_squared_log_error(y_true, y_pred)
+    ```
 
 Expected result is `0.41593638`.
 
@@ -1278,23 +1478,27 @@ Expected result is `0.41593638`.
 
 Average the natural logarithm of the hyperbolic cosine of the residual. A vector or single-column matrix returns one value. A multioutput matrix returns one mean per column. Extreme residuals can overflow in the TorchMetrics exponential expression.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>i</mi></msub><mi>log</mi><mspace width="negativethinmathspace" /><mo minsize="1.2em" maxsize="1.2em">[</mo><mi>cosh</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">]</mo></mrow></math></div>
-
 `log_cosh_error(y_true, y_pred)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>i</mi></msub><mi>log</mi><mspace width="negativethinmathspace" /><mo minsize="1.2em" maxsize="1.2em">[</mo><mi>cosh</mi><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">]</mo></mrow></math></div>
 
-y_true = [[1, 4], [3, -2], [8, -5]]
-y_pred = [[2, 3], [2, 0], [10, -4]]
-rs.log_cosh_error(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(2, 3, 2, 0, 10, -4), nrow = 3, byrow = TRUE)
-rustscore::log_cosh_error(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[1, 4], [3, -2], [8, -5]]
+    y_pred = [[2, 3], [2, 0], [10, -4]]
+    rs.log_cosh_error(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(2, 3, 2, 0, 10, -4), nrow = 3, byrow = TRUE)
+    rustscore::log_cosh_error(y_true, y_pred)
+    ```
 
 Expected result is `[0.7308548, 0.7308548]`.
 
@@ -1302,23 +1506,27 @@ Expected result is `[0.7308548, 0.7308548]`.
 
 Divide each absolute error by the larger of the absolute reference and 1.17e-6. Average across all elements and return the ratio in units of one.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>i</mi></msub><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002C;</mo><mn>1.17</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `torchmetrics_mean_absolute_percentage_error(y_true, y_pred)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>i</mi></msub><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002C;</mo><mn>1.17</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [0, -2, 3]
-y_pred = [1, -1, 2]
-rs.torchmetrics_mean_absolute_percentage_error(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, -2, 3)
-y_pred <- c(1, -1, 2)
-rustscore::torchmetrics_mean_absolute_percentage_error(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [0, -2, 3]
+    y_pred = [1, -1, 2]
+    rs.torchmetrics_mean_absolute_percentage_error(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, -2, 3)
+    y_pred <- c(1, -1, 2)
+    rustscore::torchmetrics_mean_absolute_percentage_error(y_true, y_pred)
+    ```
 
 Expected result is `284900.56`.
 
@@ -1326,23 +1534,27 @@ Expected result is `284900.56`.
 
 Convert rows to float32 as in TorchMetrics, then divide each row-pair dot product by the product of its two norms. A zero norm yields NaN. Use reduction=sum, mean, or none.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>&#x000B7;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow><mrow><mo>&#x02016;</mo><msub><mi>y</mi><mi>i</mi></msub><msub><mo>&#x02016;</mo><mn>2</mn></msub><mo>&#x02016;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msub><mo>&#x02016;</mo><mn>2</mn></msub></mrow></mfrac></mrow></math></div>
-
 `torchmetrics_cosine_similarity(y_true, y_pred, *, reduction='sum')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>&#x000B7;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow><mrow><mo>&#x02016;</mo><msub><mi>y</mi><mi>i</mi></msub><msub><mo>&#x02016;</mo><mn>2</mn></msub><mo>&#x02016;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msub><mo>&#x02016;</mo><mn>2</mn></msub></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 2], [3, 4], [-1, 2]]
-y_pred = [[2, 0], [1, 2], [1, -2]]
-rs.torchmetrics_cosine_similarity(y_true=y_true, y_pred=y_pred, reduction='none')
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 2, 3, 4, -1, 2), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(2, 0, 1, 2, 1, -2), nrow = 3, byrow = TRUE)
-rustscore::torchmetrics_cosine_similarity(y_true = y_true, y_pred = y_pred, reduction = "none")
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[1, 2], [3, 4], [-1, 2]]
+    y_pred = [[2, 0], [1, 2], [1, -2]]
+    rs.torchmetrics_cosine_similarity(y_true, y_pred, reduction='none')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 2, 3, 4, -1, 2), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(2, 0, 1, 2, 1, -2), nrow = 3, byrow = TRUE)
+    rustscore::torchmetrics_cosine_similarity(y_true, y_pred, reduction = "none")
+    ```
 
 Expected result is `[0.44721359, 0.98386991, -1]`.
 
@@ -1350,23 +1562,27 @@ Expected result is `[0.44721359, 0.98386991, -1]`.
 
 Calculate one minus residual sum of squares over centered reference sum of squares. With absolute tolerance 1e-4, return one for negligible residuals and zero for negligible reference variance with larger residuals. Adjusted R² uses the supplied predictor count when it is less than the row count minus one, otherwise it returns standard R². Select uniform_average, raw_values, or variance_weighted.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>R</mi><mi>j</mi><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
-
 `torchmetrics_r2_score(y_true, y_pred, *, adjusted=0, multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>R</mi><mi>j</mi><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 4], [3, -2], [8, -5]]
-y_pred = [[2, 3], [2, 0], [10, -4]]
-rs.torchmetrics_r2_score(y_true=y_true, y_pred=y_pred, adjusted=1)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(2, 3, 2, 0, 10, -4), nrow = 3, byrow = TRUE)
-rustscore::torchmetrics_r2_score(y_true = y_true, y_pred = y_pred, adjusted = 1)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[1, 4], [3, -2], [8, -5]]
+    y_pred = [[2, 3], [2, 0], [10, -4]]
+    rs.torchmetrics_r2_score(y_true, y_pred, adjusted=1)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(2, 3, 2, 0, 10, -4), nrow = 3, byrow = TRUE)
+    rustscore::torchmetrics_r2_score(y_true, y_pred, adjusted = 1)
+    ```
 
 Expected result is `0.62637363`.
 
@@ -1374,23 +1590,27 @@ Expected result is `0.62637363`.
 
 Subtract the population residual variance divided by population reference variance from one. Return one for zero residual variance and zero for a constant reference with varying residuals. For multioutput inputs, use uniform_average, raw_values, or variance_weighted.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">V</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `torchmetrics_explained_variance(y_true, y_pred, *, multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">V</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [[1, 4], [3, -2], [8, -5]]
-y_pred = [[2, 3], [2, 0], [10, -4]]
-rs.torchmetrics_explained_variance(y_true=y_true, y_pred=y_pred, multioutput='variance_weighted')
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(2, 3, 2, 0, 10, -4), nrow = 3, byrow = TRUE)
-rustscore::torchmetrics_explained_variance(y_true = y_true, y_pred = y_pred, multioutput = "variance_weighted")
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[1, 4], [3, -2], [8, -5]]
+    y_pred = [[2, 3], [2, 0], [10, -4]]
+    rs.torchmetrics_explained_variance(y_true, y_pred, multioutput='variance_weighted')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 4, 3, -2, 8, -5), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(2, 3, 2, 0, 10, -4), nrow = 3, byrow = TRUE)
+    rustscore::torchmetrics_explained_variance(y_true, y_pred, multioutput = "variance_weighted")
+    ```
 
 Expected result is `0.8627451`.
 
@@ -1398,23 +1618,27 @@ Expected result is `0.8627451`.
 
 Average the per-element Tweedie unit deviance. Use power=0 for squared error, 1 for Poisson deviance, and 2 for Gamma deviance. Predictions must be positive for nonzero powers. References must be nonnegative from power=1 and strictly positive from power=2. Powers between zero and one are undefined.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mn>2</mn><mspace width="0.167em" /><msub><mo>mean</mo><mi>i</mi></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mfrac><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub><msubsup><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msubsup></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msubsup><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msubsup></mrow><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mi>p</mi><mo>&#x02209;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
-
 `tweedie_deviance_score(y_true, y_pred, *, power=0.0)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mn>2</mn><mspace width="0.167em" /><msub><mo>mean</mo><mi>i</mi></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mfrac><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub><msubsup><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msubsup></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msubsup><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msubsup></mrow><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><mi>p</mi><mo>&#x02209;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></div>
 
-y_true = [0, 2, 4]
-y_pred = [1, 3, 2]
-rs.tweedie_deviance_score(y_true=y_true, y_pred=y_pred, power=1.5)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 2, 4)
-y_pred <- c(1, 3, 2)
-rustscore::tweedie_deviance_score(y_true = y_true, y_pred = y_pred, power = 1.5)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [0, 2, 4]
+    y_pred = [1, 3, 2]
+    rs.tweedie_deviance_score(y_true, y_pred, power=1.5)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 2, 4)
+    y_pred <- c(1, 3, 2)
+    rustscore::tweedie_deviance_score(y_true, y_pred, power = 1.5)
+    ```
 
 Expected result is `1.7346199`.
 
@@ -1422,25 +1646,29 @@ Expected result is `1.7346199`.
 
 Use the float32 storage convention of Evaluate's float feature, then compute the sample-weighted mean absolute error for each output. Return raw values, a uniform mean, or a weighted mean across outputs.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo>&#x0007C;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0007C;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
-
 `evaluate_mae(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo>&#x0007C;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0007C;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
 
-y_true = [[0, 0], [0, 0]]
-y_pred = [[1, 3], [1, 3]]
-multioutput = [3, 1]
-rs.evaluate_mae(y_true=y_true, y_pred=y_pred, multioutput=multioutput)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(0, 0, 0, 0), nrow = 2, byrow = TRUE)
-y_pred <- matrix(c(1, 3, 1, 3), nrow = 2, byrow = TRUE)
-multioutput <- c(3, 1)
-rustscore::evaluate_mae(y_true = y_true, y_pred = y_pred, multioutput = multioutput)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[0, 0], [0, 0]]
+    y_pred = [[1, 3], [1, 3]]
+    multioutput = [3, 1]
+    rs.evaluate_mae(y_true, y_pred, multioutput=multioutput)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(0, 0, 0, 0), nrow = 2, byrow = TRUE)
+    y_pred <- matrix(c(1, 3, 1, 3), nrow = 2, byrow = TRUE)
+    multioutput <- c(3, 1)
+    rustscore::evaluate_mae(y_true, y_pred, multioutput = multioutput)
+    ```
 
 Expected result is `1.5`.
 
@@ -1448,23 +1676,27 @@ Expected result is `1.5`.
 
 Use the float32 storage convention of Evaluate's float feature. Calculate a sample-weighted squared error for each output. With squared=False, take each output's square root before applying the requested output aggregation.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><msub><mi>L</mi><mi>j</mi></msub></mrow></msqrt></mrow></math></div>
-
 `evaluate_mse(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average', squared=True)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><msub><mi>L</mi><mi>j</mi></msub></mrow></msqrt></mrow></math></div>
 
-y_true = [[0, 0], [0, 0]]
-y_pred = [[1, 3], [1, 3]]
-rs.evaluate_mse(y_true=y_true, y_pred=y_pred, squared=False)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(0, 0, 0, 0), nrow = 2, byrow = TRUE)
-y_pred <- matrix(c(1, 3, 1, 3), nrow = 2, byrow = TRUE)
-rustscore::evaluate_mse(y_true = y_true, y_pred = y_pred, squared = FALSE)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[0, 0], [0, 0]]
+    y_pred = [[1, 3], [1, 3]]
+    rs.evaluate_mse(y_true, y_pred, squared=False)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(0, 0, 0, 0), nrow = 2, byrow = TRUE)
+    y_pred <- matrix(c(1, 3, 1, 3), nrow = 2, byrow = TRUE)
+    rustscore::evaluate_mse(y_true, y_pred, squared = FALSE)
+    ```
 
 Expected result is `2`.
 
@@ -1472,27 +1704,31 @@ Expected result is `2`.
 
 Average absolute residuals within each output, with optional sample weights. Report the uniform mean by default, one result per output with raw_values, or a weighted mean using numeric multioutput weights.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
-
 `sklearn_mean_absolute_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
 
-y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
-y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
-sample_weight = [0, 2, 1, 4]
-multioutput = [1, 3]
-rs.sklearn_mean_absolute_error(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, multioutput=multioutput)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
-y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
-sample_weight <- c(0, 2, 1, 4)
-multioutput <- c(1, 3)
-rustscore::sklearn_mean_absolute_error(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, multioutput = multioutput)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
+    y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
+    sample_weight = [0, 2, 1, 4]
+    multioutput = [1, 3]
+    rs.sklearn_mean_absolute_error(y_true, y_pred, sample_weight=sample_weight, multioutput=multioutput)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
+    y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
+    sample_weight <- c(0, 2, 1, 4)
+    multioutput <- c(1, 3)
+    rustscore::sklearn_mean_absolute_error(y_true, y_pred, sample_weight = sample_weight, multioutput = multioutput)
+    ```
 
 Expected result is `1.4821429`.
 
@@ -1500,25 +1736,29 @@ Expected result is `1.4821429`.
 
 Average squared residuals within each output, then apply multioutput. Use raw_values to inspect each output or pass numeric output weights for a weighted average.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
-
 `sklearn_mean_squared_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
 
-y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
-y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
-sample_weight = [0, 2, 1, 4]
-rs.sklearn_mean_squared_error(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, multioutput='raw_values')
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
-y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
-sample_weight <- c(0, 2, 1, 4)
-rustscore::sklearn_mean_squared_error(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, multioutput = "raw_values")
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
+    y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
+    sample_weight = [0, 2, 1, 4]
+    rs.sklearn_mean_squared_error(y_true, y_pred, sample_weight=sample_weight, multioutput='raw_values')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
+    y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
+    sample_weight <- c(0, 2, 1, 4)
+    rustscore::sklearn_mean_squared_error(y_true, y_pred, sample_weight = sample_weight, multioutput = "raw_values")
+    ```
 
 Expected result is `[11.714286, 1.1607143]`.
 
@@ -1526,25 +1766,29 @@ Expected result is `[11.714286, 1.1607143]`.
 
 Compute RMSE independently for each output, then aggregate using multioutput. The default averages the output RMSEs.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>reduce</mo><mi>j</mi></msub><msqrt><mrow><msub><mo>mean</mo><mi>w</mi></msub><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow></msqrt></mrow></math></div>
-
 `sklearn_root_mean_squared_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>reduce</mo><mi>j</mi></msub><msqrt><mrow><msub><mo>mean</mo><mi>w</mi></msub><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow></msqrt></mrow></math></div>
 
-y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
-y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
-sample_weight = [0, 2, 1, 4]
-rs.sklearn_root_mean_squared_error(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
-y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
-sample_weight <- c(0, 2, 1, 4)
-rustscore::sklearn_root_mean_squared_error(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
+    y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
+    sample_weight = [0, 2, 1, 4]
+    rs.sklearn_root_mean_squared_error(y_true, y_pred, sample_weight=sample_weight)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
+    y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
+    sample_weight <- c(0, 2, 1, 4)
+    rustscore::sklearn_root_mean_squared_error(y_true, y_pred, sample_weight = sample_weight)
+    ```
 
 Expected result is `2.2499892`.
 
@@ -1552,23 +1796,27 @@ Expected result is `2.2499892`.
 
 Divide each absolute residual by the larger of the absolute reference and float64 epsilon. Average within outputs, then reduce according to multioutput. Report ratios in units of one.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002C;</mo><msub><mi>&#x003F5;</mi><mrow><mn>64</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `sklearn_mean_absolute_percentage_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002C;</mo><msub><mi>&#x003F5;</mi><mrow><mn>64</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [0, -2, 3]
-y_pred = [1, -1, 2]
-rs.sklearn_mean_absolute_percentage_error(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0, -2, 3)
-y_pred <- c(1, -1, 2)
-rustscore::sklearn_mean_absolute_percentage_error(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [0, -2, 3]
+    y_pred = [1, -1, 2]
+    rs.sklearn_mean_absolute_percentage_error(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, -2, 3)
+    y_pred <- c(1, -1, 2)
+    rustscore::sklearn_mean_absolute_percentage_error(y_true, y_pred)
+    ```
 
 Expected result is `1.5011999e+15`.
 
@@ -1576,27 +1824,31 @@ Expected result is `1.5011999e+15`.
 
 Apply log1p to each target and prediction and then compute mean squared error by output. Every input must be greater than −1.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mo stretchy="false">[</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow></math></div>
-
 `sklearn_mean_squared_log_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mo stretchy="false">[</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow></math></div>
 
-y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
-y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
-sample_weight = [0, 2, 1, 4]
-multioutput = [1, 3]
-rs.sklearn_mean_squared_log_error(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, multioutput=multioutput)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
-y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
-sample_weight <- c(0, 2, 1, 4)
-multioutput <- c(1, 3)
-rustscore::sklearn_mean_squared_log_error(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, multioutput = multioutput)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
+    y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
+    sample_weight = [0, 2, 1, 4]
+    multioutput = [1, 3]
+    rs.sklearn_mean_squared_log_error(y_true, y_pred, sample_weight=sample_weight, multioutput=multioutput)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
+    y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
+    sample_weight <- c(0, 2, 1, 4)
+    multioutput <- c(1, 3)
+    rustscore::sklearn_mean_squared_log_error(y_true, y_pred, sample_weight = sample_weight, multioutput = multioutput)
+    ```
 
 Expected result is `0.23667003`.
 
@@ -1604,27 +1856,31 @@ Expected result is `0.23667003`.
 
 Apply log1p to every target and prediction, compute RMSLE independently by output, then apply multioutput. Every input must be greater than −1.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>reduce</mo><mi>j</mi></msub><msqrt><mrow><msub><mo>mean</mo><mi>w</mi></msub><mo stretchy="false">[</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
-
 `sklearn_root_mean_squared_log_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>reduce</mo><mi>j</mi></msub><msqrt><mrow><msub><mo>mean</mo><mi>w</mi></msub><mo stretchy="false">[</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
 
-y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
-y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
-sample_weight = [0, 2, 1, 4]
-multioutput = [1, 3]
-rs.sklearn_root_mean_squared_log_error(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, multioutput=multioutput)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
-y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
-sample_weight <- c(0, 2, 1, 4)
-multioutput <- c(1, 3)
-rustscore::sklearn_root_mean_squared_log_error(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, multioutput = multioutput)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
+    y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
+    sample_weight = [0, 2, 1, 4]
+    multioutput = [1, 3]
+    rs.sklearn_root_mean_squared_log_error(y_true, y_pred, sample_weight=sample_weight, multioutput=multioutput)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
+    y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
+    sample_weight <- c(0, 2, 1, 4)
+    multioutput <- c(1, 3)
+    rustscore::sklearn_root_mean_squared_log_error(y_true, y_pred, sample_weight = sample_weight, multioutput = multioutput)
+    ```
 
 Expected result is `0.48621309`.
 
@@ -1632,25 +1888,29 @@ Expected result is `0.48621309`.
 
 Take the median absolute residual in each output and then apply multioutput. With sample weights, use the averaged inverse weighted CDF at the median.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mi>Q</mi><mrow><mn>0.5</mn><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `sklearn_median_absolute_error(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mi>Q</mi><mrow><mn>0.5</mn><mo>&#x0002C;</mo><mi>w</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
-y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
-sample_weight = [0, 2, 1, 4]
-rs.sklearn_median_absolute_error(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, multioutput='raw_values')
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
-y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
-sample_weight <- c(0, 2, 1, 4)
-rustscore::sklearn_median_absolute_error(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, multioutput = "raw_values")
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
+    y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
+    sample_weight = [0, 2, 1, 4]
+    rs.sklearn_median_absolute_error(y_true, y_pred, sample_weight=sample_weight, multioutput='raw_values')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
+    y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
+    sample_weight <- c(0, 2, 1, 4)
+    rustscore::sklearn_median_absolute_error(y_true, y_pred, sample_weight = sample_weight, multioutput = "raw_values")
+    ```
 
 Expected result is `[4, 1]`.
 
@@ -1658,25 +1918,29 @@ Expected result is `[4, 1]`.
 
 Compare each output's squared error with its mean-reference baseline. With force_finite=True, constant references score one when errors are zero and zero otherwise. With force_finite=False, the standard ratio can yield NaN or negative infinity. Variance weighting uses reference variance and falls back to equal weighting when all reference variances vanish. Fewer than two rows return scalar NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>R</mi><mi>j</mi><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi>w</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
-
 `sklearn_r2_score(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average', force_finite=True)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>R</mi><mi>j</mi><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi>w</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
 
-y_true = [[4, 0, 1], [4, 1, 1], [4, 2, 1]]
-y_pred = [[4, 0.5, 2], [4, 1, 2], [4, 3, 2]]
-sample_weight = [1, 2, 3]
-rs.sklearn_r2_score(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, multioutput='raw_values', force_finite=False)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(4, 0, 1, 4, 1, 1, 4, 2, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(4, 0.5, 2, 4, 1, 2, 4, 3, 2), nrow = 3, byrow = TRUE)
-sample_weight <- c(1, 2, 3)
-rustscore::sklearn_r2_score(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, multioutput = "raw_values", force_finite = FALSE)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[4, 0, 1], [4, 1, 1], [4, 2, 1]]
+    y_pred = [[4, 0.5, 2], [4, 1, 2], [4, 3, 2]]
+    sample_weight = [1, 2, 3]
+    rs.sklearn_r2_score(y_true, y_pred, sample_weight=sample_weight, multioutput='raw_values', force_finite=False)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(4, 0, 1, 4, 1, 1, 4, 2, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(4, 0.5, 2, 4, 1, 2, 4, 3, 2), nrow = 3, byrow = TRUE)
+    sample_weight <- c(1, 2, 3)
+    rustscore::sklearn_r2_score(y_true, y_pred, sample_weight = sample_weight, multioutput = "raw_values", force_finite = FALSE)
+    ```
 
 Expected result is `[NaN, 0.025, -Infinity]`.
 
@@ -1684,25 +1948,29 @@ Expected result is `[NaN, 0.025, -Infinity]`.
 
 Subtract the ratio of residual variance to reference variance from one. With force_finite=True, constant references score one for constant residuals and zero otherwise. Variance weighting uses reference variance and falls back to equal weighting when all reference variances vanish.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">V</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>Var</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>Var</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-
 `sklearn_explained_variance_score(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average', force_finite=True)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">V</mi></mrow><mi>j</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>Var</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>Var</mo><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 
-y_true = [[4, 0, 1], [4, 1, 1], [4, 2, 1]]
-y_pred = [[4, 0.5, 2], [4, 1, 2], [4, 3, 2]]
-sample_weight = [1, 2, 3]
-rs.sklearn_explained_variance_score(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, multioutput='raw_values')
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(4, 0, 1, 4, 1, 1, 4, 2, 1), nrow = 3, byrow = TRUE)
-y_pred <- matrix(c(4, 0.5, 2, 4, 1, 2, 4, 3, 2), nrow = 3, byrow = TRUE)
-sample_weight <- c(1, 2, 3)
-rustscore::sklearn_explained_variance_score(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, multioutput = "raw_values")
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[4, 0, 1], [4, 1, 1], [4, 2, 1]]
+    y_pred = [[4, 0.5, 2], [4, 1, 2], [4, 3, 2]]
+    sample_weight = [1, 2, 3]
+    rs.sklearn_explained_variance_score(y_true, y_pred, sample_weight=sample_weight, multioutput='raw_values')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(4, 0, 1, 4, 1, 1, 4, 2, 1), nrow = 3, byrow = TRUE)
+    y_pred <- matrix(c(4, 0.5, 2, 4, 1, 2, 4, 3, 2), nrow = 3, byrow = TRUE)
+    sample_weight <- c(1, 2, 3)
+    rustscore::sklearn_explained_variance_score(y_true, y_pred, sample_weight = sample_weight, multioutput = "raw_values")
+    ```
 
 Expected result is `[1, 0.6375, 1]`.
 
@@ -1710,25 +1978,29 @@ Expected result is `[1, 0.6375, 1]`.
 
 For power zero use mean squared error, for one use Poisson deviance, and for two use Gamma deviance. Nonzero powers require positive predictions. Powers from one require nonnegative reference values, becoming strictly positive from power two. Powers strictly between zero and one are undefined.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mn>2</mn><mspace width="0.167em" /><msub><mo>mean</mo><mi>w</mi></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mfrac><mrow><msup><mi>y</mi><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><mi>y</mi><msup><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msup><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0003C;</mo><mi>p</mi><mo>&#x0003C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `sklearn_mean_tweedie_deviance(y_true, y_pred, *, sample_weight=None, power=0)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mn>2</mn><mspace width="0.167em" /><msub><mo>mean</mo><mi>w</mi></msub><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mfrac><mrow><msup><mi>y</mi><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><mi>y</mi><msup><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msup><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></msup></mrow><mrow><mn>2</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0003C;</mo><mi>p</mi><mo>&#x0003C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-y_true = [0, 2, 4]
-y_pred = [1, 3, 2]
-sample_weight = [1, 2, 3]
-rs.sklearn_mean_tweedie_deviance(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, power=1.5)
-```
+=== "Python"
 
-```r
-y_true <- c(0, 2, 4)
-y_pred <- c(1, 3, 2)
-sample_weight <- c(1, 2, 3)
-rustscore::sklearn_mean_tweedie_deviance(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, power = 1.5)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [0, 2, 4]
+    y_pred = [1, 3, 2]
+    sample_weight = [1, 2, 3]
+    rs.sklearn_mean_tweedie_deviance(y_true, y_pred, sample_weight=sample_weight, power=1.5)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0, 2, 4)
+    y_pred <- c(1, 3, 2)
+    sample_weight <- c(1, 2, 3)
+    rustscore::sklearn_mean_tweedie_deviance(y_true, y_pred, sample_weight = sample_weight, power = 1.5)
+    ```
 
 Expected result is `1.2297137`.
 
@@ -1736,23 +2008,27 @@ Expected result is `1.2297137`.
 
 Return the greatest absolute difference between corresponding targets and predictions. Accept a vector or a single-column matrix.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>max</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
-
 `sklearn_max_error(y_true, y_pred)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">E</mi></mrow><mo>&#x0003D;</mo><msub><mo>max</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
 
-y_true = [1, 2, 9]
-y_pred = [2, 3, 5]
-rs.sklearn_max_error(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 9)
-y_pred <- c(2, 3, 5)
-rustscore::sklearn_max_error(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 9]
+    y_pred = [2, 3, 5]
+    rs.sklearn_max_error(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 9)
+    y_pred <- c(2, 3, 5)
+    rustscore::sklearn_max_error(y_true, y_pred)
+    ```
 
 Expected result is `4`.
 
@@ -1760,25 +2036,29 @@ Expected result is `4`.
 
 Weight positive residuals by alpha and negative absolute residuals by one minus alpha. Alpha must be in [0, 1]. Average across observations with sample weights, then reduce across outputs using multioutput.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mi>&#x003B1;</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mo>max</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003B1;</mi><msub><mi>e</mi><mi>j</mi></msub><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003B1;</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>e</mi><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub></mrow></math></div>
-
 `sklearn_mean_pinball_loss(y_true, y_pred, *, sample_weight=None, alpha=0.5, multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mrow><mi>&#x003B1;</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mo>mean</mo><mi>w</mi></msub><mo>max</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003B1;</mi><msub><mi>e</mi><mi>j</mi></msub><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003B1;</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>e</mi><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mi>y</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>j</mi></msub></mrow></math></div>
 
-y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
-y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
-sample_weight = [0, 2, 1, 4]
-rs.sklearn_mean_pinball_loss(y_true=y_true, y_pred=y_pred, sample_weight=sample_weight, alpha=0.35, multioutput='raw_values')
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
-y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
-sample_weight <- c(0, 2, 1, 4)
-rustscore::sklearn_mean_pinball_loss(y_true = y_true, y_pred = y_pred, sample_weight = sample_weight, alpha = 0.35, multioutput = "raw_values")
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[0, 4], [1, -0.5], [3, 2], [5, 8]]
+    y_pred = [[1, 2], [2, -0.25], [7, 0], [9, 7]]
+    sample_weight = [0, 2, 1, 4]
+    rs.sklearn_mean_pinball_loss(y_true, y_pred, sample_weight=sample_weight, alpha=0.35, multioutput='raw_values')
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(0, 4, 1, -0.5, 3, 2, 5, 8), nrow = 4, byrow = TRUE)
+    y_pred <- matrix(c(1, 2, 2, -0.25, 7, 0, 9, 7), nrow = 4, byrow = TRUE)
+    sample_weight <- c(0, 2, 1, 4)
+    rustscore::sklearn_mean_pinball_loss(y_true, y_pred, sample_weight = sample_weight, alpha = 0.35, multioutput = "raw_values")
+    ```
 
 Expected result is `[2.0428571, 0.34642857]`.
 
@@ -1786,23 +2066,27 @@ Expected result is `[2.0428571, 0.34642857]`.
 
 Convert inputs through Evaluate's float32 storage. Divide each absolute error by the maximum of the absolute target and float64 machine epsilon. Return a relative fraction. Use sample_weight for observation weights. The multioutput option accepts raw_values, uniform_average, or an array of output weights on multi-output data.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mfrac><mrow><mo>&#x0007C;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0007C;</mo></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><mo>&#x0007C;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0007C;</mo><mo>&#x0002C;</mo><msub><mi>&#x003B5;</mi><mrow><mn>64</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
-
 `evaluate_mape(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mfrac><mrow><mo>&#x0007C;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0007C;</mo></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><mo>&#x0007C;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0007C;</mo><mo>&#x0002C;</mo><msub><mi>&#x003B5;</mi><mrow><mn>64</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
 
-y_true = [3, -0.5, 2, 7]
-y_pred = [2.5, 0, 2, 8]
-rs.evaluate_mape(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(3, -0.5, 2, 7)
-y_pred <- c(2.5, 0, 2, 8)
-rustscore::evaluate_mape(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [3, -0.5, 2, 7]
+    y_pred = [2.5, 0, 2, 8]
+    rs.evaluate_mape(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(3, -0.5, 2, 7)
+    y_pred <- c(2.5, 0, 2, 8)
+    rustscore::evaluate_mape(y_true, y_pred)
+    ```
 
 Expected result is `0.32738095`.
 
@@ -1810,23 +2094,27 @@ Expected result is `0.32738095`.
 
 Convert paired vectors through Evaluate's float32 storage. Subtract residual sum of squares divided by total target sum of squares from one. Round to three decimal places. Constant reference vectors yield NaN for a perfect fit or negative infinity otherwise.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>&#x0003D;</mo><msub><mo>round</mo><mn>3</mn></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-
 `evaluate_r_squared(y_true, y_pred)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>&#x0003D;</mo><msub><mo>round</mo><mn>3</mn></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
-y_true = [0.9, 2.1, 3.2, 3.8]
-y_pred = [1, 2, 3, 4]
-rs.evaluate_r_squared(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(0.9, 2.1, 3.2, 3.8)
-y_pred <- c(1, 2, 3, 4)
-rustscore::evaluate_r_squared(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [0.9, 2.1, 3.2, 3.8]
+    y_pred = [1, 2, 3, 4]
+    rs.evaluate_r_squared(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(0.9, 2.1, 3.2, 3.8)
+    y_pred <- c(1, 2, 3, 4)
+    rustscore::evaluate_r_squared(y_true, y_pred)
+    ```
 
 Expected result is `0.98`.
 
@@ -1834,23 +2122,27 @@ Expected result is `0.98`.
 
 Average the absolute residuals. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>MAE</mo><mi>w</mi></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub></mrow></math></div>
-
 `yardstick_mae(truth, estimate, *, na_rm=True, case_weights=None)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>MAE</mo><mi>w</mi></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub></mrow></math></div>
 
-truth = [5, 10]
-estimate = [4, 6]
-rs.yardstick_mae(truth=truth, estimate=estimate)
-```
+=== "Python"
 
-```r
-truth <- c(5, 10)
-estimate <- c(4, 6)
-rustscore::yardstick_mae(truth = truth, estimate = estimate)
-```
+    ```python
+    from rustscore import regression as rs
+
+    truth = [5, 10]
+    estimate = [4, 6]
+    rs.yardstick_mae(truth, estimate)
+    ```
+
+=== "R"
+
+    ```r
+    truth <- c(5, 10)
+    estimate <- c(4, 6)
+    rustscore::yardstick_mae(truth, estimate)
+    ```
 
 Expected result is `2.5`.
 
@@ -1858,23 +2150,27 @@ Expected result is `2.5`.
 
 Average the squared residuals. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>MSE</mo><mi>w</mi></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002F;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub></mrow></math></div>
-
 `yardstick_mse(truth, estimate, *, na_rm=True, case_weights=None)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>MSE</mo><mi>w</mi></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002F;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub></mrow></math></div>
 
-truth = [5, 10]
-estimate = [4, 6]
-rs.yardstick_mse(truth=truth, estimate=estimate)
-```
+=== "Python"
 
-```r
-truth <- c(5, 10)
-estimate <- c(4, 6)
-rustscore::yardstick_mse(truth = truth, estimate = estimate)
-```
+    ```python
+    from rustscore import regression as rs
+
+    truth = [5, 10]
+    estimate = [4, 6]
+    rs.yardstick_mse(truth, estimate)
+    ```
+
+=== "R"
+
+    ```r
+    truth <- c(5, 10)
+    estimate <- c(4, 6)
+    rustscore::yardstick_mse(truth, estimate)
+    ```
 
 Expected result is `8.5`.
 
@@ -1882,23 +2178,27 @@ Expected result is `8.5`.
 
 Take the square root after averaging squared residuals. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>RMSE</mo><mi>w</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><msub><mo>MSE</mo><mi>w</mi></msub></mrow></msqrt></mrow></math></div>
-
 `yardstick_rmse(truth, estimate, *, na_rm=True, case_weights=None)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>RMSE</mo><mi>w</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><msub><mo>MSE</mo><mi>w</mi></msub></mrow></msqrt></mrow></math></div>
 
-truth = [5, 10]
-estimate = [4, 6]
-rs.yardstick_rmse(truth=truth, estimate=estimate)
-```
+=== "Python"
 
-```r
-truth <- c(5, 10)
-estimate <- c(4, 6)
-rustscore::yardstick_rmse(truth = truth, estimate = estimate)
-```
+    ```python
+    from rustscore import regression as rs
+
+    truth = [5, 10]
+    estimate = [4, 6]
+    rs.yardstick_rmse(truth, estimate)
+    ```
+
+=== "R"
+
+    ```r
+    truth <- c(5, 10)
+    estimate <- c(4, 6)
+    rustscore::yardstick_rmse(truth, estimate)
+    ```
 
 Expected result is `2.9154759`.
 
@@ -1906,23 +2206,27 @@ Expected result is `2.9154759`.
 
 Average absolute relative errors and multiply by 100. Zero truth uses IEEE division. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>MAPE</mo><mi>w</mi></msub><mo>&#x0003D;</mo><mn>100</mn><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow><mo>&#x0002F;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub></mrow></math></div>
-
 `yardstick_mape(truth, estimate, *, na_rm=True, case_weights=None)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>MAPE</mo><mi>w</mi></msub><mo>&#x0003D;</mo><mn>100</mn><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub></mrow><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow><mo>&#x0002F;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub></mrow></math></div>
 
-truth = [5, 10]
-estimate = [4, 6]
-rs.yardstick_mape(truth=truth, estimate=estimate)
-```
+=== "Python"
 
-```r
-truth <- c(5, 10)
-estimate <- c(4, 6)
-rustscore::yardstick_mape(truth = truth, estimate = estimate)
-```
+    ```python
+    from rustscore import regression as rs
+
+    truth = [5, 10]
+    estimate = [4, 6]
+    rs.yardstick_mape(truth, estimate)
+    ```
+
+=== "R"
+
+    ```r
+    truth <- c(5, 10)
+    estimate <- c(4, 6)
+    rustscore::yardstick_mape(truth, estimate)
+    ```
 
 Expected result is `30`.
 
@@ -1930,23 +2234,27 @@ Expected result is `30`.
 
 Average truth minus estimate. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>MSD</mo><mi>w</mi></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub></mrow></math></div>
-
 `yardstick_msd(truth, estimate, *, na_rm=True, case_weights=None)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>MSD</mo><mi>w</mi></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub></mrow></math></div>
 
-truth = [5, 10]
-estimate = [4, 6]
-rs.yardstick_msd(truth=truth, estimate=estimate)
-```
+=== "Python"
 
-```r
-truth <- c(5, 10)
-estimate <- c(4, 6)
-rustscore::yardstick_msd(truth = truth, estimate = estimate)
-```
+    ```python
+    from rustscore import regression as rs
+
+    truth = [5, 10]
+    estimate = [4, 6]
+    rs.yardstick_msd(truth, estimate)
+    ```
+
+=== "R"
+
+    ```r
+    truth <- c(5, 10)
+    estimate <- c(4, 6)
+    rustscore::yardstick_msd(truth, estimate)
+    ```
 
 Expected result is `2.5`.
 
@@ -1954,23 +2262,27 @@ Expected result is `2.5`.
 
 Take the weighted mean of the Huber cost. Delta zero is allowed. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>&#x003B4;</mi></msub><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><msup><mi>e</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mtd><mtd columnalign="left"><mo stretchy="false">&#x0007C;</mo><mi>e</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mi>&#x003B4;</mi></mtd></mtr><mtr><mtd columnalign="left"><mi>&#x003B4;</mi><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><mi>e</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02212;</mo><mi>&#x003B4;</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mtd><mtd columnalign="left"><mo stretchy="false">&#x0007C;</mo><mi>e</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003E;</mo><mi>&#x003B4;</mi></mtd></mtr></mtable></mrow></mrow></math></div>
-
 `yardstick_huber_loss(truth, estimate, *, delta=1.0, na_rm=True, case_weights=None)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>&#x003B4;</mi></msub><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><msup><mi>e</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn></mtd><mtd columnalign="left"><mo stretchy="false">&#x0007C;</mo><mi>e</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mi>&#x003B4;</mi></mtd></mtr><mtr><mtd columnalign="left"><mi>&#x003B4;</mi><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><mi>e</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02212;</mo><mi>&#x003B4;</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mtd><mtd columnalign="left"><mo stretchy="false">&#x0007C;</mo><mi>e</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003E;</mo><mi>&#x003B4;</mi></mtd></mtr></mtable></mrow></mrow></math></div>
 
-truth = [5, 10]
-estimate = [4, 6]
-rs.yardstick_huber_loss(truth=truth, estimate=estimate)
-```
+=== "Python"
 
-```r
-truth <- c(5, 10)
-estimate <- c(4, 6)
-rustscore::yardstick_huber_loss(truth = truth, estimate = estimate)
-```
+    ```python
+    from rustscore import regression as rs
+
+    truth = [5, 10]
+    estimate = [4, 6]
+    rs.yardstick_huber_loss(truth, estimate)
+    ```
+
+=== "R"
+
+    ```r
+    truth <- c(5, 10)
+    estimate <- c(4, 6)
+    rustscore::yardstick_huber_loss(truth, estimate)
+    ```
 
 Expected result is `2`.
 
@@ -1978,23 +2290,27 @@ Expected result is `2`.
 
 Scale each residual by mae_train when supplied. Otherwise compute the unweighted mean absolute difference at lag m on complete truth values. Zero scale uses IEEE division. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>MASE</mo><mo>&#x0003D;</mo><msub><mo>MAE</mo><mi>w</mi></msub><mo minsize="2.047em" maxsize="2.047em">/</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mi>m</mi><mo>&#x0002B;</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mi>m</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mi>m</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-
 `yardstick_mase(truth, estimate, *, m=1, mae_train=None, na_rm=True, case_weights=None)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>MASE</mo><mo>&#x0003D;</mo><msub><mo>MAE</mo><mi>w</mi></msub><mo minsize="2.047em" maxsize="2.047em">/</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mi>m</mi><mo>&#x0002B;</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mi>m</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mi>m</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
-truth = [5, 10]
-estimate = [4, 6]
-rs.yardstick_mase(truth=truth, estimate=estimate)
-```
+=== "Python"
 
-```r
-truth <- c(5, 10)
-estimate <- c(4, 6)
-rustscore::yardstick_mase(truth = truth, estimate = estimate)
-```
+    ```python
+    from rustscore import regression as rs
+
+    truth = [5, 10]
+    estimate = [4, 6]
+    rs.yardstick_mase(truth, estimate)
+    ```
+
+=== "R"
+
+    ```r
+    truth <- c(5, 10)
+    estimate <- c(4, 6)
+    rustscore::yardstick_mase(truth, estimate)
+    ```
 
 Expected result is `0.5`.
 
@@ -2002,23 +2318,27 @@ Expected result is `0.5`.
 
 Compare weighted residual variation to weighted reference variation. A constant reference produces NaN or negative infinity. Weights are nonnegative and optional. With na_rm=True, omit rows with missing truth, estimate, or case weight. With na_rm=False, a missing value returns NaN. Zero case weights contribute no loss.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>R</mi><mi>w</mi><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>w</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
-
 `yardstick_rsq_trad(truth, estimate, *, na_rm=True, case_weights=None)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>R</mi><mi>w</mi><mn>2</mn></msubsup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mi>y</mi><mo>&#x0005E;</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>w</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
 
-truth = [5, 10]
-estimate = [4, 6]
-rs.yardstick_rsq_trad(truth=truth, estimate=estimate)
-```
+=== "Python"
 
-```r
-truth <- c(5, 10)
-estimate <- c(4, 6)
-rustscore::yardstick_rsq_trad(truth = truth, estimate = estimate)
-```
+    ```python
+    from rustscore import regression as rs
+
+    truth = [5, 10]
+    estimate = [4, 6]
+    rs.yardstick_rsq_trad(truth, estimate)
+    ```
+
+=== "R"
+
+    ```r
+    truth <- c(5, 10)
+    estimate <- c(4, 6)
+    rustscore::yardstick_rsq_trad(truth, estimate)
+    ```
 
 Expected result is `-0.36`.
 
@@ -2026,23 +2346,27 @@ Expected result is `-0.36`.
 
 Convert vectors through Evaluate's float32 storage before calculating Pearson correlation. Set return_pvalue=True to return [correlation, p-value] using the exact beta null distribution. Two nonconstant samples give p-value one. Constant data or nonfinite inputs return NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>r</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>y</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msqrt><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>y</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>p</mi><mo>&#x0003D;</mo><msub><mi>I</mi><mrow><mn>1</mn><mo>&#x02212;</mo><msup><mi>r</mi><mn>2</mn></msup></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>N</mi><mo>&#x02212;</mo><mn>2</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-
 `evaluate_pearsonr(y_true, y_pred, *, return_pvalue=False)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>r</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>y</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msqrt><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>y</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>p</mi><mo>&#x0003D;</mo><msub><mi>I</mi><mrow><mn>1</mn><mo>&#x02212;</mo><msup><mi>r</mi><mn>2</mn></msup></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>N</mi><mo>&#x02212;</mo><mn>2</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 3, 2]
-rs.evaluate_pearsonr(y_true=y_true, y_pred=y_pred, return_pvalue=True)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 3, 2)
-rustscore::evaluate_pearsonr(y_true = y_true, y_pred = y_pred, return_pvalue = TRUE)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 3, 2]
+    rs.evaluate_pearsonr(y_true, y_pred, return_pvalue=True)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 3, 2)
+    rustscore::evaluate_pearsonr(y_true, y_pred, return_pvalue = TRUE)
+    ```
 
 Expected result is `[0.5, 0.66666667]`.
 
@@ -2050,23 +2374,27 @@ Expected result is `[0.5, 0.66666667]`.
 
 Convert vectors through Evaluate's float32 storage, rank each independently and assign average ranks to ties. Calculate Pearson correlation of ranks. Set return_pvalue=True to return [correlation, p-value] with the usual Student t approximation. For two observations the p-value is NaN. Infinities participate in ranking and NaNs propagate.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mo>rank</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mo>rank</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>p</mi><mo>&#x0003D;</mo><msub><mi>I</mi><mrow><mn>1</mn><mo>&#x02212;</mo><msup><mi>&#x003C1;</mi><mn>2</mn></msup></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>N</mi><mo>&#x02212;</mo><mn>2</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-
 `evaluate_spearmanr(y_true, y_pred, *, return_pvalue=False)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mo>rank</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mo>rank</mo><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>p</mi><mo>&#x0003D;</mo><msub><mi>I</mi><mrow><mn>1</mn><mo>&#x02212;</mo><msup><mi>&#x003C1;</mi><mn>2</mn></msup></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>N</mi><mo>&#x02212;</mo><mn>2</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
-y_true = [1, 2, 3]
-y_pred = [1, 3, 2]
-rs.evaluate_spearmanr(y_true=y_true, y_pred=y_pred, return_pvalue=True)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 3)
-y_pred <- c(1, 3, 2)
-rustscore::evaluate_spearmanr(y_true = y_true, y_pred = y_pred, return_pvalue = TRUE)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 3]
+    y_pred = [1, 3, 2]
+    rs.evaluate_spearmanr(y_true, y_pred, return_pvalue=True)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 3)
+    y_pred <- c(1, 3, 2)
+    rustscore::evaluate_spearmanr(y_true, y_pred, return_pvalue = TRUE)
+    ```
 
 Expected result is `[0.5, 0.66666667]`.
 
@@ -2074,23 +2402,27 @@ Expected result is `[0.5, 0.66666667]`.
 
 Compute centered sample moments per output. Normalize each variance by the squared maximum absolute centered deviation and divide the covariance by the product of those deviations. Return NaN when a normalized variance is below the square root of float64 machine epsilon or when a normalized moment is nonfinite. Otherwise divide the normalized covariance by the geometric mean of the normalized variances and clamp to [-1, 1]. Single-output inputs return a scalar, including one-column matrices.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>r</mi><mo>&#x0003D;</mo><mfrac><mrow><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>&#x003C3;</mi><mi>x</mi></msub><msub><mi>&#x003C3;</mi><mi>y</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mfrac><mrow><msubsup><mi>&#x003C3;</mi><mi>x</mi><mn>2</mn></msubsup></mrow><mrow><msub><mo>max</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x0007C;</mo><mn>2</mn></msup></mrow></mfrac><mo>&#x0002C;</mo><mfrac><mrow><msubsup><mi>&#x003C3;</mi><mi>y</mi><mn>2</mn></msubsup></mrow><mrow><msub><mo>max</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x0007C;</mo><mn>2</mn></msup></mrow></mfrac><mo>&#x02265;</mo><msqrt><mrow><msub><mi>&#x003F5;</mi><mrow><mn>64</mn></mrow></msub></mrow></msqrt></mrow></math></div>
-
 `torchmetrics_pearson_corrcoef(y_true, y_pred)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>r</mi><mo>&#x0003D;</mo><mfrac><mrow><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>&#x003C3;</mi><mi>x</mi></msub><msub><mi>&#x003C3;</mi><mi>y</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mfrac><mrow><msubsup><mi>&#x003C3;</mi><mi>x</mi><mn>2</mn></msubsup></mrow><mrow><msub><mo>max</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x0007C;</mo><mn>2</mn></msup></mrow></mfrac><mo>&#x0002C;</mo><mfrac><mrow><msubsup><mi>&#x003C3;</mi><mi>y</mi><mn>2</mn></msubsup></mrow><mrow><msub><mo>max</mo><mi>i</mi></msub><mo stretchy="false">&#x0007C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x0007C;</mo><mn>2</mn></msup></mrow></mfrac><mo>&#x02265;</mo><msqrt><mrow><msub><mi>&#x003F5;</mi><mrow><mn>64</mn></mrow></msub></mrow></msqrt></mrow></math></div>
 
-y_true = [1, 2, 2, 4]
-y_pred = [3, 4, 1, 2]
-rs.torchmetrics_pearson_corrcoef(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 2, 4)
-y_pred <- c(3, 4, 1, 2)
-rustscore::torchmetrics_pearson_corrcoef(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 2, 4]
+    y_pred = [3, 4, 1, 2]
+    rs.torchmetrics_pearson_corrcoef(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 2, 4)
+    y_pred <- c(3, 4, 1, 2)
+    rustscore::torchmetrics_pearson_corrcoef(y_true, y_pred)
+    ```
 
 Expected result is `-0.30779351`.
 
@@ -2098,23 +2430,27 @@ Expected result is `-0.30779351`.
 
 Replace observations by their ranks, averaging ties, and calculate the population covariance and standard deviations of the ranks in float64. Divide the covariance by the product of standard deviations plus 10^-6 and clamp to [-1, 1]. A constant input produces zero. A vector returns a scalar. A matrix returns one coefficient per column, including a length-one vector for a one-column matrix.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>r</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>Cov</mo><mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>x</mi></msub><mo>&#x0002C;</mo><msub><mi>R</mi><mi>y</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>&#x003C3;</mi><mrow><msub><mi>R</mi><mi>x</mi></msub></mrow></msub><msub><mi>&#x003C3;</mi><mrow><msub><mi>R</mi><mi>y</mi></msub></mrow></msub><mo>&#x0002B;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></mfrac></mrow></math></div>
-
 `torchmetrics_spearman_corrcoef(y_true, y_pred)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>r</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>Cov</mo><mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>x</mi></msub><mo>&#x0002C;</mo><msub><mi>R</mi><mi>y</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>&#x003C3;</mi><mrow><msub><mi>R</mi><mi>x</mi></msub></mrow></msub><msub><mi>&#x003C3;</mi><mrow><msub><mi>R</mi><mi>y</mi></msub></mrow></msub><mo>&#x0002B;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></mfrac></mrow></math></div>
 
-y_true = [[1], [2], [2], [4]]
-y_pred = [[3], [4], [1], [2]]
-rs.torchmetrics_spearman_corrcoef(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- matrix(c(1, 2, 2, 4), nrow = 4, byrow = TRUE)
-y_pred <- matrix(c(3, 4, 1, 2), nrow = 4, byrow = TRUE)
-rustscore::torchmetrics_spearman_corrcoef(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [[1], [2], [2], [4]]
+    y_pred = [[3], [4], [1], [2]]
+    rs.torchmetrics_spearman_corrcoef(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- matrix(c(1, 2, 2, 4), nrow = 4, byrow = TRUE)
+    y_pred <- matrix(c(3, 4, 1, 2), nrow = 4, byrow = TRUE)
+    rustscore::torchmetrics_spearman_corrcoef(y_true, y_pred)
+    ```
 
 Expected result is `[-0.3162275]`.
 
@@ -2122,22 +2458,26 @@ Expected result is `[-0.3162275]`.
 
 Multiply the TorchMetrics-style Pearson coefficient by twice the product of the sample standard deviations. Divide by the sum of the two sample variances and the squared difference of the sample means. Return one coefficient per output as a vector, including for a single input vector. Undefined Pearson coefficients propagate as NaN.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C1;</mi><mi>c</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>r</mi><mspace width="0.167em" /><msub><mi>&#x003C3;</mi><mi>x</mi></msub><msub><mi>&#x003C3;</mi><mi>y</mi></msub></mrow><mrow><msubsup><mi>&#x003C3;</mi><mi>x</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>&#x003C3;</mi><mi>y</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
-
 `torchmetrics_concordance_corrcoef(y_true, y_pred)`
 
-```python
-from rustscore import regression as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003C1;</mi><mi>c</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>r</mi><mspace width="0.167em" /><msub><mi>&#x003C3;</mi><mi>x</mi></msub><msub><mi>&#x003C3;</mi><mi>y</mi></msub></mrow><mrow><msubsup><mi>&#x003C3;</mi><mi>x</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>&#x003C3;</mi><mi>y</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
 
-y_true = [1, 2, 2, 4]
-y_pred = [3, 4, 1, 2]
-rs.torchmetrics_concordance_corrcoef(y_true=y_true, y_pred=y_pred)
-```
+=== "Python"
 
-```r
-y_true <- c(1, 2, 2, 4)
-y_pred <- c(3, 4, 1, 2)
-rustscore::torchmetrics_concordance_corrcoef(y_true = y_true, y_pred = y_pred)
-```
+    ```python
+    from rustscore import regression as rs
+
+    y_true = [1, 2, 2, 4]
+    y_pred = [3, 4, 1, 2]
+    rs.torchmetrics_concordance_corrcoef(y_true, y_pred)
+    ```
+
+=== "R"
+
+    ```r
+    y_true <- c(1, 2, 2, 4)
+    y_pred <- c(3, 4, 1, 2)
+    rustscore::torchmetrics_concordance_corrcoef(y_true, y_pred)
+    ```
 
 Expected result is `[-0.30188679]`.

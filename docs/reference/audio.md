@@ -8,25 +8,29 @@ Use `from rustscore import audio as rs` as shown below, or import a metric direc
 
 Take ten times the base-ten logarithm of the stabilized reference energy divided by stabilized residual energy. The last axis is time. Optional centering subtracts the mean from each signal. The default stabilization uses float64 machine epsilon. Leading axes are returned unless reduction is mean.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mo>&#x02016;</mo><mi>x</mi><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow><mrow><mo>&#x02016;</mo><mi>x</mi><mo>&#x02212;</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-
 `signal_noise_ratio(reference_signal, estimated_signal, *, zero_mean=False, epsilon=2.220446049250313e-16, reduction='none')`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mo>&#x02016;</mo><mi>x</mi><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow><mrow><mo>&#x02016;</mo><mi>x</mi><mo>&#x02212;</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
 Aliases include `snr`.
 
-```python
-from rustscore import audio as rs
+=== "Python"
 
-reference_signal = [3, -0.5, 2, 7]
-estimated_signal = [2.5, 0, 2, 8]
-rs.signal_noise_ratio(reference_signal=reference_signal, estimated_signal=estimated_signal)
-```
+    ```python
+    from rustscore import audio as rs
 
-```r
-reference_signal <- c(3, -0.5, 2, 7)
-estimated_signal <- c(2.5, 0, 2, 8)
-rustscore::signal_noise_ratio(reference_signal = reference_signal, estimated_signal = estimated_signal)
-```
+    reference_signal = [3, -0.5, 2, 7]
+    estimated_signal = [2.5, 0, 2, 8]
+    rs.signal_noise_ratio(reference_signal, estimated_signal)
+    ```
+
+=== "R"
+
+    ```r
+    reference_signal <- c(3, -0.5, 2, 7)
+    estimated_signal <- c(2.5, 0, 2, 8)
+    rustscore::signal_noise_ratio(reference_signal, estimated_signal)
+    ```
 
 Expected result is `16.180481`.
 
@@ -34,25 +38,29 @@ Expected result is `16.180481`.
 
 Center both signals along the last axis, then project the estimate onto the centered reference. Express the stabilized projected energy divided by stabilized residual energy in decibels.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0002C;</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x02212;</mo><mover><mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover></mrow><mo accent="true">&#x02015;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `scale_invariant_signal_noise_ratio(reference_signal, estimated_signal, *, epsilon=2.220446049250313e-16, reduction='none')`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0002C;</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x02212;</mo><mover><mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover></mrow><mo accent="true">&#x02015;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
 Aliases include `si_snr`.
 
-```python
-from rustscore import audio as rs
+=== "Python"
 
-reference_signal = [3, -0.5, 2, 7]
-estimated_signal = [2.5, 0, 2, 8]
-rs.scale_invariant_signal_noise_ratio(reference_signal=reference_signal, estimated_signal=estimated_signal)
-```
+    ```python
+    from rustscore import audio as rs
 
-```r
-reference_signal <- c(3, -0.5, 2, 7)
-estimated_signal <- c(2.5, 0, 2, 8)
-rustscore::scale_invariant_signal_noise_ratio(reference_signal = reference_signal, estimated_signal = estimated_signal)
-```
+    reference_signal = [3, -0.5, 2, 7]
+    estimated_signal = [2.5, 0, 2, 8]
+    rs.scale_invariant_signal_noise_ratio(reference_signal, estimated_signal)
+    ```
+
+=== "R"
+
+    ```r
+    reference_signal <- c(3, -0.5, 2, 7)
+    estimated_signal <- c(2.5, 0, 2, 8)
+    rustscore::scale_invariant_signal_noise_ratio(reference_signal, estimated_signal)
+    ```
 
 Expected result is `15.091756`.
 
@@ -60,25 +68,29 @@ Expected result is `15.091756`.
 
 Fit a single scale to the reference along the last axis using its stabilized inner product with the estimate. Compare stabilized projected energy to stabilized residual energy in decibels. Centering is optional.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x027E8;</mi><mi>x</mi><mo>&#x0002C;</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><mi>&#x027E9;</mi><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow><mrow><mo>&#x02016;</mo><mi>x</mi><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mo>&#x02016;</mo><mi>&#x003B1;</mi><mi>x</mi><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow><mrow><mo>&#x02016;</mo><mi>&#x003B1;</mi><mi>x</mi><mo>&#x02212;</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-
 `scale_invariant_signal_distortion_ratio(reference_signal, estimated_signal, *, zero_mean=False, epsilon=2.220446049250313e-16, reduction='none')`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x027E8;</mi><mi>x</mi><mo>&#x0002C;</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><mi>&#x027E9;</mi><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow><mrow><mo>&#x02016;</mo><mi>x</mi><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mo>&#x02016;</mo><mi>&#x003B1;</mi><mi>x</mi><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow><mrow><mo>&#x02016;</mo><mi>&#x003B1;</mi><mi>x</mi><mo>&#x02212;</mo><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
 Aliases include `si_sdr`.
 
-```python
-from rustscore import audio as rs
+=== "Python"
 
-reference_signal = [3, -0.5, 2, 7]
-estimated_signal = [2.5, 0, 2, 8]
-rs.scale_invariant_signal_distortion_ratio(reference_signal=reference_signal, estimated_signal=estimated_signal)
-```
+    ```python
+    from rustscore import audio as rs
 
-```r
-reference_signal <- c(3, -0.5, 2, 7)
-estimated_signal <- c(2.5, 0, 2, 8)
-rustscore::scale_invariant_signal_distortion_ratio(reference_signal = reference_signal, estimated_signal = estimated_signal)
-```
+    reference_signal = [3, -0.5, 2, 7]
+    estimated_signal = [2.5, 0, 2, 8]
+    rs.scale_invariant_signal_distortion_ratio(reference_signal, estimated_signal)
+    ```
+
+=== "R"
+
+    ```r
+    reference_signal <- c(3, -0.5, 2, 7)
+    estimated_signal <- c(2.5, 0, 2, 8)
+    rustscore::scale_invariant_signal_distortion_ratio(reference_signal, estimated_signal)
+    ```
 
 Expected result is `18.402992`.
 
@@ -86,25 +98,29 @@ Expected result is `18.402992`.
 
 Inputs end in speaker and time axes. Pool reference and residual power across every aligned speaker and time sample. A single shared gain projects the estimate onto the joint reference by default. Optional centering subtracts a separate mean for each speaker.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">A</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><mo>&#x02016;</mo><mi>&#x003B1;</mi><msub><mi>x</mi><mi>c</mi></msub><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><mo>&#x02016;</mo><mi>&#x003B1;</mi><msub><mi>x</mi><mi>c</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><mi>c</mi></msub><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-
 `source_aggregated_signal_distortion_ratio(reference_signal, estimated_signal, *, scale_invariant=True, zero_mean=False, epsilon=2.220446049250313e-16, reduction='none')`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">A</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><mo>&#x02016;</mo><mi>&#x003B1;</mi><msub><mi>x</mi><mi>c</mi></msub><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><mo>&#x02016;</mo><mi>&#x003B1;</mi><msub><mi>x</mi><mi>c</mi></msub><mo>&#x02212;</mo><msub><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><mi>c</mi></msub><msup><mo>&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
 Aliases include `sa_sdr`.
 
-```python
-from rustscore import audio as rs
+=== "Python"
 
-reference_signal = [[1, -1, 0], [0, 2, -2]]
-estimated_signal = [[2, -1, 0.2], [0.3, 1.2, -1.8]]
-rs.source_aggregated_signal_distortion_ratio(reference_signal=reference_signal, estimated_signal=estimated_signal)
-```
+    ```python
+    from rustscore import audio as rs
 
-```r
-reference_signal <- matrix(c(1, -1, 0, 0, 2, -2), nrow = 2, byrow = TRUE)
-estimated_signal <- matrix(c(2, -1, 0.2, 0.3, 1.2, -1.8), nrow = 2, byrow = TRUE)
-rustscore::source_aggregated_signal_distortion_ratio(reference_signal = reference_signal, estimated_signal = estimated_signal)
-```
+    reference_signal = [[1, -1, 0], [0, 2, -2]]
+    estimated_signal = [[2, -1, 0.2], [0.3, 1.2, -1.8]]
+    rs.source_aggregated_signal_distortion_ratio(reference_signal, estimated_signal)
+    ```
+
+=== "R"
+
+    ```r
+    reference_signal <- matrix(c(1, -1, 0, 0, 2, -2), nrow = 2, byrow = TRUE)
+    estimated_signal <- matrix(c(2, -1, 0.2, 0.3, 1.2, -1.8), nrow = 2, byrow = TRUE)
+    rustscore::source_aggregated_signal_distortion_ratio(reference_signal, estimated_signal)
+    ```
 
 Expected result is `6.7548891`.
 
@@ -112,25 +128,29 @@ Expected result is `6.7548891`.
 
 Inputs end in frequency, time and a two-element real/imaginary axis. Flatten those three axes and apply the real scale-invariant projection used by TorchMetrics. The caller supplies the frequency representation.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">C</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mo>vec</mo><mo stretchy="false">[</mo><mi>&#x0211C;</mi><mi>X</mi><mo>&#x0002C;</mo><mi>&#x02111;</mi><mi>X</mi><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mo>vec</mo><mo stretchy="false">[</mo><mi>&#x0211C;</mi><mover accent="true"><mrow><mi>X</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x0002C;</mo><mi>&#x02111;</mi><mover accent="true"><mrow><mi>X</mi></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">]</mo><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `complex_scale_invariant_signal_noise_ratio(reference_signal, estimated_signal, *, zero_mean=False, epsilon=2.220446049250313e-16, reduction='none')`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">C</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mtext>-</mtext><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false">&#x00028;</mo><mo>vec</mo><mo stretchy="false">[</mo><mi>&#x0211C;</mi><mi>X</mi><mo>&#x0002C;</mo><mi>&#x02111;</mi><mi>X</mi><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mo>vec</mo><mo stretchy="false">[</mo><mi>&#x0211C;</mi><mover accent="true"><mrow><mi>X</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x0002C;</mo><mi>&#x02111;</mi><mover accent="true"><mrow><mi>X</mi></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">]</mo><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
 Aliases include `complex_si_snr`.
 
-```python
-from rustscore import audio as rs
+=== "Python"
 
-reference_signal = [[[1, 0], [0, 1]]]
-estimated_signal = [[[0.5, 0.1], [0, 1.2]]]
-rs.complex_scale_invariant_signal_noise_ratio(reference_signal=reference_signal, estimated_signal=estimated_signal)
-```
+    ```python
+    from rustscore import audio as rs
 
-```r
-reference_signal <- list(list(list(1, 0), list(0, 1)))
-estimated_signal <- list(list(list(0.5, 0.1), list(0, 1.2)))
-rustscore::complex_scale_invariant_signal_noise_ratio(reference_signal = reference_signal, estimated_signal = estimated_signal)
-```
+    reference_signal = [[[1, 0], [0, 1]]]
+    estimated_signal = [[[0.5, 0.1], [0, 1.2]]]
+    rs.complex_scale_invariant_signal_noise_ratio(reference_signal, estimated_signal)
+    ```
+
+=== "R"
+
+    ```r
+    reference_signal <- list(list(list(1, 0), list(0, 1)))
+    estimated_signal <- list(list(list(0.5, 0.1), list(0, 1.2)))
+    rustscore::complex_scale_invariant_signal_noise_ratio(reference_signal, estimated_signal)
+    ```
 
 Expected result is `7.5332767`.
 
@@ -138,25 +158,29 @@ Expected result is `7.5332767`.
 
 Normalize each waveform and fit the reference distortion filter using the autocorrelation Toeplitz system. Divide the resulting coherence by one minus coherence and convert to decibels. The direct solver supports optional centering, diagonal loading and batched waveforms. Conjugate-gradient mode remains pending.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>h</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo>&#x0002B;</mo><mi>&#x003BB;</mi><mi>I</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>b</mi><mo>&#x0002C;</mo><mspace width="2em" /><mi>c</mi><mo>&#x0003D;</mo><msup><mi>b</mi><mo>&#x022A4;</mo></msup><mi>h</mi><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>c</mi></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>c</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-
 `signal_distortion_ratio(reference_signal, estimated_signal, *, filter_length=512, zero_mean=False, load_diag=None, reduction='none')`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>h</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo>&#x0002B;</mo><mi>&#x003BB;</mi><mi>I</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>b</mi><mo>&#x0002C;</mo><mspace width="2em" /><mi>c</mi><mo>&#x0003D;</mo><msup><mi>b</mi><mo>&#x022A4;</mo></msup><mi>h</mi><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>c</mi></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>c</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
 Aliases include `sdr`.
 
-```python
-from rustscore import audio as rs
+=== "Python"
 
-reference_signal = [1, 2, 3, 0]
-estimated_signal = [2.1, 0.9, -1, 1.6]
-rs.signal_distortion_ratio(reference_signal=reference_signal, estimated_signal=estimated_signal, filter_length=2)
-```
+    ```python
+    from rustscore import audio as rs
 
-```r
-reference_signal <- c(1, 2, 3, 0)
-estimated_signal <- c(2.1, 0.9, -1, 1.6)
-rustscore::signal_distortion_ratio(reference_signal = reference_signal, estimated_signal = estimated_signal, filter_length = 2)
-```
+    reference_signal = [1, 2, 3, 0]
+    estimated_signal = [2.1, 0.9, -1, 1.6]
+    rs.signal_distortion_ratio(reference_signal, estimated_signal, filter_length=2)
+    ```
+
+=== "R"
+
+    ```r
+    reference_signal <- c(1, 2, 3, 0)
+    estimated_signal <- c(2.1, 0.9, -1, 1.6)
+    rustscore::signal_distortion_ratio(reference_signal, estimated_signal, filter_length = 2)
+    ```
 
 Expected result is `-8.2871464`.
 
@@ -164,25 +188,29 @@ Expected result is `-8.2871464`.
 
 Resample the aligned waveforms to 10 kHz, remove silent reference frames, and compare 30-frame third-octave envelopes after normalization and clipping. Waveform time is the final axis. Signals with fewer than 30 analysis frames return 1e-5. The extended normalization is available as extended_short_time_objective_intelligibility.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">I</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>J</mi><mi>M</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>J</mi></munderover><munderover><mo>&#x02211;</mo><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>M</mi></munderover><mo>corr</mo><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>j</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub><mo>&#x0002C;</mo><msub><mover><mi>y</mi><mo>&#x0007E;</mo></mover><mrow><mi>j</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-
 `short_time_objective_intelligibility(reference_signal, estimated_signal, *, fs, reduction='none')`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">I</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>J</mi><mi>M</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>J</mi></munderover><munderover><mo>&#x02211;</mo><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>M</mi></munderover><mo>corr</mo><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>j</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub><mo>&#x0002C;</mo><msub><mover><mi>y</mi><mo>&#x0007E;</mo></mover><mrow><mi>j</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
 Aliases include `stoi`.
 
-```python
-from rustscore import audio as rs
+=== "Python"
 
-reference_signal = [0, 1, 0, -1]
-estimated_signal = [0, 0.8, 0.1, -0.9]
-rs.short_time_objective_intelligibility(reference_signal=reference_signal, estimated_signal=estimated_signal, fs=10000)
-```
+    ```python
+    from rustscore import audio as rs
 
-```r
-reference_signal <- c(0, 1, 0, -1)
-estimated_signal <- c(0, 0.8, 0.1, -0.9)
-rustscore::short_time_objective_intelligibility(reference_signal = reference_signal, estimated_signal = estimated_signal, fs = 10000)
-```
+    reference_signal = [0, 1, 0, -1]
+    estimated_signal = [0, 0.8, 0.1, -0.9]
+    rs.short_time_objective_intelligibility(reference_signal, estimated_signal, fs=10000)
+    ```
+
+=== "R"
+
+    ```r
+    reference_signal <- c(0, 1, 0, -1)
+    estimated_signal <- c(0, 0.8, 0.1, -0.9)
+    rustscore::short_time_objective_intelligibility(reference_signal, estimated_signal, fs = 10000)
+    ```
 
 Expected result is `1e-05`.
 
@@ -190,25 +218,29 @@ Expected result is `1e-05`.
 
 Resample aligned waveforms to 10 kHz and remove silent reference frames. In each 30-frame third-octave segment, center and normalize each frequency band across time, then each frame across bands. Average the inner products of normalized frames. A zero-norm row or column contributes zero under the deterministic policy. Pystoi adds random jitter at machine-epsilon scale, which can change scores on degenerate windows. Fewer than 30 analysis frames return 1e-5. Waveform time is the final axis.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">I</mi></mrow><mo>&#x0003D;</mo><mfrac><mn>1</mn><mrow><mi>J</mi><mi>T</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>J</mi></mrow></munderover><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>T</mi></mrow></munderover><mi>&#x027E8;</mi><msub><mover><mrow><mi>X</mi></mrow><mo stretchy="false">&#x0007E;</mo></mover><mrow><mi>j</mi><mi>t</mi></mrow></msub><mo>&#x0002C;</mo><msub><mover><mrow><mi>Y</mi></mrow><mo stretchy="false">&#x0007E;</mo></mover><mrow><mi>j</mi><mi>t</mi></mrow></msub><mi>&#x027E9;</mi><mo>&#x0002C;</mo><mspace width="1em" /><mi>T</mi><mo>&#x0003D;</mo><mn>30</mn></mrow></math></div>
-
 `extended_short_time_objective_intelligibility(reference_signal, estimated_signal, *, fs, reduction='none')`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">I</mi></mrow><mo>&#x0003D;</mo><mfrac><mn>1</mn><mrow><mi>J</mi><mi>T</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>J</mi></mrow></munderover><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>T</mi></mrow></munderover><mi>&#x027E8;</mi><msub><mover><mrow><mi>X</mi></mrow><mo stretchy="false">&#x0007E;</mo></mover><mrow><mi>j</mi><mi>t</mi></mrow></msub><mo>&#x0002C;</mo><msub><mover><mrow><mi>Y</mi></mrow><mo stretchy="false">&#x0007E;</mo></mover><mrow><mi>j</mi><mi>t</mi></mrow></msub><mi>&#x027E9;</mi><mo>&#x0002C;</mo><mspace width="1em" /><mi>T</mi><mo>&#x0003D;</mo><mn>30</mn></mrow></math></div>
 
 Aliases include `estoi`.
 
-```python
-from rustscore import audio as rs
+=== "Python"
 
-reference_signal = [0, 0.5, -0.4, 0.3, 0]
-estimated_signal = [0, 0.4, -0.3, 0.2, 0]
-rs.extended_short_time_objective_intelligibility(reference_signal=reference_signal, estimated_signal=estimated_signal, fs=10000)
-```
+    ```python
+    from rustscore import audio as rs
 
-```r
-reference_signal <- c(0, 0.5, -0.4, 0.3, 0)
-estimated_signal <- c(0, 0.4, -0.3, 0.2, 0)
-rustscore::extended_short_time_objective_intelligibility(reference_signal = reference_signal, estimated_signal = estimated_signal, fs = 10000)
-```
+    reference_signal = [0, 0.5, -0.4, 0.3, 0]
+    estimated_signal = [0, 0.4, -0.3, 0.2, 0]
+    rs.extended_short_time_objective_intelligibility(reference_signal, estimated_signal, fs=10000)
+    ```
+
+=== "R"
+
+    ```r
+    reference_signal <- c(0, 0.5, -0.4, 0.3, 0)
+    estimated_signal <- c(0, 0.4, -0.3, 0.2, 0)
+    rustscore::extended_short_time_objective_intelligibility(reference_signal, estimated_signal, fs = 10000)
+    ```
 
 Expected result is `1e-05`.
 
@@ -216,23 +248,27 @@ Expected result is `1e-05`.
 
 Apply the standard or personalized TorchMetrics calibration polynomial to each raw P.835 signal, background, and overall score. Average the calibrated scores across windows and include the mean of the P.808 scores unchanged. Return [P.808, signal, background, overall]. P.835 must have the P.808 shape followed by a final axis of length three. The last P.808 axis indexes windows and preceding axes index independent utterances. This entry point takes model outputs. Waveform preprocessing and model inference belong to the full DNSMOS metric.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>s</mi><mi>c</mi></msub><mo>&#x0003D;</mo><mfrac><mn>1</mn><mi>W</mi></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>W</mi></mrow></munderover><msub><mi>f</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>f</mi><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">.808</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>x</mi></mrow></math></div>
-
 `dnsmos_p835_postprocess(p808_scores, p835_scores, *, personalized=False)`
 
-```python
-from rustscore import audio as rs
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>s</mi><mi>c</mi></msub><mo>&#x0003D;</mo><mfrac><mn>1</mn><mi>W</mi></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>W</mi></mrow></munderover><msub><mi>f</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>f</mi><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">.808</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>x</mi></mrow></math></div>
 
-p808_scores = [2, 3.5, 4]
-p835_scores = [[2.2, 1.1, 2.6], [3.8, 4.2, 3.1], [4.6, 2.3, 4.4]]
-rs.dnsmos_p835_postprocess(p808_scores=p808_scores, p835_scores=p835_scores)
-```
+=== "Python"
 
-```r
-p808_scores <- c(2, 3.5, 4)
-p835_scores <- matrix(c(2.2, 1.1, 2.6, 3.8, 4.2, 3.1, 4.6, 2.3, 4.4), nrow = 3, byrow = TRUE)
-rustscore::dnsmos_p835_postprocess(p808_scores = p808_scores, p835_scores = p835_scores)
-```
+    ```python
+    from rustscore import audio as rs
+
+    p808_scores = [2, 3.5, 4]
+    p835_scores = [[2.2, 1.1, 2.6], [3.8, 4.2, 3.1], [4.6, 2.3, 4.4]]
+    rs.dnsmos_p835_postprocess(p808_scores, p835_scores)
+    ```
+
+=== "R"
+
+    ```r
+    p808_scores <- c(2, 3.5, 4)
+    p835_scores <- matrix(c(2.2, 1.1, 2.6, 3.8, 4.2, 3.1, 4.6, 2.3, 4.4), nrow = 3, byrow = TRUE)
+    rustscore::dnsmos_p835_postprocess(p808_scores, p835_scores)
+    ```
 
 Expected result is `[3.1666667, 3.1869238, 2.6209853, 2.9955588]`.
 
@@ -240,25 +276,29 @@ Expected result is `[3.1666667, 3.1869238, 2.6209853, 2.9955588]`.
 
 Estimate acoustic envelopes with four second-order gammatone sections and a Hilbert transform when fast=False. With fast=True, use a 10 ms Hann-windowed magnitude FFT, a 2.5 ms hop, and gammatone response weights, following Gammatone 1.0.3. Filter either set of envelopes into eight modulation bands. Average squared windowed modulation amplitudes over 256 ms frames with a 64 ms hop. Divide energy in the first four bands by the selected higher-band energy. Select the higher bands using the acoustic bandwidth that first exceeds 90% of energy. Set norm=True for 30 dB energy normalization. The default max_cf is 128 Hz with norm=False and 30 Hz with norm=True. Waveform time is the final axis. A single waveform returns a one-element score vector. The FFT mode is available since 0.13.0.
 
-<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><msubsup><mo>&#x02211;</mo><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mn>4</mn></mrow></msubsup><msub><mover><mi>E</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi>c</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><msubsup><mo>&#x02211;</mo><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>5</mn></mrow><mrow><msup><mi>m</mi><mo>&#x0002A;</mo></msup></mrow></msubsup><msub><mover><mi>E</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi>c</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub></mrow></mfrac></mrow></math></div>
-
 `speech_reverberation_modulation_energy_ratio(waveform, fs, *, n_cochlear_filters=23, low_freq=125, min_cf=4, max_cf=None, norm=False, fast=False)`
+
+<div class="metric-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><msubsup><mo>&#x02211;</mo><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mn>4</mn></mrow></msubsup><msub><mover><mi>E</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi>c</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><msubsup><mo>&#x02211;</mo><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>5</mn></mrow><mrow><msup><mi>m</mi><mo>&#x0002A;</mo></msup></mrow></msubsup><msub><mover><mi>E</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi>c</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub></mrow></mfrac></mrow></math></div>
 
 Aliases include `srmr`.
 
-```python
-from rustscore import audio as rs
+=== "Python"
 
-waveform = [-0.24454365079365079, -0.2261904761904762, -0.2078373015873016, -0.18948412698412698, -0.17113095238095238, -0.1527777777777778, -0.13442460317460317, -0.11607142857142858, -0.09771825396825397, -0.07936507936507936, -0.06101190476190476, -0.04265873015873016, -0.024305555555555556, -0.005952380952380952, 0.01240079365079365, 0.030753968253968252, 0.049107142857142856, 0.06746031746031746, 0.08581349206349206, 0.10416666666666667, 0.12251984126984126, 0.14087301587301587, 0.15922619047619047, 0.1775793650793651, 0.19593253968253968, 0.21428571428571427, 0.2326388888888889, -0.24950396825396826, -0.23115079365079366, -0.21279761904761904, -0.19444444444444445, -0.17609126984126985, -0.15773809523809523, -0.13938492063492064, -0.12103174603174603, -0.10267857142857142, -0.08432539682539683, -0.06597222222222222, -0.047619047619047616, -0.029265873015873016, -0.010912698412698412, 0.00744047619047619, 0.025793650793650792, 0.0441468253968254, 0.0625, 0.08085317460317461, 0.0992063492063492, 0.11755952380952381]
-fs = 125
-rs.speech_reverberation_modulation_energy_ratio(waveform=waveform, fs=fs, n_cochlear_filters=4, low_freq=15, min_cf=2, max_cf=16)
-```
+    ```python
+    from rustscore import audio as rs
 
-```r
-waveform <- c(-0.24454365079365079, -0.2261904761904762, -0.2078373015873016, -0.18948412698412698, -0.17113095238095238, -0.1527777777777778, -0.13442460317460317, -0.11607142857142858, -0.09771825396825397, -0.07936507936507936, -0.06101190476190476, -0.04265873015873016, -0.024305555555555556, -0.005952380952380952, 0.01240079365079365, 0.030753968253968252, 0.049107142857142856, 0.06746031746031746, 0.08581349206349206, 0.10416666666666667, 0.12251984126984126, 0.14087301587301587, 0.15922619047619047, 0.1775793650793651, 0.19593253968253968, 0.21428571428571427, 0.2326388888888889, -0.24950396825396826, -0.23115079365079366, -0.21279761904761904, -0.19444444444444445, -0.17609126984126985, -0.15773809523809523, -0.13938492063492064, -0.12103174603174603, -0.10267857142857142, -0.08432539682539683, -0.06597222222222222, -0.047619047619047616, -0.029265873015873016, -0.010912698412698412, 0.00744047619047619, 0.025793650793650792, 0.0441468253968254, 0.0625, 0.08085317460317461, 0.0992063492063492, 0.11755952380952381)
-fs <- 125
-rustscore::speech_reverberation_modulation_energy_ratio(waveform = waveform, fs = fs, n_cochlear_filters = 4, low_freq = 15, min_cf = 2, max_cf = 16)
-```
+    waveform = [-0.24454365079365079, -0.2261904761904762, -0.2078373015873016, -0.18948412698412698, -0.17113095238095238, -0.1527777777777778, -0.13442460317460317, -0.11607142857142858, -0.09771825396825397, -0.07936507936507936, -0.06101190476190476, -0.04265873015873016, -0.024305555555555556, -0.005952380952380952, 0.01240079365079365, 0.030753968253968252, 0.049107142857142856, 0.06746031746031746, 0.08581349206349206, 0.10416666666666667, 0.12251984126984126, 0.14087301587301587, 0.15922619047619047, 0.1775793650793651, 0.19593253968253968, 0.21428571428571427, 0.2326388888888889, -0.24950396825396826, -0.23115079365079366, -0.21279761904761904, -0.19444444444444445, -0.17609126984126985, -0.15773809523809523, -0.13938492063492064, -0.12103174603174603, -0.10267857142857142, -0.08432539682539683, -0.06597222222222222, -0.047619047619047616, -0.029265873015873016, -0.010912698412698412, 0.00744047619047619, 0.025793650793650792, 0.0441468253968254, 0.0625, 0.08085317460317461, 0.0992063492063492, 0.11755952380952381]
+    fs = 125
+    rs.speech_reverberation_modulation_energy_ratio(waveform, fs, n_cochlear_filters=4, low_freq=15, min_cf=2, max_cf=16)
+    ```
+
+=== "R"
+
+    ```r
+    waveform <- c(-0.24454365079365079, -0.2261904761904762, -0.2078373015873016, -0.18948412698412698, -0.17113095238095238, -0.1527777777777778, -0.13442460317460317, -0.11607142857142858, -0.09771825396825397, -0.07936507936507936, -0.06101190476190476, -0.04265873015873016, -0.024305555555555556, -0.005952380952380952, 0.01240079365079365, 0.030753968253968252, 0.049107142857142856, 0.06746031746031746, 0.08581349206349206, 0.10416666666666667, 0.12251984126984126, 0.14087301587301587, 0.15922619047619047, 0.1775793650793651, 0.19593253968253968, 0.21428571428571427, 0.2326388888888889, -0.24950396825396826, -0.23115079365079366, -0.21279761904761904, -0.19444444444444445, -0.17609126984126985, -0.15773809523809523, -0.13938492063492064, -0.12103174603174603, -0.10267857142857142, -0.08432539682539683, -0.06597222222222222, -0.047619047619047616, -0.029265873015873016, -0.010912698412698412, 0.00744047619047619, 0.025793650793650792, 0.0441468253968254, 0.0625, 0.08085317460317461, 0.0992063492063492, 0.11755952380952381)
+    fs <- 125
+    rustscore::speech_reverberation_modulation_energy_ratio(waveform, fs, n_cochlear_filters = 4, low_freq = 15, min_cf = 2, max_cf = 16)
+    ```
 
 Expected result is `[0.58910536]`.
 
